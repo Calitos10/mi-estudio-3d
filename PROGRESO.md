@@ -1,17 +1,22 @@
 # Progreso
 
 - **Fase 0:** aprobada el 30-12-2026.
-- **Fase 1:** construida, **sin terminar**. Falta generar la voz real.
+- **Fase 1:** terminada con voz real el 30-12-2026. **Pendiente de que el usuario la apruebe.**
 - **Rama:** `fase-1-cadena-minima`.
 
 ## Siguiente paso
-1. En una sesión de claude.ai/code cuyo entorno tenga el secreto de ElevenLabs: `npm ci`, `npm test` y `node estudio.mjs crear prueba-minima`.
-2. Comprobar que la cuenta puede usar la voz, que los subtítulos coinciden con el audio y que dos ejecuciones dan el mismo archivo.
-3. Enseñar el vídeo al usuario y esperar su aprobación antes de la fase 2.
+Esperar la aprobación del vídeo de `prueba-minima` (sobre todo de la voz, que solo el usuario puede juzgar). Después, fase 2.
+
+## Resultado de la fase 1
+- `npm test`: 7 de 7. Control de calidad del vídeo: todo bien (5 s, 1080 x 1920, -14,5 LUFS, pico -1,6 dBTP).
+- Subtítulos: el segundo aparece 0,02 s antes de que empiece a sonar su frase, medido con los silencios del audio.
+- Repetición: con los fotogramas dibujados otra vez desde cero y la misma voz guardada, el MP4 sale idéntico byte a byte. Los trozos `.mkv` temporales sí difieren, solo en identificadores internos.
+- Gasto: 40 caracteres. El render tarda unos 2 min 40 s.
+- Defecto visible: el subtítulo toca la pieza metálica de arriba de la puerta. Corregir en la fase 2, junto con el grano.
 
 ## Datos confirmados por el usuario
 - ElevenLabs: plan Starter (de pago).
-- Voz elegida: `yv3vt90rgveHul7WsJb3`. Falta comprobar que la cuenta puede usarla y qué acento tiene.
+- Voz elegida: `yv3vt90rgveHul7WsJb3`. La cuenta puede usarla. ElevenLabs la describe como español peninsular, hombre de mediana edad.
 - Clave: solo como secreto de red del entorno o en ELEVENLABS_API_KEY. Nunca en archivos ni en el chat.
 
 ## Para continuar en otra sesión

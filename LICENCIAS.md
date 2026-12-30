@@ -11,4 +11,5 @@
 | esbuild 0.25.12, Ajv 8.21.0 | MIT | Preparar el código y validar guiones |
 | Escenario pasillo-puerta y ambiente sonoro | Propios, hechos por código | Vídeo de prueba |
 | Voces de ElevenLabs | Plan gratuito: no comercial y con atribución. Planes de pago: uso comercial | Voces |
+| Audio de `proyectos/prueba-minima/audio` | Generado en ElevenLabs con plan Starter y la voz `yv3vt90rgveHul7WsJb3` | Voz del vídeo de prueba |
 | referencia_1.mp4, referencia_2.mp4 | De terceros (@ultimadecision2) | Solo análisis. No se reutiliza nada |
