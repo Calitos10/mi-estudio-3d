@@ -7,6 +7,18 @@ import { ErrorEstudio, huella, leerJSON } from './util.mjs';
 
 export const contarCaracteres = lineas => lineas.reduce((n, l) => n + [...l.texto].length, 0);
 
+// Etiquetas de interpretación entre corchetes, p. ej. "[susurra, con miedo] No abras.": guían la voz y no se leen ni se subtitulan.
+export const quitarEtiquetas = texto => texto.replace(/\[[^\[\]]*\]/g, ' ').replace(/\s+/g, ' ').trim();
+export function sinEtiquetas(t) {
+  const r = { ...t, texto: quitarEtiquetas(t.texto), letras: [], inicio: [], fin: [] }; let dentro = false;
+  t.letras.forEach((c, i) => {
+    if (c === '[') dentro = true;
+    if (!dentro) { r.letras.push(c); r.inicio.push(t.inicio[i]); r.fin.push(t.fin[i]); }
+    if (c === ']') dentro = false;
+  });
+  return r;
+}
+
 export function rutaVoz(carpeta, linea, voz, cfg) {
   const id = huella(linea.texto, voz, cfg.modelo, cfg.ajustes, cfg.semilla, cfg.formato);
   return { mp3: path.join(carpeta, `${id}.mp3`), json: path.join(carpeta, `${id}.json`) };
@@ -44,7 +56,7 @@ export function explicar(estado, texto = '') {
 
 // Solo para borradores sin voz: reparto regular de 14 letras por segundo, con pausa tras cada frase.
 export function tiemposEstimados(texto) {
-  const letras = [...texto], inicio = [], fin = []; let t = 0;
+  const letras = [...quitarEtiquetas(texto)], inicio = [], fin = []; let t = 0;
   for (const c of letras) { inicio.push(t); t += 1 / 14; fin.push(t); if (/[.!?…]/.test(c)) t += 0.35; }
   return { texto, letras, inicio, fin };
 }

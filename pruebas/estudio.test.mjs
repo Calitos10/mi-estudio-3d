@@ -5,7 +5,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { validar } from '../estudio.mjs';
 import { ajustar, ass, lineas, srt, trocear } from '../motor/subtitulos.mjs';
-import { contarCaracteres, explicar, generarVoz, rutaVoz, tiemposEstimados } from '../motor/voz.mjs';
+import { contarCaracteres, explicar, generarVoz, rutaVoz, sinEtiquetas, tiemposEstimados } from '../motor/voz.mjs';
 import { medir, mezclar } from '../motor/montaje.mjs';
 import { ejecutar } from '../motor/util.mjs';
 const raiz = path.resolve(import.meta.dirname, '..'), ej = () => JSON.parse(fs.readFileSync(path.join(raiz, 'proyectos/prueba-minima/proyecto.json')));
@@ -20,6 +20,13 @@ test('los subtítulos conservan el texto, caben y no se pisan', () => {
   const s = ajustar(trocear(tiemposEstimados(x), 22), 60);
   assert.equal(s.map(y => y.texto).join(' '), x);
   s.forEach((y, i) => { const l = lineas(y.texto, 22); assert.ok(l.length <= 2 && l.every(z => z.length <= 22)); assert.ok(y.fin > y.inicio); if (s[i + 1]) assert.ok(y.fin <= s[i + 1].inicio); });
+});
+test('las etiquetas de interpretación no salen en los subtítulos ni mueven los tiempos', () => {
+  const x = '[susurra, con miedo] No abras. [pausa] [frío] Ya estoy dentro.', letras = [...x];
+  const s = trocear(sinEtiquetas({ texto: x, letras, inicio: letras.map((_, i) => i / 10), fin: letras.map((_, i) => (i + 1) / 10) }), 22);
+  assert.deepEqual(s.map(y => y.texto), ['No abras.', 'Ya estoy dentro.']);
+  assert.equal(s[0].inicio, x.indexOf('No') / 10); assert.equal(s[1].inicio, x.indexOf('Ya') / 10);
+  for (const mal of ['[susurra No abras.', '[susurra]', '[] Hola']) { const p = ej(); p.planos[0].dialogos[0].texto = mal; assert.throws(() => validar(p), /p01/); }
 });
 test('formato de tiempos en SRT y ASS', () => {
   const s = [{ texto: 'Hola', inicio: 59.9996, fin: 61.5, color: '#7fd4f7' }];

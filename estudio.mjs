@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import Ajv from 'ajv/dist/2020.js';
 import { ErrorEstudio, duracionDe, ejecutar, leerJSON } from './motor/util.mjs';
-import { contarCaracteres, generarVoz, rutaVoz, tiemposEstimados } from './motor/voz.mjs';
+import { contarCaracteres, generarVoz, quitarEtiquetas, rutaVoz, sinEtiquetas, tiemposEstimados } from './motor/voz.mjs';
 import { ajustar, ass, srt, trocear } from './motor/subtitulos.mjs';
 import { renderizar } from './motor/render.mjs';
 import { comprobar, mezclar, montar } from './motor/montaje.mjs';
@@ -16,6 +16,10 @@ export function validar(p) {
     if (new Set(p.planos.map(x => x.id)).size !== p.planos.length) e.push('Hay planos con el mismo id.');
     for (const q of p.planos) {
       for (const d of q.dialogos ?? []) if (!p.personajes[d.personaje]) e.push(`${q.id}: el personaje "${d.personaje}" no existe.`);
+      for (const d of q.dialogos ?? []) {
+        if (/[\[\]]/.test(d.texto.replace(/\[[^\[\]]+\]/g, ''))) e.push(`${q.id}: hay un corchete sin cerrar o una etiqueta vacía en "${d.texto}".`);
+        else if (!quitarEtiquetas(d.texto)) e.push(`${q.id}: un diálogo solo tiene etiquetas, sin texto.`);
+      }
       for (const a of q.acciones ?? []) if (a.fin <= a.inicio) e.push(`${q.id}: una acción termina antes de empezar.`);
     }
   }
@@ -30,6 +34,7 @@ export async function crear(nombre, op = {}) {
   const p = validar(leerJSON(f)), cfg = leerJSON(path.join(RAIZ, 'config/config.json')), tam = cfg.formato[p.formato], fps = cfg.fps, di = op.aviso ?? console.log;
   const lineas = p.planos.flatMap(q => q.dialogos ?? []), audioDir = path.join(dir, 'audio');
   if (!op.sinVoz) {
+    if (!/^eleven_v[34]/.test(cfg.voz.modelo) && lineas.some(l => l.texto.includes('['))) throw new ErrorEstudio(`El modelo ${cfg.voz.modelo} leería en alto las etiquetas entre corchetes. Usa eleven_v4.`);
     const n = contarCaracteres(lineas.filter(l => !fs.existsSync(rutaVoz(audioDir, l, p.personajes[l.personaje].voz, cfg.voz).mp3)));
     di(`Voz: ${contarCaracteres(lineas)} caracteres en total, ${n} por generar.`);
     if (contarCaracteres(lineas) > cfg.voz.limite_caracteres && !op.autorizoCaracteres) throw new ErrorEstudio(`El vídeo supera ${cfg.voz.limite_caracteres} caracteres. Hace falta permiso: --autorizo-caracteres`);
@@ -43,7 +48,7 @@ export async function crear(nombre, op = {}) {
       const largo = v.mp3 ? duracionDe(v.mp3) : v.tiempos.fin.at(-1);
       dur = Math.max(dur, d.inicio + largo + .4);
       if (v.mp3) voces.push({ mp3: v.mp3, inicio: t0 + d.inicio });
-      for (const s of trocear(v.tiempos, cfg.subtitulos.max_letras_linea)) subs.push({ ...s, inicio: s.inicio + t0 + d.inicio, fin: s.fin + t0 + d.inicio, color: pj.color });
+      for (const s of trocear(sinEtiquetas(v.tiempos), cfg.subtitulos.max_letras_linea)) subs.push({ ...s, inicio: s.inicio + t0 + d.inicio, fin: s.fin + t0 + d.inicio, color: pj.color });
     }
     dur = Math.ceil(dur * fps - 1e-6) / fps; planos.push({ ...q, duracion: dur }); t0 += dur;
   }

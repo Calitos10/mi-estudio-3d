@@ -3,9 +3,9 @@
   "fps": 30,
   "volumen": { "objetivo_lufs": -14, "pico_max_dbtp": -1 },
   "voz": {
-    "modelo": "eleven_multilingual_v2",
+    "modelo": "eleven_v4",
     "formato": "mp3_44100_128",
-    "ajustes": { "stability": 0.5, "similarity_boost": 0.75, "style": 0.2, "use_speaker_boost": true },
+    "ajustes": { "stability": 0.5, "similarity_boost": 0.75 },
     "semilla": 7,
     "limite_caracteres": 3000
   },

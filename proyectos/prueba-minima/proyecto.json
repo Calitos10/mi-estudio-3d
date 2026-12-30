@@ -8,10 +8,10 @@
     {
       "id": "p01",
       "escenario": "pasillo-puerta",
-      "duracion": 5,
+      "duracion": 6,
       "camara": { "fov": 62, "desde": [0.02, 1.38, 2.15], "hasta": [0.12, 1.25, 1.55], "mira_desde": [0.02, 0.95, 0], "mira_hasta": [0.16, 1.0, 0], "pulso": 0.006 },
-      "acciones": [{ "pieza": "pomo", "tipo": "girar", "grados": 28, "inicio": 3.7, "fin": 4.4 }],
-      "dialogos": [{ "personaje": "llamada", "texto": "No abras esa puerta. Yo ya estoy dentro.", "inicio": 0.5 }]
+      "acciones": [{ "pieza": "pomo", "tipo": "girar", "grados": 28, "inicio": 5.0, "fin": 5.6 }],
+      "dialogos": [{ "personaje": "llamada", "texto": "[low voice, serious warning] No abras esa puerta. [long pause] [whispering, sinister] Yo ya estoy dentro.", "inicio": 0.5 }]
     }
   ],
   "publicacion": "¿Tú abrirías? 🚪"
