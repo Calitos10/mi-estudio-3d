@@ -48,11 +48,11 @@ window.preparar = async ({ plano: p, escenario: e, objetos = {}, actores = {}, t
     g.visible = !q.oculta; piezas[n] = { g, oculta: !!q.oculta, centro: v(q.centro), eje: q.eje && v(q.eje).normalize() };
   }
   for (const a of p.acciones ?? []) if (!piezas[a.pieza]) throw new Error(`El escenario no tiene la pieza "${a.pieza}"`);
-  c = new T.PerspectiveCamera(p.camara.fov, w / h, e.cerca ?? e.vision?.[0] ?? .05, e.lejos ?? e.vision?.[1] ?? 50);
+  c = new T.PerspectiveCamera(p.camara.fov, w / h, e.cerca ?? (e.vivo ? cercaDe(p, e) : .05), e.lejos ?? e.vision?.[1] ?? 50);
     let z = (semilla ^ 0x9e3779b9) >>> 0; const azar = () => { z = (z + 0x6d2b79f5) >>> 0; let t = Math.imul(z ^ z >>> 15, 1 | z); t ^= t + Math.imul(t ^ t >>> 7, 61 | t); return ((t ^ t >>> 14) >>> 0) / 4294967296; };
   fases = Array.from({ length: 6 }, () => azar() * Math.PI * 2);
   if (!cine) return;
-  if (e.vivo) { cine.mundo = await crearOrbita(r, s, e, p, azar); s.environmentIntensity = e.reflejo ?? .75; } else await montarEspacio(e, p, objetos, azar, w, h);
+  if (e.vivo) { cine.mundo = await crearOrbita(r, s, e, p, azar); s.environmentIntensity = e.reflejo ?? .75; if (p.espacio?.fundido) cine.fundido = crearFundido(p.espacio.fundido, w, h); } else await montarEspacio(e, p, objetos, azar, w, h);
   s.add(c); cine.lente = p.camara.desenfoque ? { fuerza: p.camara.desenfoque, foco: 1, luces: !!p.espacio, cieloNitido: !!e.vivo } : null; cine.acabado = crearAcabado(r, s, c, { ...e.acabado, ...p.acabado }, w, h, cine.lente);
   cine.humos = (e.humos ?? []).map(crearHumo); cine.humos.forEach(h => s.add(h.o));
   cine.extras = [e.cielo && crearCielo(e.cielo, cine.uni.niveles), e.prisma && crearPrisma(e.prisma, p.rayos), p.fotones && crearFotones(p.fotones, azar)].filter(Boolean); cine.extras.forEach(x => s.add(x.o)); cine.sueltos = cine.extras.slice(e.cielo ? 1 : 0).map(x => x.o);
@@ -165,6 +165,10 @@ async function prepararCapas(m, base, e, p, objetos, actores, semilla) {
   r.shadowMap.autoUpdate = false; return { capas: com, e, uni: com, conjuntos, mapaDe, semilla, espejos, sombras, mallas, marcador, ojo, cubo, nada, pmrem: new T.PMREMGenerator(r), ...res };
 }
 // Cielo, calcas, barras, fuego, humo y botones que pide el plano.
+// En el espacio todo está lejísimos: cuanto más lejos empieza a dibujarse, menos se mezclan las superficies que casi se tocan.
+function cercaDe(p, e) { const q = Math.min(...p.camara.claves.map(k => Math.hypot(...k.pos))); return Math.max(e.vision?.[0] ?? 1, (q - 700) * .5); }
+// Fundido a oscuro al final de un plano.
+function crearFundido(d, w, h) { const o = document.createElement('div'); o.style.cssText = `position:absolute;left:0;top:0;width:${w}px;height:${h}px;background:${d.color ?? '#02030a'}`; document.body.append(o); return { animar: t => { const k = Math.min(1, Math.max(0, (t - d.inicio) / d.dura)); o.style.opacity = k * k * (3 - 2 * k); } }; }
 async function montarEspacio(e, p, objetos, azar, w, h) {
   const x = p.espacio ?? {}, l = cine.espacio = [], cj = cine.conjuntos, com = cine.capas; cine.adornos = []; if (x.calcas?.some(q => q.tipo === 'texto') || x.botones) await document.fonts.load('800 40px Figtree');
   const pon = (q, dato) => { if (q.o) s.add(q.o); l.push(Object.assign(q, { dato })); return q; };
@@ -177,7 +181,7 @@ async function montarEspacio(e, p, objetos, azar, w, h) {
   for (const [n, { g, d }] of Object.entries(cj?.sueltos ?? {})) if (d.ojo) { // cristal del ojo de buey: oscuro, o con lo que se ve dentro
     const f = x.ojo_de_buey?.de === n && x.ojo_de_buey, map = f ? await new T.TextureLoader().loadAsync(`/biblioteca/objetos/${n}/fotos/${f.foto}`) : null; if (map) { map.colorSpace = T.SRGBColorSpace; map.anisotropy = 8; map.repeat.set(1, map.image.width / map.image.height); map.offset.y = (1 - map.repeat.y) * (f.alto ?? .5); }
     const o = new T.Mesh(new T.CircleGeometry(d.ojo_radio ?? .43, 64), new T.MeshBasicMaterial({ map, color: f ? new T.Color(1, 1, 1).multiplyScalar(f.brillo ?? 1) : '#0a1424' })); o.position.fromArray(d.ojo); g.add(o); }
-  if (x.fundido) { const o = document.createElement('div'); o.style.cssText = `position:absolute;left:0;top:0;width:${w}px;height:${h}px;background:#02030a`; document.body.append(o); l.push({ animar: t => { const k = Math.min(1, Math.max(0, (t - x.fundido.inicio) / x.fundido.dura)); o.style.opacity = k * k * (3 - 2 * k); } }); }
+  if (x.fundido) l.push(crearFundido(x.fundido, w, h));
   for (const q of x.nubes ?? []) cine.adornos.push(pon(crearNubes(q, azar)).o); if (x.botones) pon(crearBotones(x.botones, w, h));
 }
 function animarCapas(t) {
@@ -215,7 +219,7 @@ function animarCine(t) {
     pan?.dibujar(t);
   }
   cine.polvo?.animar(t, c.position); (cine.humos ?? []).forEach(h => h.animar(t, c.position)); (cine.extras ?? []).forEach(x => x.animar(t, c)); cine.gente.forEach((a, i) => { a.animar(t, c.position); if (i < 2) a.pisadas.forEach((q, j) => u.huella.value[i * 2 + j].copy(q)); });
-  if (cine.vivo) return cine.mundo.animar(t, c, tramo);
+  if (cine.vivo) { cine.fundido?.animar(t); return cine.mundo.animar(t, c, tramo); }
   if (cine.capas) return animarCapas(t);
   const niv = { luna: 1, rendija: 1, lampara: 1, ...plano.ambiente }; let lam = niv.lampara;
   let g = 1; u.pie.value.forEach(p => p.set(9, 0));

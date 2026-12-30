@@ -463,7 +463,26 @@
      },
      "espacio": {
       "type": "object",
-      "description": "Extras de motor/espacio.js: celdas, cambios, olas, dentro, calcas, barras, conjuntos, fuego, nubes, planetas, botones, tintes, densidad, universo, fundido"
+      "description": "Extras de motor/espacio.js: celdas, cambios, olas, dentro, calcas, barras, conjuntos, fuego, nubes, planetas, botones, tintes, densidad, universo, fundido, estadio (la nave-estadio posada en el lugar)"
+     },
+     "orbita": {
+      "type": "object",
+      "description": "Escenarios en directo (motor/orbita.js): sol, tierra, planetas, luz, rebote"
+     },
+     "nave": {
+      "type": "object",
+      "description": "La nave-estadio: luces por sectores, centro, borde o todo; motores, puntos, cesped, dentro, claves"
+     },
+     "torre": {
+      "type": [
+       "object",
+       "boolean"
+      ],
+      "description": "Torre de amarre de la nave-estadio"
+     },
+     "estelas": {
+      "type": "object",
+      "description": "Rayas de velocidad: inicio, fin"
      }
     }
    }

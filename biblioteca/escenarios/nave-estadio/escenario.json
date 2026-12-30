@@ -1,7 +1,7 @@
 {
  "vivo": "orbita",
  "fondo": "#03040c",
- "vision": [1, 90000],
+ "vision": [4, 90000],
  "reflejo": 0.75,
  "luces": [],
  "texturas": ["texturas/tierra/dia.jpg"],
