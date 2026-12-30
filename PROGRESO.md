@@ -6,11 +6,12 @@
 - **Fase 3:** el usuario da por buenas animación, luz y colores. Pide más cine: profundidad, posiciones y cámara (reglas al final de `PLAN.md`).
 - **Fase 4a:** aprobada (`la-escalera-cine`). Es el nivel de referencia para todos los vídeos, con decorados distintos.
 - **Fase 4b:** aprobada (`planta-menos-tres`, 48 s).
-- **Fase 5:** autorizada («como tú veas más acertado»). Hecha la automatización; vídeo de prueba `el-ultimo-donut` (comedia de día). Pendiente de que el usuario lo apruebe.
+- **Fase 5:** aprobada (`el-ultimo-donut`, comedia de 32 s).
+- **Fase 6:** guiones del anuncio y de la explicación propuestos en el chat. Falta que el usuario los apruebe antes de grabar voz.
 - **Rama:** `fase-1-cadena-minima`.
 
 ## Siguiente paso
-Esperar la aprobación de la fase 5. Después, fase 6 de `PLAN.md`: un anuncio y una explicación con el mismo motor. Cómo se hace un vídeo: `GUIA.md`.
+Fase 6 de `PLAN.md`: un anuncio y una explicación con el mismo motor, cuando el usuario apruebe los guiones. Cómo se hace un vídeo: `GUIA.md`.
 
 ## Resultado de la fase 5
 - `el-ultimo-donut`: comedia de 31,7 s, 12 planos, decorado nuevo `cocina`. Sale entero de `guion.json`; `proyecto.json` no se tocó a mano. 376 caracteres, todas las frases correctas a la primera.
