@@ -158,3 +158,24 @@ test('la luz que deja un plano sigue en el siguiente, y cada capa trae sus luces
   const { dirigir } = await import('../motor/director.mjs'), p = validar(dirigir(guion({ categoria: 'explicacion', escenario: 'azotea', personajes: { nora: { nombre: 'Nora', color: '#ffffff', modelo: 'nora', sitio: 'baranda-izquierda' } }, escenas: [{ plano: 'general', dura: 2 }, { plano: 'detalle', detalle: 'horizonte', dura: 3, fotones: { modo: 'tarde' }, efectos: [{ tipo: 'luz', capa: 'dia', a: 0, inicio: 0, fin: 2 }, { tipo: 'luz', capa: 'tarde', a: 1, inicio: 0, fin: 2 }] }, { plano: 'general', dura: 2 }] }), { duracionVoz: () => 1 }));
   assert.deepEqual(p.planos.map(q => [q.ambiente.dia, q.ambiente.tarde]), [[1, 0], [1, 0], [0, 1]]); assert.deepEqual(p.planos.map(q => [...new Set(q.luces.map(l => l.con))]), [['dia'], ['dia', 'tarde'], ['tarde']]);
 });
+
+test('un archivo mal escrito se explica con su línea, sin jerga', async () => {
+  const { leerJSON } = await import('../motor/util.mjs'), d = fs.mkdtempSync(path.join(os.tmpdir(), 'estudio-')), f = path.join(d, 'x.json'), dice = t => { fs.writeFileSync(f, t); return () => leerJSON(f); };
+  assert.throws(dice('{\n "a": 1\n "b": 2\n}'), /cerca de la línea 3/); assert.throws(dice(''), /vacío/); assert.throws(() => leerJSON(path.join(d, 'no.json')), /No existe el archivo/); fs.rmSync(d, { recursive: true });
+});
+test('las reglas del guion fallan en español y dicen qué vale', async () => {
+  const { quejas } = await import('../motor/util.mjs'), { default: Ajv } = await import('ajv/dist/2020.js'), ok = new Ajv({ allErrors: true, strict: false }).compile(JSON.parse(fs.readFileSync(path.join(raiz, 'esquemas/guion.schema.json'))));
+  const va = mas => { ok(guion({ escenas: [mas] })); return quejas(ok.errors, 'guion'); };
+  assert.match(va({ plano: 'dron' }).join(), /escena 1 › plano: solo vale: general/); assert.match(va({ plano: 'general', inventado: 1 }).join(), /sobra "inventado"/);
+  const g = va({ plano: 'general', actuan: { nora: [{ gesto: 'volar' }] } }); assert.equal(g.length, 1); assert.match(g[0], /gesto: solo vale/);
+});
+test('lo que no existe se avisa antes de gastar voz', async () => {
+  const { hayDeTodo } = await import('../estudio.mjs'), { dirigir } = await import('../motor/director.mjs'), va = g => () => dirigir(guion(g), { duracionVoz: () => 1 });
+  assert.throws(() => hayDeTodo({ planos: [{ escenario: 'luna' }], personajes: { a: { modelo: 'pepe' } } }), e => /luna/.test(e.message) && /pepe/.test(e.message) && /azotea/.test(e.message));
+  assert.throws(va({ escenas: [{ plano: 'general', actuan: { ana: {} } }] }), /ana.*Hay: nora, tomas/); assert.throws(va({ escenas: [{ plano: 'general', efectos: [{ tipo: 'luz', capa: 'noche', a: 0, inicio: 0, fin: 1 }] }] }), /no tiene la luz "noche"/);
+});
+test('la caché borra lo más antiguo al pasar del límite, nunca lo que usa el vídeo', async () => {
+  const { limpiarCache } = await import('../motor/render.mjs'), d = fs.mkdtempSync(path.join(os.tmpdir(), 'estudio-')), pon = (n, horas) => { const f = path.join(d, n); fs.writeFileSync(f, Buffer.alloc(100)); const t = new Date(Date.now() - horas * 36e5); fs.utimesSync(f, t, t); return f; };
+  const usado = pon('a.mkv', 9); pon('b.mkv', 8); pon('c.mkv', 1); pon('roto.mkv.tmp', 5); pon('ahora.mkv.tmp', 0); pon('nota.txt', 99);
+  limpiarCache(d, new Set([usado]), 320); assert.deepEqual(fs.readdirSync(d).sort(), ['a.mkv', 'ahora.mkv.tmp', 'c.mkv', 'nota.txt']); fs.rmSync(d, { recursive: true });
+});

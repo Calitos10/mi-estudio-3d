@@ -2,20 +2,20 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import Ajv from 'ajv/dist/2020.js';
-import { ErrorEstudio, duracionDe, ejecutar, leerJSON } from './motor/util.mjs';
+import { ErrorEstudio, duracionDe, ejecutar, leerJSON, quejas } from './motor/util.mjs';
 import { energia, habla } from './motor/habla.mjs';
-import { completarPalabras, contarCaracteres, generarVoz, quitarEtiquetas, rutaVoz, sinEtiquetas, tiemposEstimados } from './motor/voz.mjs';
+import { completarPalabras, hayVoz, contarCaracteres, generarVoz, quitarEtiquetas, rutaVoz, sinEtiquetas, tiemposEstimados } from './motor/voz.mjs';
 import { ajustar, ass, srt, trocear } from './motor/subtitulos.mjs';
 import { dirigir, juzgar, VARIANTES } from './motor/director.mjs';
 import { musicaDe } from './motor/musica.mjs';
-import { medirPlanos, muestras, renderizar } from './motor/render.mjs';
+import { CHROME, medirPlanos, muestras, renderizar } from './motor/render.mjs';
 import { escribirSonidos, sonidosDe } from './motor/sonidos.mjs';
 import { comprobar, mezclar, montar } from './motor/montaje.mjs';
 const RAIZ = import.meta.dirname;
 
 export function validar(p) {
   const ajv = new Ajv({ allErrors: true }), ok = ajv.compile(leerJSON(path.join(RAIZ, 'esquemas/proyecto.schema.json')));
-  const e = ok(p) ? [] : ok.errors.map(x => `${x.instancePath || 'proyecto'}: ${x.message}`);
+  const e = ok(p) ? [] : quejas(ok.errors, 'proyecto');
   if (!e.length) {
     if (new Set(p.planos.map(x => x.id)).size !== p.planos.length) e.push('Hay planos con el mismo id.');
     for (const q of p.planos) {
@@ -35,14 +35,24 @@ export function validar(p) {
   return p;
 }
 
+// Decorados, objetos y personajes que pide el proyecto: se comprueba antes de grabar voces.
+export function hayDeTodo(p) {
+  const e = new Set(), hay = d => fs.existsSync(path.join(RAIZ, 'biblioteca', d)) ? fs.readdirSync(path.join(RAIZ, 'biblioteca', d)) : [], mira = (d, n, que) => { if (!hay(d).includes(n)) e.add(`No existe ${que} "${n}". Hay: ${hay(d).join(', ')}.`); };
+  for (const q of p.planos) { mira('escenarios', q.escenario, 'el escenario'); for (const o of q.objetos ?? []) mira('objetos', o.objeto, 'el objeto'); }
+  for (const x of Object.values(p.personajes)) if (x.modelo) mira('personajes', x.modelo, 'el personaje');
+  if (e.size) throw new ErrorEstudio([...e].join('\n- '));
+}
+
 const boca = (v, inicio, dur, cfg) => ({ inicio, ...habla({ tiempos: v.tiempos, palabras: v.mp3 && completarPalabras(v, cfg.voz), volumen: v.mp3 && energia(v.mp3), dur }) });
 const conActores = (q, p, bocas) => q.actores ? { ...q, actores: q.actores.map(a => ({ ...a, modelo: p.personajes[a.personaje].modelo, habla: bocas[a.personaje] ?? [] })) } : q;
 
 export async function crear(nombre, op = {}) {
   if (!/^[a-z0-9-]+$/.test(nombre ?? '')) throw new ErrorEstudio('Indica el nombre de un proyecto de la carpeta proyectos/.');
   const dir = path.join(RAIZ, 'proyectos', nombre), f = path.join(dir, 'proyecto.json');
-  if (!fs.existsSync(f)) throw new ErrorEstudio(`No existe proyectos/${nombre}/proyecto.json`);
-  const p = validar(leerJSON(f)), cfg = leerJSON(path.join(RAIZ, 'config/config.json')), tam = cfg.formato[p.formato], fps = cfg.fps, di = op.aviso ?? console.log;
+  const di = op.aviso ?? console.log;
+  if (fs.existsSync(path.join(dir, 'guion.json'))) { planificar(nombre); if (!fs.existsSync(path.join(dir, 'camaras.json'))) di(`AVISO: cámaras sin revisar. Antes conviene: node estudio.mjs revisar ${nombre}`); } // manda el guion: nunca se dibuja un plan viejo
+  if (!fs.existsSync(f)) throw new ErrorEstudio(`No existe proyectos/${nombre}/guion.json ni proyecto.json`);
+  const p = validar(leerJSON(f)), cfg = leerJSON(path.join(RAIZ, 'config/config.json')), tam = cfg.formato[p.formato], fps = cfg.fps; hayDeTodo(p); // antes de gastar voz
   for (const x of Object.values(p.personajes)) x.voz ??= cfg.voz.voz_por_defecto;
   const lineas = p.planos.flatMap(q => q.dialogos ?? []), audioDir = path.join(dir, 'audio');
   if (!op.sinVoz) {
@@ -87,12 +97,13 @@ export async function crear(nombre, op = {}) {
 // Del guion corto (guion.json) al proyecto. Con las voces ya grabadas usa su duración real; si no, la estima.
 const leerGuion = nombre => {
   if (!/^[a-z0-9-]+$/.test(nombre ?? '')) throw new ErrorEstudio('Indica el nombre de un proyecto de la carpeta proyectos/.'); const dir = path.join(RAIZ, 'proyectos', nombre), f = path.join(dir, 'guion.json'); if (!fs.existsSync(f)) throw new ErrorEstudio(`No existe proyectos/${nombre}/guion.json`);
-  const g = leerJSON(f), ok = new Ajv({ allErrors: true, strict: false }).compile(leerJSON(path.join(RAIZ, 'esquemas/guion.schema.json'))); if (!ok(g)) throw new ErrorEstudio('El guion tiene errores:\n- ' + ok.errors.map(x => `${x.instancePath || 'guion'}: ${x.message}`).join('\n- ')); return { dir, g };
+  const g = leerJSON(f), ok = new Ajv({ allErrors: true, strict: false }).compile(leerJSON(path.join(RAIZ, 'esquemas/guion.schema.json'))); if (!ok(g)) throw new ErrorEstudio('El guion tiene errores:\n- ' + quejas(ok.errors, 'guion').join('\n- ')); return { dir, g };
 };
 export function planificar(nombre, elegido) {
   const fc = path.join(RAIZ, 'proyectos', nombre ?? '', 'camaras.json'), { variantes = {}, centros = {} } = elegido ?? (fs.existsSync(fc) ? leerJSON(fc) : {}); // lo que decidió el revisor
   const { dir, g } = leerGuion(nombre), cfg = leerJSON(path.join(RAIZ, 'config/config.json')); let estimadas = 0;
   const duracionVoz = d => { const pj = g.personajes[d.personaje]; if (!pj) throw new ErrorEstudio(`El personaje "${d.personaje}" no existe.`); const v = rutaVoz(path.join(dir, 'audio'), d, pj.voz ?? cfg.voz.voz_por_defecto, cfg.voz); if (fs.existsSync(v.mp3)) return duracionDe(v.mp3); estimadas++; return tiemposEstimados(d.texto).fin.at(-1); };
+  hayDeTodo({ planos: [], personajes: g.personajes });
   const p = validar(dirigir(g, { duracionVoz, variantes, centros })); fs.writeFileSync(path.join(dir, 'proyecto.json'), JSON.stringify(p, null, 1) + '\n'); return { p, estimadas, dur: p.planos.reduce((s, q) => s + q.duracion, 0) };
 }
 // Graba solo las voces, para conocer su duración antes de colocar las cámaras.
@@ -102,7 +113,7 @@ export function voces(nombre, di = console.log) {
 }
 // Mide cada plano y, si algo sale cortado, tapado o a oscuras, prueba otras cámaras y se queda con la mejor.
 export async function revisar(nombre, solo = [], di = console.log) {
-  const fc = path.join(leerGuion(nombre).dir, 'camaras.json'), antes = solo.length && fs.existsSync(fc) ? leerJSON(fc) : {}, mejor = {}, elegidas = { ...antes.variantes }, centros = { ...antes.centros }, toca = id => !solo.length || solo.includes(id); if (!solo.length) fs.rmSync(fc, { force: true });
+  const fc = path.join(leerGuion(nombre).dir, 'camaras.json'), antes = solo.length && fs.existsSync(fc) ? leerJSON(fc) : {}, mejor = {}, elegidas = { ...antes.variantes }, centros = { ...antes.centros }, toca = id => !solo.length || solo.includes(id); 
   const mide = q => medirPlanos({ planos: q.map(x => conActores(x, p, {})), semilla: p.semilla }); let { p } = planificar(nombre, { variantes: Object.fromEntries(Object.entries(elegidas).filter(([id]) => !toca(id))) }), faltan = p.planos.map(q => q.id).filter(toca); if (!faltan.length) throw new ErrorEstudio(`No existe el plano ${solo.join(', ')}.`); const suyos = p.planos.filter(q => toca(q.id));
   (await mide(suyos)).forEach((m, i) => { const c = centros[suyos[i].id] = {}; for (const a of m[0].actores) c[a.personaje] = [0, 1, 2].map(k => m.reduce((s, x) => s + x.actores.find(b => b.personaje === a.personaje).centro[k], 0) / m.length); });
   for (let v = 0; v < VARIANTES && faltan.length; v++) {
@@ -125,6 +136,18 @@ export async function mirar(nombre, tiempos) {
   }
 }
 
+// Repasa que la sesión tiene todo lo necesario. No gasta caracteres.
+export function comprobarSesion(di = console.log) {
+  const cfg = leerJSON(path.join(RAIZ, 'config/config.json')), r = [], ve = (prueba, f, remedio) => { let dato, bien = true; try { dato = f(); } catch (e) { bien = false; dato = `${e.message.split('\n')[0]} ${remedio}`.trim(); } r.push({ prueba, bien, dato }); };
+  ve('Node', () => { if (Number(process.versions.node.split('.')[0]) < 20) throw new Error(`versión ${process.versions.node}.`); return process.versions.node; }, 'Hace falta la 20 o posterior.');
+  ve('FFmpeg', () => { ejecutar('ffprobe', ['-version']); const f = ejecutar('ffmpeg', ['-hide_banner', '-filters']).stdout, c = ejecutar('ffmpeg', ['-hide_banner', '-encoders']).stdout; for (const [n, t] of [[' ass ', f], ['loudnorm', f], ['libx264', c]]) if (!t.includes(n)) throw new Error(`le falta ${n.trim()}.`); return 'con subtítulos y h264'; }, 'Instala ffmpeg completo.');
+  ve('Navegador', () => { if (!CHROME) throw new Error('no encuentro Chrome.'); return CHROME; }, 'Indica su ruta en la variable CHROME.');
+  ve('Biblioteca', () => { let n = 0; for (const [d, j] of [['escenarios', 'escenario.json'], ['personajes', 'personaje.json'], ['objetos', 'objeto.json']]) for (const x of fs.readdirSync(path.join(RAIZ, 'biblioteca', d))) { const b = path.join(RAIZ, 'biblioteca', d, x), q = leerJSON(path.join(b, j)); for (const f of [q.modelo, ...Object.values(q.pases ?? {}).flatMap(y => Object.values(y))]) if (!fs.existsSync(path.join(b, f))) throw new Error(`falta ${d}/${x}/${f}.`); n++; } return `${n} piezas completas`; }, 'Recupéralo con git.');
+  ve('Espacio en disco', () => { const s = fs.statfsSync(RAIZ), g = s.bavail * s.bsize / 1e9; if (g < 2) throw new Error(`quedan ${g.toFixed(1)} GB.`); return `${g.toFixed(0)} GB libres`; }, 'Borra .cache/, que se vuelve a crear sola.');
+  ve('ElevenLabs', () => hayVoz(cfg.voz), 'Pasos en README.md.');
+  for (const x of r) di(`${x.bien ? 'BIEN ' : 'FALLO'} ${x.prueba}: ${x.dato}`); return r;
+}
+
 if (process.argv[1] && fs.realpathSync(process.argv[1]) === path.join(RAIZ, 'estudio.mjs')) {
   const [orden, nombre, ...x] = process.argv.slice(2);
   try {
@@ -135,7 +158,10 @@ if (process.argv[1] && fs.realpathSync(process.argv[1]) === path.join(RAIZ, 'est
     else if (orden === 'crear') await crear(nombre, op);
     else if (orden === 'planificar') { const r = planificar(nombre); console.log(`Planos: ${r.p.planos.length}. Duración: ${r.dur.toFixed(1)} s${r.estimadas ? ` (${r.estimadas} frases sin grabar: tiempo estimado)` : ''}.`); }
     else if (orden === 'voces') voces(nombre);
+    else if (orden === 'comprobar') { if (comprobarSesion().some(r => !r.bien)) process.exitCode = 1; }
     else if (orden === 'revisar') await revisar(nombre, x);
-    else throw new ErrorEstudio('Uso: node estudio.mjs crear <proyecto> [--sin-voz] [--autorizo-caracteres], o node estudio.mjs planificar | voces | revisar | mirar <proyecto>');
-  } catch (e) { if (!(e instanceof ErrorEstudio)) throw e; console.error('ERROR: ' + e.message); process.exit(1); }
+    else throw new ErrorEstudio('Uso: node estudio.mjs crear <proyecto> [--sin-voz] [--autorizo-caracteres], o node estudio.mjs planificar | voces | revisar | mirar <proyecto>, o node estudio.mjs comprobar');
+  } catch (e) {
+    console.error('ERROR: ' + (e instanceof ErrorEstudio ? e.message : e.code === 'ENOSPC' ? 'No queda espacio en el disco. Borra .cache/, que se vuelve a crear sola.' : `Fallo inesperado del programa. Lo ya grabado y dibujado está guardado: repite la orden y seguirá donde estaba.\n${e.stack ?? e}`)); process.exit(1);
+  }
 }

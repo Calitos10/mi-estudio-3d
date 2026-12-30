@@ -8,7 +8,7 @@ import { build } from 'esbuild';
 import { chromium } from 'playwright-core';
 import { ErrorEstudio, huella, leerJSON } from './util.mjs';
 const RAIZ = path.resolve(import.meta.dirname, '..'), ORIGEN = 'http://estudio.local';
-const CHROME = process.env.CHROME ?? ['/usr/bin/google-chrome', '/usr/bin/chromium', '/opt/pw-browsers/chromium'].find(f => fs.existsSync(f) && fs.statSync(f).isFile());
+export const CHROME = process.env.CHROME ?? ['/usr/bin/google-chrome', '/usr/bin/chromium', '/opt/pw-browsers/chromium'].find(f => fs.existsSync(f) && fs.statSync(f).isFile());
 const TROZO = 60;
 
 export async function renderizar({ planos, tam, fps, semilla, cache, aviso = () => { } }) {
@@ -31,25 +31,40 @@ export async function renderizar({ planos, tam, fps, semilla, cache, aviso = () 
     const total = Math.round(plano.duracion * fps);
     for (let a = 0; a < total; a += TROZO) {
       const b = Math.min(total, a + TROZO), f = path.join(cache, `${id}-${a}-${b}.mkv`); salidas.push(f);
-      if (fs.existsSync(f) || pendientes.some(x => x.f === f)) reutilizados++;
+      if (fs.existsSync(f)) { fs.utimesSync(f, new Date(), new Date()); reutilizados++; } else if (pendientes.some(x => x.f === f)) reutilizados++;
       else pendientes.push({ f, a, b, total, id, plano, datos: { plano, escenario, objetos, actores, tam, semilla } });
     }
   }
+  limpiarCache(cache, new Set(salidas));
   // Varios navegadores a la vez, dejando un núcleo libre. Cada trozo es independiente del resto.
   const n = Math.min(pendientes.length, Number(process.env.ESTUDIO_PROCESOS) || Math.min(3, Math.max(1, os.availableParallelism() - 1)));
   const trabajador = async () => {
-    const nav = await chromium.launch({ executablePath: CHROME, args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
+    const abre = () => chromium.launch({ executablePath: CHROME, args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
+    let nav = await abre();
     try {
       let pag, de;
       for (let x; x = pendientes.shift();) {
-        if (de !== x.id) { await pag?.close(); pag = await abrir(nav, js, x.datos); de = x.id; }
-        await dibujarTrozo(pag, x, fps); hechos++; aviso(`${x.plano.id}: fotogramas ${x.a + 1}-${x.b} de ${x.total}`);
+        try {
+          if (de !== x.id) { await pag?.close(); pag = await abrir(nav, js, x.datos); de = x.id; }
+          await dibujarTrozo(pag, x, fps);
+        } catch (e) { // si el navegador se cae, se abre otro y se repite el trozo una vez
+          if (x.repetido || e instanceof ErrorEstudio) throw e;
+          aviso(`${x.plano.id}: el navegador ha fallado, repito el trozo.`); pendientes.unshift({ ...x, repetido: true }); await nav.close().catch(() => { }); nav = await abre(); pag = de = undefined; continue;
+        }
+        hechos++; aviso(`${x.plano.id}: fotogramas ${x.a + 1}-${x.b} de ${x.total}`);
       }
     } finally { await nav.close(); }
   };
   const r = await Promise.allSettled(Array.from({ length: n }, trabajador)), mal = r.find(x => x.status === 'rejected');
   if (mal) throw mal.reason;
   return { trozos: salidas, hechos, reutilizados };
+}
+// La caché no crece sin fin: fuera los restos a medias y, si pasa del límite, lo más antiguo que no use este vídeo.
+export function limpiarCache(cache, enUso, limite = 3e9) {
+  const f = fs.readdirSync(cache).filter(n => /\.mkv(\.tmp)?$/.test(n)).map(n => { const ruta = path.join(cache, n), s = fs.statSync(ruta); return { ruta, tam: s.size, uso: s.mtimeMs }; }).sort((a, b) => a.uso - b.uso);
+  let total = f.reduce((n, x) => n + x.tam, 0), borrados = 0; const viejo = Date.now() - 36e5;
+  for (const x of f) if (x.ruta.endsWith('.tmp') ? x.uso < viejo : total > limite && !enUso.has(x.ruta)) { fs.rmSync(x.ruta, { force: true }); total -= x.tam; borrados++; }
+  return borrados;
 }
 async function dibujarTrozo(pag, { f, a, b }, fps) {
   const ff = spawn('ffmpeg', ['-v', 'error', '-y', '-f', 'image2pipe', '-framerate', String(fps), '-c:v', 'png', '-i', '-', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '8', '-pix_fmt', 'yuv420p', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-vf', 'scale=out_color_matrix=bt709:out_range=tv', '-threads', '2', '-f', 'matroska', f + '.tmp'], { stdio: ['pipe', 'ignore', 'pipe'] });

@@ -15,6 +15,9 @@ export function dirigir(g, { duracionVoz, variantes = {}, centros = {} }) {
   const planos = g.escenas.map((s, i) => {
     const id = `p${String(i + 1).padStart(2, '0')}`, nomEsc = s.escenario ?? g.escenario, e = decorado(nomEsc), falla = m => { throw new ErrorEstudio(`Escena ${i + 1} (${id}): ${m}`); };
     if (!PLANOS.includes(s.plano)) falla(`no conozco el plano "${s.plano}". Hay: ${PLANOS.join(', ')}.`);
+    const capas = [...new Set(Object.values(e.pases ?? {}).flatMap(x => Object.keys(x)))];
+    for (const x of s.efectos ?? []) if (x.tipo === 'luz' && !capas.includes(x.capa)) falla(`el escenario no tiene la luz "${x.capa}". Hay: ${capas.join(', ')}.`);
+    for (const n of [...Object.keys(s.actuan ?? {}), ...Object.keys(s.sitios ?? {}), ...(s.a ? [s.a] : []), ...(s.dialogos ?? []).map(d => d.personaje)]) if (!g.personajes[n]) falla(`el personaje "${n}" no está en "personajes". Hay: ${Object.keys(g.personajes).join(', ')}.`);
     Object.assign(donde, s.sitios ?? {}); for (const [n, p] of Object.entries(g.personajes)) if (p.sitio && !(n in donde)) donde[n] = p.sitio; Object.assign(visibles, s.piezas ?? {});
     for (const n of Object.keys(visibles)) if (!e.piezas?.[n]) falla(`el escenario no tiene la pieza "${n}".`);
     const sitio = n => { const q = e.sitios?.[donde[n]]; if (!q) falla(`no existe el sitio "${donde[n]}" para ${n}. Hay: ${Object.keys(e.sitios ?? {}).join(', ')}.`); return q; };

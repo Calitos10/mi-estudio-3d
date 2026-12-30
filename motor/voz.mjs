@@ -63,6 +63,8 @@ export function generarVoz(carpeta, linea, voz, cfg, aviso = () => { }) {
   throw new ErrorEstudio(`Ninguna de las ${tomas} tomas dice exactamente "${quitarEtiquetas(linea.texto)}". La última: "${oido}". Cambia un poco el texto o las etiquetas.`);
 }
 
+// ¿Responde ElevenLabs y acepta la clave? Consulta la voz: no gasta caracteres.
+export const hayVoz = cfg => `responde, voz "${pedir(`${cfg.url ?? 'https://api.elevenlabs.io'}/v1/voices/${cfg.voz_por_defecto}`, []).name}"`;
 const lasPalabras = d => (d.words ?? []).filter(w => w.type === 'word').map(w => ({ texto: w.text, inicio: w.start, fin: w.end }));
 // Para grabaciones anteriores a guardar las palabras: las pide una vez y las deja junto al audio.
 export function completarPalabras(r, cfg) {
