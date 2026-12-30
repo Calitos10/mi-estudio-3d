@@ -101,7 +101,16 @@ Defecto visible: grano en paredes y suelo. Se corregirá con más muestras y lim
 | 1. Cadena mínima | Vídeo de 5 s con voz y subtítulo, con una orden | Se repite igual y los subtítulos coinciden |
 | 2. Calidad | 10 s: pasillo nocturno, puerta y mano con móvil | Aguanta la comparación con la referencia 1 |
 | 3. Personajes | Dos personas conversan 15 s | Se reconocen entre planos; boca y cara sin fallos |
-| 4. Mundo | Historia de 45 s con tres escenarios | Continuidad de luz, posición y ropa |
+| 4a. Lenguaje de cine | `la-escalera` rodada otra vez en un pasillo con fondo | El usuario ve profundidad, posiciones naturales y cámara con intención |
+| 4b. Mundo | Historia de 45 s con tres escenarios | Continuidad de luz, posición y ropa, y las reglas de cine de abajo |
 | 5. Automatización | Vídeo nuevo desde un prompt | No se edita código a mano |
 | 6. Generalidad | Un anuncio y una explicación | Mismo motor, solo cambian datos y estilo |
 | 7. Acabado | Guía, caché, errores y pruebas | Funciona desde una sesión limpia |
+
+### Reglas de cine (petición del usuario al ver la fase 3)
+No vale poner a los personajes juntos delante de una pared. Desde la fase 4:
+- **Profundidad:** cada plano tiene algo cerca, algo en medio y un fondo lejano; desenfoque de lo que no importa y cambio de foco cuando cambia la atención.
+- **Posiciones:** los personajes están a distancias creíbles, se orientan el uno al otro y se mueven por una razón. Se respeta el eje: quien mira a la derecha sigue mirando a la derecha tras el corte.
+- **Variedad:** plano general que sitúa, por encima del hombro, primer plano, detalle y punto de vista. Cada corte cuenta algo nuevo.
+- **Cámara:** cada movimiento tiene un motivo (acercarse al miedo, descubrir algo, seguir a alguien), con arranque y frenada suaves. También puede quedarse quieta.
+- **Cuerpo:** brazos, manos y pasos, necesarios para los planos abiertos.

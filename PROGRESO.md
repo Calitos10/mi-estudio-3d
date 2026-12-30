@@ -3,13 +3,14 @@
 - **Fase 0:** aprobada el 30-12-2026.
 - **Fase 1:** aprobada el 30-12-2026, con la versión 1 de la voz.
 - **Fase 2:** aprobada el 30-12-2026 (`proyectos/la-llamada`).
-- **Fase 3:** terminada (`la-escalera`, 15 s), **pendiente de la aprobación del usuario**. Nora hablando, aceptada.
+- **Fase 3:** el usuario da por buenas animación, luz y colores. Pide más cine: profundidad, posiciones y cámara (reglas al final de `PLAN.md`).
+- **Fase 4:** sin empezar. Propuesta la 4a (volver a rodar `la-escalera`), **pendiente de que el usuario diga que sí**.
 - **Rama:** `fase-1-cadena-minima`.
 
 ## Siguiente paso
 Fase 3. Diseños de Nora y Tomás **aprobados** (`proyectos/fase-3-personajes/diseno.png`). Son diseños propios (`fabricas/personajes/personaje.py`, `python personaje.py <nora|tomas> <neutro|miedo|habla|enfado> --paso .17 salida.png`).
 Hecho: modelo animable (`personaje.py <nombre> exportar --paso .10 carpeta`, 1 min; resultado en `biblioteca/personajes/`), cara y cabeza (`motor/actores.js`) y boca desde el audio (`motor/habla.mjs`: letras ajustadas a las palabras transcritas y al volumen). Se usa eso en lugar de Rhubarb, que solo reconoce bien el inglés y habría que compilar.
-Si aprueba la fase 3, seguir con la fase 4 de `PLAN.md`.
+Fase 4a. Falta en el motor: desenfoque de fondo y cambio de foco, recorridos de cámara con varios puntos (hoy solo va de A a B), personajes que se desplazan, brazos y manos. Falta en el escenario: un pasillo con fondo que se pueda filmar en los dos sentidos (el actual está pensado para mirar hacia la puerta).
 Prueba `prueba-nora`: 8,9 s, control de calidad bien, unos 5 min 30 s de render. El movimiento de la boca coincide mejor con el volumen entre 0 y 33 ms de retraso. `node estudio.mjs mirar <proyecto> [segundos...]` dibuja fotogramas sueltos con la boca ya movida.
 Voces: Tomás es Ricky, aprobado por el usuario, que también aceptó una voz de mujer para Nora. Eligió **Marina** `GB7fZx4ubHWxbBE05abF` entre las tres pruebas de `proyectos/fase-3-personajes/casting/` (tomas sueltas en `audio/`): Sofia `eZxqQzb5CuYo3Kl6EXfZ`, Elena `tXgbXPnsMpKXkuTgvE3h`, Marina `GB7fZx4ubHWxbBE05abF`. Gasto: 532 caracteres.
 Guion de la conversación (propio): Nora «Tomás... hay alguien en la escalera.» Tomás «Lo sé. Lleva ahí desde que tú llegaste.» Nora «Yo no he llegado. Yo vivo aquí.»
