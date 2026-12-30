@@ -22,3 +22,8 @@ Estado: **paso 2 a medias**. Guion aprobado; puede llegar a 60 s. Hechos y ense�
 1) guion, caracteres y piezas; 2) decorados, un fotograma por plano junto al original y dos muestras de voz; 3) grabar, renderizar y revisar (luz, legibilidad, la 666 siempre en su sitio, ninguna marca). Cada paso espera aprobación. Al final, decorados a la biblioteca.
 
 Entrega: vídeo, SRT, portada con la nave encendida sobre la Tierra, texto de publicación, 3 a 5 hashtags y comentario para fijar («¿Ventanas, motores o la 666?»), todo aparte del vídeo.
+
+## Decisiones del usuario
+- Nave y las dos muestras de voz: aprobadas. Planos 2 y 8 con la cámara a la altura del original.
+- El vídeo puede llegar a 60 s. No grabar más voz ni renderizar hasta que apruebe los fotogramas de todos los planos.
+- Movimiento de los planos 1 y 2 probado en pequeño: de luces a cápsulas no hay salto. Recorrido: baja de (0,700,1130), cruza la cúpula por (48,350,470), entra hasta (14,146,208) y vuelve.
