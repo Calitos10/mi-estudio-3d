@@ -95,7 +95,7 @@ def piel(p):
     if G['abre'] >= .05: d = quita(d, hueco(p), .18)
     f = QUIEN == 'tomas'
     if f:                                                                                    # arrugas suaves
-        for y, h in ((5.0, .13), (6.2, .12)): d = quita(d, curva(p, [sobre(x, y + .25 * math.cos(x * .8), .04) for x in np.linspace(-3.6, 3.6, 7)], [.1] * 7), .4)
+        for y, h, a in ((5.0, .13, 3.0), (5.75, .15, 3.7), (6.5, .11, 2.8)): d = d + h * np.exp(-((p[..., 1] - y - .30 * np.cos(p[..., 0] * .8) + .10 * np.sin(p[..., 0] * 1.7 + y)) / .15)**2) * (1 - rampa(np.abs(p[..., 0]), a * .45, a * 1.15)) * rampa(p[..., 2], 1, 3)
         q = par(p); d = quita(d, curva(q, [sobre(1.9, -1.9, .06), sobre(2.9, -3.1, .06), sobre(3.4, -4.4, .04)], [.13, .15, .08]), .5)
     return d
 
@@ -156,6 +156,7 @@ AN = .82 if QUIEN == 'nora' else 1
 def ropa(p):
     q = par(p); h = P['hombro']; d = une(elip(p, (0, -27, -3), (h * .86, 13.5, 8.2)), cap(q, (4, -15.8, -3), (h, -18.8, -3.2), 3.3 * AN, 4.3 * AN), 3.2)
     d = une(d, cap(q, (h, -18.8, -3.2), (h + 1.6, -34, -2.0), 4.3 * AN, 3.8 * AN), 1.6)
+    if GESTO == 'exportar': d = une(d, une(elip(p, (0, -46, -3), (h * .84, 26, 7.9)), cap(q, (h + 1.6, -34, -2.0), (h + 1.2, -56, .5), 3.8 * AN, 3.0 * AN), 1.2), 2.0)   # hasta la cadera
     d = d + .10 * np.sin(p[..., 1] * 1.3 + 2 * np.sin(p[..., 0] * .35)) * np.clip((q[..., 0] - 6) / 5, 0, 1)
     if QUIEN == 'tomas':                                                                          # chaqueta abierta en V, con solapa redondeada
         v = q[..., 0] - np.clip((p[..., 1] + 31) * .34, .15, 9); a = np.where(p[..., 2] > -4, .55 * rampa(v, 0, .5) * (1 - rampa(v, 1.5, 2.3)), 0)

@@ -81,7 +81,7 @@ pieza('piel', piel, (-10.5, -16, -11), (10.5, 12.5, 12), PASO, 10**9, color_piel
 pieza('pelo', pelo, (-13, -9, -14), (13, 14, 10), .16, 42000, PEL, 'cabeza', dict(rug=.40 if QUIEN == 'nora' else .6))
 pieza('cejas', cejas, (-6, 1, 3), (6, 7, 9.5), .10, 5000, PEL * (.75 if QUIEN == 'tomas' else 1), 'cabeza', dict(rug=.6), ('cejas', 'pena'), False)
 if QUIEN == 'tomas': pieza('barba', barba, (-9.8, -14.5, -5), (9.8, 5, 11), .14, 40000, PEL, 'cabeza', dict(rug=.65), ('mandibula', 'cerrar', 'redondo', 'ancho', 'sonrisa')); pieza('camisa', camisa, (-14, -32, -11), (14, -8, 7), .24, 9000, P['ropa2'], 'cuerpo', dict(rug=.85, velo=.4))
-pieza('ropa', ropa, (-24, -36, -14), (24, -8, 9), .27, 22000, P['ropa'], 'cuerpo', dict(rug=.92, velo=.5))
+pieza('ropa', ropa, (-26, -58, -14), (26, -8, 9), .27, 34000, P['ropa'], 'cuerpo', dict(rug=.92, velo=.5, punto=.0085 if QUIEN == 'nora' else .0065))
 y, z = LS[4][1], LS[4][2]
 pieza('dientes', lambda p: np.maximum(np.abs(L(np.stack([p[..., 0], (p[..., 2] - z + 3.4) * .9], -1)) - 2.35) - .25, np.abs(p[..., 1] - (y + (.02 if QUIEN == 'nora' else .30))) - .46) - .1, (-4, y - 2, z - 3.3), (4, y + 1.5, z + 1), .12, 2500, (.62, .58, .50), 'cabeza', dict(rug=.25), (), False)
 k_ = LI[4]; pieza('lengua', lambda p: elip(p, (0, k_[1] - .15, k_[2] - 2.6), (1.5, .55, 1.9)), (-3, k_[1] - 2, k_[2] - 5), (3, k_[1] + 2, k_[2] + 1), .14, 1500, (.30, .06, .055), 'cabeza', dict(rug=.35), ('mandibula',), False)

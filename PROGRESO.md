@@ -3,16 +3,23 @@
 - **Fase 0:** aprobada el 30-12-2026.
 - **Fase 1:** aprobada el 30-12-2026, con la versión 1 de la voz.
 - **Fase 2:** aprobada el 30-12-2026 (`proyectos/la-llamada`).
-- **Fase 3:** en curso. Diseños y voces elegidos. Prueba de Nora hablando (`prueba-nora`) entregada, **pendiente de la opinión del usuario**.
+- **Fase 3:** terminada (`la-escalera`, 15 s), **pendiente de la aprobación del usuario**. Nora hablando, aceptada.
 - **Rama:** `fase-1-cadena-minima`.
 
 ## Siguiente paso
 Fase 3. Diseños de Nora y Tomás **aprobados** (`proyectos/fase-3-personajes/diseno.png`). Son diseños propios (`fabricas/personajes/personaje.py`, `python personaje.py <nora|tomas> <neutro|miedo|habla|enfado> --paso .17 salida.png`).
 Hecho: modelo animable (`personaje.py <nombre> exportar --paso .10 carpeta`, 1 min; resultado en `biblioteca/personajes/`), cara y cabeza (`motor/actores.js`) y boca desde el audio (`motor/habla.mjs`: letras ajustadas a las palabras transcritas y al volumen). Se usa eso en lugar de Rhubarb, que solo reconoce bien el inglés y habría que compilar.
-Falta: revisar a Tomás animado (exportado, sin mirar), brazos y manos (los brazos acaban en el codo: no encuadrar por debajo del pecho) y la conversación de 15 s.
+Si aprueba la fase 3, seguir con la fase 4 de `PLAN.md`.
 Prueba `prueba-nora`: 8,9 s, control de calidad bien, unos 5 min 30 s de render. El movimiento de la boca coincide mejor con el volumen entre 0 y 33 ms de retraso. `node estudio.mjs mirar <proyecto> [segundos...]` dibuja fotogramas sueltos con la boca ya movida.
 Voces: Tomás es Ricky, aprobado por el usuario, que también aceptó una voz de mujer para Nora. Eligió **Marina** `GB7fZx4ubHWxbBE05abF` entre las tres pruebas de `proyectos/fase-3-personajes/casting/` (tomas sueltas en `audio/`): Sofia `eZxqQzb5CuYo3Kl6EXfZ`, Elena `tXgbXPnsMpKXkuTgvE3h`, Marina `GB7fZx4ubHWxbBE05abF`. Gasto: 532 caracteres.
 Guion de la conversación (propio): Nora «Tomás... hay alguien en la escalera.» Tomás «Lo sé. Lleva ahí desde que tú llegaste.» Nora «Yo no he llegado. Yo vivo aquí.»
+
+## Resultado de la fase 3
+- `node estudio.mjs crear la-escalera`: 15,0 s, tres planos (los dos juntos, Tomás, Nora). Control de calidad bien (-14,8 LUFS, pico -1,6 dBTP). `npm test`: 14 de 14. La transcripción de la mezcla final dice el guion completo.
+- Mismos modelos en todos los planos, así que cara, pelo y ropa no cambian. Ropa con textura de punto en `motor/actores.js`.
+- Voz: 0 caracteres nuevos (se reutilizan las tomas de la prueba de voces).
+- Límites: sin manos y los brazos no se mueven (no encuadrar por debajo de la cadera); arruga leve sobre el ojo al parpadear; no caminan; sin música ni efectos de sonido en esta escena.
+- `prueba-nora` se hizo con el jersey liso: si se repite, saldrá con el nuevo.
 
 ## Resultado de la fase 2
 - `node estudio.mjs crear la-llamada`: 10,2 s, dos planos. Control de calidad bien (-15,1 LUFS, pico -1,5 dBTP). `npm test`: 12 de 12.

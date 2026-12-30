@@ -1,0 +1,577 @@
+{
+  "titulo": "La escalera",
+  "formato": "9:16",
+  "semilla": 11,
+  "uso": "personal",
+  "personajes": {
+    "nora": {
+      "nombre": "Nora",
+      "color": "#ffd24a",
+      "voz": "GB7fZx4ubHWxbBE05abF",
+      "modelo": "nora"
+    },
+    "tomas": {
+      "nombre": "Tomás",
+      "color": "#8fd0ff",
+      "modelo": "tomas"
+    }
+  },
+  "planos": [
+    {
+      "id": "p01",
+      "escenario": "pasillo-noche",
+      "duracion": 4,
+      "altura_subtitulos": 0.8,
+      "camara": {
+        "fov": 27,
+        "desde": [
+          0.06,
+          1.52,
+          2.42
+        ],
+        "hasta": [
+          0.04,
+          1.52,
+          2.3
+        ],
+        "mira_desde": [
+          -0.015,
+          1.515,
+          0.8
+        ],
+        "mira_hasta": [
+          -0.015,
+          1.52,
+          0.8
+        ],
+        "pulso": 0.004
+      },
+      "luces": [
+        {
+          "color": "#cfdcff",
+          "fuerza": 2.8,
+          "desde": [
+            -0.75,
+            2.05,
+            2.1
+          ],
+          "hacia": [
+            0,
+            1.45,
+            0.9
+          ],
+          "sombra": true
+        },
+        {
+          "color": "#ffab70",
+          "fuerza": 2.0,
+          "desde": [
+            0.9,
+            1.6,
+            0.35
+          ],
+          "hacia": [
+            0,
+            1.48,
+            0.9
+          ],
+          "sombra": true
+        },
+        {
+          "color": "#8fb0ff",
+          "fuerza": 0.6,
+          "desde": [
+            0.9,
+            1.48,
+            2.2
+          ],
+          "hacia": [
+            0,
+            1.48,
+            0.9
+          ]
+        }
+      ],
+      "actores": [
+        {
+          "personaje": "nora",
+          "pos": [
+            -0.085,
+            1.0
+          ],
+          "altura": 1.43,
+          "giro": 22,
+          "temblor": 1,
+          "emociones": [
+            {
+              "t": 0,
+              "emocion": "miedo",
+              "fuerza": 0.8
+            }
+          ],
+          "cabeza": [
+            {
+              "t": 0,
+              "giro": [
+                1,
+                -30,
+                0
+              ]
+            },
+            {
+              "t": 0.55,
+              "giro": [
+                0,
+                14,
+                -3
+              ],
+              "dura": 0.5
+            },
+            {
+              "t": 1.75,
+              "giro": [
+                1,
+                -14,
+                2
+              ],
+              "dura": 0.6
+            }
+          ],
+          "mira": [
+            {
+              "t": 0,
+              "a": [
+                -16,
+                0
+              ]
+            },
+            {
+              "t": 0.45,
+              "a": [
+                24,
+                4
+              ]
+            },
+            {
+              "t": 1.7,
+              "a": [
+                -18,
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "personaje": "tomas",
+          "pos": [
+            0.115,
+            0.62
+          ],
+          "altura": 1.655,
+          "giro": -14,
+          "emociones": [
+            {
+              "t": 0,
+              "emocion": "cansancio",
+              "fuerza": 0.8
+            },
+            {
+              "t": 2.0,
+              "emocion": "sospecha",
+              "fuerza": 0.6
+            }
+          ],
+          "cabeza": [
+            {
+              "t": 0,
+              "giro": [
+                4,
+                -6,
+                0
+              ]
+            },
+            {
+              "t": 2.6,
+              "giro": [
+                6,
+                -14,
+                2
+              ],
+              "dura": 0.9
+            }
+          ],
+          "mira": [
+            {
+              "t": 0,
+              "a": [
+                -10,
+                -6
+              ]
+            },
+            {
+              "t": 1.2,
+              "a": [
+                -20,
+                -12
+              ]
+            }
+          ]
+        }
+      ],
+      "dialogos": [
+        {
+          "personaje": "nora",
+          "texto": "[whispering, frightened, out of breath] Tomás... hay alguien en la escalera.",
+          "inicio": 0.6
+        }
+      ]
+    },
+    {
+      "id": "p02",
+      "escenario": "pasillo-noche",
+      "duracion": 5,
+      "altura_subtitulos": 0.79,
+      "camara": {
+        "fov": 34,
+        "desde": [
+          -0.1,
+          1.53,
+          1.86
+        ],
+        "hasta": [
+          -0.07,
+          1.53,
+          1.7
+        ],
+        "mira_desde": [
+          0,
+          1.535,
+          0.8
+        ],
+        "mira_hasta": [
+          0,
+          1.545,
+          0.8
+        ],
+        "pulso": 0.003
+      },
+      "luces": [
+        {
+          "color": "#cfdcff",
+          "fuerza": 2.3,
+          "desde": [
+            -0.75,
+            2.15,
+            2.0
+          ],
+          "hacia": [
+            0,
+            1.55,
+            0.8
+          ],
+          "sombra": true
+        },
+        {
+          "color": "#ffab70",
+          "fuerza": 1.9,
+          "desde": [
+            0.9,
+            1.7000000000000002,
+            0.25
+          ],
+          "hacia": [
+            0,
+            1.58,
+            0.8
+          ],
+          "sombra": true
+        },
+        {
+          "color": "#8fb0ff",
+          "fuerza": 0.5,
+          "desde": [
+            0.9,
+            1.58,
+            2.1
+          ],
+          "hacia": [
+            0,
+            1.58,
+            0.8
+          ]
+        }
+      ],
+      "actores": [
+        {
+          "personaje": "tomas",
+          "pos": [
+            0,
+            0.8
+          ],
+          "altura": 1.58,
+          "giro": -10,
+          "emociones": [
+            {
+              "t": 0,
+              "emocion": "cansancio"
+            },
+            {
+              "t": 1.7,
+              "emocion": "tristeza",
+              "fuerza": 0.6,
+              "dura": 0.8
+            },
+            {
+              "t": 3.9,
+              "emocion": "sospecha",
+              "fuerza": 0.9,
+              "dura": 0.5
+            }
+          ],
+          "cabeza": [
+            {
+              "t": 0,
+              "giro": [
+                6,
+                10,
+                0
+              ]
+            },
+            {
+              "t": 0.7,
+              "giro": [
+                3,
+                -2,
+                1
+              ],
+              "dura": 0.8
+            },
+            {
+              "t": 2.6,
+              "giro": [
+                5,
+                2,
+                -3
+              ],
+              "dura": 1.0
+            },
+            {
+              "t": 4.0,
+              "giro": [
+                2,
+                -4,
+                0
+              ],
+              "dura": 0.6
+            }
+          ],
+          "mira": [
+            {
+              "t": 0,
+              "a": [
+                14,
+                -10
+              ]
+            },
+            {
+              "t": 0.6,
+              "a": [
+                -14,
+                -3
+              ]
+            },
+            {
+              "t": 2.2,
+              "a": [
+                8,
+                -12
+              ]
+            },
+            {
+              "t": 3.2,
+              "a": [
+                -14,
+                -3
+              ]
+            }
+          ]
+        }
+      ],
+      "dialogos": [
+        {
+          "personaje": "tomas",
+          "texto": "[low, gravelly, weary old man, slow] Lo sé. Lleva ahí desde que tú llegaste.",
+          "inicio": 0.5
+        }
+      ]
+    },
+    {
+      "id": "p03",
+      "escenario": "pasillo-noche",
+      "duracion": 6,
+      "altura_subtitulos": 0.79,
+      "camara": {
+        "fov": 34,
+        "desde": [
+          0.12,
+          1.47,
+          1.8
+        ],
+        "hasta": [
+          0.06,
+          1.47,
+          1.5
+        ],
+        "mira_desde": [
+          0.01,
+          1.45,
+          0.9
+        ],
+        "mira_hasta": [
+          0.01,
+          1.475,
+          0.9
+        ],
+        "pulso": 0.004
+      },
+      "luces": [
+        {
+          "color": "#cfdcff",
+          "fuerza": 2.8,
+          "desde": [
+            -0.75,
+            2.05,
+            2.1
+          ],
+          "hacia": [
+            0,
+            1.45,
+            0.9
+          ],
+          "sombra": true
+        },
+        {
+          "color": "#ffab70",
+          "fuerza": 2.1,
+          "desde": [
+            0.9,
+            1.6,
+            0.35
+          ],
+          "hacia": [
+            0,
+            1.48,
+            0.9
+          ],
+          "sombra": true
+        },
+        {
+          "color": "#8fb0ff",
+          "fuerza": 0.65,
+          "desde": [
+            0.9,
+            1.48,
+            2.2
+          ],
+          "hacia": [
+            0,
+            1.48,
+            0.9
+          ]
+        }
+      ],
+      "actores": [
+        {
+          "personaje": "nora",
+          "pos": [
+            0,
+            0.9
+          ],
+          "altura": 1.48,
+          "giro": 12,
+          "temblor": 1.2,
+          "emociones": [
+            {
+              "t": 0,
+              "emocion": "miedo",
+              "fuerza": 0.5
+            },
+            {
+              "t": 1.0,
+              "emocion": "sorpresa",
+              "fuerza": 0.6
+            },
+            {
+              "t": 3.3,
+              "emocion": "miedo",
+              "fuerza": 1.15,
+              "dura": 0.6
+            }
+          ],
+          "cabeza": [
+            {
+              "t": 0,
+              "giro": [
+                0,
+                8,
+                0
+              ]
+            },
+            {
+              "t": 1.7,
+              "giro": [
+                -2,
+                2,
+                3
+              ],
+              "dura": 0.7
+            },
+            {
+              "t": 3.2,
+              "giro": [
+                2,
+                -8,
+                -3
+              ],
+              "dura": 0.7
+            }
+          ],
+          "mira": [
+            {
+              "t": 0,
+              "a": [
+                18,
+                3
+              ]
+            },
+            {
+              "t": 2.1,
+              "a": [
+                2,
+                -7
+              ]
+            },
+            {
+              "t": 2.9,
+              "a": [
+                18,
+                3
+              ]
+            },
+            {
+              "t": 4.6,
+              "a": "camara"
+            }
+          ]
+        }
+      ],
+      "dialogos": [
+        {
+          "personaje": "nora",
+          "texto": "[stunned, voice trembling, slowly realizing] Yo no he llegado. Yo vivo aquí.",
+          "inicio": 0.8
+        }
+      ]
+    }
+  ]
+}
