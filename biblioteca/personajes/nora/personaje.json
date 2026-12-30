@@ -1,0 +1,190 @@
+{
+ "nombre": "Nora",
+ "origen": "Creado por código: fabricas/personajes/personaje.py",
+ "licencia": "Propio",
+ "modelo": "modelo.bin",
+ "ojos": [
+  [
+   -0.0315,
+   0.009000000000000001,
+   0.0535
+  ],
+  [
+   0.0315,
+   0.009000000000000001,
+   0.0535
+  ]
+ ],
+ "cuello": [
+  0,
+  -0.085,
+  -0.02
+ ],
+ "reposo": {
+  "parpado": 0.26
+ },
+ "partes": [
+  {
+   "nombre": "piel",
+   "n": 163622,
+   "i": 979881,
+   "hueso": "cuello",
+   "rug": 0.48,
+   "piel": 1,
+   "pos": 0,
+   "nor": 1963464,
+   "col": 2454332,
+   "ind": 2945200,
+   "defs": [
+    {
+     "nombre": "mandibula",
+     "escala": 6.692227449259216e-07,
+     "pos": 6864724,
+     "nor": 7846456
+    },
+    {
+     "nombre": "cerrar",
+     "escala": 1.1794763469153535e-07,
+     "pos": 8337324,
+     "nor": 9319056
+    },
+    {
+     "nombre": "redondo",
+     "escala": 2.335357971664385e-07,
+     "pos": 9809924,
+     "nor": 10791656
+    },
+    {
+     "nombre": "ancho",
+     "escala": 9.730658215268264e-08,
+     "pos": 11282524,
+     "nor": 12264256
+    },
+    {
+     "nombre": "sonrisa",
+     "escala": 2.0032341199235193e-07,
+     "pos": 12755124,
+     "nor": 13736856
+    },
+    {
+     "nombre": "parpado50",
+     "escala": 2.914693691616914e-07,
+     "pos": 14227724,
+     "nor": 15209456
+    },
+    {
+     "nombre": "parpado100",
+     "escala": 5.941168387027068e-07,
+     "pos": 15700324,
+     "nor": 16682056
+    },
+    {
+     "nombre": "cejas",
+     "escala": 2.3437500000000014e-07,
+     "pos": 17172924,
+     "nor": 18154656
+    },
+    {
+     "nombre": "pena",
+     "escala": 3.1250000000000013e-07,
+     "pos": 18645524,
+     "nor": 19627256
+    }
+   ]
+  },
+  {
+   "nombre": "pelo",
+   "n": 42001,
+   "i": 251991,
+   "hueso": "cabeza",
+   "rug": 0.4,
+   "pos": 20118124,
+   "nor": 20622136,
+   "col": 20748140,
+   "ind": 20874144,
+   "defs": []
+  },
+  {
+   "nombre": "cejas",
+   "n": 2384,
+   "i": 14280,
+   "hueso": "cabeza",
+   "rug": 0.6,
+   "pos": 21882108,
+   "nor": 21910716,
+   "col": 21917868,
+   "ind": 21925020,
+   "defs": [
+    {
+     "nombre": "cejas",
+     "escala": 2.3215205929265362e-07,
+     "pos": 21982140,
+     "nor": 21996444
+    },
+    {
+     "nombre": "pena",
+     "escala": 2.972223102412667e-07,
+     "pos": 22003596,
+     "nor": 22017900
+    }
+   ]
+  },
+  {
+   "nombre": "ropa",
+   "n": 22042,
+   "i": 131463,
+   "hueso": "cuerpo",
+   "rug": 0.92,
+   "velo": 0.5,
+   "pos": 22025052,
+   "nor": 22289556,
+   "col": 22355684,
+   "ind": 22421812,
+   "defs": []
+  },
+  {
+   "nombre": "dientes",
+   "n": 2274,
+   "i": 13464,
+   "hueso": "cabeza",
+   "rug": 0.25,
+   "pos": 22947664,
+   "nor": 22974952,
+   "col": 22981776,
+   "ind": 22988600,
+   "defs": []
+  },
+  {
+   "nombre": "lengua",
+   "n": 1500,
+   "i": 8988,
+   "hueso": "cabeza",
+   "rug": 0.35,
+   "pos": 23042456,
+   "nor": 23060456,
+   "col": 23064956,
+   "ind": 23069456,
+   "defs": [
+    {
+     "nombre": "mandibula",
+     "escala": 5.055007711414885e-07,
+     "pos": 23105408,
+     "nor": 23114408
+    }
+   ]
+  },
+  {
+   "nombre": "ojo",
+   "n": 4864,
+   "i": 28800,
+   "hueso": "ojo",
+   "rug": 0.06,
+   "barniz": 1,
+   "pos": 23118908,
+   "nor": 23177276,
+   "col": 23191868,
+   "ind": 23206460,
+   "defs": []
+  }
+ ]
+}

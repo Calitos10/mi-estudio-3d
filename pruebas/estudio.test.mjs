@@ -6,6 +6,7 @@ import path from 'node:path';
 import { validar } from '../estudio.mjs';
 import { ajustar, ass, lineas, srt, trocear } from '../motor/subtitulos.mjs';
 import { contarCaracteres, explicar, generarVoz, rutaVoz, sinEtiquetas, tiemposEstimados } from '../motor/voz.mjs';
+import { ajustarLetras, habla } from '../motor/habla.mjs';
 import { medir, mezclar } from '../motor/montaje.mjs';
 import { ejecutar } from '../motor/util.mjs';
 const raiz = path.resolve(import.meta.dirname, '..'), ej = () => JSON.parse(fs.readFileSync(path.join(raiz, 'proyectos/prueba-minima/proyecto.json')));
@@ -95,4 +96,15 @@ test('pide la voz bien y guarda audio y tiempos sin guardar la clave (servidor d
     for (const f of fs.readdirSync(d)) assert.ok(!fs.readFileSync(path.join(d, f), 'utf8').includes('clave-falsa'));
     process.env.ELEVENLABS_API_KEY = 'mala'; assert.throws(() => generarVoz(d, { texto: 'otra' }, 'v', cfg), /no acepta la clave/);
   } finally { srv.kill(); if (antes === undefined) delete process.env.ELEVENLABS_API_KEY; else process.env.ELEVENLABS_API_KEY = antes; }
+});
+
+test('la boca se cierra en la m, se abre en la a y calla en el silencio', () => {
+  const t = tiemposEstimados('[scared] mamá'), l = sinEtiquetas(t), dur = l.fin.at(-1) + .6, b = habla({ tiempos: t, dur }), en = i => Math.round((l.inicio[i] + l.fin[i]) / 2 * 60 - 1.6);
+  assert.ok(b.cierra[en(2)] > .5, 'm cerrada'); assert.ok(b.abre[en(3)] > .4, 'a abierta'); assert.ok(b.abre[en(2)] < b.abre[en(3)] / 2); assert.ok(b.abre.at(-1) < .02);
+  const mudo = habla({ tiempos: t, dur, volumen: new Array(400).fill(0) }); assert.ok(Math.max(...mudo.abre) < .02);
+});
+test('las letras se ajustan a las palabras oídas y el cuerpo de un personaje es obligatorio', () => {
+  const t = tiemposEstimados('Yo vivo'), g = ajustarLetras(t, [{ texto: 'Yo', inicio: 1, fin: 2 }, { texto: 'vivo.', inicio: 3, fin: 4 }]);
+  assert.ok(Math.abs(g[0][0].a - 1) < 1e-6 && Math.abs(g[1].at(-1).b - 4) < 1e-6);
+  const n = JSON.parse(fs.readFileSync(path.join(raiz, 'proyectos/prueba-nora/proyecto.json'))); validar(n); delete n.personajes.nora.modelo; assert.throws(() => validar(n), /modelo/);
 });

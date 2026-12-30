@@ -25,13 +25,14 @@ export async function renderizar({ planos, tam, fps, semilla, cache, aviso = () 
       if (!fs.existsSync(path.join(d, 'objeto.json'))) throw new ErrorEstudio(`No existe el objeto "${objeto}" en la biblioteca.`);
       objetos[objeto] = leerJSON(path.join(d, 'objeto.json')); extra.push(objetos[objeto], fs.readFileSync(path.join(d, objetos[objeto].modelo)));
     }
+    const actores = losActores(plano); for (const [n, d] of Object.entries(actores)) extra.push(d, fs.readFileSync(path.join(RAIZ, 'biblioteca/personajes', n, d.modelo)));
     const luces = escenario.pases ? Object.values(escenario.pases).flatMap(x => [x.luna, x.rendija]) : [escenario.luz];
     const id = huella(js, plano, escenario, fs.readFileSync(path.join(dir, escenario.modelo)), ...luces.map(f => fs.readFileSync(path.join(dir, f))), ...extra, tam, fps, semilla);
     const total = Math.round(plano.duracion * fps);
     for (let a = 0; a < total; a += TROZO) {
       const b = Math.min(total, a + TROZO), f = path.join(cache, `${id}-${a}-${b}.mkv`); salidas.push(f);
       if (fs.existsSync(f) || pendientes.some(x => x.f === f)) reutilizados++;
-      else pendientes.push({ f, a, b, total, id, plano, datos: { plano, escenario, objetos, tam, semilla } });
+      else pendientes.push({ f, a, b, total, id, plano, datos: { plano, escenario, objetos, actores, tam, semilla } });
     }
   }
   // Varios navegadores a la vez, dejando un núcleo libre. Cada trozo es independiente del resto.
@@ -71,10 +72,16 @@ export async function muestras({ plano, tam, semilla, tiempos, carpeta }) {
   const escenario = leerJSON(path.join(RAIZ, 'biblioteca/escenarios', plano.escenario, 'escenario.json')), objetos = Object.fromEntries((plano.objetos ?? []).map(q => [q.objeto, leerJSON(path.join(RAIZ, 'biblioteca/objetos', q.objeto, 'objeto.json'))]));
   const nav = await chromium.launch({ executablePath: CHROME, args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
   try {
-    const { dialogos, ...p } = plano, pag = await abrir(nav, js, { plano: p, escenario, objetos, tam, semilla }), r = [];
+    const { dialogos, ...p } = plano, pag = await abrir(nav, js, { plano: p, escenario, objetos, actores: losActores(p), tam, semilla }), r = [];
     for (const t of tiempos) { await pag.evaluate(x => window.dibujar(x), t); const f = path.join(carpeta, `${plano.id}-${t.toFixed(2)}.png`); await pag.screenshot({ path: f }); r.push(f); }
     return r;
   } finally { await nav.close(); }
+}
+function losActores(plano) {
+  return Object.fromEntries((plano.actores ?? []).map(({ modelo }) => {
+    const f = path.join(RAIZ, 'biblioteca/personajes', modelo, 'personaje.json'); if (!fs.existsSync(f)) throw new ErrorEstudio(`No existe el personaje "${modelo}" en la biblioteca.`);
+    return [modelo, leerJSON(f)];
+  }));
 }
 async function abrir(nav, js, datos) {
   const p = await nav.newPage({ viewport: { width: datos.tam[0], height: datos.tam[1] } });

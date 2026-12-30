@@ -3,12 +3,13 @@ import * as T from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { EXRLoader } from 'three/examples/jsm/loaders/EXRLoader.js';
 import { HDRLoader } from 'three/examples/jsm/loaders/HDRLoader.js';
+import { crearActor } from './actores.js';
 import { crearAcabado, crearFijo, crearPantalla, entorno } from './cine.js';
 const suave = x => { x = Math.min(1, Math.max(0, x)); return x * x * x * (x * (6 * x - 15) + 10); };
 const v = a => new T.Vector3(...a);
 let r, s, c, plano, piezas, fases, cine;
 
-window.preparar = async ({ plano: p, escenario: e, objetos = {}, tam: [w, h], semilla }) => {
+window.preparar = async ({ plano: p, escenario: e, objetos = {}, actores = {}, tam: [w, h], semilla }) => {
   plano = p;
   r = new T.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
   r.setPixelRatio(1); r.setSize(w, h); r.toneMapping = T.AgXToneMapping; r.shadowMap.enabled = true; r.shadowMap.type = T.PCFShadowMap;
@@ -16,7 +17,7 @@ window.preparar = async ({ plano: p, escenario: e, objetos = {}, tam: [w, h], se
   s = new T.Scene(); s.background = new T.Color(e.fondo);
   const base = `/biblioteca/escenarios/${p.escenario}/`;
   const m = (await new GLTFLoader().loadAsync(base + e.modelo)).scene; s.add(m);
-  if (e.pases) cine = await prepararCine(m, base, e, p, objetos, w, h); else {
+  if (e.pases) cine = await prepararCine(m, base, e, p, objetos, actores, semilla); else {
   const d = new HDRLoader().setDataType(T.FloatType).parse(await (await fetch(base + e.luz)).arrayBuffer());
   // Blender guarda este HDR con la curva sRGB; se deshace para trabajar en lineal.
   for (let i = 0; i < d.data.length; i++) if (i % 4 < 3) { const x = d.data[i]; d.data[i] = x <= .04045 ? x / 12.92 : Math.pow((x + .055) / 1.055, 2.4); }
@@ -61,7 +62,7 @@ window.dibujar = t => {
 };
 
 // ---- Escenarios con dos luces fijas (luna y rendija), objetos en mano y acabado de cine ----
-async function prepararCine(m, base, e, p, objetos, w, h) {
+async function prepararCine(m, base, e, p, objetos, actores, semilla) {
   const uni = { rendija: { value: 1 }, luna: { value: 1 }, pie: { value: [new T.Vector2(9, 0), new T.Vector2(9, 0)] } }, carga = new EXRLoader();
   const mapa = async f => { const t = await carga.loadAsync(base + f); t.colorSpace = T.NoColorSpace; t.minFilter = T.LinearMipmapLinearFilter; t.magFilter = T.LinearFilter; t.generateMipmaps = true; t.anisotropy = 8; t.needsUpdate = true; return t; };
   for (const [n, f] of Object.entries(e.pases)) {
@@ -81,7 +82,13 @@ async function prepararCine(m, base, e, p, objetos, w, h) {
     c ??= null; puestos.push({ q, grupo, pan });
   }
   if (puestos.length) await document.fonts.load('40px Oswald').catch(() => { });
-  return { uni, puestos };
+  const gente = [];
+  for (const [i, q] of (p.actores ?? []).entries()) { const a = await crearActor(actores[q.modelo], q, semilla * 31 + i * 977); s.add(a.raiz); gente.push(a); }
+  for (const l of p.luces ?? []) { // luces propias del plano, para personajes y objetos
+    const o = new T.DirectionalLight(l.color, l.fuerza); o.position.copy(v(l.desde)); o.target.position.copy(v(l.hacia)); s.add(o, o.target);
+    if (l.sombra) { o.castShadow = true; const k = o.shadow.camera; k.left = k.bottom = -.55; k.right = k.top = .55; k.near = .05; k.far = 4; o.shadow.mapSize.set(2048, 2048); o.shadow.bias = -.0012; o.shadow.normalBias = .008; o.shadow.radius = 5; }
+  }
+  return { uni, puestos, gente };
 }
 const tramo = (claves, t) => { // interpolación suave entre posiciones clave
   let i = claves.findIndex(k => k.t > t); if (i < 0) i = claves.length; const a = claves[Math.max(0, i - 1)], b = claves[Math.min(i, claves.length - 1)];
@@ -97,6 +104,7 @@ function animarCine(t) {
     grupo.rotation.set(...[b.x + Math.sin(t * .9 + fases[3]) * .5, b.y + Math.sin(t * 1.1 + fases[4]) * .7, b.z + Math.sin(t * .8 + fases[5]) * .5].map(x => x * Math.PI / 180));
     pan?.dibujar(t);
   }
+  for (const a of cine.gente) a.animar(t, c.position);
   let g = 1; u.pie.value.forEach(p => p.set(9, 0));
   for (const x of plano.efectos ?? []) {
     if (x.tipo === 'parpadeo' && t >= x.inicio && t <= x.fin) g *= 1 - x.fuerza * Math.abs(Math.sin(t * 23 + fases[0]) * Math.sin(t * 9.1 + fases[1]));

@@ -9,7 +9,7 @@
     "uso": { "enum": ["personal", "comercial"] },
     "publicacion": { "type": "string" },
     "personajes": { "type": "object", "additionalProperties": { "type": "object", "additionalProperties": false, "required": ["nombre", "color"],
-      "properties": { "nombre": { "type": "string" }, "voz": { "type": "string", "pattern": "^[A-Za-z0-9]+$" }, "color": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" } } } },
+      "properties": { "nombre": { "type": "string" }, "voz": { "type": "string", "pattern": "^[A-Za-z0-9]+$" }, "modelo": { "type": "string", "pattern": "^[a-z0-9-]+$", "description": "Carpeta de biblioteca/personajes, si sale en pantalla" }, "color": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" } } } },
     "planos": { "type": "array", "minItems": 1, "items": { "type": "object", "additionalProperties": false, "required": ["id", "escenario", "duracion", "camara"],
       "properties": {
         "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
@@ -25,6 +25,17 @@
             "objeto": { "type": "string", "pattern": "^[a-z0-9-]+$" },
             "pantalla": { "type": "object", "additionalProperties": false, "required": ["nombre"], "properties": { "nombre": { "type": "string" }, "inicial": { "type": "string" }, "estado": { "type": "string" }, "hora": { "type": "string" }, "contador_desde": { "type": "number", "minimum": 0 }, "brillo": { "type": "number", "minimum": 0 } } },
             "claves": { "type": "array", "minItems": 1, "description": "Posición (metros, respecto a la cámara) y giro (grados) en cada instante", "items": { "type": "object", "additionalProperties": false, "required": ["t", "pos", "giro"], "properties": { "t": { "type": "number", "minimum": 0 }, "pos": { "$ref": "#/$defs/v3" }, "giro": { "$ref": "#/$defs/v3" } } } } } } },
+        "actores": { "type": "array", "items": { "type": "object", "additionalProperties": false, "required": ["personaje", "pos"],
+          "properties": {
+            "personaje": { "type": "string" },
+            "pos": { "type": "array", "items": { "type": "number" }, "minItems": 2, "maxItems": 2, "description": "Dónde está: x y z en metros" },
+            "altura": { "type": "number", "description": "Altura del centro de la cabeza" },
+            "giro": { "type": "number", "description": "Hacia dónde mira el cuerpo, en grados. 0: de espaldas a la puerta" },
+            "temblor": { "type": "number", "minimum": 0, "maximum": 3 },
+            "emociones": { "type": "array", "items": { "type": "object", "additionalProperties": false, "required": ["t", "emocion"], "properties": { "t": { "type": "number" }, "dura": { "type": "number", "exclusiveMinimum": 0 }, "emocion": { "enum": ["neutro", "calma", "cansancio", "miedo", "sorpresa", "tristeza", "enfado", "alegria", "sospecha"] }, "fuerza": { "type": "number", "minimum": 0, "maximum": 1.3 } } } },
+            "cabeza": { "type": "array", "items": { "type": "object", "additionalProperties": false, "required": ["t", "giro"], "properties": { "t": { "type": "number" }, "dura": { "type": "number", "exclusiveMinimum": 0 }, "giro": { "$ref": "#/$defs/v3" } } } },
+            "mira": { "type": "array", "items": { "type": "object", "additionalProperties": false, "required": ["t", "a"], "properties": { "t": { "type": "number" }, "dura": { "type": "number", "exclusiveMinimum": 0 }, "a": { "oneOf": [{ "const": "camara" }, { "type": "array", "items": { "type": "number" }, "minItems": 2, "maxItems": 3 }], "description": "camara, un punto [x, y, z] o un ángulo [lado, arriba]" } } } } } } },
+        "luces": { "type": "array", "items": { "type": "object", "additionalProperties": false, "required": ["color", "fuerza", "desde", "hacia"], "properties": { "color": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" }, "fuerza": { "type": "number", "minimum": 0 }, "desde": { "$ref": "#/$defs/v3" }, "hacia": { "$ref": "#/$defs/v3" }, "sombra": { "type": "boolean" } } } },
         "efectos": { "type": "array", "items": { "oneOf": [
           { "type": "object", "additionalProperties": false, "required": ["tipo", "desde", "hasta", "inicio", "fin"], "properties": { "tipo": { "const": "pies" }, "desde": { "type": "number" }, "hasta": { "type": "number" }, "inicio": { "type": "number", "minimum": 0 }, "fin": { "type": "number", "minimum": 0 }, "pasos": { "type": "integer", "minimum": 1 } } },
           { "type": "object", "additionalProperties": false, "required": ["tipo", "fuerza", "inicio", "fin"], "properties": { "tipo": { "const": "parpadeo" }, "fuerza": { "type": "number", "minimum": 0, "maximum": 1 }, "inicio": { "type": "number", "minimum": 0 }, "fin": { "type": "number", "minimum": 0 } } } ] } },

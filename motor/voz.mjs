@@ -43,7 +43,7 @@ export function generarVoz(carpeta, linea, voz, cfg, aviso = () => { }) {
   if (fs.existsSync(r.mp3) && fs.existsSync(r.json)) return { ...r, tiempos: leerJSON(r.json), nuevo: false };
   const base = cfg.url ?? 'https://api.elevenlabs.io', tomas = cfg.revision ? cfg.tomas_maximas ?? 3 : 1;
   fs.mkdirSync(carpeta, { recursive: true });
-  const prueba = r.mp3 + '.toma.mp3'; let oido = '';
+  const prueba = r.mp3 + '.toma.mp3'; let oido = '', palabras;
   try {
     for (let i = 0; i < tomas; i++) {
       const cuerpo = { text: linea.texto, model_id: cfg.modelo, voice_settings: cfg.ajustes, seed: cfg.semilla + i };
@@ -51,16 +51,24 @@ export function generarVoz(carpeta, linea, voz, cfg, aviso = () => { }) {
       if (!d.audio_base64 || !d.alignment) throw new ErrorEstudio('ElevenLabs ha respondido sin audio o sin tiempos.');
       fs.writeFileSync(prueba, Buffer.from(d.audio_base64, 'base64'));
       if (cfg.revision) { // eleven_v4 puede repetir o añadir palabras: se transcribe y se compara
-        oido = pedir(`${base}/v1/speech-to-text`, [`form-string = "model_id=${cfg.revision}"`, 'form-string = "language_code=es"', 'form-string = "tag_audio_events=false"', `form = ${JSON.stringify(`file=@"${prueba}"`)}`]).text ?? '';
+        const oida = pedir(`${base}/v1/speech-to-text`, [`form-string = "model_id=${cfg.revision}"`, 'form-string = "language_code=es"', 'form-string = "tag_audio_events=false"', `form = ${JSON.stringify(`file=@"${prueba}"`)}`]); oido = oida.text ?? ''; palabras = lasPalabras(oida);
         if (normalizar(oido) !== normalizar(linea.texto)) { aviso(`Toma ${i + 1} descartada: se oye "${oido}".`); continue; }
         aviso(`Toma ${i + 1} correcta: se oye "${oido}".`);
       }
-      const tiempos = { texto: linea.texto, letras: d.alignment.characters, inicio: d.alignment.character_start_times_seconds, fin: d.alignment.character_end_times_seconds };
+      const tiempos = { texto: linea.texto, letras: d.alignment.characters, inicio: d.alignment.character_start_times_seconds, fin: d.alignment.character_end_times_seconds, palabras };
       fs.writeFileSync(r.json, JSON.stringify(tiempos)); fs.renameSync(prueba, r.mp3);
       return { ...r, tiempos, nuevo: true };
     }
   } finally { fs.rmSync(prueba, { force: true }); }
   throw new ErrorEstudio(`Ninguna de las ${tomas} tomas dice exactamente "${quitarEtiquetas(linea.texto)}". La última: "${oido}". Cambia un poco el texto o las etiquetas.`);
+}
+
+const lasPalabras = d => (d.words ?? []).filter(w => w.type === 'word').map(w => ({ texto: w.text, inicio: w.start, fin: w.end }));
+// Para grabaciones anteriores a guardar las palabras: las pide una vez y las deja junto al audio.
+export function completarPalabras(r, cfg) {
+  if (r.tiempos.palabras || !cfg.revision) return r.tiempos.palabras;
+  r.tiempos.palabras = lasPalabras(pedir(`${cfg.url ?? 'https://api.elevenlabs.io'}/v1/speech-to-text`, [`form-string = "model_id=${cfg.revision}"`, 'form-string = "language_code=es"', 'form-string = "tag_audio_events=false"', `form = ${JSON.stringify(`file=@"${r.mp3}"`)}`]));
+  fs.writeFileSync(r.json, JSON.stringify(r.tiempos)); return r.tiempos.palabras;
 }
 
 export function explicar(estado, texto = '') {

@@ -1,5 +1,6 @@
 """Personajes estilizados hechos por código. Diseño propio.
 Uso: python personaje.py <nora|tomas> <gesto> [--paso cm] salida.png     (hoja de diseño)
+     python personaje.py <nora|tomas> exportar [--paso cm] carpeta        (modelo animable para el motor)
 Centímetros. Origen: centro de la cabeza. X derecha, Y arriba, Z hacia delante."""
 import sys, math
 import numpy as np
@@ -37,11 +38,14 @@ P = {
 G = {'neutro': dict(abre=0, parpado=.44, ceja=.05, frunce=0, comisura=.30, mira=(0, 0)),
      'miedo': dict(abre=.55, parpado=.06, ceja=.75, frunce=.75, comisura=-.3, mira=(-.12, .02)),
      'habla': dict(abre=.55, parpado=.28, ceja=.25, frunce=.1, comisura=.1, mira=(0, 0)),
+     # Postura de fabricación: labios separados y ojos abiertos; el motor los cierra deformando la malla.
+     'exportar': dict(abre=.30, mand=0, parpado=.20, ceja=0, frunce=0, comisura=0, mira=(0, 0)),
      'enfado': dict(abre=.12, parpado=.5, ceja=-.55, frunce=-.8, comisura=-.35, mira=(0, 0))}[GESTO]
+G.setdefault('mand', G['abre'])
 OX, OY, OZ, OR = 3.15, .9, 5.35 if QUIEN == 'nora' else 5.5, P['ojo']
 
 def craneo(p):
-    q = par(p); m = P['menton']; a = 1.9 * G['abre']; g = G['abre']
+    q = par(p); q[..., 0] = np.sqrt(q[..., 0]**2 + .5) - .35 * np.exp(-q[..., 0]); m = P['menton']; a = 1.9 * G['mand']
     d = une(elip(p, (0, 2.6, -1.2), (P['ancho'], 8.3, 8.4)), elip(p, (0, -3.4 - a * .35, 1.0), P['mandibula']), 3.2)
     d = une(d, L(p - V(m[0], m[1] - a, m[2] - .25 * a)) - m[3], 2.6)
     d = une(d, L(q - (V(3.75, -1.7, 3.95) if QUIEN == 'nora' else V(4.0, -2.2, 3.9))) - P['pomulo'], 2.6)
@@ -66,13 +70,14 @@ gl = P['labios']; RS = [gl * (.32 + .55 * (1 - t * t)**.7) for t in np.linspace(
 def labios(p): return une(curva(p, LS, RS), curva(p, LI, RI), .10)
 def hueco(p):
     if G['abre'] < .05: return cap(p, LS[1] + V(0, -.2, .75), LS[-2] + V(0, -.2, .75), .06, .06) * 0 + 9
-    c = (LS[4] + LI[4]) / 2; h = (LS[4][1] - LI[4][1]) / 2; return elip(p, (0, c[1], c[2] - 1.0), (ANB * .86, max(h, .12), 3.2))
+    c = (LS[4] + LI[4]) / 2; h = (LS[4][1] - LI[4][1]) / 2 * (.62 if GESTO == 'exportar' else 1); return elip(p, (0, c[1], c[2] - 1.0), (ANB * .86, max(h, .12), 3.2))
 def parpados(p):
     q = par(p) - V(OX, OY, OZ); r = L(q); casc = np.abs(r - (OR + .06)) - .13
     ang = np.arctan2(q[..., 1], np.maximum(q[..., 2], 1e-3)); lado = q[..., 0] / OR
     arriba = .72 - G['parpado'] * 1.05 - .30 * lado**2 + .06 * lado; abajo = -.50 + .22 * lado**2 + .10 * G['parpado']
     abre = np.minimum(arriba - ang, ang - abajo) * OR * .9
     abre = np.minimum(abre, q[..., 2] - .5)
+    if GESTO == 'exportar': return np.maximum(quita(casc - .03, -abre, .22), -(q[..., 2] + .9))   # borde redondeado
     return np.maximum(np.maximum(casc, abre), -(q[..., 2] + .9))
 def nariz(p):
     q = par(p); a, b, z = P['nariz']; y = -1.75 if QUIEN == 'nora' else -2.0
@@ -127,10 +132,10 @@ if QUIEN == 'tomas':
         for x in np.linspace(-x1, x1, n):
             x = x + .3 * rnd.normal(); y = y0 + .3 * rnd.normal()
             if y > -7.2 and abs(x) < 3.1: continue
-            z = min(superficie(np.clip(x, -5.2, 5.2), max(y, -8.6)), 7.4); a = V(x, y, z + .15); k = 1.2 * G['abre']; l = largo * (1 + .10 * np.clip(rnd.normal(), -1, 1)); giro = .5 * rnd.normal()
+            z = min(superficie(np.clip(x, -5.2, 5.2), max(y, -8.6)), 7.4); a = V(x, y, z + .15); k = 1.2 * G['mand']; l = largo * (1 + .10 * np.clip(rnd.normal(), -1, 1)); giro = .5 * rnd.normal()
             BARBA.append((a, V(x * .93 + giro * .4, y - l * .5 - k * .5, z + .55), V(x * .70 + giro * .6, y - l - k, z - .1), r * (1 + .15 * rnd.normal())))
 def barba(p):
-    q = par(p); x, y = q[..., 0], p[..., 1]; arco = np.where(x < 3.1, -2.9 * np.sqrt(np.maximum(1 - (x / 3.1)**2, 0)), 0) * (1 + .55 * G['abre'])
+    q = par(p); x, y = q[..., 0], p[..., 1]; arco = np.where(x < 3.1, -2.9 * np.sqrt(np.maximum(1 - (x / 3.1)**2, 0)), 0) * (1 + .55 * G['mand'])
     borde = np.minimum(-3.0 + .74 * np.maximum(x - 3.1, 0)**1.35 + arco - y, np.minimum(p[..., 2] - .15 + .45 * np.minimum(y + 1.5, 0), y + 11.5))
     d = craneo(p) - (1.0 - .45 * rampa(x, 5.2, 7.2)) * rampa(borde, -.05, 1.5) + 1.6 * rampa(-borde, 0, .5)
     for a, m, b, r in BARBA: d = une(d, une(cap(p, a, m, r * .7, r), cap(p, m, b, r, .26), .4), .5)
@@ -178,14 +183,18 @@ def objeto(n, v, c, nor, col, rug, sss=0, velo=0, barniz=0):
     b.inputs['Subsurface Weight'].default_value = sss; b.inputs['Subsurface Radius'].default_value = (1, .35, .2); b.inputs['Subsurface Scale'].default_value = .5; b.inputs['Sheen Weight'].default_value = velo; b.inputs['Coat Weight'].default_value = barniz
     me.materials.append(m); return o
 S = lambda x: np.clip(x, 0, 1)[:, None]
-v, c = malla(piel, (-10.5, -16, -11), (10.5, 12.5, 12), PASO); n = normales(piel, v); q = par(v)
-col = np.broadcast_to(np.array(P['piel']), v.shape).copy()
-rub = np.maximum.reduce([(.38 if QUIEN == 'nora' else .5) * np.exp(-(L(q - sobre(4.3, -1.9)) / 2.3)**2), .6 * np.exp(-(L(v - V(0, -1.9, P['nariz'][2])) / 1.5)**2), .5 * np.exp(-(L(q - V(P['ancho'] + .3, .1, -1)) / 2.2)**2)]); col += (np.array(P['rubor']) - col) * rub[:, None]
-lab = S(1 - labios(v) / .13) * S((np.abs(v[:, 1] - BY) < 4) * 1.); col += (np.array(P['labio']) - col) * lab * (.85 if QUIEN == 'nora' else .7)
-if G['abre'] < .05:                                                                                # línea de unión de los labios
-    t = np.clip(v[:, 0] / ANB, -1, 1); med = BY + G['comisura'] * t * t * 1.2; lin = np.exp(-((v[:, 1] - med) / .085)**2) * (np.abs(v[:, 0]) < ANB * 1.04) * (v[:, 2] > 3); col += (V(.07, .015, .012) - col) * (.92 * lin)[:, None]
-if G['abre'] >= .05: den = S(1 - (hueco(v) - .03) / .12) * S(v[:, 2] > 1); col += (V(.09, .012, .012) - col) * den
-pes = S(1 - np.abs(np.arctan2(q[:, 1] - OY, np.maximum(q[:, 2] - OZ, .01)) - (.72 - G['parpado'] * 1.05 - .30 * ((q[:, 0] - OX) / OR)**2 + .06 * (q[:, 0] - OX) / OR)) / .10) * S((L(q - V(OX, OY, OZ)) < OR + .42) * 1.); col += (np.array(P['pelo']) * .6 - col) * pes * (.95 if QUIEN == 'nora' else .45)
+def color_piel(v):
+    q = par(v)
+    col = np.broadcast_to(np.array(P['piel']), v.shape).copy()
+    rub = np.maximum.reduce([(.38 if QUIEN == 'nora' else .5) * np.exp(-(L(q - sobre(4.3, -1.9)) / 2.3)**2), .6 * np.exp(-(L(v - V(0, -1.9, P['nariz'][2])) / 1.5)**2), .5 * np.exp(-(L(q - V(P['ancho'] + .3, .1, -1)) / 2.2)**2)]); col += (np.array(P['rubor']) - col) * rub[:, None]
+    lab = S(1 - labios(v) / .13) * S((np.abs(v[:, 1] - BY) < 4) * 1.); col += (np.array(P['labio']) - col) * lab * (.85 if QUIEN == 'nora' else .7)
+    if G['abre'] < .05:                                                                                # línea de unión de los labios
+        t = np.clip(v[:, 0] / ANB, -1, 1); med = BY + G['comisura'] * t * t * 1.2; lin = np.exp(-((v[:, 1] - med) / .085)**2) * (np.abs(v[:, 0]) < ANB * 1.04) * (v[:, 2] > 3); col += (V(.07, .015, .012) - col) * (.92 * lin)[:, None]
+    if G['abre'] >= .05: den = S(1 - (hueco(v) - .03) / .12) * S(v[:, 2] > 1); col += (V(.09, .012, .012) - col) * den
+    pes = S(1 - np.abs(np.arctan2(q[:, 1] - OY, np.maximum(q[:, 2] - OZ, .01)) - (.72 - G['parpado'] * 1.05 - .30 * ((q[:, 0] - OX) / OR)**2 + .06 * (q[:, 0] - OX) / OR)) / .10) * S((L(q - V(OX, OY, OZ)) < OR + .42) * 1.); col += (np.array(P['pelo']) * .6 - col) * pes * (.95 if QUIEN == 'nora' else .45)
+    return col
+if GESTO == 'exportar': exec(compile(open(__file__.replace('personaje.py', 'animable.py')).read(), 'animable.py', 'exec')); sys.exit()
+v, c = malla(piel, (-10.5, -16, -11), (10.5, 12.5, 12), PASO); n = normales(piel, v); col = color_piel(v)
 objeto('piel', v, c, n, col, .46, .22)
 for n_, f, lo, hi, co, rug, paso in ([('pelo', pelo, (-13, -9, -14), (13, 14, 10), P['pelo'], .42, PASO * 1.1)] + ([('barba', barba, (-9.8, -14.5, -5), (9.8, 5, 11), P['pelo'], .6, PASO)] if QUIEN == 'tomas' else [])
     + [('cejas', cejas, (-6, 1, 3), (6, 7, 9.5), np.array(P['pelo']) * (.75 if QUIEN == 'tomas' else 1), .6, PASO * .7), ('ropa', ropa, (-24, -32, -14), (24, -8, 9), P['ropa'], .9, PASO * 1.8)] + ([('camisa', camisa, (-14, -32, -11), (14, -8, 7), P['ropa2'], .85, PASO * 1.6)] if QUIEN == 'tomas' else [])):
