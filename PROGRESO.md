@@ -5,13 +5,13 @@
 - **Fase 2:** aprobada el 30-12-2026 (`proyectos/la-llamada`).
 - **Fase 3:** el usuario da por buenas animación, luz y colores. Pide más cine: profundidad, posiciones y cámara (reglas al final de `PLAN.md`).
 - **Fase 4a:** aprobada (`la-escalera-cine`). Es el nivel de referencia para todos los vídeos, con decorados distintos.
-- **Fase 4b:** guion de `planta-menos-tres` aprobado. Voces grabadas (8 frases, primera toma buena, 486 caracteres) en `audio/`. Tres bocetos de decorado y maqueta de voces en `bocetos/`, **pendientes de aprobación**. Fábrica: `fabricas/escenarios/planta.py <oficina|ascensor|garaje> --vista imagen.png` (piezas comunes en `taller.py`). Todavía solo hace bocetos: falta hornear y exportar los decorados al motor.
+- **Fase 4b:** `planta-menos-tres` entregada (48 s), **pendiente de la aprobación del usuario**.
 - **Rama:** `fase-1-cadena-minima`.
 
 ## Siguiente paso
 Fase 3. Diseños de Nora y Tomás **aprobados** (`proyectos/fase-3-personajes/diseno.png`). Son diseños propios (`fabricas/personajes/personaje.py`, `python personaje.py <nora|tomas> <neutro|miedo|habla|enfado> --paso .17 salida.png`).
 Hecho: modelo animable (`personaje.py <nombre> exportar --paso .10 carpeta`, 1 min; resultado en `biblioteca/personajes/`), cara y cabeza (`motor/actores.js`) y boca desde el audio (`motor/habla.mjs`: letras ajustadas a las palabras transcritas y al volumen). Se usa eso en lugar de Rhubarb, que solo reconoce bien el inglés y habría que compilar.
-Con los bocetos aprobados: hornear oficina, ascensor y garaje, y animar la historia. Falta en el motor: puertas que se deslizan, marcador de planta, espejo vertical, voz con sonido de interfono y luces que se apagan por zonas.
+Si aprueba la 4b, seguir con la fase 5 de `PLAN.md`.
 Prueba `prueba-nora`: 8,9 s, control de calidad bien, unos 5 min 30 s de render. El movimiento de la boca coincide mejor con el volumen entre 0 y 33 ms de retraso. `node estudio.mjs mirar <proyecto> [segundos...]` dibuja fotogramas sueltos con la boca ya movida.
 Voces: Tomás es Ricky, aprobado por el usuario, que también aceptó una voz de mujer para Nora. Eligió **Marina** `GB7fZx4ubHWxbBE05abF` entre las tres pruebas de `proyectos/fase-3-personajes/casting/` (tomas sueltas en `audio/`): Sofia `eZxqQzb5CuYo3Kl6EXfZ`, Elena `tXgbXPnsMpKXkuTgvE3h`, Marina `GB7fZx4ubHWxbBE05abF`. Gasto: 532 caracteres.
 Guion de la conversación (propio): Nora «Tomás... hay alguien en la escalera.» Tomás «Lo sé. Lleva ahí desde que tú llegaste.» Nora «Yo no he llegado. Yo vivo aquí.»
@@ -21,6 +21,8 @@ Guion de la conversación (propio): Nora «Tomás... hay alguien en la escalera.
 - Fabricar un decorado: `python fabricas/escenarios/planta.py <oficina|sotano> --hornear carpeta --tam .72 --muestras 10` (unos 10 min cada uno; `--tam .35 --muestras 8` para probar en 2 o 3 min). Después se copian los `.exr` y `modelo.glb` a `biblioteca/escenarios/<nombre>`; `escenario.json` se escribe a mano.
 - Capas de luz libres (`motor/capas.js`): `escenario.json` lista `capas`, y cada malla tiene un mapa por capa. En el guion: `ambiente` (nivel de cada capa) y efecto `luz` con `capa`, `a` y `falla`. Las luces del plano siguen a una capa con `con`.
 - También nuevo: `espejos` (suelo con charcos, mármol, espejo de pared), `niebla`, `sala` (qué zona se refleja en el metal), marcador del ascensor (`planta` y efecto `planta`), piezas que se deslizan (`tipo: deslizar`, `mueve`), voz `por: interfono`, `sonido` de ambiente por plano y sonidos de puertas, timbre, interfono y apagón.
+- Comprobado: control de calidad bien (-15,3 LUFS, pico -1,0 dBTP), `npm test` 17 de 17, transcripción de la mezcla igual al guion, fotogramas de los 11 planos revisados. Render completo: unos 35 min.
+- Límites: los dedos no se doblan por separado; las piernas al andar son algo rígidas; el borde bajo del jersey hace una punta sobre el pantalón; el hombre del garaje se queda en penumbra a propósito.
 - Mirando hacia -z la derecha de la pantalla es +x; mirando hacia +z es -x.
 
 ## Resultado de la fase 4a
