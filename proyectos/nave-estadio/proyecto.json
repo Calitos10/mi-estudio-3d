@@ -7,7 +7,7 @@
  "publicacion": "100.000 cápsulas. Un estadio entero en el espacio. Y una que ya estaba cerrada… desde dentro.\n\nSígueme y coge la tuya antes de que se despierte.\n\n#espacio #cienciaficcion #animacion3d #misterio\n\nComentario para fijar:\n¿Ventanas, motores o la 666?",
  "portada": {
   "plano": "p01",
-  "t": 5.3
+  "t": 5.4
  },
  "subtitulos": {
   "estilo": "palabras",
@@ -140,30 +140,30 @@
       "t": 4.8,
       "pos": [
        0,
-       690,
-       1115
+       835,
+       1370
       ],
       "mira": [
        0,
-       110,
+       95,
        0
       ],
-      "foco": 1270,
+      "foco": 1560,
       "fov": 42
      },
      {
       "t": 6.4,
       "pos": [
        0,
-       708,
-       1145
+       868,
+       1424
       ],
       "mira": [
        0,
-       110,
+       95,
        0
       ],
-      "foco": 1280,
+      "foco": 1620,
       "fov": 42
      }
     ],

@@ -31,8 +31,11 @@ export function agrupar(l, max = 19) {
   }
   // Una palabra sola al final de la frase se lleva a sus vecinas.
   for (let i = 1; i < r.length; i++) { const a = r[i - 1], b = r[i]; if (b.length > 1 || /[.!?…:,]["»]?$/.test(a.at(-1).texto)) continue; while (a.length > 3 && b.length < 3) b.unshift(a.pop()); }
+  // Un grupo no acaba en «una», «en», «hasta»...: esas palabras pasan al siguiente si caben en sus dos líneas.
+  for (let i = 1; i < r.length; i++) { const a = r[i - 1], b = r[i]; while (a.length > 2 && FLOJAS.has(limpia(a.at(-1).texto)) && !/[.!?…:,]["»]?$/.test(a.at(-1).texto) && partir([a.at(-1), ...b], max).length <= 2) b.unshift(a.pop()); }
   return r;
 }
+const FLOJAS = new Set('a al ante con de del desde e el en hasta la las lo los me mi ni no o para pero por que se sin su sus te tu u un una y'.split(' '));
 function partir(g, max) { const r = []; let n = 0; for (const w of g) { if (!r.length || n + 1 + w.texto.length > max) { r.push([w]); n = w.texto.length; } else { r.at(-1).push(w); n += 1 + w.texto.length; } } return r; }
 const z = n => String(n).padStart(2, '0'), hora = s => { const c = Math.max(0, Math.round(s * 100)); return `${Math.floor(c / 360000)}:${z(Math.floor(c / 6000) % 60)}:${z(Math.floor(c / 100) % 60)}.${z(c % 100)}`; };
 export function assPalabras(grupos, [W, H], { destaca = [], altura = .165, tam = .0285, max = 19 } = {}) {

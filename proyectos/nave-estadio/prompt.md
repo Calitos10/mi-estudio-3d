@@ -2,7 +2,7 @@
 
 Encargo: rehacer en 3D el vídeo original del usuario, con el mismo guion, orden, ritmo y planos. Vertical 1080 x 1920, unos 56 s, un narrador (Ricky). Calidad mínima: `la-escalera-cine` y `a-las-3-07`.
 
-Estado: **paso 2 a medias**. Guion aprobado; puede llegar a 60 s. Hechos y enseñados los planos de la nave (1, 2, 3, 7 menos el desierto, 8, principio del 9 y 13) y dos muestras de voz (181 caracteres). Faltan los que usan piezas de `capsula-666`: 4, 5, 6, 7 (desierto), 9, 10, 11 y 12. `encuadres.json` guarda cámara, luz y momento de cada fotograma enseñado (`_t`), para pasarlos al guion.
+Estado: **paso 3 entregado, pendiente de aprobación final**. Todo sale de `guion.json`. `encuadres.json` guarda la cámara y la luz de cada fotograma aprobado (`_t` es el momento).
 
 - **Sin marcas** en ningún plano ni en la portada: ni cuentas, ni arrobas, ni logos, ni marca de agua, ni título de canción. El original lleva varias; no se copian.
 - Texto, tiempos e interpretación: `voz.json`. Los números van en letra para la voz y en cifra en el subtítulo (100.000, 10.000, 666). El revisor de tomas debe dar por iguales «cien mil» y «100.000».
@@ -28,6 +28,6 @@ Entrega: vídeo, SRT, portada con la nave encendida sobre la Tierra, texto de pu
 - El vídeo puede llegar a 60 s. No grabar más voz ni renderizar hasta que apruebe los fotogramas de todos los planos.
 - Movimiento de los planos 1 y 2 probado en pequeño: de luces a cápsulas no hay salto. Recorrido: baja de (0,700,1130), cruza la cúpula por (48,350,470), entra hasta (14,146,208) y vuelve.
 - Boceto en movimiento de los planos 1 y 2: aprobado. Sonidos aprobados a este volumen: `estadio` .16, `gradas` .30 (8 golpes, 1,8 s), `gradas_fuera` .5 en 5,95 s. `motores` hecho, sin escuchar todavía por el usuario.
-- Piezas de «capsula-666» integradas. Fotogramas de los planos 4, 5, 6, 7 (desierto), 9, 10, 11 y 12 hechos y enviados: pendientes de aprobación. La 666 es siempre la casilla [14, 6] de `pared-capsulas`, junto al ventanal.
+- Piezas de «capsula-666» integradas. Fotogramas de los planos 4, 5, 6, 7 (desierto), 9, 10, 11 y 12 hechos y enviados: aprobados. La 666 es siempre la casilla [14, 6] de `pared-capsulas`, junto al ventanal.
 - La nave posada en el desierto se pone con `espacio.estadio` (`posarEstadio` en `motor/orbita.js`).
-- Voz completa: 13 de las 14 frases tienen las mismas palabras que en «capsula-666» y se reutilizan (copiadas en `audio/`). No hay que grabar nada más. Falta que el usuario apruebe los planos para renderizar.
+- Voz completa: 13 de las 14 frases tienen las mismas palabras que en «capsula-666» y se reutilizan (copiadas en `audio/`). No hay que grabar nada más. `ritmo_voz` 1.08 para no pasar de 60 s.

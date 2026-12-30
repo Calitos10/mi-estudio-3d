@@ -58,9 +58,9 @@ export function crearPlaneta({ pos, radio, giro = [0, 0, 0], colores = ['#0f6f78
   return { o: g, animar: t => { u.t.value = t; } };
 }
 // Estelas de luz: estrellas que pasan rápido cuando la nave acelera.
-function crearEstelas(azar, { inicio, fin, eje = [0, 1, 0], largo = 900, cuantas = 260 }) {
+function crearEstelas(azar, { inicio, fin, eje = [0, 1, 0], largo = 900, cuantas = 260, lejos = 1700 }) {
   const E = new T.Vector3(...eje).normalize(), g = new T.PlaneGeometry(1, 1), m = new T.ShaderMaterial({ transparent: true, depthWrite: false, blending: T.AdditiveBlending, side: T.DoubleSide, uniforms: { a: { value: 0 } }, vertexShader: 'varying vec2 u; void main(){ u = uv; gl_Position = projectionMatrix * modelViewMatrix * instanceMatrix * vec4(position, 1.); }', fragmentShader: 'uniform float a; varying vec2 u; void main(){ float x = 1. - abs(u.x * 2. - 1.); gl_FragColor = vec4(vec3(.65, .82, 1.2) * x * x * sin(u.y * 3.14159) * a, 1.); }' });
-  const o = new T.InstancedMesh(g, m, cuantas), base = Array.from({ length: cuantas }, () => [(azar() - .5) * 5200, azar(), -600 - azar() * 5000, .5 + azar()]), M = new T.Matrix4(), q = new T.Quaternion().setFromUnitVectors(new T.Vector3(0, 1, 0), E); o.frustumCulled = false; o.renderOrder = 3;
+  const o = new T.InstancedMesh(g, m, cuantas), base = Array.from({ length: cuantas }, () => [(azar() - .5) * 5200, azar(), -lejos - azar() * 5000, .5 + azar()]), M = new T.Matrix4(), q = new T.Quaternion().setFromUnitVectors(new T.Vector3(0, 1, 0), E); o.frustumCulled = false; o.renderOrder = 3;
   return { o, animar: (t, c) => { const u = (t - inicio) / (fin - inicio), a = u <= 0 || u >= 1 ? 0 : Math.sin(u * Math.PI); m.uniforms.a.value = a * 1.2; o.visible = a > 0; base.forEach(([x, y, z, v], i) => { const h = ((y - t * v * 1.6) % 1 + 1) % 1 - .5, p = new T.Vector3(x, 0, z).addScaledVector(E, h * 6000).applyQuaternion(c.quaternion).add(c.position); M.compose(p, c.quaternion.clone().multiply(q), new T.Vector3(3.2, largo * a * v, 1)); o.setMatrixAt(i, M); }); o.instanceMatrix.needsUpdate = true; } };
 }
 // Monta el escenario orbital de un plano a partir de los datos: espacio, Tierra, planetas, nave y torre.

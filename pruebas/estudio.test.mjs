@@ -202,6 +202,7 @@ test('subtítulos palabra a palabra: cifras, grupos y recuadro', () => {
   const texto = 'Nave con cien mil cápsulas y no hay nadie en ninguna.', letras = [...texto], t = { letras, inicio: letras.map((_, i) => i * .05), fin: letras.map((_, i) => i * .05 + .05) };
   const l = palabrasDe(t, null, { 'cien mil': '100.000' }), g = agrupar(l); assert.equal(l[2].texto, '100.000'); assert.ok(Math.abs(l[2].fin - l[2].inicio - .4) < .02);
   assert.ok(g.every(x => x.length > 1), 'ninguna palabra suelta'); assert.ok(medirTexto('MM', 50) > medirTexto('ii', 50));
+  const dichas = 'Cada uno que me sigue se queda una cápsula, con su nombre grabado en el cristal.'.split(' ').map((texto, i) => ({ texto, inicio: i, fin: i + .9 })), h = agrupar(dichas); assert.deepEqual(h.flat(), dichas); assert.ok(h.every(x => !['una', 'en', 'su', 'el'].includes(x.at(-1).texto)), 'ningún grupo acaba en artículo o preposición');
   const a = assPalabras(g, [1080, 1920], { destaca: ['nadie'] }); assert.equal(a.match(/\\p1/g).length, 1); assert.match(a, /100\.000/); assert.doesNotMatch(a, /cien/);
 });
 test('ritmo de voz: acorta el audio y los tiempos a la vez, sin tocar la grabación', () => {
