@@ -1,0 +1,1278 @@
+{
+ "titulo": "Cuatro platos",
+ "categoria": "terror",
+ "escenario": "comedor",
+ "semilla": 43,
+ "bucle": true,
+ "portada": {
+  "plano": "p15",
+  "t": 2.0
+ },
+ "publicacion": "Cuenta los vasos. Luego vuelve a verlo.\n\n#terror #terrorpsicologico #historiasdemiedo #cortodeterror #animacion3d\n\nComentario para fijar:\n¿En qué segundo te diste cuenta?",
+ "personajes": {
+  "nora": {
+   "nombre": "Nora",
+   "color": "#ffd24a",
+   "voz": "GB7fZx4ubHWxbBE05abF",
+   "modelo": "nora",
+   "sitio": "silla-pasillo",
+   "sin_reflejo": true
+  },
+  "leo": {
+   "nombre": "Leo",
+   "color": "#9be3a0",
+   "voz": "QsTDFJEiyr4lxTvPVk8E",
+   "modelo": "leo",
+   "sitio": "silla-aparador"
+  },
+  "amparo": {
+   "nombre": "Amparo",
+   "color": "#f4b0c8",
+   "voz": "RTuKyXJgRGAQSx8Qz8Mf",
+   "modelo": "amparo",
+   "sitio": "silla-ventana",
+   "manta": true
+  },
+  "tomas": {
+   "nombre": "Tomás",
+   "color": "#8fd0ff",
+   "voz": "yv3vt90rgveHul7WsJb3",
+   "modelo": "tomas",
+   "sitio": "silla-pared"
+  }
+ },
+ "escenas": [
+  {
+   "plano": "cenital",
+   "a": "nora",
+   "sonido": "lluvia",
+   "entrada": 0,
+   "cola": 0.2,
+   "dura": 4.2,
+   "pulso": 0,
+   "fija": true,
+   "ambiente": {
+    "lampara": 1.05,
+    "luna": 0.6
+   },
+   "actuan": {
+    "nora": {
+     "emocion": "neutro",
+     "mira": [
+      0,
+      0.76,
+      0.42
+     ]
+    },
+    "leo": {
+     "emocion": "neutro",
+     "mira": [
+      0,
+      0.76,
+      -0.42
+     ]
+    },
+    "amparo": {
+     "emocion": "neutro",
+     "mira": [
+      -0.34,
+      0.76,
+      0
+     ]
+    },
+    "tomas": {
+     "emocion": "neutro",
+     "mira": [
+      0.36,
+      0.76,
+      0
+     ]
+    }
+   },
+   "dialogos": [
+    {
+     "personaje": "nora",
+     "por": "pensamiento",
+     "texto": "[hushed voice-over, calm, something is off] En casa somos tres. Esta noche hay cuatro platos."
+    }
+   ],
+   "ruidos": [
+    {
+     "tipo": "cubierto",
+     "t": 0.5,
+     "volumen": 0.16
+    },
+    {
+     "tipo": "cubierto",
+     "t": 1.7,
+     "volumen": 0.12
+    },
+    {
+     "tipo": "cubierto",
+     "t": 2.9,
+     "volumen": 0.16
+    },
+    {
+     "tipo": "cubierto",
+     "t": 3.7,
+     "volumen": 0.1
+    }
+   ]
+  },
+  {
+   "plano": "primer",
+   "a": "leo",
+   "sonido": "lluvia",
+   "dura": 2.8,
+   "entrada": 0.45,
+   "cola": 0.4,
+   "actuan": {
+    "leo": [
+     {
+      "emocion": "alegria",
+      "fuerza": 0.7,
+      "mira": "tomas"
+     },
+     {
+      "t": 1.3,
+      "emocion": "alegria",
+      "fuerza": 0.8,
+      "mira": [
+       -0.32,
+       1.15,
+       0.25
+      ],
+      "dura": 0.6
+     }
+    ],
+    "nora": {
+     "emocion": "neutro",
+     "mira": [
+      0,
+      0.76,
+      0.42
+     ]
+    },
+    "amparo": {
+     "emocion": "neutro",
+     "mira": [
+      -0.34,
+      0.76,
+      0
+     ]
+    },
+    "tomas": {
+     "emocion": "neutro",
+     "mira": [
+      0.36,
+      0.76,
+      0
+     ]
+    }
+   },
+   "dialogos": [
+    {
+     "personaje": "leo",
+     "texto": "[friendly, smiling, slightly too warm] ¿Quién ha puesto uno de más?"
+    }
+   ],
+   "ruidos": [
+    {
+     "tipo": "cubierto",
+     "t": 0.2,
+     "volumen": 0.12
+    },
+    {
+     "tipo": "cubierto",
+     "t": 2.4,
+     "volumen": 0.12
+    }
+   ]
+  },
+  {
+   "plano": "general",
+   "general": 1,
+   "nitido": true,
+   "sonido": "lluvia",
+   "dura": 2.2,
+   "fija": true,
+   "actuan": {
+    "nora": [
+     {
+      "emocion": "neutro",
+      "mira": [
+       0,
+       0.76,
+       0.42
+      ]
+     },
+     {
+      "t": 0.7,
+      "emocion": "sospecha",
+      "fuerza": 0.4,
+      "mira": "leo",
+      "dura": 0.6
+     }
+    ],
+    "leo": {
+     "emocion": "alegria",
+     "mira": [
+      0,
+      0.76,
+      -0.42
+     ],
+     "fuerza": 0.4
+    },
+    "amparo": {
+     "emocion": "neutro",
+     "mira": [
+      -0.34,
+      0.76,
+      0
+     ]
+    },
+    "tomas": {
+     "emocion": "neutro",
+     "mira": [
+      0.36,
+      0.76,
+      0
+     ]
+    }
+   },
+   "ruidos": [
+    {
+     "tipo": "reloj",
+     "t": 0,
+     "dura": 2.2,
+     "volumen": 0.12
+    },
+    {
+     "tipo": "cubierto",
+     "t": 0.3,
+     "volumen": 0.16
+    },
+    {
+     "tipo": "cubierto",
+     "t": 1.0,
+     "volumen": 0.12
+    },
+    {
+     "tipo": "cubierto",
+     "t": 1.7,
+     "volumen": 0.16
+    }
+   ]
+  },
+  {
+   "plano": "primer",
+   "a": "amparo",
+   "sonido": "lluvia",
+   "dura": 3.8,
+   "entrada": 0.4,
+   "cola": 0.4,
+   "ambiente": {
+    "lampara": 0.97
+   },
+   "actuan": {
+    "amparo": [
+     {
+      "emocion": "cansancio",
+      "mira": [
+       -0.34,
+       0.76,
+       0
+      ],
+      "fuerza": 0.5
+     },
+     {
+      "t": 2.0,
+      "emocion": "sospecha",
+      "fuerza": 0.5,
+      "mira": [
+       -0.22,
+       0.8,
+       -0.12
+      ],
+      "dura": 0.7
+     }
+    ],
+    "nora": {
+     "emocion": "neutro",
+     "mira": [
+      0,
+      0.76,
+      0.42
+     ]
+    },
+    "leo": {
+     "emocion": "neutro",
+     "mira": [
+      0,
+      0.76,
+      -0.42
+     ]
+    },
+    "tomas": {
+     "emocion": "neutro",
+     "mira": "amparo"
+    }
+   },
+   "dialogos": [
+    {
+     "personaje": "amparo",
+     "texto": "[quiet, dry, elderly, not looking up] Plato no sobra ninguno. Sobra alguien."
+    }
+   ],
+   "ruidos": [
+    {
+     "tipo": "cubierto",
+     "t": 0.15,
+     "volumen": 0.12
+    },
+    {
+     "tipo": "cubierto",
+     "t": 3.3,
+     "volumen": 0.08
+    }
+   ]
+  },
+  {
+   "plano": "hombro",
+   "a": "tomas",
+   "sobre": "amparo",
+   "sonido": "lluvia",
+   "dura": 2.4,
+   "entrada": 0.35,
+   "cola": 0.4,
+   "ambiente": {
+    "lampara": 0.94
+   },
+   "actuan": {
+    "tomas": [
+     {
+      "emocion": "cansancio",
+      "mira": [
+       0.36,
+       0.76,
+       0
+      ],
+      "fuerza": 0.7
+     },
+     {
+      "t": 0.3,
+      "emocion": "cansancio",
+      "fuerza": 0.6,
+      "mira": "amparo"
+     }
+    ],
+    "amparo": {
+     "emocion": "neutro",
+     "mira": [
+      -0.34,
+      0.76,
+      0
+     ]
+    },
+    "leo": {
+     "emocion": "neutro",
+     "mira": "tomas"
+    },
+    "nora": {
+     "emocion": "neutro",
+     "mira": "tomas"
+    }
+   },
+   "dialogos": [
+    {
+     "personaje": "tomas",
+     "texto": "[tired, low, brushing it off] Amparo, no empieces."
+    }
+   ],
+   "ruidos": [
+    {
+     "tipo": "cubierto",
+     "t": 2.0,
+     "volumen": 0.14
+    }
+   ]
+  },
+  {
+   "plano": "hombro",
+   "a": "nora",
+   "sobre": "leo",
+   "sonido": "lluvia",
+   "dura": 3.0,
+   "entrada": 0.7,
+   "cola": 0.4,
+   "ambiente": {
+    "lampara": 0.9
+   },
+   "foco": [
+    {
+     "t": 0,
+     "en": "leo"
+    },
+    {
+     "t": 0.35,
+     "en": "leo"
+    },
+    {
+     "t": 1.0,
+     "en": "nora"
+    }
+   ],
+   "actuan": {
+    "nora": [
+     {
+      "emocion": "sospecha",
+      "fuerza": 0.7,
+      "mira": "leo"
+     }
+    ],
+    "leo": {
+     "emocion": "neutro",
+     "mira": [
+      0,
+      0.76,
+      -0.42
+     ]
+    },
+    "amparo": {
+     "emocion": "neutro",
+     "mira": [
+      -0.34,
+      0.76,
+      0
+     ]
+    },
+    "tomas": {
+     "emocion": "neutro",
+     "mira": [
+      0.36,
+      0.76,
+      0
+     ]
+    }
+   },
+   "dialogos": [
+    {
+     "personaje": "nora",
+     "texto": "[careful, suspicious, slow] Leo... ¿tú cuándo llegaste?"
+    }
+   ],
+   "ruidos": [
+    {
+     "tipo": "reloj",
+     "t": 0,
+     "dura": 3.0,
+     "volumen": 0.08
+    }
+   ]
+  },
+  {
+   "plano": "hombro",
+   "a": "leo",
+   "sobre": "nora",
+   "sonido": "lluvia",
+   "dura": 3.0,
+   "entrada": 0.5,
+   "cola": 0.45,
+   "ambiente": {
+    "lampara": 0.86
+   },
+   "actuan": {
+    "leo": [
+     {
+      "emocion": "calma",
+      "mira": [
+       0,
+       0.76,
+       -0.42
+      ]
+     },
+     {
+      "t": 0.35,
+      "emocion": "alegria",
+      "fuerza": 0.45,
+      "mira": "tomas",
+      "dura": 0.6
+     }
+    ],
+    "nora": {
+     "emocion": "sospecha",
+     "mira": "leo"
+    },
+    "amparo": {
+     "emocion": "neutro",
+     "mira": [
+      -0.34,
+      0.76,
+      0
+     ]
+    },
+    "tomas": [
+     {
+      "emocion": "neutro",
+      "mira": [
+       0.36,
+       0.76,
+       0
+      ]
+     },
+     {
+      "t": 0.9,
+      "mira": "leo"
+     }
+    ]
+   },
+   "dialogos": [
+    {
+     "personaje": "leo",
+     "texto": "[soft, polite, unsettlingly sure] Yo siempre he vivido aquí."
+    }
+   ],
+   "ruidos": [
+    {
+     "tipo": "cubierto",
+     "t": 0.2,
+     "volumen": 0.12
+    },
+    {
+     "tipo": "cubierto",
+     "t": 2.6,
+     "volumen": 0.12
+    }
+   ]
+  },
+  {
+   "plano": "detalle",
+   "detalle": "reflejo",
+   "con_gente": true,
+   "nitido": true,
+   "ojos": "nora",
+   "fija": true,
+   "sonido": "lluvia",
+   "dura": 2.2,
+   "ambiente": {
+    "lampara": 0.82
+   },
+   "actuan": {
+    "leo": {
+     "emocion": "neutro",
+     "mira": [
+      0,
+      0.76,
+      -0.42
+     ]
+    },
+    "amparo": {
+     "emocion": "neutro",
+     "mira": [
+      -0.34,
+      0.76,
+      0
+     ]
+    },
+    "tomas": {
+     "emocion": "neutro",
+     "mira": [
+      0.36,
+      0.76,
+      0
+     ]
+    }
+   },
+   "efectos": [
+    {
+     "tipo": "luz",
+     "capa": "rayo",
+     "a": 0.45,
+     "inicio": 0.55,
+     "fin": 0.58,
+     "mudo": true
+    },
+    {
+     "tipo": "luz",
+     "capa": "rayo",
+     "a": 0.08,
+     "inicio": 0.64,
+     "fin": 0.72,
+     "mudo": true
+    },
+    {
+     "tipo": "luz",
+     "capa": "rayo",
+     "a": 0.4,
+     "inicio": 0.8,
+     "fin": 0.83,
+     "mudo": true
+    },
+    {
+     "tipo": "luz",
+     "capa": "rayo",
+     "a": 0,
+     "inicio": 0.92,
+     "fin": 1.45,
+     "mudo": true
+    }
+   ],
+   "ruidos": [
+    {
+     "tipo": "trueno",
+     "t": 0.9,
+     "dura": 3.4,
+     "volumen": 0.34
+    },
+    {
+     "tipo": "lluvia",
+     "t": 0,
+     "dura": 2.2,
+     "volumen": 0.08
+    }
+   ]
+  },
+  {
+   "plano": "general",
+   "general": 2,
+   "nitido": 0.25,
+   "foco": [
+    {
+     "t": 0,
+     "en": "amparo"
+    }
+   ],
+   "luz_caras": 1.5,
+   "sonido": "lluvia",
+   "dura": 2.6,
+   "fija": true,
+   "mover": "quieta",
+   "pulso": 0,
+   "actuan": {
+    "nora": [
+     {
+      "emocion": "sospecha",
+      "mira": "leo"
+     },
+     {
+      "t": 0.75,
+      "emocion": "miedo",
+      "fuerza": 0.5,
+      "mira": [
+       0,
+       1.7,
+       0
+      ]
+     }
+    ],
+    "leo": [
+     {
+      "emocion": "neutro",
+      "mira": [
+       0,
+       0.76,
+       -0.42
+      ]
+     },
+     {
+      "t": 0.8,
+      "mira": [
+       0,
+       1.7,
+       0
+      ]
+     }
+    ],
+    "amparo": {
+     "emocion": "neutro",
+     "mira": [
+      -0.34,
+      0.76,
+      0
+     ]
+    },
+    "tomas": [
+     {
+      "emocion": "neutro",
+      "mira": [
+       0.36,
+       0.76,
+       0
+      ]
+     },
+     {
+      "t": 0.8,
+      "mira": [
+       0,
+       1.7,
+       0
+      ]
+     }
+    ]
+   },
+   "efectos": [
+    {
+     "tipo": "luz",
+     "capa": "lampara",
+     "a": 0.58,
+     "inicio": 0.6,
+     "fin": 1.5,
+     "falla": true
+    }
+   ],
+   "ruidos": [
+    {
+     "tipo": "lampara",
+     "t": 0.6,
+     "dura": 0.9,
+     "volumen": 0.18
+    }
+   ]
+  },
+  {
+   "plano": "primer",
+   "a": "tomas",
+   "sobre": "leo",
+   "luz_caras": 1.4,
+   "sonido": "lluvia",
+   "dura": 2.6,
+   "entrada": 0.5,
+   "cola": 0.4,
+   "actuan": {
+    "tomas": [
+     {
+      "emocion": "neutro",
+      "mira": "amparo"
+     },
+     {
+      "t": 0.4,
+      "emocion": "sospecha",
+      "fuerza": 0.5,
+      "mira": "leo",
+      "dura": 0.6
+     }
+    ],
+    "leo": {
+     "emocion": "calma",
+     "mira": "tomas"
+    },
+    "amparo": {
+     "emocion": "neutro",
+     "mira": [
+      -0.34,
+      0.76,
+      0
+     ]
+    },
+    "nora": {
+     "emocion": "sospecha",
+     "mira": "tomas"
+    }
+   },
+   "dialogos": [
+    {
+     "personaje": "tomas",
+     "texto": "[low, grave, measured] Mirad la foto de Navidad."
+    }
+   ],
+   "ruidos": [
+    {
+     "tipo": "reloj",
+     "t": 0,
+     "dura": 2.6,
+     "volumen": 0.08
+    },
+    {
+     "tipo": "cubierto",
+     "t": 0.15,
+     "volumen": 0.1
+    }
+   ]
+  },
+  {
+   "plano": "ojos",
+   "ojos": "nora",
+   "ver_a": [
+    0.16,
+    1.13,
+    -0.83
+   ],
+   "fov": 44,
+   "nitido": true,
+   "luz_caras": 1.4,
+   "foco": [
+    {
+     "t": 0,
+     "en": "leo"
+    }
+   ],
+   "fija": true,
+   "sonido": "lluvia",
+   "dura": 2.0,
+   "ambiente": {
+    "lampara": 0.56
+   },
+   "actuan": {
+    "leo": [
+     {
+      "emocion": "calma",
+      "mira": "tomas"
+     }
+    ],
+    "amparo": {
+     "emocion": "neutro",
+     "mira": [
+      -0.34,
+      0.76,
+      0
+     ]
+    },
+    "tomas": {
+     "emocion": "neutro",
+     "mira": "foto"
+    }
+   },
+   "ruidos": [
+    {
+     "tipo": "grave",
+     "t": 0,
+     "dura": 8.6,
+     "volumen": 0.1
+    },
+    {
+     "tipo": "cubierto",
+     "t": 0.5,
+     "volumen": 0.1
+    },
+    {
+     "tipo": "cubierto",
+     "t": 1.4,
+     "volumen": 0.12
+    }
+   ]
+  },
+  {
+   "plano": "muycerca",
+   "a": "amparo",
+   "sobre": "nora",
+   "distancia": 1.15,
+   "luz_caras": 1.4,
+   "sonido": "lluvia",
+   "dura": 2.8,
+   "entrada": 0.75,
+   "cola": 0.5,
+   "ambiente": {
+    "lampara": 0.54
+   },
+   "actuan": {
+    "amparo": [
+     {
+      "emocion": "cansancio",
+      "mira": [
+       -0.34,
+       0.76,
+       0
+      ],
+      "fuerza": 0.4
+     },
+     {
+      "t": 0.35,
+      "emocion": "calma",
+      "fuerza": 0.6,
+      "mira": "nora",
+      "dura": 0.7
+     }
+    ],
+    "nora": {
+     "emocion": "sospecha",
+     "mira": "foto"
+    },
+    "leo": {
+     "emocion": "neutro",
+     "mira": [
+      0,
+      0.76,
+      -0.42
+     ]
+    },
+    "tomas": {
+     "mira": "foto"
+    }
+   },
+   "dialogos": [
+    {
+     "personaje": "amparo",
+     "texto": "[almost a whisper, tender but firm] Tú no la mires."
+    }
+   ],
+   "ruidos": [
+    {
+     "tipo": "cubierto",
+     "t": 0.2,
+     "volumen": 0.14
+    }
+   ]
+  },
+  {
+   "plano": "detalle",
+   "detalle": "foto",
+   "distancia": 1.4,
+   "dura": 2.6,
+   "silencio": true,
+   "ambiente": {
+    "lampara": 0.9
+   },
+   "ruidos": [
+    {
+     "tipo": "reloj",
+     "t": 0,
+     "dura": 2.8,
+     "volumen": 0.2
+    }
+   ]
+  },
+  {
+   "plano": "muycerca",
+   "a": "nora",
+   "sobre": "leo",
+   "distancia": 1.15,
+   "luz_caras": 1.4,
+   "dura": 2.8,
+   "silencio": true,
+   "ambiente": {
+    "lampara": 0.5
+   },
+   "actuan": {
+    "nora": [
+     {
+      "emocion": "sospecha",
+      "fuerza": 0.8,
+      "mira": "foto"
+     },
+     {
+      "t": 0.9,
+      "emocion": "sorpresa",
+      "fuerza": 0.7,
+      "mira": [
+       0.05,
+       1.22,
+       -0.7
+      ],
+      "dura": 0.8
+     },
+     {
+      "t": 1.8,
+      "emocion": "miedo",
+      "fuerza": 0.9,
+      "mira": [
+       -0.12,
+       1.16,
+       -0.4
+      ],
+      "dura": 0.7,
+      "temblor": 0.4
+     }
+    ],
+    "amparo": {
+     "mira": "nora"
+    },
+    "leo": {
+     "emocion": "neutro",
+     "mira": [
+      0,
+      0.76,
+      -0.42
+     ]
+    },
+    "tomas": {
+     "emocion": "neutro",
+     "mira": [
+      0.36,
+      0.76,
+      0
+     ]
+    }
+   },
+   "ruidos": [
+    {
+     "tipo": "respira",
+     "t": 0.5,
+     "volumen": 0.4
+    }
+   ]
+  },
+  {
+   "plano": "ojos",
+   "ojos": "nora",
+   "a": "tomas",
+   "mover": "quieta",
+   "ver_a": [
+    0,
+    1.17,
+    -0.15
+   ],
+   "atras": 0.85,
+   "fov": 77,
+   "nitido": 0.12,
+   "foco": [
+    {
+     "t": 0,
+     "en": [
+      0,
+      1.2,
+      -0.25
+     ]
+    }
+   ],
+   "luz_caras": 1.5,
+   "luces": [
+    {
+     "desde": [
+      0,
+      1.12,
+      1.15
+     ],
+     "fuerza": 0.95,
+     "color": "#ffcfa6"
+    }
+   ],
+   "fija": true,
+   "dura": 3.6,
+   "entrada": 1.35,
+   "cola": 0.7,
+   "silencio": true,
+   "ambiente": {
+    "lampara": 0.48
+   },
+   "actuan": {
+    "leo": [
+     {
+      "emocion": "neutro",
+      "mira": [
+       0,
+       0.76,
+       -0.42
+      ]
+     },
+     {
+      "t": 0.75,
+      "emocion": "neutro",
+      "mira": "camara",
+      "dura": 0.5,
+      "inclina": 22
+     }
+    ],
+    "amparo": [
+     {
+      "emocion": "neutro",
+      "mira": [
+       -0.34,
+       0.76,
+       0
+      ]
+     },
+     {
+      "t": 0.75,
+      "emocion": "neutro",
+      "mira": "camara",
+      "dura": 0.5,
+      "inclina": 22
+     }
+    ],
+    "tomas": [
+     {
+      "emocion": "neutro",
+      "mira": [
+       0.36,
+       0.76,
+       0
+      ]
+     },
+     {
+      "t": 0.75,
+      "emocion": "neutro",
+      "mira": "camara",
+      "dura": 0.5,
+      "inclina": 22
+     }
+    ]
+   },
+   "dialogos": [
+    {
+     "personaje": "tomas",
+     "texto": "[calm, cold, no hostility] ¿Y tú quién eres?"
+    }
+   ]
+  },
+  {
+   "plano": "negro",
+   "dura": 1.2,
+   "silencio": true
+  },
+  {
+   "plano": "general",
+   "general": 3,
+   "nitido": true,
+   "foco": [
+    {
+     "t": 0,
+     "en": "leo"
+    }
+   ],
+   "luz_caras": 1.2,
+   "sonido": "lluvia",
+   "fija": true,
+   "dura": 3.8,
+   "entrada": 1.1,
+   "cola": 0.6,
+   "sitios": {
+    "nora": null
+   },
+   "ambiente": {
+    "lampara": 1.05
+   },
+   "actuan": {
+    "leo": [
+     {
+      "emocion": "alegria",
+      "mira": [
+       0,
+       0.76,
+       -0.42
+      ],
+      "fuerza": 0.4
+     },
+     {
+      "t": 0.8,
+      "emocion": "alegria",
+      "fuerza": 0.8,
+      "mira": "tomas"
+     }
+    ],
+    "amparo": {
+     "emocion": "neutro",
+     "mira": [
+      -0.34,
+      0.76,
+      0
+     ]
+    },
+    "tomas": [
+     {
+      "emocion": "neutro",
+      "mira": [
+       0.36,
+       0.76,
+       0
+      ]
+     },
+     {
+      "t": 2.0,
+      "mira": "amparo"
+     }
+    ]
+   },
+   "dialogos": [
+    {
+     "personaje": "leo",
+     "texto": "[friendly, smiling, slightly too warm] ¿Quién ha puesto uno de más?"
+    }
+   ],
+   "ruidos": [
+    {
+     "tipo": "reloj",
+     "t": 0,
+     "dura": 4.0,
+     "volumen": 0.12
+    },
+    {
+     "tipo": "cubierto",
+     "t": 0.2,
+     "volumen": 0.16
+    },
+    {
+     "tipo": "cubierto",
+     "t": 3.2,
+     "volumen": 0.14
+    }
+   ]
+  },
+  {
+   "plano": "cenital",
+   "a": "leo",
+   "sonido": "lluvia",
+   "fija": true,
+   "pulso": 0,
+   "dura": 3.1,
+   "viene": {
+    "pos": [
+     0,
+     2.05,
+     2.3
+    ],
+    "mira": [
+     0,
+     0.85,
+     -0.1
+    ],
+    "pasa": [
+     {
+      "pos": [
+       0,
+       3.75,
+       1.15
+      ],
+      "mira": [
+       0,
+       0.8,
+       0
+      ]
+     }
+    ]
+   },
+   "actuan": {
+    "leo": {
+     "emocion": "neutro",
+     "mira": [
+      0,
+      0.76,
+      -0.42
+     ]
+    },
+    "amparo": {
+     "emocion": "neutro",
+     "mira": [
+      -0.34,
+      0.76,
+      0
+     ]
+    },
+    "tomas": {
+     "emocion": "neutro",
+     "mira": [
+      0.36,
+      0.76,
+      0
+     ]
+    }
+   },
+   "ruidos": [
+    {
+     "tipo": "cubierto",
+     "t": 0.3,
+     "volumen": 0.16
+    },
+    {
+     "tipo": "cubierto",
+     "t": 1.5,
+     "volumen": 0.14
+    },
+    {
+     "tipo": "cubierto",
+     "t": 2.6,
+     "volumen": 0.16
+    }
+   ]
+  }
+ ]
+}

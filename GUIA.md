@@ -14,7 +14,8 @@ Para el usuario: escribe la idea en el chat («una comedia de 25 s en una cocina
 
 ## El guion corto
 - `categoria`: comedia, terror, misterio, romance, aventura, drama, anuncio o explicacion. Decide luz de relleno, ritmo, cámara, color y música (`motor/estilos.json`).
-- `plano`: `general` (todos), `primer`, `muycerca`, `hombro` (por encima del otro), `detalle` (un objeto).
+- `plano`: `general` (todos), `primer`, `muycerca`, `hombro` (por encima del otro), `detalle` (un objeto), `cenital` (desde arriba), `ojos` (lo que ve un personaje: `"ojos": "nora", "ver_a": "leo"`) y `negro`.
+- Con más de dos personas, `sobre` elige el hombro o a quién da la cara. `foco` cambia el enfoque: `[{"t": 0, "en": "leo"}, {"t": 1, "en": "nora"}]`. `viene` trae la cámara desde otro sitio, `fija` impide que el revisor la cambie, `luz_caras` aclara solo a los personajes y `sin_reflejo` (en el personaje) lo borra de los cristales. Ejemplo: `proyectos/cuatro-platos/guion.json`.
 - `a`: a quién se ve. `actuan`: emoción, a qué mira, gesto (mesa, senalar, pensar, ofrecer, encoger, taparse, libre) y `mastica`, con `t` para cambiar a mitad de plano. Lo que no se dice sigue igual que en el plano anterior.
 - `piezas` y `cambios`: objetos que aparecen o desaparecen. `ruidos`: sonidos sueltos. `silencio`: sin música en ese plano, para que respire un chiste o un susto.
 - `distancia`: más de 1 aleja la cámara.

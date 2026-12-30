@@ -727,7 +727,8 @@
      0,
      0
     ],
-    "limpio": true
+    "limpio": true,
+    "vidrio": 0.75
    }
   },
   "acabado": {
@@ -751,7 +752,12 @@
      "ancho": 0.215,
      "alcance": 0.27
     },
-    "mesa": 0.75
+    "mesa": 0.75,
+    "manos": [
+     0.17,
+     0.275
+    ],
+    "inclina": 9
    },
    "silla-aparador": {
     "pos": [
@@ -765,7 +771,12 @@
      "ancho": 0.215,
      "alcance": 0.27
     },
-    "mesa": 0.75
+    "mesa": 0.75,
+    "manos": [
+     0.17,
+     0.275
+    ],
+    "inclina": 9
    },
    "silla-ventana": {
     "pos": [
@@ -779,7 +790,12 @@
      "ancho": 0.215,
      "alcance": 0.27
     },
-    "mesa": 0.75
+    "mesa": 0.75,
+    "manos": [
+     0.17,
+     0.275
+    ],
+    "inclina": 9
    },
    "silla-pared": {
     "pos": [
@@ -794,7 +810,12 @@
      "alcance": 0.27,
      "manta": false
     },
-    "mesa": 0.75
+    "mesa": 0.75,
+    "manos": [
+     0.17,
+     0.275
+    ],
+    "inclina": 9
    }
   },
   "detalles": {
@@ -833,37 +854,80 @@
     "desde": [
      0,
      3.5,
-     0.001
+     0.004
     ],
-    "fov": 50
+    "fov": 57,
+    "quita": [
+     "techo",
+     "lampara"
+    ]
+   },
+   "reflejo": {
+    "en": [
+     -2.1,
+     1.38,
+     0.27
+    ],
+    "desde": [
+     3.3,
+     0.14,
+     0.93
+    ],
+    "fov": 30
    }
   },
   "generales": [
    {
     "pos": [
-     1.7,
-     1.55,
-     2.1
+     1.75,
+     1.75,
+     1.95
     ],
     "mira": [
-     -0.25,
-     0.95,
-     -0.35
+     -0.05,
+     0.93,
+     0
     ],
-    "fov": 50
+    "fov": 62
    },
    {
     "pos": [
-     1.75,
-     1.35,
-     -1.7
+     1.65,
+     1.66,
+     -1.8
     ],
     "mira": [
-     -0.2,
-     0.95,
-     0.5
+     -0.02,
+     0.93,
+     0.05
     ],
-    "fov": 50
+    "fov": 62
+   },
+   {
+    "pos": [
+     1.45,
+     1.32,
+     1.62
+    ],
+    "mira": [
+     -0.05,
+     1.07,
+     -0.05
+    ],
+    "fov": 68
+   },
+   {
+    "pos": [
+     1.2,
+     1.8,
+     2.3
+    ],
+    "mira": [
+     0.02,
+     0.93,
+     0
+    ],
+    "fov": 66
    }
   ],
   "luz_actores": {
@@ -888,22 +952,24 @@
    },
    "lampara": {
     "principal": {
+     "punto": true,
      "desde": [
       0,
-      1.95,
+      1.72,
       0
      ],
      "color": "#ffc27a",
-     "fuerza": 2.4
+     "fuerza": 1.5
     },
     "relleno": {
+     "punto": true,
      "desde": [
       0,
-      0.95,
+      0.92,
       0
      ],
      "color": "#ffb487",
-     "fuerza": 1.5
+     "fuerza": 1.1
     }
    },
    "rayo": {
@@ -914,9 +980,10 @@
       0
      ],
      "color": "#dbe7ff",
-     "fuerza": 5
+     "fuerza": 3
     }
    }
-  }
+  },
+  "sombra": 0.3
  }
 }

@@ -192,3 +192,17 @@ test('los subtítulos siguen a las palabras oídas si son las mismas', async () 
 test('los rótulos van aparte de los subtítulos', () => {
   const t = ass([], [1080, 1920], { fuente: 'Oswald', tamano: .056, margen_lateral: .09, altura: .17, max_letras_linea: 22 }, [{ texto: '¿Tú?', inicio: 1, fin: 2 }]); assert.match(t, /Dialogue: 1,0:00:01\.00,0:00:02\.00.*¿Tú\?/);
 });
+test('mesa de cuatro: cenital, punto de vista, hombro elegido, cambio de foco, sin reflejo, negro y llegada al primer encuadre', async () => {
+  const { dirigir } = await import('../motor/director.mjs'), gente = Object.fromEntries([['nora', 'pasillo'], ['leo', 'aparador'], ['amparo', 'ventana'], ['tomas', 'pared']].map(([n, s]) => [n, { nombre: n, color: '#ffffff', modelo: n, sitio: `silla-${s}`, ...(n === 'nora' && { sin_reflejo: true }), ...(n === 'amparo' && { manta: true }) }]));
+  const escenas = [{ plano: 'cenital', dura: 2 }, { plano: 'hombro', a: 'tomas', sobre: 'amparo', dura: 2, foco: [{ t: 0, en: 'amparo' }, { t: 1, en: 'tomas' }] }, { plano: 'ojos', ojos: 'nora', ver_a: 'leo', dura: 2 }, { plano: 'negro', dura: 1 }, { plano: 'cenital', dura: 2, viene: { pos: [0, 2, 2], mira: [0, .8, 0] } }];
+  const va = x => validar(dirigir(guion({ categoria: 'terror', escenario: 'comedor', personajes: gente, escenas: x }), { duracionVoz: () => 1 })), [cen, hom, ojo, neg, fin] = va(escenas).planos;
+  assert.deepEqual(cen.quita, ['techo', 'lampara']); assert.equal(cen.actores.length, 4); assert.ok(cen.actores.find(a => a.personaje === 'nora').sin_reflejo); assert.deepEqual(cen.actores.map(a => a.sentado.manta), [false, false, true, false]);
+  assert.ok(hom.camara.claves[0].pos[0] < -.7, 'la cámara va detrás de Amparo'); assert.deepEqual(hom.camara.claves.map(k => k.t), [0, 1, 2]); assert.ok(hom.camara.claves[0].foco[0] < 0 && hom.camara.claves[1].foco[0] > 0);
+  assert.ok(!ojo.actores.some(a => a.personaje === 'nora') && ojo.actores.length === 3); assert.ok(neg.negro && !neg.actores); assert.deepEqual(fin.camara.claves.at(-1).pos, cen.camara.claves[0].pos); assert.deepEqual(fin.camara.claves[0].pos, [0, 2, 2]);
+  assert.throws(() => va([{ plano: 'ojos', dura: 1 }]), /ojos/);
+});
+test('lluvia, trueno, cubiertos, reloj y música grave suenan sin saturar', async () => {
+  const { escribirSonidos } = await import('../motor/sonidos.mjs'), f = path.join(os.tmpdir(), `ruido-${process.pid}.wav`);
+  for (const tipo of ['lluvia', 'trueno', 'cubierto', 'reloj', 'grave']) { const b = fs.readFileSync(escribirSonidos([{ tipo, inicio: 0, dur: 2, vol: 1 }], 2, 3, f)); let p = 0; for (let i = 44; i < b.length; i += 4) p = Math.max(p, Math.abs(b.readFloatLE(i))); assert.ok(p > .05 && p < 2.5, `${tipo}: pico ${p}`); }
+  fs.rmSync(f);
+});

@@ -3,12 +3,12 @@ import * as T from 'three';
 
 // maps: { capa: textura }. c.niveles: { capa: { value } }. espejo: { textura, matriz, limpio }
 export function crearCapas(mapas, c, espejo) {
-  const n = Object.keys(mapas), u = { cubo: c.cubo, cajaA: c.cajaA, cajaB: c.cajaB, centro: c.centro, huella: c.huella, espejando: c.espejando, niebla: c.niebla, densidad: c.densidad, espejo: { value: espejo?.textura ?? null }, aEspejo: { value: espejo?.matriz ?? null } };
+  const n = Object.keys(mapas), u = { cubo: c.cubo, cajaA: c.cajaA, cajaB: c.cajaB, centro: c.centro, huella: c.huella, espejando: c.espejando, niebla: c.niebla, densidad: c.densidad, tiempo: c.tiempo, vidrio: { value: espejo?.vidrio ?? 0 }, espejo: { value: espejo?.textura ?? null }, aEspejo: { value: espejo?.matriz ?? null } };
   for (const k of n) { u['m_' + k] = { value: mapas[k] }; u['n_' + k] = c.niveles[k]; }
-  return new T.ShaderMaterial({
-    defines: { ...(espejo && { ESPEJO: 1 }), ...(espejo?.limpio && { LIMPIO: 1 }), ...(espejo?.charcos && { CHARCOS: 1 }) }, uniforms: u,
+  return new T.ShaderMaterial({ ...(espejo?.vidrio && { transparent: true, blending: T.AdditiveBlending }),
+    defines: { ...(espejo?.vidrio && { VIDRIO: 1 }), ...(espejo && { ESPEJO: 1 }), ...(espejo?.limpio && { LIMPIO: 1 }), ...(espejo?.charcos && { CHARCOS: 1 }) }, uniforms: u,
     vertexShader: 'attribute vec4 color; varying vec4 vB; varying vec2 vUv; varying vec3 vP, vN; void main(){ vB = color; vUv = vec2(uv.x, 1. - uv.y); vec4 p = modelMatrix * vec4(position, 1.); vP = p.xyz; vN = mat3(modelMatrix) * normal; gl_Position = projectionMatrix * viewMatrix * p; }',
-    fragmentShader: `uniform sampler2D espejo; ${n.map(k => `uniform sampler2D m_${k}; uniform float n_${k};`).join(' ')} uniform samplerCube cubo; uniform vec3 cajaA, cajaB, centro, niebla, huella[4]; uniform float densidad, espejando; uniform mat4 aEspejo; varying vec4 vB; varying vec2 vUv; varying vec3 vP, vN;
+    fragmentShader: `uniform sampler2D espejo; ${n.map(k => `uniform sampler2D m_${k}; uniform float n_${k};`).join(' ')} uniform samplerCube cubo; uniform vec3 cajaA, cajaB, centro, niebla, huella[4]; uniform float densidad, espejando, tiempo, vidrio; uniform mat4 aEspejo; varying vec4 vB; varying vec2 vUv; varying vec3 vP, vN;
       vec3 tope(vec3 c){ return c * min(1., 9. / max(max(c.r, max(c.g, c.b)), .001)); }
       float az(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5); }
       float nube(vec2 p){ float s = 0., a = .5; for (int i = 0; i < 4; i++) { vec2 e = floor(p), f = fract(p); f = f * f * (3. - 2. * f); s += a * mix(mix(az(e), az(e + vec2(1, 0)), f.x), mix(az(e + vec2(0, 1)), az(e + vec2(1, 1)), f.x), f.y); p = p * 2.1 + 7.3; a *= .5; } return s; }
@@ -21,7 +21,15 @@ export function crearCapas(mapas, c, espejo) {
         #ifdef ESPEJO
         if (espejando < .5) { vec4 e = aEspejo * vec4(vP, 1.); vec2 g = e.xy / e.w;
           #ifdef LIMPIO
+          #ifdef VIDRIO
+          // Cristal de noche: se suma el reflejo a lo que hay fuera, y gotas que resbalan.
+          vec2 q = vec2(vP.z + vP.x, vP.y); float gota = 0.; vec2 ds = vec2(0.);
+          for (int k = 0; k < 3; k++) { float fk = float(k), an = 26. + 17. * fk; vec2 p = vec2(q.x * an, 0.); float col = floor(p.x), h = az(vec2(col, 3. + fk)), y = q.y * (3.2 + fk) + tiempo * (.55 + 1.1 * h) + h * 9.; vec2 ce = vec2(col, floor(y)), l = vec2(fract(p.x) - .5 - (az(ce) - .5) * .5, fract(y) - .3); float si = step(.45, az(ce + 5.1)), m = si * smoothstep(.20, .04, length(l * vec2(1., 2.6))), cola = si * smoothstep(.09, .0, abs(l.x)) * smoothstep(0., .1, l.y) * smoothstep(.65, .1, l.y); gota += m + cola * .35; ds += l * m; }
+          vec2 pq = q * 95.; vec2 ce = floor(pq); float fina = step(.80, az(ce)) * smoothstep(.34, .10, length(fract(pq) - .5 - (vec2(az(ce + 1.7), az(ce + 9.2)) - .5) * .4));
+          vec3 luz = c; c = tope(texture2D(espejo, g + ds * .05).rgb) * vidrio * (1. - .35 * min(1., gota)) + (gota * .9 + fina * .45) * (luz * 1.2 + vec3(.010, .016, .032));
+          #else
           c = tope(texture2D(espejo, g).rgb) * vec3(.80, .82, .79);
+          #endif
           #else
           float agua = 0.;
           #ifdef CHARCOS
@@ -35,7 +43,10 @@ export function crearCapas(mapas, c, espejo) {
         #else
         if (rug < .75) { vec3 R = reflect(-V, N), a = (cajaA - vP) / R, b = (cajaB - vP) / R, m = max(a, b); float t = max(0., min(m.x, min(m.y, m.z))); c *= 1. - .5 * vB.r * step(.1, vB.r); c += min(textureLod(cubo, (vP + R * t - centro) * vec3(-1, 1, 1), 1. + rug * 6.5).rgb, vec3(5.)) * F * (1. - rug * .55); }
         #endif
-        c = mix(niebla, c, exp(-densidad * densidad * D * D)); gl_FragColor = vec4(c, 1.); }`
+        #ifndef VIDRIO
+        c = mix(niebla, c, exp(-densidad * densidad * D * D));
+        #endif
+        gl_FragColor = vec4(c, 1.); }`
   });
 }
 
