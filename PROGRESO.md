@@ -5,7 +5,8 @@
 - **Fase 2:** aprobada el 30-12-2026 (`proyectos/la-llamada`).
 - **Fase 3:** el usuario da por buenas animación, luz y colores. Pide más cine: profundidad, posiciones y cámara (reglas al final de `PLAN.md`).
 - **Fase 4a:** aprobada (`la-escalera-cine`). Es el nivel de referencia para todos los vídeos, con decorados distintos.
-- **Fase 4b:** `planta-menos-tres` entregada (48 s), **pendiente de la aprobación del usuario**.
+- **Fase 4b:** aprobada (`planta-menos-tres`, 48 s).
+- **Fase 5:** sin empezar. El usuario quiere vídeos de cualquier categoría, no solo de miedo. Explicada; falta que diga que se empiece.
 - **Rama:** `fase-1-cadena-minima`.
 
 ## Siguiente paso
