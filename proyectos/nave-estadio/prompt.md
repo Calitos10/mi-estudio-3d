@@ -1,0 +1,24 @@
+# nave-estadio
+
+Encargo: rehacer en 3D el vídeo original del usuario, con el mismo guion, orden, ritmo y planos. Vertical 1080 x 1920, unos 56 s, un narrador (Ricky). Calidad mínima: `la-escalera-cine` y `a-las-3-07`.
+
+Estado: **paso 1, guion por planos, pendiente de aprobación**. Sin voz gastada y sin decorados.
+
+- **Sin marcas** en ningún plano ni en la portada: ni cuentas, ni arrobas, ni logos, ni marca de agua, ni título de canción. El original lleva varias; no se copian.
+- Texto, tiempos e interpretación: `voz.json`. Los números van en letra para la voz y en cifra en el subtítulo (100.000, 10.000, 666). El revisor de tomas debe dar por iguales «cien mil» y «100.000».
+- De las 14 frases, 13 son idénticas a las de `capsula-666` (rama `claude/admiring-cray-vhfi7i`), etiquetas incluidas: copiar sus audios. Solo la primera es nueva.
+- Subtítulos arriba y centrados: palabra dicha en blanco, anteriores atenuadas, recuadro azul en NOMBRE, MOTORES, DESPEGAMOS, PLANETA, DICHO, 666 y DESPIERTE. Ningún botón los tapa.
+- Los botones del plano 10 se van al empezar el 11, para que se vean los ojos.
+- Final: la nave se aleja, un punto rojo parpadea (la 666) y fundido a negro sin texto.
+- Persona dormida: tumbada, pelo claro, jersey azul. Si no queda bien, silueta tras el cristal y avisar.
+
+## Nave
+- Campo de tamaño real y 100.000 cápsulas de unos 2,6 m: salen 190 filas y unos 640 m de diámetro, con proporciones parecidas a las del original.
+- La 666 va en el anillo de arriba, junto al ventanal: así su punto rojo se ve a través de la cúpula en el plano 13.
+- Prueba de tiempo (30-12-2026, 1080 x 1920, tres procesos, con el acabado del motor, piezas de prueba): gradas de lejos 0,46 s por fotograma; de cerca, con 4.670 cápsulas de volumen, 1,1 s. De lejos, 100.000 cápsulas con volumen tardan un 38 % más que dibujadas en la superficie y se ven casi igual.
+- Problema visto: de lejos, 100.000 puntos encendidos se funden en una mancha lisa. Solución: agrupar las filas en anillos con pasillos oscuros y variar el brillo de cada cápsula.
+
+## Pasos
+1) guion, caracteres y piezas; 2) decorados, un fotograma por plano junto al original y dos muestras de voz; 3) grabar, renderizar y revisar (luz, legibilidad, la 666 siempre en su sitio, ninguna marca). Cada paso espera aprobación. Al final, decorados a la biblioteca.
+
+Entrega: vídeo, SRT, portada con la nave encendida sobre la Tierra, texto de publicación, 3 a 5 hashtags y comentario para fijar («¿Ventanas, motores o la 666?»), todo aparte del vídeo.

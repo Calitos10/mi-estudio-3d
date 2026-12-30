@@ -19,6 +19,10 @@ Vídeos nuevos a partir de la idea del usuario, según `GUIA.md`. Primero el gui
 - Nuevo: decorado `cocina-noche` (cocina con pasillo largo, 4 luces), móvil apoyado con chat, audio, grabación y reflejo, reloj digital, voces por móvil y por pasillo, figura de fondo, rótulos, portada elegida y final en bucle.
 - Límite: Nora no puede sostener el móvil; se apoya en una taza.
 
+## Vídeo «nave-estadio»
+- Paso 1 (guion por planos, caracteres, piezas y prueba de tiempo) entregado y pendiente de aprobación: `proyectos/nave-estadio/prompt.md` y `voz.json`.
+- Comparte cápsulas, 666, ventanal, planetas, desierto, móvil, botones y 13 frases con `capsula-666`, que se hace en otra rama. Buscar allí antes de fabricar nada.
+
 ## Resultado de la fase 7
 - Prueba desde cero: repositorio descargado en una carpeta vacía, `npm ci` (2 s) y vídeo completo `por-que-el-cielo-es-azul` sin gastar voz. Sonido idéntico al aprobado; imagen indistinguible, no idéntica bit a bit (PSNR medio 58 dB, mínimo 50).
 - Averías provocadas durante ese vídeo: con el navegador caído, repite el trozo solo; con el programa cortado, sigue donde estaba al repetir la orden.
