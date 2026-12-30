@@ -14,7 +14,7 @@
 Esperar la aprobación de la explicación. Con ella se cierra la fase 6 y sigue la fase 7 de `PLAN.md`. Cómo se hace un vídeo: `GUIA.md`.
 
 ## Resultado de la fase 6: explicación
-- `por-que-el-cielo-es-azul`: 37 s, 7 planos, decorado nuevo `azotea` con dos luces horneadas (día y atardecer). 637 caracteres, todas las frases a la primera.
+- `por-que-el-cielo-es-azul`: 36 s, 7 planos, decorado nuevo `azotea` con dos luces horneadas (día y atardecer). 637 caracteres, más una frase regrabada porque la voz carraspeaba.
 - Motor (`motor/luz.js`): cielo que cambia, prisma y granos de luz. La luz que deja un plano sigue en el siguiente.
 - Arreglado para todos: de pie, las rodillas ya no quedan dobladas.
 - Límite: los granos de luz son un dibujo para entender la idea, no una simulación física.

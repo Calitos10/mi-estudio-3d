@@ -9,7 +9,7 @@ Para el usuario: escribe la idea en el chat («una comedia de 25 s en una cocina
 4. `node estudio.mjs revisar <nombre> [p03 p07]`: mide cada plano, prueba hasta 5 cámaras y guarda la elegida en `camaras.json`. Si dice OJO, cambia el guion de ese plano. Unos 2 min 30 s para 12 planos.
 5. `node estudio.mjs mirar <nombre> [segundos]`: mira fotogramas de todos los planos. El revisor no ve gestos raros, piezas atravesadas ni si se entiende el chiste.
 6. `node estudio.mjs crear <nombre>`: vídeo y control de calidad.
-7. Transcribe también el vídeo terminado: el control de cada toma puede pasar por alto un tartamudeo (pasó con «Ca-Café Lunes»). Si ocurre, cambia la etiqueta de esa frase y regraba solo esa.
+7. Transcribe también el vídeo terminado: el control de cada toma puede pasar por alto un tartamudeo (pasó con «Ca-Café Lunes»). Si ocurre, cambia la etiqueta de esa frase y regraba solo esa. No uses `[clear]` en las etiquetas: la voz carraspea.
 
 ## El guion corto
 - `categoria`: comedia, terror, misterio, romance, aventura, drama, anuncio o explicacion. Decide luz de relleno, ritmo, cámara, color y música (`motor/estilos.json`).

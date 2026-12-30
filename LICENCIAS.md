@@ -28,4 +28,4 @@
 | `biblioteca/escenarios/cafeteria` y marca «Café Lunes» | Creados por código; marca inventada para el ejercicio. Antes de usarla en un negocio real habría que comprobar que está libre | Propio |
 | Voces de `proyectos/anuncio-cafe-lunes` | ElevenLabs, plan Starter: Marina (Nora) y Ricky (Tomás) | 337 caracteres, más una frase regrabada (unos 100) |
 | `biblioteca/escenarios/azotea`, cielo, prisma y partículas de luz (`motor/luz.js`) | Creados por código | Propio |
-| Voces de `proyectos/por-que-el-cielo-es-azul` | ElevenLabs, plan Starter: Marina (Nora) y Ricky (Tomás) | 637 caracteres |
+| Voces de `proyectos/por-que-el-cielo-es-azul` | ElevenLabs, plan Starter: Marina (Nora) y Ricky (Tomás) | 637 caracteres, más una frase regrabada (unos 130) |

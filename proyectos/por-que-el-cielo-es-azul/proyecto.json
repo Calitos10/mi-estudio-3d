@@ -680,7 +680,7 @@
   {
    "id": "p03",
    "escenario": "azotea",
-   "duracion": 6.9,
+   "duracion": 6.433333333333334,
    "sala": "azotea",
    "sonido": "azotea",
    "acabado": {
@@ -713,7 +713,7 @@
       ]
      },
      {
-      "t": 6.9,
+      "t": 6.433333333333334,
       "pos": [
        1.757,
        0.941,
@@ -798,7 +798,7 @@
    "dialogos": [
     {
      "personaje": "tomas",
-     "texto": "[clear, intrigued, playful emphasis on azul] Al entrar en el aire, choca con él. Y el azul rebota mucho más que el rojo.",
+     "texto": "[intrigued, storytelling, playful emphasis on azul] Al entrar en el aire, choca con él. Y el azul rebota mucho más que el rojo.",
      "inicio": 0.35
     }
    ]
@@ -943,37 +943,37 @@
      {
       "t": 0,
       "pos": [
-       0.805,
-       1.48,
-       -0.07
+       0.8,
+       1.479,
+       -0.064
       ],
       "mira": [
-       -0.293,
-       1.39,
-       -0.105
+       -0.298,
+       1.389,
+       -0.099
       ],
       "foco": [
-       -0.293,
-       1.5,
-       -0.105
+       -0.298,
+       1.499,
+       -0.099
       ]
      },
      {
       "t": 2.6,
       "pos": [
-       0.721,
-       1.473,
-       -0.073
+       0.716,
+       1.472,
+       -0.067
       ],
       "mira": [
-       -0.293,
-       1.39,
-       -0.105
+       -0.298,
+       1.389,
+       -0.099
       ],
       "foco": [
-       -0.293,
-       1.5,
-       -0.105
+       -0.298,
+       1.499,
+       -0.099
       ]
      }
     ]
@@ -1000,9 +1000,9 @@
      "color": "#cfe2ff",
      "fuerza": 1.2,
      "desde": [
-      1.244,
-      2.173,
-      -0.978
+      1.249,
+      2.171,
+      -0.969
      ],
      "hacia": [
       -0.34,
@@ -1015,9 +1015,9 @@
      "color": "#ffffff",
      "fuerza": 0.9,
      "desde": [
-      -1.726,
-      2.42,
-      0.774
+      -1.73,
+      2.421,
+      0.767
      ],
      "hacia": [
       -0.34,
@@ -1054,8 +1054,8 @@
        "t": 0,
        "dura": 0.05,
        "giro": [
-        -21.371,
-        -29.36,
+        -24.965,
+        51.29,
         0
        ]
       },
@@ -1075,7 +1075,7 @@
        "dura": 0.25,
        "giro": [
         0,
-        -8.971,
+        15.672,
         0
        ]
       },
@@ -1093,9 +1093,9 @@
       {
        "t": 0,
        "a": [
-        0.3,
-        4.5,
-        5
+        1,
+        2.6,
+        -0.8
        ]
       },
       {

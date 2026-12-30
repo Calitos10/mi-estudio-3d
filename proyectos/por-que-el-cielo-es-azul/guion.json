@@ -110,7 +110,7 @@
    "dialogos": [
     {
      "personaje": "tomas",
-     "texto": "[clear, intrigued, playful emphasis on azul] Al entrar en el aire, choca con él. Y el azul rebota mucho más que el rojo."
+     "texto": "[intrigued, storytelling, playful emphasis on azul] Al entrar en el aire, choca con él. Y el azul rebota mucho más que el rojo."
     }
    ]
   },
@@ -136,7 +136,11 @@
      {
       "emocion": "sospecha",
       "fuerza": 0.5,
-      "mira": "arriba",
+      "mira": [
+       1.0,
+       2.6,
+       -0.8
+      ],
       "gesto": "libre"
      },
      {
