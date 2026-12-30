@@ -514,6 +514,27 @@
    "minimum": 0.9,
    "maximum": 1.2,
    "description": "Velocidad de la voz sin cambiar el tono"
+  },
+  "musica": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "inquieta": {
+     "type": "string",
+     "description": "Plano desde el que la música se vuelve inquietante"
+    },
+    "golpe": {
+     "type": "object",
+     "description": "{plano, t}: los latidos y la tensión suben hasta ese momento"
+    },
+    "fuerza": {
+     "type": "object",
+     "additionalProperties": {
+      "type": "number"
+     },
+     "description": "Volumen de la música por plano; 1 es lo normal"
+    }
+   }
   }
  }
 }

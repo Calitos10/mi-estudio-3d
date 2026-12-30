@@ -51,9 +51,9 @@ const recetas = {
   // Apagarlas de golpe: corte seco, caída de tono y eco largo.
   gradas_fuera: r => { let b = 0, c = 0; return [2.8, t => { b += (r() - b) * .10; c += (b - c) * .08; const f = 110 * Math.exp(-t * 2.2) + 32; let e = 0; for (const [k, v] of [[0, 1], [.27, .45], [.55, .28], [.9, .16]]) { const u = t - k; if (u > 0) e += v * (Math.sin(2 * Math.PI * (44 * u + 1.8 * (1 - Math.exp(-u * 28)))) * Math.exp(-u * 6.5) + b * 1.5 * Math.exp(-u * 12)); } return e * .9 + Math.sin(2 * Math.PI * f * t) * .22 * Math.exp(-t * 2.6) + c * 2 * Math.exp(-t * 1.6) + r() * .5 * Math.exp(-t * 160); }]; },
   // Interior de una nave: zumbido hondo que respira y aire de los conductos.
-  nave: (r, d) => { let b = 0, c = 0; return [d, t => { b += (r() - b) * .02; c += (r() - c) * .12; return (Math.sin(2 * Math.PI * 43 * t) * .5 + Math.sin(2 * Math.PI * 64.6 * t + Math.sin(t * .9)) * .28 + Math.sin(2 * Math.PI * 129.3 * t) * .08 + b * 2.2 + (c - b) * .14) * (.85 + .15 * Math.sin(t * 1.3)) * Math.min(1, t * 6, (d - t) * 6); }]; },
+  nave: (r, d) => { let b = 0, c = 0; return [d, t => { b += (r() - b) * .02; c += (r() - c) * .12; return (Math.sin(2 * Math.PI * 43 * t) * .5 + Math.sin(2 * Math.PI * 64.6 * t + Math.sin(t * .9)) * .28 + Math.sin(2 * Math.PI * 129.3 * t) * .08 + b * 2.2 + (c - b) * .14) * .24 * (.85 + .15 * Math.sin(t * 1.3)) * Math.min(1, t * 6, (d - t) * 6); }]; },
   // Llano abierto: viento que sube y baja.
-  desierto: (r, d) => { let b = 0, c = 0; return [d, t => { b += (r() - b) * (.03 + .02 * Math.sin(t * 1.1)); c += (b - c) * .015; return (b - c) * 4.2 * (.7 + .3 * Math.sin(t * 1.7 + 1)) * Math.min(1, t * 6, (d - t) * 6); }]; },
+  desierto: (r, d) => { let b = 0, c = 0; return [d, t => { b += (r() - b) * (.03 + .02 * Math.sin(t * 1.1)); c += (b - c) * .015; return (b - c) * 1.6 * (.7 + .3 * Math.sin(t * 1.7 + 1)) * Math.min(1, t * 6, (d - t) * 6); }]; },
   // Motores de cohete: arrancan, rugen y retumban.
   motores: (r, d) => { let a = 0, b = 0, c = 0; return [d + .5, t => { const w = r(); a += (w - a) * .16; b += (w - b) * .025; c += (b - c) * .08; const e = (1 - Math.exp(-t * 5)) * Math.min(1, (d + .5 - t) * 2); return (c * 5.2 + b * 1.6 + a * .32 * (.7 + .3 * Math.sin(t * 61)) + Math.sin(2 * Math.PI * (34 + 6 * t / d) * t) * .38) * e; }]; },
   // Barra de acero que entra de golpe: impacto, resonancia de metal y pestillo.
@@ -63,6 +63,10 @@ const recetas = {
   // Luz que se enciende y láser que graba.
   encendido: () => [.9, t => (Math.sin(2 * Math.PI * (330 * t + 60 * t * t)) * .4 + Math.sin(2 * Math.PI * 660 * t) * .2) * Math.exp(-t * 5) * Math.min(1, t * 40)],
   grabado: (r, d) => { let b = 0; return [d + .2, t => { const w = r(); b += (w - b) * .5; const e = Math.min(1, t * 20) * Math.min(1, (d + .2 - t) * 8); return ((w - b) * .22 + Math.sin(2 * Math.PI * (2100 + 260 * Math.sin(t * 19)) * t) * .07) * e * (.7 + .3 * Math.sin(t * 90)); }]; },
+  // Acorde largo y suave, con muchas voces apenas desafinadas que entran y salen despacio.
+  colchon: (r, d, s) => { const v = s.notas.flatMap((f, i) => [-.0028, 0, .0031].map((q, k) => [f * (1 + q), (i ? .6 : 1) / s.notas.length, i * 1.7 + k * 2.1])); return [d, t => { const e = Math.min(1, t / .9) * Math.min(1, (d - t) / 1.1), b = .35 + .25 * Math.sin(t * .7) ; let y = 0; for (const [f, g, p] of v) { const w = 2 * Math.PI * f * t + p; y += g * (Math.sin(w) + b * .5 * Math.sin(2 * w) + b * .22 * Math.sin(3 * w)); } return y * .42 * e * e * (3 - 2 * e); }]; },
+  // Fondo inquietante: notas graves que se rozan, aire y un quejido lejano.
+  bruma: (r, d, s) => { let a = 0; const v = s.notas.flatMap((f, i) => [0, .011].map((q, k) => [f * (1 + q), (i > 2 ? .35 : 1) / s.notas.length, i * 2.3 + k])); return [d, t => { a += (r() - a) * .03; const e = Math.min(1, t / 1.2) * Math.min(1, (d - t) / 1.1); let y = 0; for (const [f, g, p] of v) { const w = 2 * Math.PI * f * t + p + .6 * Math.sin(t * .8 + p); y += g * (Math.sin(w) + .30 * Math.sin(2 * w) + .16 * Math.sin(3.01 * w)); } return (y * .5 + a * (1.1 + .8 * Math.sin(t * .9)) + Math.sin(2 * Math.PI * (740 + 26 * Math.sin(t * .5)) * t) * .018 * (1 + Math.sin(t * 1.3))) * e * (.8 + .2 * Math.sin(t * 2.1)); }]; },
   plop: () => [.2, t => Math.sin(2 * Math.PI * (260 * t + 900 * t * t)) * Math.exp(-t * 26) * .8],
   // Muelle que cede, con chirrido metálico, y golpe del pestillo al final.
   pomo: (r, d) => { let b = 0; return [d + .3, t => {

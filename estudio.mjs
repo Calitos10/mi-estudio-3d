@@ -4,11 +4,11 @@ import path from 'node:path';
 import Ajv from 'ajv/dist/2020.js';
 import { ErrorEstudio, duracionDe, ejecutar, leerJSON, quejas } from './motor/util.mjs';
 import { energia, habla } from './motor/habla.mjs';
-import { completarPalabras, hayVoz, contarCaracteres, generarVoz, quitarEtiquetas, rutaVoz, sinEtiquetas, tiemposEstimados } from './motor/voz.mjs';
+import { aRitmo, completarPalabras, hayVoz, contarCaracteres, generarVoz, quitarEtiquetas, rutaVoz, sinEtiquetas, tiemposEstimados } from './motor/voz.mjs';
 import { agrupar, assPalabras, palabrasDe, subsDe } from './motor/palabras.mjs';
 import { afinar, ajustar, ass, srt, trocear } from './motor/subtitulos.mjs';
 import { dirigir, juzgar, VARIANTES } from './motor/director.mjs';
-import { musicaDe } from './motor/musica.mjs';
+import { musicaDe, musicaEspacial } from './motor/musica.mjs';
 import { CHROME, medirPlanos, muestras, renderizar } from './motor/render.mjs';
 import { escribirSonidos, sonidosDe } from './motor/sonidos.mjs';
 import { comprobar, mezclar, montar } from './motor/montaje.mjs';
@@ -67,7 +67,7 @@ export async function crear(nombre, op = {}) {
   for (const q of p.planos) {
     let dur = q.duracion; const bocas = {};
     for (const d of q.dialogos ?? []) {
-      const pj = p.personajes[d.personaje], v = op.sinVoz ? { tiempos: tiemposEstimados(d.texto) } : generarVoz(audioDir, d, pj.voz, cfg.voz, di);
+      const pj = p.personajes[d.personaje], v0 = op.sinVoz ? { tiempos: tiemposEstimados(d.texto) } : generarVoz(audioDir, d, pj.voz, cfg.voz, di); if (v0.mp3) completarPalabras(v0, cfg.voz); const v = aRitmo(v0, p.ritmo_voz, path.join(dir, '.temporal'));
       const largo = v.mp3 ? duracionDe(v.mp3) : v.tiempos.fin.at(-1);
       if (!d.sigue) dur = Math.max(dur, d.inicio + largo + (q.corte ?? .4));
       if (!d.por && q.actores?.some(a => a.personaje === d.personaje)) (bocas[d.personaje] ??= []).push(boca(v, d.inicio, largo, cfg));
@@ -78,7 +78,8 @@ export async function crear(nombre, op = {}) {
     dur = Math.ceil(dur * fps - 1e-6) / fps; rotulos.push(...(q.rotulos ?? []).map(x => ({ ...x, inicio: t0 + x.inicio, fin: t0 + x.fin }))); planos.push({ ...conActores(q, p, bocas), duracion: dur }); sonidos.push(...sonidosDe({ ...q, duracion: dur }, t0, voces.filter(v => v.inicio >= t0))); t0 += dur;
   }
   const est = p.categoria && leerJSON(path.join(RAIZ, 'motor/estilos.json'))[p.categoria]; let tq = 0; const calla = planos.flatMap(q => { const a = tq; tq += q.duracion; return q.silencio ? [[a, tq]] : []; });
-  if (est?.musica) sonidos.push(...musicaDe(est.musica, t0, p.semilla, calla));
+  if (est?.musica?.tipo === 'espacial') { let a = 0; sonidos.push(...musicaEspacial(est.musica, planos.map((q, i) => { const de = a; a += q.duracion; return { de, a, fuerza: p.musica?.fuerza?.[q.id] ?? 1, inquieta: !!p.musica?.inquieta && i >= planos.findIndex(x => x.id === p.musica.inquieta), final: p.musica?.golpe?.plano === q.id ? de + p.musica.golpe.t : null }; }), p.semilla)); }
+  else if (est?.musica) sonidos.push(...musicaDe(est.musica, t0, p.semilla, calla));
   if (p.bucle && subs[0]?.inicio < .5) subs[0].inicio = 0; // al repetirse, el texto está desde el primer fotograma
   const grupos = agrupar(dichas); if (porPalabra) subs.push(...subsDe(grupos)); const listos = ajustar(subs.sort((a, b) => a.inicio - b.inicio), t0), tmp = path.join(dir, '.temporal'), sal = path.join(dir, 'salida');
   fs.mkdirSync(tmp, { recursive: true }); fs.mkdirSync(sal, { recursive: true });
@@ -86,7 +87,7 @@ export async function crear(nombre, op = {}) {
   di(`Imagen: ${r.hechos} trozos nuevos, ${r.reutilizados} reutilizados.`);
   const base = path.join(sal, op.sinVoz ? `${nombre}-borrador-sin-voz` : nombre), ruta = path.join(tmp, 'subtitulos.ass');
   fs.writeFileSync(ruta, porPalabra ? assPalabras(grupos, tam, p.subtitulos) : ass(listos, tam, cfg.subtitulos, rotulos)); fs.writeFileSync(base + '.srt', srt(listos, cfg.subtitulos.max_letras_linea));
-  montar({ trozos: r.trozos, audio: mezclar({ voces, efectos: sonidos.length ? escribirSonidos(sonidos, t0, p.semilla, path.join(tmp, 'efectos.wav')) : null, dur: t0, semilla: p.semilla, vol: cfg.volumen, dir: tmp, fondo: est?.fondo, calla, bucle: p.bucle }), ass: ruta, dir: tmp, salida: base + '.mp4', dur: t0, titulo: p.titulo });
+  montar({ trozos: r.trozos, audio: mezclar({ voces, efectos: sonidos.length ? escribirSonidos(sonidos, t0, p.semilla, path.join(tmp, 'efectos.wav')) : null, dur: t0, semilla: p.semilla, vol: cfg.volumen, dir: tmp, fondo: est?.fondo, calla, bucle: p.bucle, agacha: est?.agacha }), ass: ruta, dir: tmp, salida: base + '.mp4', dur: t0, titulo: p.titulo });
   ejecutar('ffmpeg', ['-v', 'error', '-y', '-ss', String(listos.length ? (listos[0].inicio + listos[0].fin) / 2 : t0 / 2), '-i', base + '.mp4', '-frames:v', '1', '-update', '1', base + '-portada.png']);
   if (p.portada) { // un fotograma elegido, sin subtítulos, sacado del vídeo ya dibujado
     const i = planos.findIndex(q => q.id === p.portada.plano); if (i < 0) throw new ErrorEstudio(`La portada pide el plano "${p.portada.plano}", que no existe.`); const lista = path.join(tmp, 'lista.txt'), en = planos.slice(0, i).reduce((s, q) => s + q.duracion, 0) + p.portada.t;
@@ -108,7 +109,7 @@ const leerGuion = nombre => {
 export function planificar(nombre, elegido) {
   const fc = path.join(RAIZ, 'proyectos', nombre ?? '', 'camaras.json'), { variantes = {}, centros = {} } = elegido ?? (fs.existsSync(fc) ? leerJSON(fc) : {}); // lo que decidió el revisor
   const { dir, g } = leerGuion(nombre), cfg = leerJSON(path.join(RAIZ, 'config/config.json')); let estimadas = 0;
-  const duracionVoz = d => { const pj = g.personajes[d.personaje]; if (!pj) throw new ErrorEstudio(`El personaje "${d.personaje}" no existe.`); const v = rutaVoz(path.join(dir, 'audio'), d, pj.voz ?? cfg.voz.voz_por_defecto, cfg.voz); if (fs.existsSync(v.mp3)) return duracionDe(v.mp3); estimadas++; return tiemposEstimados(d.texto).fin.at(-1); };
+  const duracionVoz = d => { const pj = g.personajes[d.personaje]; if (!pj) throw new ErrorEstudio(`El personaje "${d.personaje}" no existe.`); const v = rutaVoz(path.join(dir, 'audio'), d, pj.voz ?? cfg.voz.voz_por_defecto, cfg.voz); const k = g.ritmo_voz ?? 1; if (fs.existsSync(v.mp3)) return duracionDe(v.mp3) / k; estimadas++; return tiemposEstimados(d.texto).fin.at(-1) / k; };
   hayDeTodo({ planos: [], personajes: g.personajes });
   const p = validar(dirigir(g, { duracionVoz, variantes, centros })); fs.writeFileSync(path.join(dir, 'proyecto.json'), JSON.stringify(p, null, 1) + '\n'); return { p, estimadas, dur: p.planos.reduce((s, q) => s + q.duracion, 0) };
 }
