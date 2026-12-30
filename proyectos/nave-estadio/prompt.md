@@ -27,3 +27,4 @@ Entrega: vídeo, SRT, portada con la nave encendida sobre la Tierra, texto de pu
 - Nave y las dos muestras de voz: aprobadas. Planos 2 y 8 con la cámara a la altura del original.
 - El vídeo puede llegar a 60 s. No grabar más voz ni renderizar hasta que apruebe los fotogramas de todos los planos.
 - Movimiento de los planos 1 y 2 probado en pequeño: de luces a cápsulas no hay salto. Recorrido: baja de (0,700,1130), cruza la cúpula por (48,350,470), entra hasta (14,146,208) y vuelve.
+- Boceto en movimiento de los planos 1 y 2: aprobado. Sonidos aprobados a este volumen: `estadio` .16, `gradas` .30 (8 golpes, 1,8 s), `gradas_fuera` .5 en 5,95 s. `motores` hecho, sin escuchar todavía por el usuario.
