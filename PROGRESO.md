@@ -19,6 +19,15 @@ Vídeo `capsula-666`: terminado y entregado, pendiente de que el usuario lo vea 
 
 Vídeos nuevos a partir de la idea del usuario, según `GUIA.md`. Primero el guion, y esperar su aprobación antes de gastar voz.
 
+## Vídeo «cuatro-platos» (en curso)
+- Paso 1, guion de 18 planos y 51 s: aprobado (en `proyectos/cuatro-platos/guion-aprobado.md`). «Amparo, no empieces» en lugar de «Abuela».
+- Paso 2: Amparo, Leo y el decorado `comedor` hechos. Pendiente de que el usuario los apruebe y elija voces en `muestras-voz/`.
+- Paso 2 aprobado: Amparo con la voz de Tete y Leo con la de Diego.
+- Paso 3, a la espera de aprobación: voces grabadas (9 tomas, comprobadas por transcripción), `guion.json` (18 planos, 54,4 s) y un fotograma por plano en `proyectos/cuatro-platos/diseno/planos.jpg`. 31 pruebas bien.
+- Para el paso 4: color de la boca por dentro y gesto de Amparo en p12, gotas y paisaje de la ventana en p08, y revisar en movimiento parpadeos, manos, foco de p06 y relámpago. Los sonidos nuevos (lluvia, trueno, cubierto, reloj, grave) están programados pero no mezclados todavía. No pasar `revisar` completo sin necesidad: tarda más de 8 min; mejor `revisar <proyecto> p03`.
+- Corregido en el motor: el primer fotograma de cada tramo salía sin sombras de los personajes. Los vídeos anteriores no se han vuelto a dibujar.
+- `comedor-foto.jpg` es una imagen del motor hecha con la lista `comedor-navidad.json`.
+
 ## Vídeo «3:07» (reel de miedo)
 - `a-las-3-07` y `a-las-3-07-b`: 27,7 s, 10 planos, dos ganchos que solo cambian en los 3 primeros segundos. Aprobado por el usuario. 231 caracteres.
 - Nuevo: decorado `cocina-noche` (cocina con pasillo largo, 4 luces), móvil apoyado con chat, audio, grabación y reflejo, reloj digital, voces por móvil y por pasillo, figura de fondo, rótulos, portada elegida y final en bucle.

@@ -39,3 +39,7 @@
 | `biblioteca/escenarios/` lanzamiento, orbita, pasillo-capsulas, pared-capsulas, desierto-cristales y espacio-movil; `biblioteca/objetos/` capsula, nave, torre-lanzamiento, modulo-pasillo, puerta-redonda, pasarela, ventanal y barra-cierre | Creados por código: `fabricas/escenarios/` y `motor/espacio.js` | Propio |
 | Voces de `proyectos/capsula-666` | ElevenLabs, plan Starter: Ricky | 1.863 caracteres (1.308 del guion y el resto en tomas descartadas) |
 | `biblioteca/objetos/movil/fotos/nave-estadio.jpg` | Fotograma propio del escenario `nave-estadio` | Pantalla del móvil |
+| `biblioteca/personajes/amparo` y `leo` | Creados por código: `fabricas/personajes/` | Propios |
+| `biblioteca/escenarios/comedor` y su foto de Navidad | Creados por código; la foto es una imagen del propio motor | Propio |
+| Muestras de `proyectos/cuatro-platos/muestras-voz` | ElevenLabs, plan Starter, voces de España de su biblioteca: Rosa, Tete, Alegría Sana, Mateo, Álvaro y Diego | 429 caracteres |
+| Voces de `proyectos/cuatro-platos/audio` | ElevenLabs, plan Starter: Marina (Nora), Diego (Leo), Tete (Amparo) y Ricky (Tomás) | Unos 665 caracteres, con dos tomas repetidas |

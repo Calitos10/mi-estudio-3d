@@ -168,9 +168,7 @@
          "type": "object",
          "additionalProperties": false,
          "required": [
-          "t",
-          "pos",
-          "mira"
+          "t"
          ],
          "properties": {
           "t": {
@@ -202,6 +200,14 @@
            ],
            "description": "Punto enfocado (o distancia en metros)"
           }
+         },
+         "dependentRequired": {
+          "pos": [
+           "mira"
+          ],
+          "mira": [
+           "pos"
+          ]
          }
         }
        },
@@ -313,7 +319,13 @@
           "encendido",
           "estadio",
           "gradas",
-          "gradas_fuera"
+          "gradas_fuera",
+          "lluvia",
+          "trueno",
+          "cubierto",
+          "reloj",
+          "grave",
+          "lampara"
          ]
         },
         "t": {
@@ -358,7 +370,8 @@
        "azotea",
        "nevera",
        "nave",
-       "desierto"
+       "desierto",
+       "lluvia"
       ],
       "description": "Ambiente propio del lugar"
      },
@@ -705,6 +718,10 @@
           },
           "avance": {
            "type": "number"
+          },
+          "alcance": {
+           "type": "number",
+           "description": "Metros por delante del cuerpo donde reposan las manos"
           }
          },
          "description": "Alturas del asiento y de los brazos del sillón, y separación de las manos"
@@ -959,6 +976,10 @@
           "minItems": 2,
           "maxItems": 2
          }
+        },
+        "sin_reflejo": {
+         "type": "boolean",
+         "description": "No sale en espejos ni cristales"
         }
        }
       }
@@ -1000,6 +1021,10 @@
         "con": {
          "type": "string",
          "description": "Se apaga y parpadea con esa luz del escenario"
+        },
+        "punto": {
+         "type": "boolean",
+         "description": "Bombilla: ilumina en todas direcciones desde su sitio"
         }
        }
       }
@@ -1183,6 +1208,7 @@
         },
         "por": {
          "enum": [
+          "pensamiento",
           "interfono",
           "movil",
           "pasillo"
@@ -1271,6 +1297,17 @@
      "estelas": {
       "type": "object",
       "description": "Rayas de velocidad: inicio, fin"
+     },
+     "quita": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "Partes del decorado que no se ven en este plano, por ejemplo el techo en un cenital"
+     },
+     "negro": {
+      "type": "boolean",
+      "description": "Pantalla en negro"
      }
     }
    }

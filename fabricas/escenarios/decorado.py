@@ -27,8 +27,9 @@ rnd = random.random
 def habitacion(q, d):
     """Suelo, techo y cuatro paredes con huecos. d: x0 x1 z0 z1 alto; huecos: [{pared: 'fondo|izq|der|delante', de, a, y0, y1, tipo}]"""
     x0, x1, z0, z1, H = d['x0'], d['x1'], d['z0'], d['z1'], d['alto']; W = M(d.get('pared', '#e8dcc4'), .85, 'suave'); Z = M(d.get('zocalo', '#f4efe4'), .5); G = .12
+    a = q.g; q.g = d.get('grupo_techo', a)   # aparte, para poder quitarlo en un plano cenital
     if d.get('techo', True): q.caja((x0 + x1) / 2, H + .05, (z0 + z1) / 2, x1 - x0 + .24, .1, z1 - z0 + .24, M(d.get('color_techo', '#f3eee2'), .9, 'suave'), 0)
-    a = q.g; q.g = 'suelo' if d.get('principal', True) else a; s = d.get('suelo', {}); c = [M(k, s.get('brillo', .35), s.get('tex', 'pintura')) for k in s.get('colores', ['#d9c7a5', '#c2ab84'])]
+    q.g = a; q.g = 'suelo' if d.get('principal', True) else a; s = d.get('suelo', {}); c = [M(k, s.get('brillo', .35), s.get('tex', 'pintura')) for k in s.get('colores', ['#d9c7a5', '#c2ab84'])]
     q.caja((x0 + x1) / 2, -.035, (z0 + z1) / 2, x1 - x0, .02, z1 - z0, M('#2a1a10', .9), 0)   # base oscura: por las juntas no se ve el vacío
     if s.get('tipo') == 'tablas':
         n = round((x1 - x0) / .14); u = (x1 - x0) / n
@@ -196,8 +197,72 @@ def reloj_digital(q, d):
     """Despertador de números rojos. Los números los pinta el motor: "marcador" en "escenario"."""
     m = M(d.get('color', '#1b1b1f'), .3); q.caja(0, .062, 0, .27, .115, .08, m, .012); q.caja(0, .062, .0405, .235, .088, .003, M('#080203', .15), 0); [q.caja(x, .124, -.005, .035, .012, .02, M('#3a3a40', .4), .003) for x in (-.07, 0, .07)]; [q.caja(x, .004, 0, .03, .008, .06, M('#0c0c0e', .8), 0) for x in (-.1, .1)]
 def caja_simple(q, d): q.caja(0, d['tam'][1] / 2, 0, *d['tam'], M(d.get('color', '#e8dcc4'), d.get('brillo', .6), d.get('tex', 'liso'), e=d.get('luz', 0), capa=d.get('capa')), d.get('bisel', .01))
+def hoja(q, n, r, f, m, grueso=.003):
+    """Tela o lámina: f(u, v) da el punto; n x r divisiones."""
+    v = [q.p(*f(i / n, j / r)) for j in range(r + 1) for i in range(n + 1)]; me = bpy.data.meshes.new('p'); me.from_pydata(v, [], [(j * (n + 1) + i, j * (n + 1) + i + 1, (j + 1) * (n + 1) + i + 1, (j + 1) * (n + 1) + i) for j in range(r) for i in range(n)]); o = bpy.data.objects.new('p', me); S.collection.objects.link(o)
+    bpy.ops.object.select_all(action='DESELECT'); o.select_set(True); bpy.context.view_layer.objects.active = o; g = o.modifiers.new('g', 'SOLIDIFY'); g.thickness = grueso; bpy.ops.object.modifier_apply(modifier='g'); return fin(o, 'p', m, q.g, 0)
+def mesa_mantel(q, d):
+    """Mesa rectangular con mantel que cae. ancho en x, largo en z."""
+    w, L, h, c, r = d.get('ancho', 1.04), d.get('largo', 1.3), d.get('alto', .75), d.get('cae', .17), .05; m = M(d.get('madera', '#6b4027'), .45, 'maderaZ'); q.caja(0, h - .03, 0, w - .02, .035, L - .02, m, .006); [q.caja(x, h / 2 - .03, z, .06, h - .06, .06, m, .006) for x in (-w / 2 + .10, w / 2 - .10) for z in (-L / 2 + .10, L / 2 - .10)]; t = M(d.get('color', '#7a2f2c'), .85, 'tela'); q.caja(0, h - .004, 0, w, .008, L, t, .003)
+    P = 2 * (w + L)
+    def borde(u):
+        s_ = u * P
+        for a, b, k in ((-w / 2, -L / 2, 0), (w / 2, -L / 2, 1), (w / 2, L / 2, 2), (-w / 2, L / 2, 3)):
+            n = w if k % 2 == 0 else L
+            if s_ <= n + 1e-9: dx, dz = ((1, 0), (0, 1), (-1, 0), (0, -1))[k]; return a + dx * s_, b + dz * s_, dz, -dx, min(s_, n - s_)
+            s_ -= n
+    def f(u, v): x, z, nx, nz, e = borde(u); o = v * (.012 + .012 * math.sin(u * P * 21 + 1.5 * math.sin(u * P * 5))) * min(1, e / .06); return x + nx * o, h - .001 - c * v, z + nz * o
+    hoja(q, 360, 8, f, t)
+def servicio(q, d):
+    """Sitio de un comensal: plato con cena, cubiertos y servilleta. Mismo giro que quien se sienta. vaso: false lo quita; comida: 0 a 1."""
+    b = M(d.get('color', '#f4efe2'), .14); q.cil(0, .008, 0, .078, .012, b, r2=.132, bis=.002, ); q.cil(0, .0155, 0, .124, .005, b, r2=.136, bis=.001); q.cil(0, .017, 0, .092, .004, M('#e6dcc6', .2), bis=0); n = d.get('comida', 1); q.cil(.004, .021, .004, .046 + .034 * n, .010, M('#7a3f1c', .22), r2=.040 + .030 * n, bis=.003)
+    for i in range(int(13 * n) + 4):
+        a, k = i * 2.4, .070 * math.sqrt((i + .5) / 17); x, z = k * math.cos(a), k * math.sin(a)
+        if i % 3 == 0: q.caja(x, .031, z, .026, .018, .021, M('#5a2c17', .5, 'suave'), .006, (rnd() * 30, rnd() * 90, rnd() * 30))
+        elif i % 3 == 1: q.bola(x, .030, z, .0125, M('#e3b85c', .45), (1.15, .8, 1))
+        else: q.bola(x, .029, z, .0068, M('#6f9a3a', .4)); q.bola(x + .013, .028, z + .008, .0062, M('#d9762b', .4))
+    A_ = M('#d5d9dc', .2, m=1); q.caja(.166, .003, -.005, .062, .005, .19, M(d.get('servilleta', '#e9dfc8'), .9, 'tela'), .002)
+    q.caja(.166, .009, -.045, .010, .004, .115, A_, .002); q.caja(.166, .009, .030, .026, .004, .032, A_, .003); [q.caja(.166 + x, .009, .068, .0036, .0035, .046, A_, .001) for x in (-.0105, -.0035, .0035, .0105)]
+    q.caja(-.162, .005, -.055, .012, .006, .095, A_, .002); q.caja(-.164, .005, .045, .019, .003, .115, A_, .001)
+    if d.get('vaso', True): v = M('#3d6f8c', .08); x, z = -.165, .165; q.cil(x, .055, z, .030, .108, v, r2=.036, bis=.004); q.cil(x, .1095, z, .0325, .002, M('#5a1a20', .1), bis=0); q.tubo([(x + .0345 * math.cos(i * math.pi / 16), .109, z + .0345 * math.sin(i * math.pi / 16)) for i in range(33)], .0022, M('#a8d0e2', .08))
+def cazuela(q, d):
+    c = M(d.get('color', '#a5502f'), .3, 'suave'); q.cil(0, .045, 0, .095, .085, c, r2=.115, bis=.01); q.cil(0, .083, 0, .103, .008, M('#6e3717', .2), bis=0); [q.tubo([(s * .108, .07, -.03), (s * .145, .072, 0), (s * .108, .07, .03)], .009, c) for s in (-1, 1)]; q.tubo([(.11 * math.cos(i * math.pi / 16), .089, .11 * math.sin(i * math.pi / 16)) for i in range(33)], .006, c)
+    for i in range(14): a, k = i * 2.4, .088 * math.sqrt((i + .5) / 14); q.bola(k * math.cos(a), .088, k * math.sin(a), .014 if i % 2 else .010, M(('#e3b85c', '#5a2c17', '#d9762b')[i % 3], .4), (1.1, .7, 1))
+def pan(q, d):
+    q.caja(0, .010, 0, .24, .018, .15, M('#a9713f', .5, 'maderaX'), .006); [q.bola(-.06 + .045 * i, .045, 0, .034, M('#c98a45', .7, 'suave'), (.55, .95, 1.5)) for i in range(4)]
+def aparador(q, d):
+    """Mueble bajo con cajones y puertas; largo en x, mira hacia +z."""
+    L, h, p = d.get('largo', 1.5), d.get('alto', .86), d.get('fondo', .42); C = M(d.get('color', '#6b4027'), .4, 'madera'); K = M(d.get('puerta', '#7a4a2d'), .4, 'maderaZ'); t = M('#d9a441', .3, m=1); q.caja(0, (h - .03 + .10) / 2, 0, L, h - .13, p, C, .008); q.caja(0, h - .015, 0, L + .05, .03, p + .04, C, .008); [q.cil(x, .05, z, .018, .10, C, r2=.026) for x in (-L / 2 + .08, L / 2 - .08) for z in (-p / 2 + .06, p / 2 - .06)]; n = d.get('puertas', 3); w = L / n
+    for i in range(n):
+        x = -L / 2 + (i + .5) * w; q.caja(x, .38, p / 2 + .008, w - .03, .46, .02, K, .008); q.caja(x, .38, p / 2 + .017, w - .13, .36, .012, C, .010); q.caja(x, h - .135, p / 2 + .008, w - .03, .15, .02, K, .008); q.bola(x, h - .135, p / 2 + .03, .014, t); q.bola(x + w * .36 * (1 if i == 0 else -1), .40, p / 2 + .03, .012, t)
+def vela(q, d): h = d.get('alto', .2); t = M('#c9973f', .3, m=1); q.cil(0, .008, 0, .042, .016, t); q.cil(0, h / 2, 0, .008, h, t); q.cil(0, h, 0, .018, .016, t, r2=.024); q.cil(0, h + .055, 0, .011, .11, M('#f3ead6', .5)); q.tubo([(0, h + .11, 0), (.001, h + .122, 0)], .0014, M('#1a1410', .9))
+def foto(q, d):
+    """Foto enmarcada de pie. imagen: ruta junto a la lista; inclina: grados hacia atrás."""
+    w, h, g = d['ancho'], d['alto'], d.get('inclina', 8); c, n = math.cos(R(g)), math.sin(R(g)); K = M(d.get('marco', '#b98a3a'), .32, 'suave'); y = lambda v, z: (v * c + z * n, -v * n + z * c); b = .026
+    for x, v, ww, hh in ((0, b / 2 - .001, w + 2 * b, b), (0, h + b * 1.5, w + 2 * b, b), (-w / 2 - b / 2, h / 2 + b, b, h + 2 * b), (w / 2 + b / 2, h / 2 + b, b, h + 2 * b)): Y, Z = y(v, 0); q.caja(x, Y, Z, ww, hh, .024, K, .006, (-g, 0, 0))
+    Y, Z = y(h / 2 + b, -.004); q.caja(0, Y, Z, w, h, .006, M('#8a8072', .5), 0, (-g, 0, 0)); r_ = os.path.join(os.path.dirname(os.path.abspath(A[1])), d.get('imagen', '')); m = M('#ffffff', .22, 'liso', 0, 0, 'foto') if os.path.isfile(r_) else M('#b9a88a', .5)
+    o = hoja(q, 1, 1, lambda u, v: ((u - .5) * w, *(lambda t: (t[0], t[1]))(y(v * h + b, .0005))), m, 0)
+    if os.path.isfile(r_):
+        nt = m.node_tree; i = nt.nodes.new('ShaderNodeTexImage'); i.image = bpy.data.images.load(r_); a = o.data.attributes.new('foto', 'FLOAT_VECTOR', 'POINT'); z = [q.p(*(lambda u, v: ((u - .5) * w, *y(v * h + b, .0005)))(*e)) for e in ((0, 0), (1, 0), (0, 1), (1, 1))]
+        for k, p_ in enumerate(o.data.vertices): e = min(range(4), key=lambda e: (Vector(z[e]) - o.matrix_world @ p_.co).length); a.data[k].vector = (e % 2, e // 2, 0)
+        t = nt.nodes.new('ShaderNodeAttribute'); t.attribute_name = 'foto'; nt.links.new(t.outputs['Vector'], i.inputs[0]); nt.links.new(i.outputs[0], next(x for x in nt.nodes if x.type == 'BSDF_PRINCIPLED').inputs['Base Color'])
+def cortinas(q, d):
+    """Barra y dos cortinas a los lados de una ventana. ancho: hueco; alto: altura de la barra; mira a +z."""
+    w, h, b = d['ancho'], d.get('alto', 2.3), d.get('bajo', .06); k = M('#8a5a2c', .35, m=1); q.cil(0, h, .02, .013, w + .75, k, eje='x'); [q.bola(s * (w / 2 + .39), h, .02, .026, k) for s in (-1, 1)]; t = M(d.get('color', '#b9a27c'), .9, 'tela'); a = d.get('tela', .34)
+    for s in (-1, 1): hoja(q, 90, 14, lambda u, v: (s * (w / 2 + .34 - a * u * (1 - .10 * math.sin(v * math.pi))), h - .01 - (h - b) * v, .02 + (.018 + .012 * v) * math.sin(u * 44 + s + .5 * math.sin(v * 3))), t, .004)
+def friso(q, d):
+    """Zócalo alto de madera a lo largo de x, mirando a +z."""
+    L, h = d['largo'], d.get('alto', .95); C = M(d.get('color', '#5b3a26'), .5, 'maderaZ'); n = max(1, round(L / .5)); w = L / n; q.caja(0, h / 2, .008, L, h, .016, C, 0); q.caja(0, h, .022, L, .035, .044, C, .006); q.caja(0, .07, .018, L, .14, .036, C, .005); [q.caja(-L / 2 + i * w, h / 2, .018, .07, h, .02, C, .004) for i in range(n + 1)]
+def alfombra_recta(q, d):
+    a = q.g; q.g = 'suelo'; w, L = d['ancho'], d['largo']; q.caja(0, .004, 0, w, .008, L, M(d.get('color', '#6d2f2c'), .95, 'tela'), 0); q.caja(0, .006, 0, w - .16, .008, L - .16, M(d.get('centro', '#c9a77a'), .95, 'tela'), 0); q.caja(0, .008, 0, w - .22, .008, L - .22, M(d.get('color', '#6d2f2c'), .95, 'tela'), 0); q.g = a
+def arbol_navidad(q, d):
+    h = d.get('alto', 1.7); q.cil(0, .12, 0, .16, .24, M('#8a3b2a', .6), r2=.19); q.cil(0, .3, 0, .04, .3, M('#5a3a22', .8)); V_ = [M(c, .75, 'pintura') for c in ('#2f6b3e', '#3b7d49', '#275a35')]
+    for i in range(420):
+        t = math.sqrt(rnd()) ; y = .32 + (h - .32) * (1 - t); r = .50 * h / 1.7 * t * (.82 + .25 * rnd()); a = i * 2.4; v = Vector((math.cos(a), math.sin(a), -.35)); b = Vector(q.p(r * .75 * math.cos(a), y, r * .75 * math.sin(a))); o = bola('p', b, .5, random.choice(V_), q.g, (.075, .045, .20)); o.rotation_mode = 'QUATERNION'; o.rotation_quaternion = v.to_track_quat('Z', 'Y')
+    for i in range(70): t = math.sqrt((i + .5) / 70); y = .34 + (h - .36) * (1 - t); r = .50 * h / 1.7 * t + .03; a = i * 2.4; (q.bola(r * math.cos(a), y, r * math.sin(a), .032, M(('#c93a2e', '#d9a441', '#e9e2d2')[i % 3], .2)) if i % 2 else q.bola(r * math.cos(a), y, r * math.sin(a), .013, M('#ffdf9a', .3, e=12, capa=d.get('capa', 'lampara'))))
+    q.bola(0, h + .03, 0, .06, M('#ffd76a', .3, e=4, capa=d.get('capa', 'lampara')))
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'piezas_espacio.py')).read())
-CATALOGO = {k: v for k, v in globals().items() if k in ('habitacion', 'encimera', 'nevera', 'mesa_redonda', 'silla', 'estante', 'lampara_colgante', 'cuadro', 'reloj', 'planta', 'taza', 'plato', 'cafetera', 'frutero', 'caja_rosa', 'sofa', 'alfombra', 'lampara_pie', 'donut', 'migas', 'paloma', 'exterior', 'caja_simple', 'barra', 'taburete', 'espresso', 'paquete', 'granos', 'azulejos', 'pizarra', 'rotulo', 'ciudad', 'guirnalda', 'tendedero', 'jardinera', 'reloj_digital') + NUEVAS}
+CATALOGO = {k: v for k, v in globals().items() if k in ('habitacion', 'encimera', 'nevera', 'mesa_redonda', 'silla', 'estante', 'lampara_colgante', 'cuadro', 'reloj', 'planta', 'taza', 'plato', 'cafetera', 'frutero', 'caja_rosa', 'sofa', 'alfombra', 'lampara_pie', 'donut', 'migas', 'paloma', 'exterior', 'caja_simple', 'barra', 'taburete', 'espresso', 'paquete', 'granos', 'azulejos', 'pizarra', 'rotulo', 'ciudad', 'guirnalda', 'tendedero', 'jardinera', 'reloj_digital', 'mesa_mantel', 'servicio', 'cazuela', 'pan', 'aparador', 'vela', 'foto', 'cortinas', 'friso', 'alfombra_recta', 'arbol_navidad') + NUEVAS}
 for d in D['piezas']:
     if d['pieza'] not in CATALOGO: raise SystemExit(f"No existe la pieza {d['pieza']}. Hay: {', '.join(sorted(CATALOGO))}")
     g = d.get('suelta') or d.get('grupo', 'muebles'); q = Pz(d, g); CATALOGO[d['pieza']](q, d)

@@ -1,0 +1,635 @@
+{
+ "capas": [
+  "luna",
+  "lampara",
+  "rayo"
+ ],
+ "mapas": {
+  "muros": 1500,
+  "muebles": 1900,
+  "suelo": 800,
+  "cristal": 64,
+  "fuera": 300
+ },
+ "mundo": {
+  "luna": "#0a1226"
+ },
+ "vista": {
+  "pos": [
+   1.55,
+   1.6,
+   2.2
+  ],
+  "mira": [
+   -0.35,
+   0.95,
+   -0.6
+  ],
+  "fov": 62,
+  "exposicion": 1.0
+ },
+ "piezas": [
+  {
+   "pieza": "habitacion",
+   "grupo": "muros",
+   "x0": -2.1,
+   "x1": 2.1,
+   "z0": -2.4,
+   "z1": 2.5,
+   "alto": 2.6,
+   "pared": "#6f8a7c",
+   "zocalo": "#5b3a26",
+   "carpinteria": "#d8cbb0",
+   "color_techo": "#d9cdb8",
+   "suelo": {
+    "tipo": "tablas",
+    "colores": [
+     "#6b4329",
+     "#774b2e",
+     "#5e3a24"
+    ],
+    "tex": "maderaZ",
+    "brillo": 0.3
+   },
+   "huecos": [
+    {
+     "pared": "izq",
+     "de": -0.65,
+     "a": 0.65,
+     "y0": 1.0,
+     "y1": 2.2,
+     "tipo": "ventana"
+    },
+    {
+     "pared": "delante",
+     "de": -0.5,
+     "a": 0.5,
+     "y1": 2.12,
+     "tipo": "puerta"
+    }
+   ]
+  },
+  {
+   "pieza": "friso",
+   "pos": [
+    0,
+    0,
+    -2.4
+   ],
+   "largo": 4.2
+  },
+  {
+   "pieza": "friso",
+   "pos": [
+    2.1,
+    0,
+    0.05
+   ],
+   "giro": -90,
+   "largo": 4.9
+  },
+  {
+   "pieza": "friso",
+   "pos": [
+    -2.1,
+    0,
+    0.05
+   ],
+   "giro": 90,
+   "largo": 4.9
+  },
+  {
+   "pieza": "friso",
+   "pos": [
+    -1.32,
+    0,
+    2.5
+   ],
+   "giro": 180,
+   "largo": 1.5
+  },
+  {
+   "pieza": "friso",
+   "pos": [
+    1.32,
+    0,
+    2.5
+   ],
+   "giro": 180,
+   "largo": 1.5
+  },
+  {
+   "pieza": "alfombra_recta",
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "ancho": 2.5,
+   "largo": 2.9,
+   "color": "#39474a",
+   "centro": "#b59a6c"
+  },
+  {
+   "pieza": "aparador",
+   "pos": [
+    0.15,
+    0,
+    -2.13
+   ],
+   "largo": 2.0,
+   "puertas": 4
+  },
+  {
+   "pieza": "vela",
+   "pos": [
+    -0.6,
+    0.86,
+    -2.1
+   ],
+   "alto": 0.22
+  },
+  {
+   "pieza": "vela",
+   "pos": [
+    -0.47,
+    0.86,
+    -2.16
+   ],
+   "alto": 0.15
+  },
+  {
+   "pieza": "cuadro",
+   "pos": [
+    2.07,
+    1.6,
+    -0.7
+   ],
+   "giro": -90,
+   "ancho": 0.55,
+   "alto": 0.42,
+   "colores": [
+    "#3f5a66",
+    "#8f5a3a",
+    "#c9a05a"
+   ],
+   "fondo": "#d9c9a5",
+   "marco": "#6b4a2a"
+  },
+  {
+   "pieza": "cuadro",
+   "pos": [
+    2.07,
+    1.62,
+    0.15
+   ],
+   "giro": -90,
+   "ancho": 0.3,
+   "alto": 0.4,
+   "colores": [
+    "#c9a05a",
+    "#6d2f2c",
+    "#3f5a66"
+   ],
+   "fondo": "#d9c9a5",
+   "marco": "#6b4a2a"
+  },
+  {
+   "pieza": "reloj",
+   "pos": [
+    1.45,
+    1.75,
+    -2.375
+   ],
+   "hora": [
+    9,
+    40
+   ],
+   "color": "#6b4a2a"
+  },
+  {
+   "pieza": "lampara_pie",
+   "pos": [
+    1.75,
+    0,
+    2.1
+   ]
+  },
+  {
+   "pieza": "cortinas",
+   "pos": [
+    -2.03,
+    0,
+    0
+   ],
+   "giro": 90,
+   "ancho": 1.3,
+   "alto": 2.34,
+   "color": "#a58a62"
+  },
+  {
+   "pieza": "caja_simple",
+   "pos": [
+    -2.165,
+    1.0,
+    0
+   ],
+   "giro": 0,
+   "tam": [
+    0.004,
+    1.2,
+    1.3
+   ],
+   "color": "#0b1526",
+   "brillo": 0.05,
+   "grupo": "cristal",
+   "bisel": 0
+  },
+  {
+   "pieza": "exterior",
+   "pos": [
+    -2.6,
+    0.35,
+    0
+   ],
+   "giro": 90,
+   "grupo": "fuera",
+   "ancho": 7,
+   "cielo": "#22408c",
+   "brillo": 0.35,
+   "noche": 0.05
+  },
+  {
+   "pieza": "arbol_navidad",
+   "pos": [
+    -1.12,
+    0,
+    -1.75
+   ],
+   "alto": 2.1
+  },
+  {
+   "pieza": "guirnalda",
+   "a": [
+    -0.2,
+    2.2,
+    -2.3
+   ],
+   "b": [
+    2.0,
+    2.2,
+    -2.3
+   ],
+   "cae": 0.25,
+   "bombillas": 16,
+   "capa": "lampara"
+  }
+ ],
+ "luces": [
+  {
+   "tipo": "SUN",
+   "pos": [
+    -5,
+    4.2,
+    1.4
+   ],
+   "hacia": [
+    0,
+    0.6,
+    -0.2
+   ],
+   "fuerza": 1.0,
+   "color": "#a9c2ff",
+   "capa": "luna",
+   "suave": 2
+  },
+  {
+   "tipo": "AREA",
+   "pos": [
+    -1.98,
+    1.6,
+    0
+   ],
+   "hacia": [
+    0,
+    0.9,
+    0
+   ],
+   "fuerza": 15,
+   "color": "#8fb0ff",
+   "ancho": 1.2,
+   "alto": 1.1,
+   "capa": "luna"
+  },
+  {
+   "tipo": "AREA",
+   "pos": [
+    0,
+    1.6,
+    7.4
+   ],
+   "hacia": [
+    0,
+    0.8,
+    4
+   ],
+   "fuerza": 7,
+   "color": "#86a8ff",
+   "ancho": 0.8,
+   "alto": 1.1,
+   "capa": "luna"
+  },
+  {
+   "tipo": "AREA",
+   "pos": [
+    1.6,
+    2.5,
+    1.6
+   ],
+   "hacia": [
+    0,
+    0.6,
+    -0.2
+   ],
+   "fuerza": 5,
+   "color": "#5f7fd0",
+   "ancho": 1.5,
+   "alto": 1.5,
+   "capa": "luna"
+  },
+  {
+   "tipo": "AREA",
+   "pos": [
+    -1.98,
+    1.65,
+    0
+   ],
+   "hacia": [
+    0.6,
+    0.9,
+    0
+   ],
+   "fuerza": 120,
+   "color": "#d3e2ff",
+   "ancho": 1.2,
+   "alto": 1.1,
+   "capa": "rayo"
+  },
+  {
+   "tipo": "AREA",
+   "pos": [
+    0.8,
+    2.3,
+    1.6
+   ],
+   "hacia": [
+    0,
+    1,
+    -1.5
+   ],
+   "fuerza": 55,
+   "color": "#ffd9ae",
+   "ancho": 1.2,
+   "alto": 1.2,
+   "capa": "lampara"
+  }
+ ],
+ "escenario": {
+  "nombre": "navidad",
+  "fondo": "#04060d",
+  "sin_sombra": [
+   "fuera"
+  ],
+  "luces": [
+   {
+    "tipo": "cielo",
+    "color": "#5b78c8",
+    "suelo": "#1a1420",
+    "fuerza": 0.2
+   }
+  ],
+  "ambiente": {
+   "luna": 0.6,
+   "lampara": 1,
+   "rayo": 0
+  },
+  "salas": {
+   "comedor": {
+    "min": [
+     -2.1,
+     0,
+     -2.4
+    ],
+    "max": [
+     2.1,
+     2.6,
+     2.5
+    ],
+    "centro": [
+     0,
+     1.35,
+     0.3
+    ]
+   }
+  },
+  "espejos": {
+   "suelo": {
+    "mallas": [
+     "suelo"
+    ],
+    "punto": [
+     0,
+     0,
+     0
+    ],
+    "normal": [
+     0,
+     1,
+     0
+    ]
+   }
+  },
+  "acabado": {
+   "exposicion": 1.3,
+   "brillo": 0.18,
+   "umbral": 1.4,
+   "saturacion": 1.1,
+   "contraste": 1.08,
+   "vineta": 0.38
+  },
+  "sitios": {
+   "silla-pasillo": {
+    "pos": [
+     0,
+     0.93
+    ],
+    "giro": 180,
+    "sentado": {
+     "asiento": 0.47,
+     "brazos": 0.735,
+     "ancho": 0.215,
+     "alcance": 0.36
+    },
+    "mesa": 0.75
+   },
+   "silla-aparador": {
+    "pos": [
+     0,
+     -0.93
+    ],
+    "giro": 0,
+    "sentado": {
+     "asiento": 0.47,
+     "brazos": 0.735,
+     "ancho": 0.215,
+     "alcance": 0.36
+    },
+    "mesa": 0.75
+   },
+   "silla-ventana": {
+    "pos": [
+     -0.8,
+     0
+    ],
+    "giro": 90,
+    "sentado": {
+     "asiento": 0.47,
+     "brazos": 0.735,
+     "ancho": 0.215,
+     "alcance": 0.36
+    },
+    "mesa": 0.75
+   },
+   "silla-pared": {
+    "pos": [
+     0.8,
+     0
+    ],
+    "giro": -90,
+    "sentado": {
+     "asiento": 0.47,
+     "brazos": 0.735,
+     "ancho": 0.215,
+     "alcance": 0.36
+    },
+    "mesa": 0.75
+   }
+  },
+  "detalles": {
+   "foto": {
+    "en": [
+     0.62,
+     1.07,
+     -2.12
+    ],
+    "desde": [
+     -0.05,
+     0.06,
+     0.62
+    ],
+    "fov": 38
+   },
+   "ventana": {
+    "en": [
+     -2.1,
+     1.55,
+     0
+    ],
+    "desde": [
+     1.9,
+     0,
+     0.25
+    ],
+    "fov": 42
+   },
+   "cenital": {
+    "en": [
+     0,
+     0.75,
+     0
+    ],
+    "desde": [
+     0,
+     1.8,
+     0.001
+    ],
+    "fov": 60
+   }
+  },
+  "generales": [
+   {
+    "pos": [
+     1.7,
+     1.55,
+     2.1
+    ],
+    "mira": [
+     -0.25,
+     0.95,
+     -0.35
+    ],
+    "fov": 50
+   },
+   {
+    "pos": [
+     1.75,
+     1.35,
+     -1.7
+    ],
+    "mira": [
+     -0.2,
+     0.95,
+     0.5
+    ],
+    "fov": 50
+   }
+  ],
+  "luz_actores": {
+   "luna": {
+    "principal": {
+     "desde": [
+      -1.9,
+      1.7,
+      0
+     ],
+     "color": "#9db8ff",
+     "fuerza": 1.0
+    },
+    "relleno": {
+     "color": "#7f9cf0",
+     "fuerza": 0.5
+    },
+    "contra": {
+     "color": "#9db8ff",
+     "fuerza": 1.6
+    }
+   },
+   "lampara": {
+    "principal": {
+     "desde": [
+      0,
+      1.95,
+      0.0
+     ],
+     "color": "#ffc27a",
+     "fuerza": 2.8
+    },
+    "relleno": {
+     "color": "#ffb98a",
+     "fuerza": 0.7
+    }
+   },
+   "rayo": {
+    "principal": {
+     "desde": [
+      -1.9,
+      1.8,
+      0
+     ],
+     "color": "#dbe7ff",
+     "fuerza": 5
+    }
+   }
+  }
+ }
+}

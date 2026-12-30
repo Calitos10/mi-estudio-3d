@@ -69,6 +69,14 @@
       "minimum": 0,
       "maximum": 1,
       "description": "1: silueta negra"
+     },
+     "manta": {
+      "type": "boolean",
+      "description": "Falda o manta al sentarse, si el personaje la tiene"
+     },
+     "sin_reflejo": {
+      "type": "boolean",
+      "description": "No sale en espejos ni cristales"
      }
     }
    }
@@ -90,7 +98,10 @@
        "muycerca",
        "hombro",
        "detalle",
-       "libre"
+       "libre",
+       "cenital",
+       "ojos",
+       "negro"
       ]
      },
      "a": {
@@ -269,6 +280,10 @@
           "hacia": {
            "type": "string",
            "description": "A dónde señala, si no es a donde mira"
+          },
+          "come": {
+           "type": "number",
+           "description": "Segundos moviendo un poco las manos sobre el plato"
           }
          }
         },
@@ -348,6 +363,10 @@
            "hacia": {
             "type": "string",
             "description": "A dónde señala, si no es a donde mira"
+           },
+           "come": {
+            "type": "number",
+            "description": "Segundos moviendo un poco las manos sobre el plato"
            }
           }
          }
@@ -433,8 +452,11 @@
       "description": "Cuándo se ve a cada uno: [[desde, hasta], …]"
      },
      "nitido": {
-      "type": "boolean",
-      "description": "Menos desenfoque: el fondo importa"
+      "type": [
+       "boolean",
+       "number"
+      ],
+      "description": "Menos desenfoque: el fondo importa. Un número afina: 0 nada, 1 lo normal"
      },
      "claves": {
       "type": "array",
@@ -450,7 +472,8 @@
       "description": "Solo en \"libre\": recorrido de la cámara"
      },
      "fov": {
-      "type": "number"
+      "type": "number",
+      "description": "Apertura de la cámara en grados: más, más ancho"
      },
      "desenfoque": {
       "type": "number"
@@ -483,6 +506,180 @@
      "estelas": {
       "type": "object",
       "description": "Rayas de velocidad: inicio, fin"
+     },
+     "sobre": {
+      "type": "string",
+      "description": "La otra persona: sobre cuyo hombro se mira, o a la que da la cara"
+     },
+     "ojos": {
+      "type": "string",
+      "description": "De quién es el punto de vista (plano \"ojos\"); no sale"
+     },
+     "ver_a": {
+      "oneOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "array",
+        "items": {
+         "type": "number"
+        },
+        "minItems": 3,
+        "maxItems": 3
+       }
+      ],
+      "description": "Qué mira ese punto de vista: personaje o detalle. Si falta, \"a\""
+     },
+     "atras": {
+      "type": "number",
+      "description": "Metros que se aleja el punto de vista para que quepa más"
+     },
+     "fija": {
+      "type": "boolean",
+      "description": "El revisor mide, pero no cambia la cámara"
+     },
+     "quita": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "Partes del decorado que no se ven"
+     },
+     "foco": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "t",
+        "en"
+       ],
+       "properties": {
+        "t": {
+         "type": "number"
+        },
+        "en": {
+         "oneOf": [
+          {
+           "type": "string"
+          },
+          {
+           "type": "array",
+           "items": {
+            "type": "number"
+           },
+           "minItems": 3,
+           "maxItems": 3
+          }
+         ]
+        }
+       }
+      },
+      "description": "Cambio de foco: a quién se enfoca en cada momento"
+     },
+     "viene": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "pos",
+       "mira"
+      ],
+      "properties": {
+       "pos": {
+        "type": "array",
+        "items": {
+         "type": "number"
+        },
+        "minItems": 3,
+        "maxItems": 3
+       },
+       "mira": {
+        "type": "array",
+        "items": {
+         "type": "number"
+        },
+        "minItems": 3,
+        "maxItems": 3
+       },
+       "pasa": {
+        "type": "array",
+        "items": {
+         "type": "object",
+         "additionalProperties": false,
+         "required": [
+          "pos",
+          "mira"
+         ],
+         "properties": {
+          "pos": {
+           "type": "array",
+           "items": {
+            "type": "number"
+           },
+           "minItems": 3,
+           "maxItems": 3
+          },
+          "mira": {
+           "type": "array",
+           "items": {
+            "type": "number"
+           },
+           "minItems": 3,
+           "maxItems": 3
+          }
+         }
+        }
+       }
+      },
+      "description": "De dónde llega la cámara hasta este encuadre"
+     },
+     "luz_caras": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Multiplica la luz de los personajes sin tocar el decorado"
+     },
+     "luces": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "desde",
+        "fuerza"
+       ],
+       "properties": {
+        "desde": {
+         "type": "array",
+         "items": {
+          "type": "number"
+         },
+         "minItems": 3,
+         "maxItems": 3
+        },
+        "hacia": {
+         "type": "array",
+         "items": {
+          "type": "number"
+         },
+         "minItems": 3,
+         "maxItems": 3
+        },
+        "fuerza": {
+         "type": "number"
+        },
+        "color": {
+         "type": "string"
+        },
+        "con": {
+         "type": "string"
+        },
+        "punto": {
+         "type": "boolean"
+        }
+       }
+      },
+      "description": "Luces de más para las caras de este plano"
      }
     }
    }
