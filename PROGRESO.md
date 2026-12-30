@@ -12,6 +12,8 @@
 - **Rama:** todo está en `main`.
 
 ## Siguiente paso
+Vídeo `capsula-666`: guion por planos entregado y pendiente de aprobación (`proyectos/capsula-666/prompt.md` y `voz.json`). Después: decorados, un fotograma por plano junto al original y dos muestras de voz.
+
 Vídeos nuevos a partir de la idea del usuario, según `GUIA.md`. Primero el guion, y esperar su aprobación antes de gastar voz.
 
 ## Vídeo «3:07» (reel de miedo)
