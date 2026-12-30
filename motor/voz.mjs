@@ -25,7 +25,14 @@ export function rutaVoz(carpeta, linea, voz, cfg) {
 }
 
 // Lo que se dice, sin signos ni mayúsculas, para comparar la toma con el guion.
-export const normalizar = x => quitarEtiquetas(x).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9ñ]+/g, ' ').trim();
+// La transcripción escribe los números en cifra ("666", "100.000") y el guion en letra: se comparan los dos en letra.
+export function enLetra(n) {
+  const U = ['', 'uno', 'dos', 'tres', 'cuatro', 'cinco', 'seis', 'siete', 'ocho', 'nueve', 'diez', 'once', 'doce', 'trece', 'catorce', 'quince', 'dieciseis', 'diecisiete', 'dieciocho', 'diecinueve', 'veinte', 'veintiuno', 'veintidos', 'veintitres', 'veinticuatro', 'veinticinco', 'veintiseis', 'veintisiete', 'veintiocho', 'veintinueve'], D = ['', '', '', 'treinta', 'cuarenta', 'cincuenta', 'sesenta', 'setenta', 'ochenta', 'noventa'], C = ['', 'ciento', 'doscientos', 'trescientos', 'cuatrocientos', 'quinientos', 'seiscientos', 'setecientos', 'ochocientos', 'novecientos'];
+  const corto = k => k === 100 ? 'cien' : [C[Math.floor(k / 100)], k % 100 < 30 ? U[k % 100] : D[Math.floor(k % 100 / 10)] + (k % 10 ? ' y ' + U[k % 10] : '')].filter(Boolean).join(' '), mil = Math.floor(n / 1000);
+  return n === 0 ? 'cero' : n > 999999 ? String(n) : [mil && (mil === 1 ? '' : corto(mil).replace(/uno$/, 'un') + ' ') + 'mil', corto(n % 1000)].filter(Boolean).join(' ');
+}
+const cifras = x => x.replace(/\d{1,3}(?:\.\d{3})+(?!\d)|\d+/g, c => enLetra(Number(c.replace(/\./g, ''))));
+export const normalizar = x => cifras(quitarEtiquetas(x)).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9ñ]+/g, ' ').trim();
 
 // Todo entra por la entrada estándar: así la clave no aparece en la lista de procesos.
 function pedir(url, lineas) {

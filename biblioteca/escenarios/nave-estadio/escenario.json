@@ -1,0 +1,14 @@
+{
+ "vivo": "orbita",
+ "fondo": "#03040c",
+ "vision": [1, 90000],
+ "reflejo": 0.75,
+ "luces": [],
+ "texturas": ["texturas/tierra/dia.jpg"],
+ "acabado": { "exposicion": 1.05, "brillo": 0.22, "umbral": 1.1, "radio": 0.45, "saturacion": 1.22, "contraste": 1.2, "vineta": 0.34 },
+ "orbita": {
+  "sol": [-0.2, -0.02, -1],
+  "solTierra": [-0.45, 0.75, 0.35],
+  "tierra": { "pos": [0, -4650, -2300], "radio": 4200, "giro": [0.95, 1.2, 0] }
+ }
+}

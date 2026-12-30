@@ -6,6 +6,7 @@ import { HDRLoader } from 'three/examples/jsm/loaders/HDRLoader.js';
 import { crearActor } from './actores.js';
 import { crearCapas, crearEspejo, crearMarcador } from './capas.js';
 import { crearCielo, crearFotones, crearPrisma } from './luz.js';
+import { crearOrbita } from './orbita.js';
 import { crearAcabado, crearFijo, crearHumo, crearPantalla, crearPolvo, crearReflejo, entorno } from './cine.js';
 const suave = x => { x = Math.min(1, Math.max(0, x)); return x * x * x * (x * (6 * x - 15) + 10); };
 const v = a => new T.Vector3(...a);
@@ -18,8 +19,8 @@ window.preparar = async ({ plano: p, escenario: e, objetos = {}, actores = {}, t
   document.body.append(r.domElement);
   s = new T.Scene(); s.background = new T.Color(e.fondo);
   const base = `/biblioteca/escenarios/${p.escenario}/`;
-  const m = (await new GLTFLoader().loadAsync(base + e.modelo)).scene; s.add(m);
-  if (e.capas) cine = await prepararCapas(m, base, e, p, objetos, actores, semilla); else if (e.pases) cine = await prepararCine(m, base, e, p, objetos, actores, semilla); else {
+  const m = e.vivo ? new T.Group() : (await new GLTFLoader().loadAsync(base + e.modelo)).scene; s.add(m);
+  if (e.vivo) cine = { puestos: [], gente: [], lamparas: [], vivo: true }; else if (e.capas) cine = await prepararCapas(m, base, e, p, objetos, actores, semilla); else if (e.pases) cine = await prepararCine(m, base, e, p, objetos, actores, semilla); else {
   const d = new HDRLoader().setDataType(T.FloatType).parse(await (await fetch(base + e.luz)).arrayBuffer());
   // Blender guarda este HDR con la curva sRGB; se deshace para trabajar en lineal.
   for (let i = 0; i < d.data.length; i++) if (i % 4 < 3) { const x = d.data[i]; d.data[i] = x <= .04045 ? x / 12.92 : Math.pow((x + .055) / 1.055, 2.4); }
@@ -46,15 +47,16 @@ window.preparar = async ({ plano: p, escenario: e, objetos = {}, actores = {}, t
     g.visible = !q.oculta; piezas[n] = { g, oculta: !!q.oculta, centro: v(q.centro), eje: q.eje && v(q.eje).normalize() };
   }
   for (const a of p.acciones ?? []) if (!piezas[a.pieza]) throw new Error(`El escenario no tiene la pieza "${a.pieza}"`);
-  c = new T.PerspectiveCamera(p.camara.fov, w / h, .05, 50);
+  c = new T.PerspectiveCamera(p.camara.fov, w / h, e.vision?.[0] ?? .05, e.vision?.[1] ?? 50);
     let z = (semilla ^ 0x9e3779b9) >>> 0; const azar = () => { z = (z + 0x6d2b79f5) >>> 0; let t = Math.imul(z ^ z >>> 15, 1 | z); t ^= t + Math.imul(t ^ t >>> 7, 61 | t); return ((t ^ t >>> 14) >>> 0) / 4294967296; };
   fases = Array.from({ length: 6 }, () => azar() * Math.PI * 2);
   if (!cine) return;
-  s.add(c); cine.lente = p.camara.desenfoque ? { fuerza: p.camara.desenfoque, foco: 1 } : null; cine.acabado = crearAcabado(r, s, c, { ...e.acabado, ...p.acabado }, w, h, cine.lente);
+  s.add(c); if (e.vivo) { cine.mundo = await crearOrbita(r, s, e, p, azar); s.environmentIntensity = e.reflejo ?? .75; }
+  cine.lente = p.camara.desenfoque ? { fuerza: p.camara.desenfoque, foco: 1, cieloNitido: !!e.vivo } : null; cine.acabado = crearAcabado(r, s, c, { ...e.acabado, ...p.acabado }, w, h, cine.lente);
   cine.humos = (e.humos ?? []).map(crearHumo); cine.humos.forEach(h => s.add(h.o));
   cine.extras = [e.cielo && crearCielo(e.cielo, cine.uni.niveles), e.prisma && crearPrisma(e.prisma, p.rayos), p.fotones && crearFotones(p.fotones, azar)].filter(Boolean); cine.extras.forEach(x => s.add(x.o)); cine.sueltos = cine.extras.slice(e.cielo ? 1 : 0).map(x => x.o);
   if (p.polvo) { cine.polvo = crearPolvo(azar, encuadre(p.duracion / 2).mira); s.add(cine.polvo.o); }
-  if (e.capas) return; const largo = !!Object.values(e.pases)[0].lampara; if (largo) cine.gente.forEach(a => { a.raiz.visible = false; }); cine.entorno = entorno(r, s, p.camara.reflejos ?? e.reflejos_desde ?? [0, 1.1, 1]); cine.gente.forEach(a => { a.raiz.visible = true; });
+  if (e.capas || e.vivo) return; const largo = !!Object.values(e.pases)[0].lampara; if (largo) cine.gente.forEach(a => { a.raiz.visible = false; }); cine.entorno = entorno(r, s, p.camara.reflejos ?? e.reflejos_desde ?? [0, 1.1, 1]); cine.gente.forEach(a => { a.raiz.visible = true; });
 };
 // Recorrido con varios puntos: curva suave que pasa por todos y sale y llega sin tirones.
 function curva(k, campo, t, defecto, recta) { // recta: sin inercia, para que el foco no se adelante
@@ -189,6 +191,7 @@ function animarCine(t) {
     pan?.dibujar(t);
   }
   cine.polvo?.animar(t, c.position); (cine.humos ?? []).forEach(h => h.animar(t, c.position)); (cine.extras ?? []).forEach(x => x.animar(t, c)); cine.gente.forEach((a, i) => { a.animar(t, c.position); if (i < 2) a.pisadas.forEach((q, j) => u.huella.value[i * 2 + j].copy(q)); });
+  if (cine.vivo) return cine.mundo.animar(t, c, tramo);
   if (cine.capas) return animarCapas(t);
   const niv = { luna: 1, rendija: 1, lampara: 1, ...plano.ambiente }; let lam = niv.lampara;
   let g = 1; u.pie.value.forEach(p => p.set(9, 0));

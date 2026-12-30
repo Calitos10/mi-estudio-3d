@@ -26,8 +26,8 @@ export async function renderizar({ planos, tam, fps, semilla, cache, aviso = () 
       objetos[objeto] = leerJSON(path.join(d, 'objeto.json')); extra.push(objetos[objeto], fs.readFileSync(path.join(d, objetos[objeto].modelo)), ...(objetos[objeto].reflejo ? [fs.readFileSync(path.join(d, objetos[objeto].reflejo))] : []));
     }
     const actores = losActores(plano); for (const [n, d] of Object.entries(actores)) extra.push(d, fs.readFileSync(path.join(RAIZ, 'biblioteca/personajes', n, d.modelo)));
-    const luces = escenario.pases ? Object.values(escenario.pases).flatMap(x => Object.values(x)) : [escenario.luz];
-    const id = huella(js, plano, escenario, fs.readFileSync(path.join(dir, escenario.modelo)), ...luces.map(f => fs.readFileSync(path.join(dir, f))), ...extra, tam, fps, semilla);
+    const luces = escenario.vivo ? (escenario.texturas ?? []).map(f => path.relative(dir, path.join(RAIZ, 'biblioteca', f))) : escenario.pases ? Object.values(escenario.pases).flatMap(x => Object.values(x)) : [escenario.luz];
+    const id = huella(js, plano, escenario, escenario.vivo ? '' : fs.readFileSync(path.join(dir, escenario.modelo)), ...luces.map(f => fs.readFileSync(path.join(dir, f))), ...extra, tam, fps, semilla);
     const total = Math.round(plano.duracion * fps);
     for (let a = 0; a < total; a += TROZO) {
       const b = Math.min(total, a + TROZO), f = path.join(cache, `${id}-${a}-${b}.mkv`); salidas.push(f);
