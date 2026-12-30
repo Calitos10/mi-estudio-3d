@@ -47,9 +47,9 @@ export function assPalabras(grupos, [W, H], { destaca = [], altura = .165, tam =
       const a = l.map(w => medirTexto(w.texto, px)), caja = l.map(w => on.has(limpia(w.texto)) ? px * .16 : 0), y = Math.round(H * altura + j * alto); let x = W / 2 - (a.reduce((s, q) => s + q, 0) + sep * (l.length - 1) + 2 * caja.reduce((s, q) => s + q, 0)) / 2;
       l.forEach((w, i) => {
         x += caja[i]; const c = Math.round(x + a[i] / 2), k = g.indexOf(w), sig = Math.min(g[k + 1]?.inicio ?? fin, fin), pos = `\\an5\\pos(${c},${y})`, T = w.texto.replace(/[{}\\]/g, ''), sale = '\\fad(60,0)';
-        pon(0, w.inicio, fin, `{${pos}${sale}\\1a&HFF&\\3c&H140A04&\\3a&H50&\\bord${Math.round(px * .16)}\\blur${Math.round(px * .17)}}${T}`); // halo oscuro: se lee sobre cualquier fondo
+        pon(0, w.inicio, fin, `{${pos}${sale}\\1a&HFF&\\3c&H140A04&\\3a&H20&\\bord${Math.round(px * .20)}\\blur${Math.round(px * .15)}}${T}`); // halo oscuro: se lee sobre cualquier fondo
         if (caja[i]) { const m = px * .17, A = Math.round(a[i] + 2 * m), B = Math.round(px * 1.22), r = Math.round(px * .2); pon(1, w.inicio, fin, `{\\an7\\pos(${Math.round(c - A / 2)},${Math.round(y - B / 2)})${sale}\\1c&HE8642A&\\1a&H28&\\3c&HFFC08A&\\3a&H10&\\bord${Math.max(1, Math.round(px * .045))}\\p1}m ${r} 0 l ${A - r} 0 b ${A} 0 ${A} 0 ${A} ${r} l ${A} ${B - r} b ${A} ${B} ${A} ${B} ${A - r} ${B} l ${r} ${B} b 0 ${B} 0 ${B} 0 ${B - r} l 0 ${r} b 0 0 0 0 ${r} 0`); }
-        pon(2, w.inicio, caja[i] ? fin : sig, `{${pos}${sale}\\bord0}${T}`); if (!caja[i]) pon(2, sig, fin, `{${pos}\\bord0\\1c&HE6D8CC&\\1a&H58&}${T}`);
+        pon(2, w.inicio, caja[i] ? fin : sig, `{${pos}${sale}\\bord0}${T}`); if (!caja[i]) pon(2, sig, fin, `{${pos}\\bord0\\1c&HDCCFC4&\\1a&H28&}${T}`);
         x += a[i] + caja[i] + sep;
       });
     });

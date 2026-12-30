@@ -12,9 +12,10 @@
 - **Rama:** todo está en `main`.
 
 ## Siguiente paso
-Vídeo `capsula-666`: guion aprobado (sin ninguna marca). Paso 2 entregado y pendiente de aprobación: decorados, un fotograma por plano junto al original y dos muestras de voz. Después, paso 3: grabar las 12 frases que faltan (unos 1.060 caracteres), encajar los tiempos (la frase de la 666 dura 6 s y pisa «Desde dentro»; `ritmo_voz` ya está en el guion, pero el motor todavía no lo aplica), música propia que se vuelve inquietante desde el plano 8, dibujar, revisar y entregar.
-- Gastado en voz: 605 caracteres. Las dos muestras son 236; los otros 369 fueron tres tomas buenas de la frase de la 666 rechazadas por error, porque la transcripción escribe «666» y el control comparaba con letras. Corregido y con prueba.
-- Nuevo: 6 escenarios y 8 objetos en la biblioteca, cámara libre, subtítulos palabra a palabra, sonidos de nave, motores, barras y golpe (sin escuchar, solo medidos).
+Vídeo `capsula-666`: terminado y entregado, pendiente de que el usuario lo vea y lo apruebe. 53,5 s, 10 planos, sin ninguna marca. Decorados y voz aprobados.
+- Gastado en voz: 1.863 caracteres. El guion son 1.308; el resto son tomas descartadas: 369 por un fallo del control (corregido) y 186 de «¿Y quién duerme ahí dentro? Tú.», que `eleven_v4` repetía. De la última toma se recortó la parte buena.
+- Nuevo: 6 escenarios y 8 objetos en la biblioteca, cámara libre, subtítulos palabra a palabra, `ritmo_voz`, música espacial con giro inquietante y tensión hasta un golpe, música que baja con la voz, y sonidos de nave, motores, barras y golpe (sin escuchar, solo medidos).
+- Aprendido: conviene mirar de cerca los detalles pequeños (ojos, letras) antes del dibujo completo; un cambio en `motor/*.js` del navegador obliga a dibujarlo todo. El vídeo entero tarda unos 22 minutos.
 
 Vídeos nuevos a partir de la idea del usuario, según `GUIA.md`. Primero el guion, y esperar su aprobación antes de gastar voz.
 
