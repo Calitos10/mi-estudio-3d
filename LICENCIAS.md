@@ -31,3 +31,6 @@
 | Voces de `proyectos/por-que-el-cielo-es-azul` | ElevenLabs, plan Starter: Marina (Nora) y Ricky (Tomás) | 637 caracteres, más una frase regrabada (unos 130) |
 | `biblioteca/escenarios/cocina-noche`, `biblioteca/objetos/movil` y pantallas de mensajes (`motor/mensajes.js`) | Creados por código | Propio |
 | Voces de `proyectos/a-las-3-07` (y su versión B) | ElevenLabs, plan Starter: Marina (Nora) | 231 caracteres |
+| `biblioteca/texturas/tierra/dia.jpg` | «Blue Marble» de la NASA, dominio público (copia del paquete three-globe) | Superficie de la Tierra |
+| Escenario `nave-estadio`, `motor/estadio.js` y `motor/orbita.js` | Creados por código | Propio |
+| Voces de `proyectos/nave-estadio` | ElevenLabs, plan Starter: Ricky | 181 caracteres |

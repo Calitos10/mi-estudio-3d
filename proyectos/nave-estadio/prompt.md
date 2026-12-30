@@ -2,7 +2,7 @@
 
 Encargo: rehacer en 3D el vídeo original del usuario, con el mismo guion, orden, ritmo y planos. Vertical 1080 x 1920, unos 56 s, un narrador (Ricky). Calidad mínima: `la-escalera-cine` y `a-las-3-07`.
 
-Estado: **paso 1, guion por planos, pendiente de aprobación**. Sin voz gastada y sin decorados.
+Estado: **paso 2 a medias**. Guion aprobado; puede llegar a 60 s. Hechos y enseñados los planos de la nave (1, 2, 3, 7 menos el desierto, 8, principio del 9 y 13) y dos muestras de voz (181 caracteres). Faltan los que usan piezas de `capsula-666`: 4, 5, 6, 7 (desierto), 9, 10, 11 y 12. `encuadres.json` guarda cámara, luz y momento de cada fotograma enseñado (`_t`), para pasarlos al guion.
 
 - **Sin marcas** en ningún plano ni en la portada: ni cuentas, ni arrobas, ni logos, ni marca de agua, ni título de canción. El original lleva varias; no se copian.
 - Texto, tiempos e interpretación: `voz.json`. Los números van en letra para la voz y en cifra en el subtítulo (100.000, 10.000, 666). El revisor de tomas debe dar por iguales «cien mil» y «100.000».
