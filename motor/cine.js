@@ -7,6 +7,8 @@ import { UnrealBloomPass } from 'three/examples/jsm/postprocessing/UnrealBloomPa
 import { FullScreenQuad, Pass } from 'three/examples/jsm/postprocessing/Pass.js';
 import { OutputPass } from 'three/examples/jsm/postprocessing/OutputPass.js';
 
+import { crearMensajes } from './mensajes.js';
+
 // Suma la luz de luna, la de la rendija y la de la lámpara. Los pies tapan la rendija y proyectan sombra hacia quien mira.
 export const crearFijo = (mapas, u, reflejo) => new T.ShaderMaterial({
   defines: { ANCHA: mapas.lampara ? '.07' : '.34', ...(mapas.lampara && { LAMPARA: 1 }), ...(reflejo && { REFLEJO: 1 }) },
@@ -102,7 +104,8 @@ export function crearAcabado(r, s, c, a, w, h, lente) {
 }
 
 // Pantalla de llamada: diseño propio, dibujada a partir de los datos del guion.
-export function crearPantalla(d) {
+export function crearPantalla(d, foto) {
+  if (d.tipo) return crearMensajes(d, foto);
   const W = 704, H = 1534, l = document.createElement('canvas'); l.width = W; l.height = H; const g = l.getContext('2d'), t = new T.CanvasTexture(l); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 8;
   const material = new T.MeshBasicMaterial({ map: t, color: new T.Color(1, 1, 1).multiplyScalar(d.brillo ?? 1) }); t.flipY = false;
   const txt = (x, y, tam, s, color = '#fff') => { g.font = `${tam}px Oswald`; g.fillStyle = color; g.textAlign = 'center'; g.fillText(s, x, y); };

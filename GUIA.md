@@ -31,6 +31,14 @@ Aire libre: `cielo` en `escenario` pinta un cielo que cambia con las capas `dia`
 
 Para explicar la luz: `rayos` (atraviesa el prisma del escenario) y `fotones` (`dia` o `tarde`: el azul rebota, el rojo sigue).
 
+Noche y miedo (ejemplo: `cocina-noche.json` y `proyectos/a-las-3-07`):
+- `pantalla` en una escena pone el móvil en la mesa (sitio `movil` del escenario): `tipo` `chat` o `bloqueo`, `hora`, `cambios` de hora, `audio` (con `suena`), `graba` y `reflejo`. Sigue igual en los planos siguientes.
+- Voz `por`: `movil` (altavoz), `pasillo` (lejos, con eco) o `interfono`. Con `por`, la boca no se mueve.
+- Figura de fondo: personaje con `fondo: true` y `oscuro` (0 a 1). `ver` dice en qué segundos aparece; `sitios: {"otra": null}` la quita.
+- `reloj` pone la hora del reloj digital y el efecto `planta` la cambia. Efecto `luz` con `mudo`: sin golpe de apagón. Ruidos: `respira`, `latido`, `chispazo`, `subida`.
+- Encuadre fino: `angulo`, `aire`, `nitido`, `pulso`. `rotulos`: texto pequeño.
+- `bucle: true` y último plano con `mover: "llegar"`: acaba justo donde empieza el primero. `portada: {plano, t}`: fotograma de portada.
+
 Vapor: `humos` en `escenario`, con el punto y la altura.
 
 En la lista van también los `sitios` (dónde se sienta o está cada personaje), los `detalles` (objetos para primeros planos) y los planos `generales`. Hace falta fondo largo en las direcciones de cámara: otra habitación, una ventana.

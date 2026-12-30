@@ -11,7 +11,7 @@ export function dirigir(g, { duracionVoz, variantes = {}, centros = {} }) {
   const estilos = leerJSON(path.join(RAIZ, 'motor/estilos.json')), est = estilos[g.categoria]; if (!est) throw new ErrorEstudio(`No conozco la categoría "${g.categoria}". Hay: ${Object.keys(estilos).join(', ')}.`);
   const decorado = n => { const f = path.join(RAIZ, 'biblioteca/escenarios', n ?? '', 'escenario.json'); if (!n || !fs.existsSync(f)) throw new ErrorEstudio(`No existe el escenario "${n}" en la biblioteca.`); return leerJSON(f); };
   const modelos = Object.fromEntries(Object.entries(g.personajes).filter(([, p]) => p.modelo).map(([n, p]) => [n, leerJSON(path.join(RAIZ, 'biblioteca/personajes', p.modelo, 'personaje.json'))]));
-  const donde = {}, visibles = {}, estado = {}; let generalN = 0, amb = null;
+  const donde = {}, visibles = {}, estado = {}; let generalN = 0, amb = null, movil = null, marca = null;
   const planos = g.escenas.map((s, i) => {
     const id = `p${String(i + 1).padStart(2, '0')}`, nomEsc = s.escenario ?? g.escenario, e = decorado(nomEsc), falla = m => { throw new ErrorEstudio(`Escena ${i + 1} (${id}): ${m}`); };
     if (!PLANOS.includes(s.plano)) falla(`no conozco el plano "${s.plano}". Hay: ${PLANOS.join(', ')}.`);
@@ -21,18 +21,18 @@ export function dirigir(g, { duracionVoz, variantes = {}, centros = {} }) {
     Object.assign(donde, s.sitios ?? {}); for (const [n, p] of Object.entries(g.personajes)) if (p.sitio && !(n in donde)) donde[n] = p.sitio; Object.assign(visibles, s.piezas ?? {});
     for (const n of Object.keys(visibles)) if (!e.piezas?.[n]) falla(`el escenario no tiene la pieza "${n}".`);
     const sitio = n => { const q = e.sitios?.[donde[n]]; if (!q) falla(`no existe el sitio "${donde[n]}" para ${n}. Hay: ${Object.keys(e.sitios ?? {}).join(', ')}.`); return q; };
-    const estan = Object.keys(modelos).filter(n => donde[n]), cab = n => { const q = sitio(n), m = modelos[n]; return [q.pos[0], q.sentado ? q.sentado.asiento + .10 - m.huesos.cadera[1] : m.altura - .002, q.pos[1]]; };
+    const estan = Object.keys(modelos).filter(n => donde[n]), cuentan = estan.filter(n => !g.personajes[n].fondo), cab = n => { const q = sitio(n), m = modelos[n]; return [q.pos[0], q.sentado ? q.sentado.asiento + .10 - m.huesos.cadera[1] : m.altura - .002, q.pos[1]]; };
     const cen = n => centros[id]?.[n] ?? cab(n); // dónde está de verdad la cabeza, medido por el revisor
     // Tiempos: las frases van seguidas, con la pausa que pide el estilo.
     let t = s.entrada ?? .35; const dialogos = (s.dialogos ?? []).map(d => { const inicio = d.inicio ?? t; t = inicio + duracionVoz(d) + (d.pausa ?? est.entre_frases); return { personaje: d.personaje, texto: d.texto, ...(d.por && { por: d.por }), inicio: Math.round(inicio * 100) / 100 }; });
     const dur = Math.round(Math.max(s.dura ?? 0, dialogos.length ? t - est.entre_frases + (s.cola ?? est.cola) : 0, 1) * 30) / 30;
-    const prota = s.a ?? s.dialogos?.find(d => estan.includes(d.personaje))?.personaje ?? estan[0], otro = estan.find(n => n !== prota);
+    const prota = s.a ?? s.dialogos?.find(d => estan.includes(d.personaje))?.personaje ?? cuentan[0] ?? estan[0], otro = cuentan.find(n => n !== prota);
     // A qué mira cada uno: a otro personaje, a un detalle, a la cámara o a un punto.
     const punto = (n, a) => Array.isArray(a) ? a : modelos[a] ? cab(a) : e.detalles?.[a]?.en ?? falla(`${n} mira a "${a}", que no existe.`);
     const actores = estan.filter(n => s.plano !== 'detalle' || s.con_gente).map(n => {
-      const q = sitio(n), H = cab(n), giro = q.giro ?? 0, L = v => red(gira(v, giro * G)), W = v => red(mas([q.pos[0], 0, q.pos[1]], gira(v, giro * G))), claves = [s.actuan?.[n] ?? {}].flat().map(k => ({ t: 0, ...k })); estado[n] ??= { emocion: 'neutro', fuerza: 1, mira: otro && n === prota ? otro : estan.find(x => x !== n) ?? 'camara', gesto: q.mesa ? 'mesa' : 'libre' };
+      const q = sitio(n), H = cab(n), giro = q.giro ?? 0, L = v => red(gira(v, giro * G)), W = v => red(mas([q.pos[0], 0, q.pos[1]], gira(v, giro * G))), claves = [s.actuan?.[n] ?? {}].flat().map(k => ({ t: 0, ...k })); estado[n] ??= { emocion: 'neutro', fuerza: 1, mira: otro && n === prota ? otro : cuentan.find(x => x !== n) ?? 'camara', gesto: q.mesa ? 'mesa' : 'libre' };
       if (claves[0].t > 0) claves.unshift({ t: 0 });
-      const a = { personaje: n, pos: q.pos, giro, ...(q.sentado && { sentado: { ...q.sentado, manta: false } }), emociones: [], cabeza: [], tronco: [], mira: [], manos: [] };
+      const osc = s.oscuro?.[n] ?? g.personajes[n].oscuro, a = { personaje: n, pos: q.pos, giro, ...(osc && { oscuro: osc }), ...(s.ver?.[n] && { ver: s.ver[n] }), ...(q.sentado && { sentado: { ...q.sentado, manta: false } }), emociones: [], cabeza: [], tronco: [], mira: [], manos: [] };
       const mano = (t, lado, en, dedos, palma, forma, dura) => a.manos.push({ t, dura, lado, en: W(en), dedos: L(dedos), palma: L(palma), ...(forma && { forma }) }), hy = H[1], my = q.mesa ? q.mesa + .05 : hy - .55;
       const GESTOS = {
         libre: (t, d) => ['izq', 'der'].forEach(lado => a.manos.push({ t, dura: d, lado })), mesa: (t, d) => [['izq', 1], ['der', -1]].forEach(([l, x]) => mano(t, l, [x * .15, my, .40], [-x * .3, -.05, 1], [0, -1, 0], null, d)),
@@ -58,9 +58,10 @@ export function dirigir(g, { duracionVoz, variantes = {}, centros = {} }) {
       sujeto = prota; const H = cen(prota), { f, s: sg } = lado(prota), der = [f[2], 0, -f[0]];
       if (s.plano === 'hombro' && otro) { const P = cen(otro), atras = mas(mas(P, f, .78 * lejos), der, sg * [.25, .31, .28, .25, .20][va]), a = mas(atras, [0, .10 + (va === 3 ? .14 : 0), 0]), m = mas(mas(H, der, -sg * .09), [0, -.10, 0]); fov = 28; claves = [{ t: 0, pos: a, mira: m, foco: H }, { t: dur, pos: mas(a, uno(menos(m, a)), .10 * em), mira: m, foco: H }]; }
       else {
-        const mc = s.plano === 'muycerca', d = (mc ? .72 : 1.15) * lejos; fov = mc ? 30 : 32; const u = gira(f, sg * ang * G), y = s.altura ?? (mc ? .0 : -.02), a = mas(mas(H, u, d), [0, y, 0]), m = mas(mas(H, f, mc ? .02 : .06), [0, mc ? -.035 : -.11, 0]), sen = [s.actuan?.[prota] ?? []].flat().find(k => k.gesto === 'senalar'); if (sen) { const w = uno(menos(punto(prota, sen.hacia ?? sen.mira ?? otro), H)); m[0] += w[0] * .16; m[2] += w[2] * .16; } claves = [{ t: 0, pos: a, mira: m, foco: mas(H, f, .06) }, { t: dur, pos: mas(a, uno(menos(m, a)), (mc ? .07 : .14) * em), mira: m, foco: mas(H, f, .06) }];
+        const mc = s.plano === 'muycerca', d = (mc ? .72 : 1.15) * lejos; fov = mc ? 30 : 32; const u = gira(f, sg * (s.angulo ?? ang) * G), y = s.altura ?? (mc ? .0 : -.02), a = mas(mas(H, u, d), [0, y, 0]), m = mas(mas(H, f, mc ? .02 : .06), [0, mc ? -.035 : -.11, 0]); if (s.aire) { const w = uno([u[2], 0, -u[0]]); m[0] += w[0] * s.aire; m[2] += w[2] * s.aire; } const sen = [s.actuan?.[prota] ?? []].flat().find(k => k.gesto === 'senalar'); if (sen) { const w = uno(menos(punto(prota, sen.hacia ?? sen.mira ?? otro), H)); m[0] += w[0] * .16; m[2] += w[2] * .16; } claves = [{ t: 0, pos: a, mira: m, foco: mas(H, f, .06) }, { t: dur, pos: mas(a, uno(menos(m, a)), (mc ? .07 : .14) * em), mira: m, foco: mas(H, f, .06) }];
       }
     }
+    if (s.mover === 'llegar') { const [k0, k1] = claves, atras = menos(k0.pos, k1.pos); claves = [{ ...k0, pos: mas(k0.pos, atras) }, { ...k0, t: k1.t }]; } // acaba justo donde empieza ese mismo encuadre
     if (s.inclina) claves.forEach((k, j) => { k.inclina = j ? s.inclina : s.inclina * .3; }); claves = claves.map(k => ({ ...k, pos: red(k.pos), mira: red(k.mira), foco: red(k.foco) }));
     // Mirar a la cámara: la cabeza gira hacia donde está.
     for (const a of actores) { const H = cab(a.personaje); for (const [j, ext] of a._cam ?? []) { const u = gira(menos(claves[0].pos, H), -a.giro * G); a.cabeza[j].giro = red([-Math.atan2(u[1], Math.hypot(u[0], u[2])) / G * .7 + ext[0], Math.max(-62, Math.min(62, Math.atan2(u[0], u[2]) / G * .8)) + ext[1], ext[2]]); } delete a._cam; if (!a.manos.length) delete a.manos; }
@@ -73,11 +74,13 @@ export function dirigir(g, { duracionVoz, variantes = {}, centros = {} }) {
     if (la.relleno) luces.push({ color: la.relleno.color, fuerza: Math.round(la.relleno.fuerza * est.relleno * 100) / 100, desde: red(mas(mas(mas(H, u, 1.6), v, .9), [0, .7, 0])), hacia: red(H) }); if (la.contra) luces.push({ color: la.contra.color, fuerza: Math.round(la.contra.fuerza * est.contra * 100) / 100, desde: red(mas(mas(mas(H, u, -1.4), v, -.8), [0, .9, 0])), hacia: red(H) });
     if (con) luces.slice(n0).forEach(l => { l.con = con; }); }
     const acciones = Object.entries(e.piezas ?? {}).filter(([n, q]) => n in visibles && !!visibles[n] === !!q.oculta).map(([n]) => ({ pieza: n, tipo: visibles[n] ? 'mostrar' : 'ocultar', inicio: 0, fin: .01 })); for (const x of s.cambios ?? []) { acciones.push({ pieza: x.pieza, tipo: x.ver ? 'mostrar' : 'ocultar', inicio: x.t, fin: x.t + .01 }); visibles[x.pieza] = x.ver; }
-    const gente = actores.length > 0; return { id, escenario: nomEsc, duracion: dur, ...(s.sala || e.salas ? { sala: s.sala ?? Object.keys(e.salas ?? {})[0] } : {}), ...(s.sonido ?? g.sonido ? { sonido: s.sonido ?? g.sonido } : {}), acabado: { ...est.acabado, ...e.acabado_fijo }, altura_subtitulos: s.altura_subtitulos ?? .79, ...(s.silencio && { silencio: true }), ...(sujeto && { sujeto }),
-      camara: { fov, pulso: est.pulso, desenfoque: est.desenfoque * (s.plano === 'detalle' ? 1.3 : s.plano === 'general' ? .6 : 1) * (s.fotones ? .3 : 1), claves }, luces, ...(gente && { actores }), ...(acciones.length && { acciones }), ...(s.efectos && { efectos: s.efectos }), ...(Object.keys(ambiente).length && { ambiente }), ...(s.rayos && { rayos: s.rayos }), ...(s.fotones && { fotones: s.fotones }), ...(s.ruidos && { ruidos: s.ruidos }), ...(s.plano === 'general' && { conjunto: true }), ...(dialogos.length && { dialogos }) };
+    if (s.pantalla) { if (!e.movil) falla('el escenario no tiene sitio para un móvil ("movil").'); movil = s.pantalla; } const objetos = movil && e.movil ? [{ objeto: 'movil', en: 'mundo', pantalla: movil, claves: [{ t: 0, pos: e.movil.pos, giro: e.movil.giro }] }] : [];
+    marca = s.reloj ?? marca; const marca0 = e.marcador && marca; for (const x of s.efectos ?? []) if (x.tipo === 'planta') marca = x.valor;
+    const gente = actores.length > 0; return { id, escenario: nomEsc, duracion: dur, ...(s.sala || e.salas ? { sala: s.sala ?? Object.keys(e.salas ?? {})[0] } : {}), ...(s.sonido ?? g.sonido ? { sonido: s.sonido ?? g.sonido } : {}), acabado: { ...est.acabado, ...e.acabado_fijo }, altura_subtitulos: s.altura_subtitulos ?? .79, ...(s.silencio && { silencio: true }), ...(s.cola < .4 && { corte: s.cola }), ...(sujeto && { sujeto }),
+      camara: { fov, pulso: s.pulso ?? est.pulso, desenfoque: est.desenfoque * (s.plano === 'detalle' ? 1.3 : s.plano === 'general' ? .6 : 1) * (s.fotones ? .3 : 1) * (s.nitido ? .45 : 1), claves }, luces, ...(gente && { actores }), ...(acciones.length && { acciones }), ...(s.efectos && { efectos: s.efectos }), ...(Object.keys(ambiente).length && { ambiente }), ...(s.rayos && { rayos: s.rayos }), ...(s.fotones && { fotones: s.fotones }), ...(s.ruidos && { ruidos: s.ruidos }), ...(s.plano === 'general' && { conjunto: true }), ...(objetos.length && { objetos }), ...(marca0 && { planta: marca0 }), ...(s.rotulos && { rotulos: s.rotulos }), ...(dialogos.length && { dialogos }) };
   });
-  const personajes = Object.fromEntries(Object.entries(g.personajes).map(([n, { sitio, accesorio, ...p }]) => [n, p]));
-  return { titulo: g.titulo, formato: g.formato ?? '9:16', semilla: g.semilla ?? 1, uso: g.uso ?? 'personal', categoria: g.categoria, ...(g.publicacion && { publicacion: g.publicacion }), personajes, planos };
+  const personajes = Object.fromEntries(Object.entries(g.personajes).map(([n, { sitio, accesorio, fondo, oscuro, ...p }]) => [n, p]));
+  return { titulo: g.titulo, formato: g.formato ?? '9:16', semilla: g.semilla ?? 1, uso: g.uso ?? 'personal', categoria: g.categoria, ...(g.publicacion && { publicacion: g.publicacion }), ...(g.portada && { portada: g.portada }), ...(g.bucle && { bucle: true }), personajes, planos };
 }
 
 // Nota de un plano según lo que se ve: 0 perfecto. Devuelve también los motivos.

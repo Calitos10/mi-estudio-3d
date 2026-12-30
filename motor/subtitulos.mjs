@@ -13,6 +13,11 @@ export function trocear(t, max) {
   }
   return grupos;
 }
+// El reparto por letras a veces llega tarde en los susurros: si la transcripción tiene las mismas palabras, mandan sus tiempos.
+export function afinar(grupos, palabras) {
+  const n = grupos.map(g => g.texto.split(' ').length); if (!palabras || n.reduce((a, b) => a + b, 0) !== palabras.length) return grupos; let i = 0;
+  return grupos.map((g, k) => { const a = palabras[i], b = palabras[i += n[k], i - 1]; return { ...g, inicio: a.inicio, fin: b.fin }; });
+}
 export function lineas(texto, max) {
   const r = [];
   for (const w of texto.split(' ')) r.length && (r.at(-1) + ' ' + w).length <= max ? r[r.length - 1] += ' ' + w : r.push(w);
@@ -32,10 +37,11 @@ export const srt = (subs, max) => subs.map((s, i) => {
   const f = x => { const [h, m, q, r] = partes(x, 1000); return `${z(h)}:${z(m)}:${z(q)},${z(r, 3)}`; };
   return `${i + 1}\n${f(s.inicio)} --> ${f(s.fin)}\n${lineas(s.texto, max).join('\n')}\n`;
 }).join('\n');
-export function ass(subs, [w, h], c) {
+export function ass(subs, [w, h], c, rotulos = []) {
   const f = x => { const [H, m, q, r] = partes(x, 100); return `${H}:${z(m)}:${z(q)}.${z(r)}`; };
   const color = x => `&H00${x.slice(5, 7)}${x.slice(3, 5)}${x.slice(1, 3)}`.toUpperCase();
   const mg = Math.round(w * c.margen_lateral), t = Math.round(Math.max(w, h) * c.tamano);
   return `[Script Info]\nScriptType: v4.00+\nPlayResX: ${w}\nPlayResY: ${h}\nWrapStyle: 2\nScaledBorderAndShadow: yes\n\n[V4+ Styles]\nFormat: Name, Fontname, Fontsize, PrimaryColour, OutlineColour, BackColour, Bold, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV\nStyle: S,${c.fuente},${t},&H00FFFFFF,&H00140C08,&H80000000,0,1,${Math.round(t * .07)},${Math.round(t * .04)},8,${mg},${mg},${Math.round(h * c.altura)}\n\n[Events]\nFormat: Layer, Start, End, Style, Text\n` +
-    subs.map(s => `Dialogue: 0,${f(s.inicio)},${f(s.fin)},S,{\\c${color(s.color)}&\\fad(60,40)${s.altura === undefined ? '' : `\\pos(${w / 2},${Math.round(h * s.altura)})`}}${lineas(s.texto.replace(/[{}\\]/g, ''), c.max_letras_linea).join('\\N')}`).join('\n') + '\n';
+    subs.map(s => `Dialogue: 0,${f(s.inicio)},${f(s.fin)},S,{\\c${color(s.color)}&\\fad(${s.inicio > 0 ? 60 : 0},40)${s.altura === undefined ? '' : `\\pos(${w / 2},${Math.round(h * s.altura)})`}}${lineas(s.texto.replace(/[{}\\]/g, ''), c.max_letras_linea).join('\\N')}`).join('\n') + '\n' +
+    rotulos.map(s => `Dialogue: 1,${f(s.inicio)},${f(s.fin)},S,{\\fs${Math.round(t * (s.tam ?? .6))}\\bord${Math.max(2, Math.round(t * .04))}\\fad(250,200)\\pos(${w / 2},${Math.round(h * (s.altura ?? .7))})}${s.texto.replace(/[{}\\]/g, '')}\n`).join('');
 }

@@ -179,3 +179,16 @@ test('la caché borra lo más antiguo al pasar del límite, nunca lo que usa el 
   const usado = pon('a.mkv', 9); pon('b.mkv', 8); pon('c.mkv', 1); pon('roto.mkv.tmp', 5); pon('ahora.mkv.tmp', 0); pon('nota.txt', 99);
   limpiarCache(d, new Set([usado]), 320); assert.deepEqual(fs.readdirSync(d).sort(), ['a.mkv', 'ahora.mkv.tmp', 'c.mkv', 'nota.txt']); fs.rmSync(d, { recursive: true });
 });
+
+test('bucle: el último plano acaba en el encuadre del primero, con el móvil fijo en la mesa y la figura fuera de la cuenta', async () => {
+  const { dirigir } = await import('../motor/director.mjs'), g = JSON.parse(fs.readFileSync(path.join(raiz, 'proyectos/a-las-3-07/guion.json'))), p = validar(dirigir(g, { duracionVoz: () => 1 })), a = p.planos[0].camara.claves[0], z = p.planos.at(-1).camara.claves.at(-1);
+  assert.deepEqual([a.pos, a.mira], [z.pos, z.mira]); assert.equal(p.planos.at(-1).objetos[0].pantalla.cambios.at(-1).hora, p.planos[0].objetos[0].pantalla.hora); assert.equal(p.planos[0].objetos[0].en, 'mundo');
+  assert.ok(p.planos[8].camara.claves[0].pos[0] > 0, 'la cámara mira a Nora de frente aunque haya alguien detrás'); assert.equal(p.planos[5].planta, '3:07'); assert.ok(p.bucle);
+});
+test('los subtítulos siguen a las palabras oídas si son las mismas', async () => {
+  const { afinar } = await import('../motor/subtitulos.mjs'), g = [{ texto: 'Hola, tú.', inicio: 2, fin: 3 }], w = [{ inicio: .3, fin: .5 }, { inicio: .6, fin: .9 }];
+  assert.deepEqual(afinar(g, w), [{ texto: 'Hola, tú.', inicio: .3, fin: .9 }]); assert.deepEqual(afinar(g, w.slice(1)), g); assert.deepEqual(afinar(g, undefined), g);
+});
+test('los rótulos van aparte de los subtítulos', () => {
+  const t = ass([], [1080, 1920], { fuente: 'Oswald', tamano: .056, margen_lateral: .09, altura: .17, max_letras_linea: 22 }, [{ texto: '¿Tú?', inicio: 1, fin: 2 }]); assert.match(t, /Dialogue: 1,0:00:01\.00,0:00:02\.00.*¿Tú\?/);
+});

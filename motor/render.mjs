@@ -16,14 +16,14 @@ export async function renderizar({ planos, tam, fps, semilla, cache, aviso = () 
   fs.mkdirSync(cache, { recursive: true });
   const js = Buffer.from((await build({ entryPoints: [path.join(RAIZ, 'motor/pagina.js')], bundle: true, write: false, minify: true })).outputFiles[0].contents);
   const salidas = [], pendientes = []; let hechos = 0, reutilizados = 0;
-  for (const { dialogos, altura_subtitulos, sonido, ruidos, silencio, sujeto, conjunto, ...plano } of planos) { // el diálogo no cambia la imagen
+  for (const { dialogos, altura_subtitulos, sonido, ruidos, silencio, sujeto, conjunto, rotulos, corte, ...plano } of planos) { // el diálogo no cambia la imagen
     const dir = path.join(RAIZ, 'biblioteca/escenarios', plano.escenario);
     if (!fs.existsSync(path.join(dir, 'escenario.json'))) throw new ErrorEstudio(`No existe el escenario "${plano.escenario}" en la biblioteca.`);
     const escenario = leerJSON(path.join(dir, 'escenario.json')), objetos = {}, extra = [];
     for (const { objeto } of plano.objetos ?? []) {
       const d = path.join(RAIZ, 'biblioteca/objetos', objeto);
       if (!fs.existsSync(path.join(d, 'objeto.json'))) throw new ErrorEstudio(`No existe el objeto "${objeto}" en la biblioteca.`);
-      objetos[objeto] = leerJSON(path.join(d, 'objeto.json')); extra.push(objetos[objeto], fs.readFileSync(path.join(d, objetos[objeto].modelo)));
+      objetos[objeto] = leerJSON(path.join(d, 'objeto.json')); extra.push(objetos[objeto], fs.readFileSync(path.join(d, objetos[objeto].modelo)), ...(objetos[objeto].reflejo ? [fs.readFileSync(path.join(d, objetos[objeto].reflejo))] : []));
     }
     const actores = losActores(plano); for (const [n, d] of Object.entries(actores)) extra.push(d, fs.readFileSync(path.join(RAIZ, 'biblioteca/personajes', n, d.modelo)));
     const luces = escenario.pases ? Object.values(escenario.pases).flatMap(x => Object.values(x)) : [escenario.luz];
@@ -103,7 +103,7 @@ export async function medirPlanos({ planos, semilla, tam = [270, 480] }) {
   const js = Buffer.from((await build({ entryPoints: [path.join(RAIZ, 'motor/pagina.js')], bundle: true, write: false, minify: true })).outputFiles[0].contents), cola = [...planos.entries()], sale = [];
   await Promise.all(Array.from({ length: Math.min(3, planos.length) }, async () => {
     const nav = await chromium.launch({ executablePath: CHROME, args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
-    try { for (let x; x = cola.shift();) { const [i, { dialogos, ...p }] = x, escenario = leerJSON(path.join(RAIZ, 'biblioteca/escenarios', p.escenario, 'escenario.json')), pag = await abrir(nav, js, { plano: p, escenario, objetos: {}, actores: losActores(p), tam, semilla }); sale[i] = []; for (const k of [.15, .55, .92]) sale[i].push(await pag.evaluate(t => { window.dibujar(t); return window.medir(); }, k * p.duracion)); await pag.close(); } } finally { await nav.close(); }
+    try { for (let x; x = cola.shift();) { const [i, { dialogos, ...p }] = x, escenario = leerJSON(path.join(RAIZ, 'biblioteca/escenarios', p.escenario, 'escenario.json')), pag = await abrir(nav, js, { plano: p, escenario, objetos: Object.fromEntries((p.objetos ?? []).map(q => [q.objeto, leerJSON(path.join(RAIZ, 'biblioteca/objetos', q.objeto, 'objeto.json'))])), actores: losActores(p), tam, semilla }); sale[i] = []; for (const k of [.15, .55, .92]) sale[i].push(await pag.evaluate(t => { window.dibujar(t); return window.medir(); }, k * p.duracion)); await pag.close(); } } finally { await nav.close(); }
   }));
   return sale;
 }

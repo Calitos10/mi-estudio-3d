@@ -59,6 +59,16 @@
      },
      "accesorio": {
       "type": "string"
+     },
+     "fondo": {
+      "type": "boolean",
+      "description": "Figura de fondo: la cámara no la tiene en cuenta"
+     },
+     "oscuro": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "description": "1: silueta negra"
      }
     }
    }
@@ -114,7 +124,8 @@
       "enum": [
        "acercar",
        "alejar",
-       "quieta"
+       "quieta",
+       "llegar"
       ]
      },
      "inclina": {
@@ -381,7 +392,58 @@
      },
      "fotones": {
       "type": "object"
+     },
+     "pantalla": {
+      "type": "object"
+     },
+     "reloj": {
+      "type": "string"
+     },
+     "rotulos": {
+      "type": "array"
+     },
+     "angulo": {
+      "type": "number",
+      "description": "Grados a un lado de la cara"
+     },
+     "aire": {
+      "type": "number",
+      "description": "Metros que se desplaza el encuadre a un lado"
+     },
+     "pulso": {
+      "type": "number"
+     },
+     "oscuro": {
+      "type": "object"
+     },
+     "ver": {
+      "type": "object",
+      "description": "Cuándo se ve a cada uno: [[desde, hasta], …]"
+     },
+     "nitido": {
+      "type": "boolean",
+      "description": "Menos desenfoque: el fondo importa"
      }
+    }
+   }
+  },
+  "bucle": {
+   "type": "boolean",
+   "description": "El final enlaza con el principio"
+  },
+  "portada": {
+   "type": "object",
+   "required": [
+    "plano",
+    "t"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "plano": {
+     "type": "string"
+    },
+    "t": {
+     "type": "number"
     }
    }
   }

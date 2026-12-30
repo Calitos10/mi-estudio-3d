@@ -5,7 +5,7 @@ import Ajv from 'ajv/dist/2020.js';
 import { ErrorEstudio, duracionDe, ejecutar, leerJSON, quejas } from './motor/util.mjs';
 import { energia, habla } from './motor/habla.mjs';
 import { completarPalabras, hayVoz, contarCaracteres, generarVoz, quitarEtiquetas, rutaVoz, sinEtiquetas, tiemposEstimados } from './motor/voz.mjs';
-import { ajustar, ass, srt, trocear } from './motor/subtitulos.mjs';
+import { afinar, ajustar, ass, srt, trocear } from './motor/subtitulos.mjs';
 import { dirigir, juzgar, VARIANTES } from './motor/director.mjs';
 import { musicaDe } from './motor/musica.mjs';
 import { CHROME, medirPlanos, muestras, renderizar } from './motor/render.mjs';
@@ -62,29 +62,33 @@ export async function crear(nombre, op = {}) {
     if (contarCaracteres(lineas) > cfg.voz.limite_caracteres && !op.autorizoCaracteres) throw new ErrorEstudio(`El vídeo supera ${cfg.voz.limite_caracteres} caracteres. Hace falta permiso: --autorizo-caracteres`);
   }
   // Las voces mandan: si una frase dura más que su plano, el plano se alarga.
-  let t0 = 0; const planos = [], voces = [], subs = [], sonidos = [];
+  let t0 = 0; const planos = [], voces = [], subs = [], sonidos = [], rotulos = [];
   for (const q of p.planos) {
     let dur = q.duracion; const bocas = {};
     for (const d of q.dialogos ?? []) {
       const pj = p.personajes[d.personaje], v = op.sinVoz ? { tiempos: tiemposEstimados(d.texto) } : generarVoz(audioDir, d, pj.voz, cfg.voz, di);
       const largo = v.mp3 ? duracionDe(v.mp3) : v.tiempos.fin.at(-1);
-      dur = Math.max(dur, d.inicio + largo + .4);
-      if (q.actores?.some(a => a.personaje === d.personaje)) (bocas[d.personaje] ??= []).push(boca(v, d.inicio, largo, cfg));
+      dur = Math.max(dur, d.inicio + largo + (q.corte ?? .4));
+      if (!d.por && q.actores?.some(a => a.personaje === d.personaje)) (bocas[d.personaje] ??= []).push(boca(v, d.inicio, largo, cfg));
       if (v.mp3) voces.push({ mp3: v.mp3, inicio: t0 + d.inicio, dur: largo, por: d.por });
-      for (const s of trocear(sinEtiquetas(v.tiempos), cfg.subtitulos.max_letras_linea)) subs.push({ ...s, inicio: s.inicio + t0 + d.inicio, fin: s.fin + t0 + d.inicio, color: pj.color, altura: q.altura_subtitulos });
+      for (const s of afinar(trocear(sinEtiquetas(v.tiempos), cfg.subtitulos.max_letras_linea), v.mp3 && completarPalabras(v, cfg.voz))) subs.push({ ...s, inicio: s.inicio + t0 + d.inicio, fin: s.fin + t0 + d.inicio, color: pj.color, altura: q.altura_subtitulos });
     }
-    dur = Math.ceil(dur * fps - 1e-6) / fps; planos.push({ ...conActores(q, p, bocas), duracion: dur }); sonidos.push(...sonidosDe({ ...q, duracion: dur }, t0, voces.filter(v => v.inicio >= t0))); t0 += dur;
+    dur = Math.ceil(dur * fps - 1e-6) / fps; rotulos.push(...(q.rotulos ?? []).map(x => ({ ...x, inicio: t0 + x.inicio, fin: t0 + x.fin }))); planos.push({ ...conActores(q, p, bocas), duracion: dur }); sonidos.push(...sonidosDe({ ...q, duracion: dur }, t0, voces.filter(v => v.inicio >= t0))); t0 += dur;
   }
   const est = p.categoria && leerJSON(path.join(RAIZ, 'motor/estilos.json'))[p.categoria]; let tq = 0; const calla = planos.flatMap(q => { const a = tq; tq += q.duracion; return q.silencio ? [[a, tq]] : []; });
   if (est?.musica) sonidos.push(...musicaDe(est.musica, t0, p.semilla, calla));
+  if (p.bucle && subs[0]?.inicio < .5) subs[0].inicio = 0; // al repetirse, el texto está desde el primer fotograma
   const listos = ajustar(subs.sort((a, b) => a.inicio - b.inicio), t0), tmp = path.join(dir, '.temporal'), sal = path.join(dir, 'salida');
   fs.mkdirSync(tmp, { recursive: true }); fs.mkdirSync(sal, { recursive: true });
   const r = await renderizar({ planos, tam, fps, semilla: p.semilla, cache: path.join(RAIZ, '.cache/planos'), aviso: di });
   di(`Imagen: ${r.hechos} trozos nuevos, ${r.reutilizados} reutilizados.`);
   const base = path.join(sal, op.sinVoz ? `${nombre}-borrador-sin-voz` : nombre), ruta = path.join(tmp, 'subtitulos.ass');
-  fs.writeFileSync(ruta, ass(listos, tam, cfg.subtitulos)); fs.writeFileSync(base + '.srt', srt(listos, cfg.subtitulos.max_letras_linea));
-  montar({ trozos: r.trozos, audio: mezclar({ voces, efectos: sonidos.length ? escribirSonidos(sonidos, t0, p.semilla, path.join(tmp, 'efectos.wav')) : null, dur: t0, semilla: p.semilla, vol: cfg.volumen, dir: tmp, fondo: est?.fondo }), ass: ruta, dir: tmp, salida: base + '.mp4', dur: t0, titulo: p.titulo });
+  fs.writeFileSync(ruta, ass(listos, tam, cfg.subtitulos, rotulos)); fs.writeFileSync(base + '.srt', srt(listos, cfg.subtitulos.max_letras_linea));
+  montar({ trozos: r.trozos, audio: mezclar({ voces, efectos: sonidos.length ? escribirSonidos(sonidos, t0, p.semilla, path.join(tmp, 'efectos.wav')) : null, dur: t0, semilla: p.semilla, vol: cfg.volumen, dir: tmp, fondo: est?.fondo, calla, bucle: p.bucle }), ass: ruta, dir: tmp, salida: base + '.mp4', dur: t0, titulo: p.titulo });
   ejecutar('ffmpeg', ['-v', 'error', '-y', '-ss', String(listos.length ? (listos[0].inicio + listos[0].fin) / 2 : t0 / 2), '-i', base + '.mp4', '-frames:v', '1', '-update', '1', base + '-portada.png']);
+  if (p.portada) { // un fotograma elegido, sin subtítulos, sacado del vídeo ya dibujado
+    const i = planos.findIndex(q => q.id === p.portada.plano); if (i < 0) throw new ErrorEstudio(`La portada pide el plano "${p.portada.plano}", que no existe.`); const lista = path.join(tmp, 'lista.txt'), en = planos.slice(0, i).reduce((s, q) => s + q.duracion, 0) + p.portada.t;
+    ejecutar('ffmpeg', ['-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', lista, '-ss', String(en), '-frames:v', '1', '-update', '1', base + '-portada.png']); }
   if (p.publicacion) fs.writeFileSync(base + '-publicacion.txt', p.publicacion + '\n');
   const control = comprobar(base + '.mp4', { tam, fps, dur: t0, conVoz: voces.length > 0, vol: cfg.volumen });
   for (const c of control) di(`${c.bien ? 'BIEN ' : 'FALLO'} ${c.prueba}: ${c.dato}`);
@@ -131,7 +135,7 @@ export async function mirar(nombre, tiempos) {
   const p = validar(leerJSON(f)), cfg = leerJSON(path.join(RAIZ, 'config/config.json')), carpeta = path.join(dir, '.temporal'); fs.mkdirSync(carpeta, { recursive: true });
   for (const q of p.planos) {
     const bocas = {}; // solo con voces ya grabadas: mirar no gasta
-    for (const d of q.dialogos ?? []) { const v = rutaVoz(path.join(dir, 'audio'), d, p.personajes[d.personaje].voz ?? cfg.voz.voz_por_defecto, cfg.voz); if (q.actores?.some(a => a.personaje === d.personaje) && fs.existsSync(v.json)) (bocas[d.personaje] ??= []).push(boca({ ...v, tiempos: leerJSON(v.json) }, d.inicio, duracionDe(v.mp3), { voz: {} })); }
+    for (const d of q.dialogos ?? []) { const v = rutaVoz(path.join(dir, 'audio'), d, p.personajes[d.personaje].voz ?? cfg.voz.voz_por_defecto, cfg.voz); if (!d.por && q.actores?.some(a => a.personaje === d.personaje) && fs.existsSync(v.json)) (bocas[d.personaje] ??= []).push(boca({ ...v, tiempos: leerJSON(v.json) }, d.inicio, duracionDe(v.mp3), { voz: {} })); }
     for (const r of await muestras({ plano: conActores(q, p, bocas), tam: cfg.formato[p.formato], semilla: p.semilla, tiempos: tiempos?.length ? tiempos : [.1, .5, .95].map(x => x * q.duracion), carpeta })) console.log(path.relative(RAIZ, r));
   }
 }

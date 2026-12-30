@@ -34,6 +34,16 @@ const recetas = {
   taza: () => [.5, t => (Math.sin(2 * Math.PI * 2350 * t) + .6 * Math.sin(2 * Math.PI * 3870 * t)) * Math.exp(-t * 24) * .5 + Math.sin(2 * Math.PI * 210 * t) * Math.exp(-t * 45) * .5],
   mordisco: r => { const g = Array.from({ length: 9 }, () => Math.abs(r()) * .24); let b = 0; return [.5, t => { b += (r() - b) * .16; return g.reduce((s, a) => t < a ? s : s + b * Math.min(1, (t - a) * 120) * Math.exp(-(t - a) * 26), 0) * 1.1; }]; },
   arrullo: () => [1.3, t => { const u = t % .62, f = 330 + 60 * Math.sin(Math.PI * Math.min(1, u / .5)); return Math.sin(2 * Math.PI * f * t) * (.75 + .25 * Math.sin(2 * Math.PI * 26 * t)) * Math.max(0, Math.sin(Math.PI * Math.min(1, u / .5))) * .5; }],
+  // Nevera vieja de madrugada: zumbido que respira.
+  nevera: (r, d) => { let b = 0; return [d, t => { b += (r() - b) * .03; return (Math.sin(2 * Math.PI * 100 * t) * .5 + Math.sin(2 * Math.PI * 200.4 * t) * .22 + Math.sin(2 * Math.PI * 301 * t) * .08 + b * 1.6) * (.86 + .14 * Math.sin(t * 3.1)) * Math.min(1, t * 8, (d - t) * 8); }]; },
+  // Una respiración contenida: coge aire, tiembla y lo suelta.
+  respira: r => { let a = 0, b = 0; return [2.1, t => { const w = r(), dentro = t < .8, u = dentro ? t / .8 : (t - 1.0) / 1.1; if (!dentro && u < 0) return 0; const k = dentro ? .34 : .20; a += (w - a) * k; b += (a - b) * .06; return (a - b) * Math.sin(Math.PI * Math.min(1, u)) ** 1.4 * (dentro ? .8 + .2 * Math.sin(t * 46) : .7) * 1.1; }]; },
+  // Bombilla que salta: chasquido y zumbido cortado.
+  chispazo: r => [.5, t => (r() * Math.exp(-t * 90) * 1.1 + Math.sign(Math.sin(2 * Math.PI * 100 * t)) * .22 * Math.exp(-t * 9) * (Math.sin(t * 160) > -.2 ? 1 : .1) + r() * .25 * Math.exp(-Math.abs(t - .16) * 130))],
+  // Corazón: dos golpes graves.
+  latido: () => [.6, t => [[0, 1], [.21, .7]].reduce((s, [a, k]) => t < a ? s : s + k * Math.sin(2 * Math.PI * (58 * (t - a) + .8 * (1 - Math.exp(-(t - a) * 35)))) * Math.exp(-(t - a) * 15), 0)],
+  // Tensión que sube y se corta en seco.
+  subida: (r, d) => { let b = 0; return [d, t => { const u = t / d; b += (r() - b) * (.02 + .10 * u); return (Math.sin(2 * Math.PI * (62 * t + 9 * t * u)) * .35 + Math.sin(2 * Math.PI * (93.5 * t + 15 * t * u)) * .25 + Math.sin(2 * Math.PI * (412 * t + 40 * t * u) + 2 * Math.sin(t * 31)) * .06 + b * 1.4) * u ** 2; }]; },
   plop: () => [.2, t => Math.sin(2 * Math.PI * (260 * t + 900 * t * t)) * Math.exp(-t * 26) * .8],
   // Muelle que cede, con chirrido metálico, y golpe del pestillo al final.
   pomo: (r, d) => { let b = 0; return [d + .3, t => {
@@ -45,8 +55,8 @@ export function sonidosDe(plano, t0, voces = []) {
   const s = [];
   if (plano.sonido) s.push({ tipo: plano.sonido, inicio: Math.max(0, t0 - .1), dur: plano.duracion + .2, vol: .10 });
   for (const v of voces) if (v.por === 'interfono') s.push({ tipo: 'interfono', inicio: Math.max(0, v.inicio - .14), dur: v.dur + .26, vol: .20 });
-  for (const x of plano.ruidos ?? []) s.push({ tipo: x.tipo, inicio: t0 + x.t, dur: .3, vol: x.volumen ?? .3 });
-  for (const e of plano.efectos ?? []) if (e.tipo === 'planta') s.push({ tipo: e.valor === '-3' ? 'campana' : 'tic', inicio: t0 + e.inicio, dur: .2, vol: e.valor === '-3' ? .16 : .22 }); else if (e.tipo === 'luz' && e.a < .1 && (e.falla || e.fin - e.inicio < .6)) s.push({ tipo: e.falla ? 'lampara' : 'apagon', inicio: t0 + e.inicio, dur: e.fin - e.inicio, vol: e.falla ? .20 : .42 });
+  for (const x of plano.ruidos ?? []) s.push({ tipo: x.tipo, inicio: t0 + x.t, dur: x.dura ?? .3, vol: x.volumen ?? .3 });
+  for (const e of plano.efectos ?? []) if (e.tipo === 'planta') s.push({ tipo: e.valor === '-3' ? 'campana' : 'tic', inicio: t0 + e.inicio, dur: .2, vol: e.valor === '-3' ? .16 : .22 }); else if (e.tipo === 'luz' && !e.mudo && e.a < .1 && (e.falla || e.fin - e.inicio < .6)) s.push({ tipo: e.falla ? 'lampara' : 'apagon', inicio: t0 + e.inicio, dur: e.fin - e.inicio, vol: e.falla ? .20 : .42 });
   for (const a of plano.acciones ?? []) if (a.sonido) s.push({ tipo: a.sonido, inicio: t0 + a.inicio, dur: a.fin - a.inicio, vol: .3 });
   for (const e of plano.efectos ?? []) if (e.tipo === 'pies') { const n = e.pasos ?? 4; for (const i of [0, 1]) for (let k = 0; k <= n; k++) { const x = (k + .625 - i * .5) / n; if (x > 0 && x <= 1) s.push({ tipo: 'paso', inicio: t0 + e.inicio + x * (e.fin - e.inicio), dur: .38, vol: .5 }); } }
   for (const e of plano.efectos ?? []) if (e.tipo === 'lampara' && e.falla) s.push({ tipo: 'lampara', inicio: t0 + e.inicio, dur: e.fin - e.inicio, vol: .22 });

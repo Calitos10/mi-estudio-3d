@@ -1,0 +1,18 @@
+{
+ "nombre": "Móvil suelto, para apoyarlo en una mesa",
+ "origen": "El móvil de mano-movil, sin la mano",
+ "licencia": "Propio",
+ "modelo": "../mano-movil/modelo.glb",
+ "pantalla": "pantalla",
+ "ocultar": [
+  "piel",
+  "tela"
+ ],
+ "materiales": {
+  "carcasa": {
+   "rugosidad": 0.3,
+   "metal": 0.7
+  }
+ },
+ "reflejo": "reflejo.jpg"
+}

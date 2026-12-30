@@ -1,0 +1,853 @@
+{
+ "capas": [
+  "luna",
+  "lampara",
+  "chispa",
+  "movil"
+ ],
+ "mapas": {
+  "muros": 1900,
+  "muebles": 1900,
+  "suelo": 1000,
+  "mesa": 1300,
+  "salon": 1100,
+  "fuera": 800,
+  "pasillo": 1300
+ },
+ "solo_primera": [
+  "fuera"
+ ],
+ "mundo": {
+  "luna": "#0b1530"
+ },
+ "vista": {
+  "pos": [
+   1.5,
+   1.5,
+   2.4
+  ],
+  "mira": [
+   -1.0,
+   1.0,
+   -0.4
+  ],
+  "fov": 62,
+  "exposicion": 1.2
+ },
+ "piezas": [
+  {
+   "pieza": "habitacion",
+   "grupo": "muros",
+   "x0": -2.3,
+   "x1": 2.3,
+   "z0": -2.6,
+   "z1": 4.4,
+   "alto": 2.6,
+   "pared": "#f2d9a8",
+   "suelo": {
+    "colores": [
+     "#f3ead8",
+     "#7fb8ad"
+    ],
+    "lado": 0.4,
+    "brillo": 0.25
+   },
+   "huecos": [
+    {
+     "pared": "fondo",
+     "de": -1.25,
+     "a": 0.75,
+     "y0": 1.08,
+     "y1": 2.2,
+     "tipo": "ventana"
+    },
+    {
+     "pared": "izq",
+     "de": -0.75,
+     "a": 0.35,
+     "y1": 2.15,
+     "tipo": "puerta"
+    },
+    {
+     "pared": "der",
+     "de": -1.0,
+     "a": 1.0,
+     "y1": 2.25,
+     "tipo": "arco"
+    }
+   ]
+  },
+  {
+   "pieza": "encimera",
+   "pos": [
+    -0.55,
+    0,
+    -2.32
+   ],
+   "largo": 3.3,
+   "fregadero": 0.3
+  },
+  {
+   "pieza": "nevera",
+   "pos": [
+    1.72,
+    0,
+    -2.24
+   ]
+  },
+  {
+   "pieza": "estante",
+   "pos": [
+    -1.77,
+    1.62,
+    -2.47
+   ],
+   "largo": 0.85
+  },
+  {
+   "pieza": "estante",
+   "pos": [
+    -1.77,
+    1.98,
+    -2.47
+   ],
+   "largo": 0.85
+  },
+  {
+   "pieza": "estante",
+   "pos": [
+    1.18,
+    1.72,
+    -2.47
+   ],
+   "largo": 0.62
+  },
+  {
+   "pieza": "cafetera",
+   "pos": [
+    -1.25,
+    0.908,
+    -2.3
+   ],
+   "giro": 40
+  },
+  {
+   "pieza": "taza",
+   "pos": [
+    -1.0,
+    0.908,
+    -2.2
+   ],
+   "color": "#e0694b"
+  },
+  {
+   "pieza": "planta",
+   "pos": [
+    0.62,
+    1.1,
+    -2.56
+   ],
+   "alto": 0.3
+  },
+  {
+   "pieza": "planta",
+   "pos": [
+    -1.12,
+    1.1,
+    -2.56
+   ],
+   "alto": 0.26,
+   "color": "#41708c"
+  },
+  {
+   "pieza": "cuadro",
+   "pos": [
+    -2.27,
+    1.55,
+    1.3
+   ],
+   "giro": 90
+  },
+  {
+   "pieza": "cuadro",
+   "pos": [
+    -2.27,
+    1.45,
+    -1.45
+   ],
+   "giro": 90,
+   "ancho": 0.4,
+   "alto": 0.5,
+   "colores": [
+    "#5f9c90",
+    "#f0b95a",
+    "#e0694b"
+   ]
+  },
+  {
+   "pieza": "cuadro",
+   "pos": [
+    2.27,
+    1.55,
+    1.85
+   ],
+   "giro": -90,
+   "colores": [
+    "#41708c",
+    "#e0694b",
+    "#f0b95a"
+   ]
+  },
+  {
+   "pieza": "alfombra",
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "radio": 1.25
+  },
+  {
+   "pieza": "mesa_redonda",
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "grupo": "mesa",
+   "radio": 0.5
+  },
+  {
+   "pieza": "silla",
+   "pos": [
+    -0.78,
+    0,
+    0
+   ],
+   "giro": 90
+  },
+  {
+   "pieza": "silla",
+   "pos": [
+    0.78,
+    0,
+    0
+   ],
+   "giro": -90,
+   "color": "#5f9c90"
+  },
+  {
+   "pieza": "lampara_colgante",
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "alto": 1.95,
+   "techo": 2.6,
+   "fuerza": 9
+  },
+  {
+   "pieza": "habitacion",
+   "grupo": "salon",
+   "principal": false,
+   "x0": 2.42,
+   "x1": 6.2,
+   "z0": -2.4,
+   "z1": 2.4,
+   "alto": 2.6,
+   "pared": "#a9cdbf",
+   "suelo": {
+    "tipo": "tablas",
+    "colores": [
+     "#b98652",
+     "#c4925e",
+     "#a97644"
+    ],
+    "tex": "madera"
+   },
+   "sin": [
+    "izq"
+   ],
+   "huecos": [
+    {
+     "pared": "der",
+     "de": -1.2,
+     "a": 0.9,
+     "y0": 0.75,
+     "y1": 2.15,
+     "tipo": "ventana"
+    }
+   ]
+  },
+  {
+   "pieza": "sofa",
+   "pos": [
+    4.6,
+    0,
+    -1.85
+   ],
+   "grupo": "salon"
+  },
+  {
+   "pieza": "lampara_pie",
+   "pos": [
+    5.75,
+    0,
+    -1.7
+   ],
+   "grupo": "salon"
+  },
+  {
+   "pieza": "planta",
+   "pos": [
+    5.6,
+    0,
+    1.5
+   ],
+   "alto": 1.1,
+   "hojas": 22,
+   "grupo": "salon"
+  },
+  {
+   "pieza": "cuadro",
+   "pos": [
+    4.5,
+    1.65,
+    -2.36
+   ],
+   "grupo": "salon",
+   "ancho": 0.9,
+   "alto": 0.6
+  },
+  {
+   "pieza": "exterior",
+   "pos": [
+    -0.25,
+    0.35,
+    -2.9
+   ],
+   "grupo": "fuera",
+   "cielo": "#22408c",
+   "brillo": 0.35,
+   "noche": 0.06
+  },
+  {
+   "pieza": "exterior",
+   "pos": [
+    6.6,
+    0.35,
+    0
+   ],
+   "giro": -90,
+   "grupo": "fuera",
+   "ancho": 6,
+   "cielo": "#22408c",
+   "brillo": 0.35,
+   "noche": 0.06
+  },
+  {
+   "pieza": "taza",
+   "pos": [
+    0.012,
+    0.75,
+    0
+   ],
+   "giro": 140,
+   "grupo": "mesa",
+   "color": "#e0694b"
+  },
+  {
+   "pieza": "taza",
+   "pos": [
+    0.24,
+    0.75,
+    0.2
+   ],
+   "giro": 30,
+   "grupo": "mesa",
+   "color": "#41708c"
+  },
+  {
+   "pieza": "reloj_digital",
+   "pos": [
+    1.18,
+    1.735,
+    -2.42
+   ]
+  },
+  {
+   "pieza": "habitacion",
+   "grupo": "pasillo",
+   "principal": false,
+   "x0": -8.4,
+   "x1": -2.42,
+   "z0": -0.95,
+   "z1": 0.55,
+   "alto": 2.6,
+   "pared": "#8a9db0",
+   "zocalo": "#e8e4da",
+   "suelo": {
+    "tipo": "tablas",
+    "colores": [
+     "#7d5636",
+     "#8a6040",
+     "#6f4b2f"
+    ],
+    "tex": "madera"
+   },
+   "sin": [
+    "der"
+   ],
+   "huecos": [
+    {
+     "pared": "izq",
+     "de": -0.62,
+     "a": 0.22,
+     "y0": 0.95,
+     "y1": 2.1,
+     "tipo": "ventana"
+    }
+   ]
+  },
+  {
+   "pieza": "caja_simple",
+   "pos": [
+    -8.62,
+    0.9,
+    -0.2
+   ],
+   "tam": [
+    0.02,
+    1.3,
+    1.1
+   ],
+   "color": "#7fa4ff",
+   "luz": 0.9,
+   "capa": "luna",
+   "grupo": "pasillo"
+  },
+  {
+   "pieza": "lampara_colgante",
+   "pos": [
+    -6.7,
+    0,
+    -0.2
+   ],
+   "alto": 2.28,
+   "techo": 2.6,
+   "capa": "chispa",
+   "luz_color": "#ffdcae",
+   "fuerza": 26,
+   "color": "#d9d2c0",
+   "grupo": "pasillo"
+  },
+  {
+   "pieza": "caja_simple",
+   "pos": [
+    -4.6,
+    0,
+    0.4
+   ],
+   "tam": [
+    0.9,
+    0.78,
+    0.26
+   ],
+   "color": "#6f4b2f",
+   "tex": "maderaX",
+   "grupo": "pasillo"
+  },
+  {
+   "pieza": "planta",
+   "pos": [
+    -4.35,
+    0.78,
+    0.4
+   ],
+   "alto": 0.34,
+   "grupo": "pasillo"
+  },
+  {
+   "pieza": "cuadro",
+   "pos": [
+    -3.7,
+    1.55,
+    -0.93
+   ],
+   "giro": 0,
+   "grupo": "pasillo",
+   "ancho": 0.4,
+   "alto": 0.5
+  },
+  {
+   "pieza": "cuadro",
+   "pos": [
+    -5.6,
+    1.55,
+    -0.93
+   ],
+   "giro": 0,
+   "grupo": "pasillo",
+   "ancho": 0.4,
+   "alto": 0.5,
+   "colores": [
+    "#5f9c90",
+    "#f0b95a",
+    "#e0694b"
+   ]
+  }
+ ],
+ "luces": [
+  {
+   "tipo": "SUN",
+   "pos": [
+    -1.6,
+    5,
+    -6.5
+   ],
+   "hacia": [
+    0.35,
+    0.5,
+    -0.2
+   ],
+   "fuerza": 1.5,
+   "color": "#a9c2ff",
+   "capa": "luna",
+   "suave": 2
+  },
+  {
+   "tipo": "AREA",
+   "pos": [
+    -0.25,
+    1.7,
+    -2.75
+   ],
+   "hacia": [
+    -0.1,
+    1,
+    1
+   ],
+   "fuerza": 22,
+   "color": "#8fb0ff",
+   "ancho": 2.0,
+   "alto": 1.1,
+   "capa": "luna"
+  },
+  {
+   "tipo": "AREA",
+   "pos": [
+    -8.3,
+    1.55,
+    -0.2
+   ],
+   "hacia": [
+    -5,
+    0.8,
+    -0.2
+   ],
+   "fuerza": 9,
+   "color": "#86a8ff",
+   "ancho": 0.8,
+   "alto": 1.1,
+   "capa": "luna"
+  },
+  {
+   "tipo": "AREA",
+   "pos": [
+    6.3,
+    1.5,
+    -0.15
+   ],
+   "hacia": [
+    2,
+    1,
+    0
+   ],
+   "fuerza": 16,
+   "color": "#7f9ff0",
+   "ancho": 2,
+   "alto": 1.4,
+   "capa": "luna"
+  },
+  {
+   "tipo": "AREA",
+   "pos": [
+    -0.075,
+    0.84,
+    0
+   ],
+   "hacia": [
+    -0.8,
+    1.1,
+    0
+   ],
+   "fuerza": 1.6,
+   "color": "#bcd4ff",
+   "ancho": 0.07,
+   "alto": 0.14,
+   "capa": "movil"
+  }
+ ],
+ "escenario": {
+  "nombre": "Cocina de noche con pasillo largo",
+  "fondo": "#04060d",
+  "sin_sombra": [
+   "fuera"
+  ],
+  "luces": [
+   {
+    "tipo": "cielo",
+    "color": "#5b78c8",
+    "suelo": "#1a1420",
+    "fuerza": 0.22
+   }
+  ],
+  "ambiente": {
+   "luna": 0.6,
+   "lampara": 0,
+   "chispa": 0,
+   "movil": 0.55
+  },
+  "salas": {
+   "cocina": {
+    "min": [
+     -2.3,
+     0,
+     -2.6
+    ],
+    "max": [
+     2.3,
+     2.6,
+     4.4
+    ],
+    "centro": [
+     0,
+     1.35,
+     0.9
+    ]
+   }
+  },
+  "espejos": {
+   "suelo": {
+    "mallas": [
+     "suelo"
+    ],
+    "punto": [
+     0,
+     0,
+     0
+    ],
+    "normal": [
+     0,
+     1,
+     0
+    ]
+   }
+  },
+  "marcador": {
+   "centro": [
+    1.18,
+    1.797,
+    -2.377
+   ],
+   "ancho": 0.215,
+   "alto": 0.08,
+   "brillo": 1.5,
+   "reloj": true
+  },
+  "acabado": {
+   "exposicion": 1.5,
+   "brillo": 0.16,
+   "umbral": 1.6,
+   "saturacion": 1.12,
+   "contraste": 1.1,
+   "vineta": 0.4
+  },
+  "movil": {
+   "pos": [
+    -0.05,
+    0.826,
+    0
+   ],
+   "giro": [
+    -20,
+    -90,
+    0
+   ]
+  },
+  "sitios": {
+   "silla-izquierda": {
+    "pos": [
+     -0.78,
+     0
+    ],
+    "giro": 90,
+    "sentado": {
+     "asiento": 0.47,
+     "brazos": 0.72,
+     "ancho": 0.2
+    },
+    "mesa": 0.75
+   },
+   "silla-derecha": {
+    "pos": [
+     0.78,
+     0
+    ],
+    "giro": -90,
+    "sentado": {
+     "asiento": 0.47,
+     "brazos": 0.72,
+     "ancho": 0.2
+    },
+    "mesa": 0.75
+   },
+   "pasillo-fondo": {
+    "pos": [
+     -6.0,
+     -0.2
+    ],
+    "giro": 90
+   },
+   "pasillo-cerca": {
+    "pos": [
+     -4.3,
+     0.03
+    ],
+    "giro": 90
+   }
+  },
+  "detalles": {
+   "movil": {
+    "en": [
+     -0.05,
+     0.826,
+     0
+    ],
+    "desde": [
+     -0.285,
+     0.105,
+     0.02
+    ],
+    "fov": 36
+   },
+   "reloj": {
+    "en": [
+     1.18,
+     1.8,
+     -2.4
+    ],
+    "desde": [
+     -0.34,
+     -0.1,
+     1.15
+    ],
+    "fov": 32
+   },
+   "pasillo": {
+    "en": [
+     -6.0,
+     1.2,
+     -0.2
+    ],
+    "desde": [
+     3.6,
+     0.12,
+     0.1
+    ],
+    "fov": 36
+   },
+   "horas": {
+    "en": [
+     -0.045,
+     0.862,
+     0
+    ],
+    "desde": [
+     -0.2,
+     0.07,
+     0.012
+    ],
+    "fov": 36
+   }
+  },
+  "generales": [
+   {
+    "pos": [
+     1.75,
+     1.55,
+     2.5
+    ],
+    "mira": [
+     -0.95,
+     1.0,
+     -0.35
+    ],
+    "fov": 50
+   },
+   {
+    "pos": [
+     1.2,
+     1.3,
+     2.9
+    ],
+    "mira": [
+     -0.7,
+     1.05,
+     -0.3
+    ],
+    "fov": 48
+   }
+  ],
+  "luz_actores": {
+   "luna": {
+    "principal": {
+     "desde": [
+      -0.2,
+      2.0,
+      -2.6
+     ],
+     "color": "#9db8ff",
+     "fuerza": 1.6
+    },
+    "relleno": {
+     "color": "#7f9cf0",
+     "fuerza": 0.8
+    },
+    "contra": {
+     "color": "#9db8ff",
+     "fuerza": 3
+    }
+   },
+   "lampara": {
+    "principal": {
+     "desde": [
+      0,
+      2.1,
+      0.05
+     ],
+     "color": "#ffc27a",
+     "fuerza": 2.2
+    }
+   },
+   "chispa": {
+    "contra": {
+     "color": "#ffdcae",
+     "fuerza": 2.4
+    }
+   },
+   "movil": {
+    "principal": {
+     "desde": [
+      -0.06,
+      0.86,
+      0
+     ],
+     "color": "#c4d8ff",
+     "fuerza": 4.2
+    }
+   }
+  }
+ }
+}

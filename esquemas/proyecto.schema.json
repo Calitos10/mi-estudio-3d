@@ -1,74 +1,1221 @@
 {
-  "type": "object", "additionalProperties": false,
-  "required": ["titulo", "formato", "semilla", "uso", "personajes", "planos"],
-  "$defs": { "v3": { "type": "array", "items": { "type": "number" }, "minItems": 3, "maxItems": 3 } },
-  "properties": {
-    "titulo": { "type": "string", "minLength": 1 },
-    "formato": { "enum": ["9:16", "16:9", "1:1"] },
-    "semilla": { "type": "integer" },
-    "uso": { "enum": ["personal", "comercial"] },
-    "publicacion": { "type": "string" },
-    "categoria": { "enum": ["comedia", "terror", "misterio", "romance", "aventura", "drama", "anuncio", "explicacion"], "description": "Estilo de motor/estilos.json: luz, ritmo, cámara y música" },
-    "personajes": { "type": "object", "additionalProperties": { "type": "object", "additionalProperties": false, "required": ["nombre", "color"],
-      "properties": { "nombre": { "type": "string" }, "voz": { "type": "string", "pattern": "^[A-Za-z0-9]+$" }, "modelo": { "type": "string", "pattern": "^[a-z0-9-]+$", "description": "Carpeta de biblioteca/personajes, si sale en pantalla" }, "color": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" } } } },
-    "planos": { "type": "array", "minItems": 1, "items": { "type": "object", "additionalProperties": false, "required": ["id", "escenario", "duracion", "camara"],
-      "properties": {
-        "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
-        "escenario": { "type": "string", "pattern": "^[a-z0-9-]+$" },
-        "duracion": { "type": "number", "exclusiveMinimum": 0, "maximum": 60 },
-        "camara": { "type": "object", "additionalProperties": false, "required": ["fov"], "oneOf": [{ "required": ["desde", "mira_desde"] }, { "required": ["claves"] }],
-          "properties": { "fov": { "type": "number" }, "desde": { "$ref": "#/$defs/v3" }, "hasta": { "$ref": "#/$defs/v3" }, "mira_desde": { "$ref": "#/$defs/v3" }, "mira_hasta": { "$ref": "#/$defs/v3" }, "pulso": { "type": "number", "minimum": 0 },
-            "desenfoque": { "type": "number", "minimum": 0, "maximum": 0.08, "description": "Fuerza del desenfoque de lo que no está enfocado. 0.02: visible; 0.04: mucho" },
-            "reflejos": { "$ref": "#/$defs/v3" },
-            "claves": { "type": "array", "minItems": 1, "description": "Recorrido: la cámara pasa por cada punto", "items": { "type": "object", "additionalProperties": false, "required": ["t", "pos", "mira"], "properties": { "t": { "type": "number", "minimum": 0 }, "pos": { "$ref": "#/$defs/v3" }, "mira": { "$ref": "#/$defs/v3" }, "fov": { "type": "number" }, "inclina": { "type": "number", "description": "Cámara ladeada, en grados" }, "foco": { "oneOf": [{ "type": "number", "exclusiveMinimum": 0 }, { "$ref": "#/$defs/v3" }], "description": "Punto enfocado (o distancia en metros)" } } } } } },
-        "rayos": { "type": "object", "additionalProperties": false, "required": ["inicio"], "properties": { "inicio": { "type": "number", "minimum": 0 } }, "description": "La luz atraviesa el prisma del escenario" },
-        "fotones": { "type": "object", "additionalProperties": false, "required": ["modo"], "properties": { "modo": { "enum": ["dia", "tarde"] }, "inicio": { "type": "number", "minimum": 0 } }, "description": "Granos de luz: el azul rebota y el rojo sigue" },
-        "polvo": { "type": "boolean" },
-        "sombra": { "type": "number", "minimum": 0, "maximum": 1, "description": "Fuerza de la sombra de los personajes en el decorado" },
-        "ambiente": { "type": "object", "description": "Intensidad de cada luz del escenario; 1 es la normal", "additionalProperties": { "type": "number", "minimum": 0 } },
-        "acabado": { "type": "object", "additionalProperties": { "type": "number" }, "description": "Cambia el color y el contraste del escenario" },
-        "sujeto": { "type": "string", "description": "A quién se tiene que ver bien en este plano" },
-        "conjunto": { "type": "boolean", "description": "Se tiene que ver a todos" },
-        "silencio": { "type": "boolean", "description": "Sin música en este plano" },
-        "ruidos": { "type": "array", "items": { "type": "object", "additionalProperties": false, "required": ["tipo", "t"], "properties": { "tipo": { "enum": ["mordisco", "arrullo", "plop", "taza", "brillo", "campana", "tic", "puertas", "apagon"] }, "t": { "type": "number", "minimum": 0 }, "volumen": { "type": "number", "minimum": 0, "maximum": 1 } } } },
-        "sala": { "type": "string", "description": "Zona del escenario que se refleja en el metal" },
-        "espejos": { "type": "array", "items": { "type": "string" }, "description": "Reflejos que se calculan; si falta, todos los del escenario" },
-        "planta": { "type": "string", "pattern": "^-?[0-9]$", "description": "Lo que marca el ascensor al empezar" },
-        "sonido": { "enum": ["ascensor", "oficina", "garaje", "cocina", "cafeteria", "azotea"], "description": "Ambiente propio del lugar" },
-        "acciones": { "type": "array", "items": { "type": "object", "additionalProperties": false, "required": ["pieza", "tipo", "inicio", "fin"], "oneOf": [{ "properties": { "tipo": { "const": "girar" } }, "required": ["grados"] }, { "properties": { "tipo": { "const": "deslizar" } }, "required": ["mueve"] }, { "properties": { "tipo": { "enum": ["ocultar", "mostrar"] } } }],
-          "properties": { "pieza": { "type": "string" }, "tipo": { "enum": ["girar", "deslizar", "ocultar", "mostrar"] }, "mueve": { "$ref": "#/$defs/v3" }, "sonido": { "enum": ["pomo", "puertas"] }, "grados": { "type": "number" }, "inicio": { "type": "number", "minimum": -5, "description": "Negativo: ya empezó antes del plano" }, "fin": { "type": "number", "minimum": -5 } } } },
-        "altura_subtitulos": { "type": "number", "minimum": 0.07, "maximum": 0.8, "description": "Solo si el lugar habitual tapa algo: 0 arriba, 1 abajo" },
-        "objetos": { "type": "array", "items": { "type": "object", "additionalProperties": false, "required": ["objeto", "claves"],
-          "properties": {
-            "objeto": { "type": "string", "pattern": "^[a-z0-9-]+$" },
-            "pantalla": { "type": "object", "additionalProperties": false, "required": ["nombre"], "properties": { "nombre": { "type": "string" }, "inicial": { "type": "string" }, "estado": { "type": "string" }, "hora": { "type": "string" }, "contador_desde": { "type": "number", "minimum": 0 }, "brillo": { "type": "number", "minimum": 0 } } },
-            "claves": { "type": "array", "minItems": 1, "description": "Posición (metros, respecto a la cámara) y giro (grados) en cada instante", "items": { "type": "object", "additionalProperties": false, "required": ["t", "pos", "giro"], "properties": { "t": { "type": "number", "minimum": 0 }, "pos": { "$ref": "#/$defs/v3" }, "giro": { "$ref": "#/$defs/v3" } } } } } } },
-        "actores": { "type": "array", "items": { "type": "object", "additionalProperties": false, "required": ["personaje", "pos"],
-          "properties": {
-            "personaje": { "type": "string" },
-            "pos": { "type": "array", "items": { "type": "number" }, "minItems": 2, "maxItems": 2, "description": "Dónde está: x y z en metros" },
-            "altura": { "type": "number", "description": "Altura del centro de la cabeza" },
-            "giro": { "type": "number", "description": "Hacia dónde mira el cuerpo, en grados. 0: de espaldas a la puerta" },
-            "hasta": { "type": "number", "minimum": 0, "description": "Segundo del plano en el que desaparece" },
-            "sentado": { "type": "object", "additionalProperties": false, "required": ["asiento", "brazos", "ancho"], "properties": { "asiento": { "type": "number" }, "brazos": { "type": "number" }, "ancho": { "type": "number" }, "manta": { "type": "boolean" }, "pie": { "type": "number", "description": "Altura del reposapiés" }, "avance": { "type": "number" } }, "description": "Alturas del asiento y de los brazos del sillón, y separación de las manos" },
-            "pasos": { "type": "array", "items": { "type": "object", "additionalProperties": false, "required": ["t", "dura"], "properties": { "t": { "type": "number", "minimum": 0 }, "dura": { "type": "number", "exclusiveMinimum": 0 }, "a": { "type": "array", "items": { "type": "number" }, "minItems": 2, "maxItems": 2 }, "giro": { "type": "number" } } } },
-            "tronco": { "type": "array", "items": { "type": "object", "additionalProperties": false, "required": ["t", "giro"], "properties": { "t": { "type": "number" }, "dura": { "type": "number", "exclusiveMinimum": 0 }, "giro": { "$ref": "#/$defs/v3" } } } },
-            "manos": { "type": "array", "description": "Lleva una mano a un punto; sin \"en\", vuelve al reposo", "items": { "type": "object", "additionalProperties": false, "required": ["t", "lado"], "dependentRequired": { "en": ["dedos", "palma"] }, "properties": { "t": { "type": "number" }, "dura": { "type": "number", "exclusiveMinimum": 0 }, "lado": { "enum": ["izq", "der"] }, "en": { "$ref": "#/$defs/v3" }, "dedos": { "$ref": "#/$defs/v3" }, "palma": { "$ref": "#/$defs/v3" }, "forma": { "enum": ["relajada", "abierta"] } } } },
-            "mastica": { "type": "array", "items": { "type": "object", "additionalProperties": false, "required": ["t", "dura"], "properties": { "t": { "type": "number", "minimum": 0 }, "dura": { "type": "number", "exclusiveMinimum": 0 } } } },
-            "accesorios": { "type": "array", "items": { "enum": ["glaseado"] } },
-            "temblor": { "type": "number", "minimum": 0, "maximum": 3 },
-            "emociones": { "type": "array", "items": { "type": "object", "additionalProperties": false, "required": ["t", "emocion"], "properties": { "t": { "type": "number" }, "dura": { "type": "number", "exclusiveMinimum": 0 }, "emocion": { "enum": ["neutro", "calma", "cansancio", "miedo", "sorpresa", "tristeza", "enfado", "alegria", "sospecha", "dormido"] }, "fuerza": { "type": "number", "minimum": 0, "maximum": 1.3 } } } },
-            "cabeza": { "type": "array", "items": { "type": "object", "additionalProperties": false, "required": ["t", "giro"], "properties": { "t": { "type": "number" }, "dura": { "type": "number", "exclusiveMinimum": 0 }, "giro": { "$ref": "#/$defs/v3" } } } },
-            "mira": { "type": "array", "items": { "type": "object", "additionalProperties": false, "required": ["t", "a"], "properties": { "t": { "type": "number" }, "dura": { "type": "number", "exclusiveMinimum": 0 }, "a": { "oneOf": [{ "const": "camara" }, { "type": "array", "items": { "type": "number" }, "minItems": 2, "maxItems": 3 }], "description": "camara, un punto [x, y, z] o un ángulo [lado, arriba]" } } } } } } },
-        "luces": { "type": "array", "items": { "type": "object", "additionalProperties": false, "required": ["color", "fuerza", "desde", "hacia"], "properties": { "color": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" }, "fuerza": { "type": "number", "minimum": 0 }, "desde": { "$ref": "#/$defs/v3" }, "hacia": { "$ref": "#/$defs/v3" }, "sombra": { "type": "boolean" }, "alcance": { "type": "number", "exclusiveMinimum": 0, "description": "Metros alrededor que reciben sombra" }, "con": { "type": "string", "description": "Se apaga y parpadea con esa luz del escenario" } } } },
-        "efectos": { "type": "array", "items": { "oneOf": [
-          { "type": "object", "additionalProperties": false, "required": ["tipo", "desde", "hasta", "inicio", "fin"], "properties": { "tipo": { "const": "pies" }, "desde": { "type": "number" }, "hasta": { "type": "number" }, "inicio": { "type": "number", "minimum": 0 }, "fin": { "type": "number", "minimum": 0 }, "pasos": { "type": "integer", "minimum": 1 } } },
-          { "type": "object", "additionalProperties": false, "required": ["tipo", "a", "inicio", "fin"], "properties": { "tipo": { "const": "lampara" }, "a": { "type": "number", "minimum": 0 }, "falla": { "type": "boolean" }, "inicio": { "type": "number", "minimum": 0 }, "fin": { "type": "number", "minimum": 0 } } },
-          { "type": "object", "additionalProperties": false, "required": ["tipo", "capa", "a", "inicio", "fin"], "properties": { "tipo": { "const": "luz" }, "capa": { "type": "string" }, "a": { "type": "number", "minimum": 0 }, "falla": { "type": "boolean" }, "inicio": { "type": "number", "minimum": 0 }, "fin": { "type": "number", "minimum": 0 } } },
-          { "type": "object", "additionalProperties": false, "required": ["tipo", "valor", "inicio"], "properties": { "tipo": { "const": "planta" }, "valor": { "type": "string", "pattern": "^-?[0-9]$" }, "inicio": { "type": "number", "minimum": 0 } } },
-          { "type": "object", "additionalProperties": false, "required": ["tipo", "fuerza", "inicio", "fin"], "properties": { "tipo": { "const": "parpadeo" }, "fuerza": { "type": "number", "minimum": 0, "maximum": 1 }, "inicio": { "type": "number", "minimum": 0 }, "fin": { "type": "number", "minimum": 0 } } } ] } },
-        "dialogos": { "type": "array", "items": { "type": "object", "additionalProperties": false, "required": ["personaje", "texto", "inicio"],
-          "properties": { "personaje": { "type": "string" }, "texto": { "type": "string", "minLength": 1 }, "por": { "enum": ["interfono"], "description": "La voz se oye por un aparato" }, "inicio": { "type": "number", "minimum": 0 } } } }
-      } } }
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "titulo",
+  "formato",
+  "semilla",
+  "uso",
+  "personajes",
+  "planos"
+ ],
+ "$defs": {
+  "v3": {
+   "type": "array",
+   "items": {
+    "type": "number"
+   },
+   "minItems": 3,
+   "maxItems": 3
   }
+ },
+ "properties": {
+  "titulo": {
+   "type": "string",
+   "minLength": 1
+  },
+  "formato": {
+   "enum": [
+    "9:16",
+    "16:9",
+    "1:1"
+   ]
+  },
+  "semilla": {
+   "type": "integer"
+  },
+  "uso": {
+   "enum": [
+    "personal",
+    "comercial"
+   ]
+  },
+  "publicacion": {
+   "type": "string"
+  },
+  "categoria": {
+   "enum": [
+    "comedia",
+    "terror",
+    "misterio",
+    "romance",
+    "aventura",
+    "drama",
+    "anuncio",
+    "explicacion"
+   ],
+   "description": "Estilo de motor/estilos.json: luz, ritmo, cámara y música"
+  },
+  "personajes": {
+   "type": "object",
+   "additionalProperties": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "nombre",
+     "color"
+    ],
+    "properties": {
+     "nombre": {
+      "type": "string"
+     },
+     "voz": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9]+$"
+     },
+     "modelo": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+$",
+      "description": "Carpeta de biblioteca/personajes, si sale en pantalla"
+     },
+     "color": {
+      "type": "string",
+      "pattern": "^#[0-9a-fA-F]{6}$"
+     }
+    }
+   }
+  },
+  "planos": {
+   "type": "array",
+   "minItems": 1,
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "id",
+     "escenario",
+     "duracion",
+     "camara"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+$"
+     },
+     "escenario": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+$"
+     },
+     "duracion": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 60
+     },
+     "camara": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "fov"
+      ],
+      "oneOf": [
+       {
+        "required": [
+         "desde",
+         "mira_desde"
+        ]
+       },
+       {
+        "required": [
+         "claves"
+        ]
+       }
+      ],
+      "properties": {
+       "fov": {
+        "type": "number"
+       },
+       "desde": {
+        "$ref": "#/$defs/v3"
+       },
+       "hasta": {
+        "$ref": "#/$defs/v3"
+       },
+       "mira_desde": {
+        "$ref": "#/$defs/v3"
+       },
+       "mira_hasta": {
+        "$ref": "#/$defs/v3"
+       },
+       "pulso": {
+        "type": "number",
+        "minimum": 0
+       },
+       "desenfoque": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 0.08,
+        "description": "Fuerza del desenfoque de lo que no está enfocado. 0.02: visible; 0.04: mucho"
+       },
+       "reflejos": {
+        "$ref": "#/$defs/v3"
+       },
+       "claves": {
+        "type": "array",
+        "minItems": 1,
+        "description": "Recorrido: la cámara pasa por cada punto",
+        "items": {
+         "type": "object",
+         "additionalProperties": false,
+         "required": [
+          "t",
+          "pos",
+          "mira"
+         ],
+         "properties": {
+          "t": {
+           "type": "number",
+           "minimum": 0
+          },
+          "pos": {
+           "$ref": "#/$defs/v3"
+          },
+          "mira": {
+           "$ref": "#/$defs/v3"
+          },
+          "fov": {
+           "type": "number"
+          },
+          "inclina": {
+           "type": "number",
+           "description": "Cámara ladeada, en grados"
+          },
+          "foco": {
+           "oneOf": [
+            {
+             "type": "number",
+             "exclusiveMinimum": 0
+            },
+            {
+             "$ref": "#/$defs/v3"
+            }
+           ],
+           "description": "Punto enfocado (o distancia en metros)"
+          }
+         }
+        }
+       }
+      }
+     },
+     "rayos": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "inicio"
+      ],
+      "properties": {
+       "inicio": {
+        "type": "number",
+        "minimum": 0
+       }
+      },
+      "description": "La luz atraviesa el prisma del escenario"
+     },
+     "fotones": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "modo"
+      ],
+      "properties": {
+       "modo": {
+        "enum": [
+         "dia",
+         "tarde"
+        ]
+       },
+       "inicio": {
+        "type": "number",
+        "minimum": 0
+       }
+      },
+      "description": "Granos de luz: el azul rebota y el rojo sigue"
+     },
+     "polvo": {
+      "type": "boolean"
+     },
+     "sombra": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "description": "Fuerza de la sombra de los personajes en el decorado"
+     },
+     "ambiente": {
+      "type": "object",
+      "description": "Intensidad de cada luz del escenario; 1 es la normal",
+      "additionalProperties": {
+       "type": "number",
+       "minimum": 0
+      }
+     },
+     "acabado": {
+      "type": "object",
+      "additionalProperties": {
+       "type": "number"
+      },
+      "description": "Cambia el color y el contraste del escenario"
+     },
+     "sujeto": {
+      "type": "string",
+      "description": "A quién se tiene que ver bien en este plano"
+     },
+     "conjunto": {
+      "type": "boolean",
+      "description": "Se tiene que ver a todos"
+     },
+     "silencio": {
+      "type": "boolean",
+      "description": "Sin música en este plano"
+     },
+     "ruidos": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "tipo",
+        "t"
+       ],
+       "properties": {
+        "tipo": {
+         "enum": [
+          "mordisco",
+          "arrullo",
+          "plop",
+          "taza",
+          "brillo",
+          "campana",
+          "tic",
+          "puertas",
+          "apagon",
+          "respira",
+          "chispazo",
+          "latido",
+          "subida"
+         ]
+        },
+        "t": {
+         "type": "number",
+         "minimum": 0
+        },
+        "volumen": {
+         "type": "number",
+         "minimum": 0,
+         "maximum": 1
+        },
+        "dura": {
+         "type": "number",
+         "minimum": 0
+        }
+       }
+      }
+     },
+     "sala": {
+      "type": "string",
+      "description": "Zona del escenario que se refleja en el metal"
+     },
+     "espejos": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "Reflejos que se calculan; si falta, todos los del escenario"
+     },
+     "planta": {
+      "type": "string",
+      "pattern": "^(-?[0-9]|[0-9]{1,2}:[0-9]{2})$",
+      "description": "Lo que marca el ascensor al empezar"
+     },
+     "sonido": {
+      "enum": [
+       "ascensor",
+       "oficina",
+       "garaje",
+       "cocina",
+       "cafeteria",
+       "azotea",
+       "nevera"
+      ],
+      "description": "Ambiente propio del lugar"
+     },
+     "acciones": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "pieza",
+        "tipo",
+        "inicio",
+        "fin"
+       ],
+       "oneOf": [
+        {
+         "properties": {
+          "tipo": {
+           "const": "girar"
+          }
+         },
+         "required": [
+          "grados"
+         ]
+        },
+        {
+         "properties": {
+          "tipo": {
+           "const": "deslizar"
+          }
+         },
+         "required": [
+          "mueve"
+         ]
+        },
+        {
+         "properties": {
+          "tipo": {
+           "enum": [
+            "ocultar",
+            "mostrar"
+           ]
+          }
+         }
+        }
+       ],
+       "properties": {
+        "pieza": {
+         "type": "string"
+        },
+        "tipo": {
+         "enum": [
+          "girar",
+          "deslizar",
+          "ocultar",
+          "mostrar"
+         ]
+        },
+        "mueve": {
+         "$ref": "#/$defs/v3"
+        },
+        "sonido": {
+         "enum": [
+          "pomo",
+          "puertas"
+         ]
+        },
+        "grados": {
+         "type": "number"
+        },
+        "inicio": {
+         "type": "number",
+         "minimum": -5,
+         "description": "Negativo: ya empezó antes del plano"
+        },
+        "fin": {
+         "type": "number",
+         "minimum": -5
+        }
+       }
+      }
+     },
+     "altura_subtitulos": {
+      "type": "number",
+      "minimum": 0.07,
+      "maximum": 0.8,
+      "description": "Solo si el lugar habitual tapa algo: 0 arriba, 1 abajo"
+     },
+     "objetos": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "objeto",
+        "claves"
+       ],
+       "properties": {
+        "objeto": {
+         "type": "string",
+         "pattern": "^[a-z0-9-]+$"
+        },
+        "pantalla": {
+         "type": "object",
+         "additionalProperties": false,
+         "required": [
+          "nombre"
+         ],
+         "properties": {
+          "nombre": {
+           "type": "string"
+          },
+          "inicial": {
+           "type": "string"
+          },
+          "estado": {
+           "type": "string"
+          },
+          "hora": {
+           "type": "string"
+          },
+          "contador_desde": {
+           "type": "number",
+           "minimum": 0
+          },
+          "brillo": {
+           "type": "number",
+           "minimum": 0
+          },
+          "tipo": {
+           "enum": [
+            "chat",
+            "bloqueo"
+           ]
+          },
+          "cambios": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+             "t",
+             "hora"
+            ],
+            "properties": {
+             "t": {
+              "type": "number",
+              "minimum": 0
+             },
+             "hora": {
+              "type": "string"
+             }
+            }
+           }
+          },
+          "audio": {
+           "type": "object",
+           "additionalProperties": false,
+           "required": [
+            "hora"
+           ],
+           "properties": {
+            "hora": {
+             "type": "string"
+            },
+            "dura": {
+             "type": "string"
+            },
+            "suena": {
+             "type": "array",
+             "items": {
+              "type": "number"
+             },
+             "minItems": 2,
+             "maxItems": 2
+            },
+            "desde": {
+             "type": "number"
+            }
+           }
+          },
+          "graba": {
+           "type": "object",
+           "additionalProperties": false,
+           "required": [
+            "desde"
+           ],
+           "properties": {
+            "desde": {
+             "type": "number"
+            },
+            "contador": {
+             "type": "number"
+            }
+           }
+          },
+          "reflejo": {
+           "type": "object",
+           "additionalProperties": false,
+           "required": [
+            "fuerza"
+           ],
+           "properties": {
+            "fuerza": {
+             "type": "number",
+             "minimum": 0,
+             "maximum": 1
+            },
+            "tam": {
+             "type": "number",
+             "minimum": 0
+            }
+           }
+          },
+          "apagado": {
+           "type": "array",
+           "items": {
+            "type": "number"
+           },
+           "minItems": 2,
+           "maxItems": 2
+          }
+         }
+        },
+        "claves": {
+         "type": "array",
+         "minItems": 1,
+         "description": "Posición (metros, respecto a la cámara) y giro (grados) en cada instante",
+         "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+           "t",
+           "pos",
+           "giro"
+          ],
+          "properties": {
+           "t": {
+            "type": "number",
+            "minimum": 0
+           },
+           "pos": {
+            "$ref": "#/$defs/v3"
+           },
+           "giro": {
+            "$ref": "#/$defs/v3"
+           }
+          }
+         }
+        },
+        "en": {
+         "enum": [
+          "mundo"
+         ],
+         "description": "Fijo en el decorado; si falta, va con la cámara"
+        }
+       }
+      }
+     },
+     "actores": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "personaje",
+        "pos"
+       ],
+       "properties": {
+        "personaje": {
+         "type": "string"
+        },
+        "pos": {
+         "type": "array",
+         "items": {
+          "type": "number"
+         },
+         "minItems": 2,
+         "maxItems": 2,
+         "description": "Dónde está: x y z en metros"
+        },
+        "altura": {
+         "type": "number",
+         "description": "Altura del centro de la cabeza"
+        },
+        "giro": {
+         "type": "number",
+         "description": "Hacia dónde mira el cuerpo, en grados. 0: de espaldas a la puerta"
+        },
+        "hasta": {
+         "type": "number",
+         "minimum": 0,
+         "description": "Segundo del plano en el que desaparece"
+        },
+        "sentado": {
+         "type": "object",
+         "additionalProperties": false,
+         "required": [
+          "asiento",
+          "brazos",
+          "ancho"
+         ],
+         "properties": {
+          "asiento": {
+           "type": "number"
+          },
+          "brazos": {
+           "type": "number"
+          },
+          "ancho": {
+           "type": "number"
+          },
+          "manta": {
+           "type": "boolean"
+          },
+          "pie": {
+           "type": "number",
+           "description": "Altura del reposapiés"
+          },
+          "avance": {
+           "type": "number"
+          }
+         },
+         "description": "Alturas del asiento y de los brazos del sillón, y separación de las manos"
+        },
+        "pasos": {
+         "type": "array",
+         "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+           "t",
+           "dura"
+          ],
+          "properties": {
+           "t": {
+            "type": "number",
+            "minimum": 0
+           },
+           "dura": {
+            "type": "number",
+            "exclusiveMinimum": 0
+           },
+           "a": {
+            "type": "array",
+            "items": {
+             "type": "number"
+            },
+            "minItems": 2,
+            "maxItems": 2
+           },
+           "giro": {
+            "type": "number"
+           }
+          }
+         }
+        },
+        "tronco": {
+         "type": "array",
+         "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+           "t",
+           "giro"
+          ],
+          "properties": {
+           "t": {
+            "type": "number"
+           },
+           "dura": {
+            "type": "number",
+            "exclusiveMinimum": 0
+           },
+           "giro": {
+            "$ref": "#/$defs/v3"
+           }
+          }
+         }
+        },
+        "manos": {
+         "type": "array",
+         "description": "Lleva una mano a un punto; sin \"en\", vuelve al reposo",
+         "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+           "t",
+           "lado"
+          ],
+          "dependentRequired": {
+           "en": [
+            "dedos",
+            "palma"
+           ]
+          },
+          "properties": {
+           "t": {
+            "type": "number"
+           },
+           "dura": {
+            "type": "number",
+            "exclusiveMinimum": 0
+           },
+           "lado": {
+            "enum": [
+             "izq",
+             "der"
+            ]
+           },
+           "en": {
+            "$ref": "#/$defs/v3"
+           },
+           "dedos": {
+            "$ref": "#/$defs/v3"
+           },
+           "palma": {
+            "$ref": "#/$defs/v3"
+           },
+           "forma": {
+            "enum": [
+             "relajada",
+             "abierta"
+            ]
+           }
+          }
+         }
+        },
+        "mastica": {
+         "type": "array",
+         "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+           "t",
+           "dura"
+          ],
+          "properties": {
+           "t": {
+            "type": "number",
+            "minimum": 0
+           },
+           "dura": {
+            "type": "number",
+            "exclusiveMinimum": 0
+           }
+          }
+         }
+        },
+        "accesorios": {
+         "type": "array",
+         "items": {
+          "enum": [
+           "glaseado"
+          ]
+         }
+        },
+        "temblor": {
+         "type": "number",
+         "minimum": 0,
+         "maximum": 3
+        },
+        "emociones": {
+         "type": "array",
+         "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+           "t",
+           "emocion"
+          ],
+          "properties": {
+           "t": {
+            "type": "number"
+           },
+           "dura": {
+            "type": "number",
+            "exclusiveMinimum": 0
+           },
+           "emocion": {
+            "enum": [
+             "neutro",
+             "calma",
+             "cansancio",
+             "miedo",
+             "sorpresa",
+             "tristeza",
+             "enfado",
+             "alegria",
+             "sospecha",
+             "dormido"
+            ]
+           },
+           "fuerza": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1.3
+           }
+          }
+         }
+        },
+        "cabeza": {
+         "type": "array",
+         "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+           "t",
+           "giro"
+          ],
+          "properties": {
+           "t": {
+            "type": "number"
+           },
+           "dura": {
+            "type": "number",
+            "exclusiveMinimum": 0
+           },
+           "giro": {
+            "$ref": "#/$defs/v3"
+           }
+          }
+         }
+        },
+        "mira": {
+         "type": "array",
+         "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+           "t",
+           "a"
+          ],
+          "properties": {
+           "t": {
+            "type": "number"
+           },
+           "dura": {
+            "type": "number",
+            "exclusiveMinimum": 0
+           },
+           "a": {
+            "oneOf": [
+             {
+              "const": "camara"
+             },
+             {
+              "type": "array",
+              "items": {
+               "type": "number"
+              },
+              "minItems": 2,
+              "maxItems": 3
+             }
+            ],
+            "description": "camara, un punto [x, y, z] o un ángulo [lado, arriba]"
+           }
+          }
+         }
+        },
+        "oscuro": {
+         "type": "number",
+         "minimum": 0,
+         "maximum": 1
+        },
+        "ver": {
+         "type": "array",
+         "items": {
+          "type": "array",
+          "items": {
+           "type": "number"
+          },
+          "minItems": 2,
+          "maxItems": 2
+         }
+        }
+       }
+      }
+     },
+     "luces": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "color",
+        "fuerza",
+        "desde",
+        "hacia"
+       ],
+       "properties": {
+        "color": {
+         "type": "string",
+         "pattern": "^#[0-9a-fA-F]{6}$"
+        },
+        "fuerza": {
+         "type": "number",
+         "minimum": 0
+        },
+        "desde": {
+         "$ref": "#/$defs/v3"
+        },
+        "hacia": {
+         "$ref": "#/$defs/v3"
+        },
+        "sombra": {
+         "type": "boolean"
+        },
+        "alcance": {
+         "type": "number",
+         "exclusiveMinimum": 0,
+         "description": "Metros alrededor que reciben sombra"
+        },
+        "con": {
+         "type": "string",
+         "description": "Se apaga y parpadea con esa luz del escenario"
+        }
+       }
+      }
+     },
+     "efectos": {
+      "type": "array",
+      "items": {
+       "oneOf": [
+        {
+         "type": "object",
+         "additionalProperties": false,
+         "required": [
+          "tipo",
+          "desde",
+          "hasta",
+          "inicio",
+          "fin"
+         ],
+         "properties": {
+          "tipo": {
+           "const": "pies"
+          },
+          "desde": {
+           "type": "number"
+          },
+          "hasta": {
+           "type": "number"
+          },
+          "inicio": {
+           "type": "number",
+           "minimum": 0
+          },
+          "fin": {
+           "type": "number",
+           "minimum": 0
+          },
+          "pasos": {
+           "type": "integer",
+           "minimum": 1
+          }
+         }
+        },
+        {
+         "type": "object",
+         "additionalProperties": false,
+         "required": [
+          "tipo",
+          "a",
+          "inicio",
+          "fin"
+         ],
+         "properties": {
+          "tipo": {
+           "const": "lampara"
+          },
+          "a": {
+           "type": "number",
+           "minimum": 0
+          },
+          "falla": {
+           "type": "boolean"
+          },
+          "inicio": {
+           "type": "number",
+           "minimum": 0
+          },
+          "fin": {
+           "type": "number",
+           "minimum": 0
+          }
+         }
+        },
+        {
+         "type": "object",
+         "additionalProperties": false,
+         "required": [
+          "tipo",
+          "capa",
+          "a",
+          "inicio",
+          "fin"
+         ],
+         "properties": {
+          "tipo": {
+           "const": "luz"
+          },
+          "capa": {
+           "type": "string"
+          },
+          "a": {
+           "type": "number",
+           "minimum": 0
+          },
+          "falla": {
+           "type": "boolean"
+          },
+          "inicio": {
+           "type": "number",
+           "minimum": 0
+          },
+          "fin": {
+           "type": "number",
+           "minimum": 0
+          },
+          "mudo": {
+           "type": "boolean",
+           "description": "Sin golpe de apagón"
+          }
+         }
+        },
+        {
+         "type": "object",
+         "additionalProperties": false,
+         "required": [
+          "tipo",
+          "valor",
+          "inicio"
+         ],
+         "properties": {
+          "tipo": {
+           "const": "planta"
+          },
+          "valor": {
+           "type": "string",
+           "pattern": "^(-?[0-9]|[0-9]{1,2}:[0-9]{2})$"
+          },
+          "inicio": {
+           "type": "number",
+           "minimum": 0
+          }
+         }
+        },
+        {
+         "type": "object",
+         "additionalProperties": false,
+         "required": [
+          "tipo",
+          "fuerza",
+          "inicio",
+          "fin"
+         ],
+         "properties": {
+          "tipo": {
+           "const": "parpadeo"
+          },
+          "fuerza": {
+           "type": "number",
+           "minimum": 0,
+           "maximum": 1
+          },
+          "inicio": {
+           "type": "number",
+           "minimum": 0
+          },
+          "fin": {
+           "type": "number",
+           "minimum": 0
+          }
+         }
+        }
+       ]
+      }
+     },
+     "dialogos": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "personaje",
+        "texto",
+        "inicio"
+       ],
+       "properties": {
+        "personaje": {
+         "type": "string"
+        },
+        "texto": {
+         "type": "string",
+         "minLength": 1
+        },
+        "por": {
+         "enum": [
+          "interfono",
+          "movil",
+          "pasillo"
+         ],
+         "description": "La voz se oye por un aparato"
+        },
+        "inicio": {
+         "type": "number",
+         "minimum": 0
+        }
+       }
+      }
+     },
+     "rotulos": {
+      "type": "array",
+      "description": "Texto pequeño sobre la imagen",
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "texto",
+        "inicio",
+        "fin"
+       ],
+       "properties": {
+        "texto": {
+         "type": "string"
+        },
+        "inicio": {
+         "type": "number",
+         "minimum": 0
+        },
+        "fin": {
+         "type": "number",
+         "minimum": 0
+        },
+        "altura": {
+         "type": "number",
+         "minimum": 0
+        },
+        "tam": {
+         "type": "number",
+         "minimum": 0
+        }
+       }
+      }
+     },
+     "corte": {
+      "type": "number",
+      "description": "Aire tras la última frase; negativo: el corte llega antes de que acabe el audio"
+     }
+    }
+   }
+  },
+  "bucle": {
+   "type": "boolean"
+  },
+  "portada": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "plano",
+    "t"
+   ],
+   "properties": {
+    "plano": {
+     "type": "string"
+    },
+    "t": {
+     "type": "number",
+     "minimum": 0
+    }
+   }
+  }
+ }
 }

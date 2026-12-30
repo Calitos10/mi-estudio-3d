@@ -99,10 +99,11 @@ async function poblar(p, objetos, actores, semilla) {
   const puestos = [];
   for (const q of p.objetos ?? []) {
     const d = objetos[q.objeto], g = (await new GLTFLoader().loadAsync(`/biblioteca/objetos/${q.objeto}/${d.modelo}`)).scene, grupo = new T.Group(); grupo.add(g);
-    let pan = null;
+    let pan = null; const foto = d.reflejo && q.pantalla?.reflejo ? await new T.ImageLoader().loadAsync(`/biblioteca/objetos/${q.objeto}/${d.reflejo}`) : null;
     g.traverse(o => {
       if (!o.isMesh) return; o.frustumCulled = false; const n = o.material.name, x = d.materiales?.[n] ?? {};
-      if (n === d.pantalla) { pan = crearPantalla(q.pantalla); o.material = pan.material; return; }
+      if (d.ocultar?.includes(n)) { o.visible = false; return; }
+      if (n === d.pantalla) { pan = crearPantalla(q.pantalla, foto); o.material = pan.material; return; }
       o.material = new T.MeshPhysicalMaterial({ vertexColors: !!o.geometry.attributes.color, color: o.geometry.attributes.color ? '#ffffff' : o.material.color, roughness: x.rugosidad ?? .6, metalness: x.metal ?? 0, sheen: x.velo ?? 0, sheenColor: x.color_velo ?? '#ffffff', sheenRoughness: .5, clearcoat: x.barniz ?? 0 });
     });
     for (const l of d.luces ?? []) { const o = new T.PointLight(l.color, l.fuerza, l.alcance, 2); o.position.copy(v(l.en)); grupo.add(o); }
@@ -179,6 +180,7 @@ function capasListas() {
 function animarCine(t) {
   const n = plano.camara.pulso ?? 0, u = cine.uni;
   for (const { q, grupo, pan } of cine.puestos) {
+    if (q.en === 'mundo') { if (!grupo.parent) { s.add(grupo); grupo.rotation.order = 'YXZ'; } const [a, b] = tramo(q.claves, t); grupo.position.copy(a); grupo.rotation.set(...b.toArray().map(x => x * Math.PI / 180)); pan?.dibujar(t); continue; }
     if (!grupo.parent) c.add(grupo);
     const [a, b] = tramo(q.claves, t);
     // La mano respira un poco por su cuenta: si va pegada a la cámara parece una pegatina.

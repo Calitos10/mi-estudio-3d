@@ -59,6 +59,11 @@ export function crearMarcador(d) {
   const W = 256, H = 112, l = document.createElement('canvas'); l.width = W; l.height = H; const g = l.getContext('2d'), t = new T.CanvasTexture(l); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 8;
   const o = new T.Mesh(new T.PlaneGeometry(d.ancho, d.alto), new T.MeshBasicMaterial({ map: t, color: new T.Color(1, 1, 1).multiplyScalar(d.brillo ?? 3) })); o.position.set(...d.centro); o.rotation.y = (d.giro ?? 0) * Math.PI / 180;
   const SEG = { 0: 'abcdef', 1: 'bc', 2: 'abged', 3: 'abgcd', 4: 'fgbc', 5: 'afgcd', 6: 'afgedc', 7: 'abc', 8: 'abcdefg', 9: 'abcdfg', '-': 'g' }, R = { a: [8, 0, 32, 9], b: [39, 8, 9, 30], c: [39, 46, 9, 30], d: [8, 75, 32, 9], e: [0, 46, 9, 30], f: [0, 8, 9, 30], g: [8, 37.5, 32, 9] }; let puesto = null;
+  if (d.reloj) return { o, poner(v) {
+    if (puesto === v) return; puesto = v; g.fillStyle = '#0a0202'; g.fillRect(0, 0, W, H); const n = v.padStart(5, ' '); let x = v.length < 5 ? -24 : 6;
+    for (const k of n) { if (k === ':') { g.fillStyle = '#ff3a12'; g.fillRect(x + 2, 34, 9, 9); g.fillRect(x + 2, 68, 9, 9); x += 22; continue; } for (const [m, q] of Object.entries(R)) { g.fillStyle = SEG[k]?.includes(m) ? '#ff3a12' : '#1d0503'; g.fillRect(x + q[0], 14 + q[1], q[2], q[3]); } x += 57; }
+    t.needsUpdate = true;
+  } };
   return { o, poner(v, flecha) {
     if (puesto === v + flecha) return; puesto = v + flecha; g.fillStyle = '#0a0202'; g.fillRect(0, 0, W, H); const x0 = 166 - [...v].length * 31;
     [...v].forEach((k, i) => { for (const [n, q] of Object.entries(R)) { g.fillStyle = SEG[k]?.includes(n) ? '#ff3a12' : '#1d0503'; g.fillRect(x0 + i * 62 + q[0], 14 + q[1], q[2], q[3]); } });
