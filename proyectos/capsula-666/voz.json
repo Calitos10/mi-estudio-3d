@@ -1,7 +1,7 @@
 [
  {"planos":"1-2","de":0,"a":5,"texto":"[hushed wonder, intriguing, steady pace] Esta nave tiene cien mil cápsulas para dormir y no hay nadie en ninguna."},
  {"planos":"3","de":5,"a":9.3,"texto":"[adventurous, warm, then firm on the condition] Va a llevar gente a un planeta nuevo, pero no se mueve hasta que esté llena."},
- {"planos":"4","de":9.3,"a":12,"texto":"[playful curiosity, leaning in] ¿Y quién duerme ahí dentro? [short pause, soft, intimate] Tú."},
+ {"planos":"4","de":9.3,"a":12,"texto":"[playful curiosity, leaning in, ending with a soft, certain answer] ¿Y quién duerme ahí dentro?... Tú."},
  {"planos":"5","de":12,"a":16.2,"texto":"[inviting, sincere, growing excitement] Cada uno que me sigue se queda una cápsula, con su nombre grabado en el cristal."},
  {"planos":"6","de":16.2,"a":19,"texto":"[quiet, wistful, slower] Y ahora mismo no ha subido nadie."},
  {"planos":"7","de":19,"a":21.2,"texto":"[energy rising, anticipation] Al llegar a mil arrancan los motores."},
