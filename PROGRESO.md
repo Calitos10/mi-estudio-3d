@@ -24,7 +24,7 @@ Vídeos nuevos a partir de la idea del usuario, según `GUIA.md`. Primero el gui
 - Límite: Nora no puede sostener el móvil; se apoya en una taza.
 
 ## Vídeo «nave-estadio»
-- Paso 1 aprobado. Paso 2 a medias: estado en `proyectos/nave-estadio/prompt.md`.
+- Paso 1 aprobado. Paso 2: nave, voces, boceto de los planos 1 y 2 y sonidos aprobados; fotogramas de los 13 planos hechos, los 4-7 y 9-12 pendientes de aprobación. Después: grabar las 12 frases que faltan y renderizar. Estado en `proyectos/nave-estadio/prompt.md`.
 - Nuevo: escenario `nave-estadio`, que se dibuja en directo, sin Blender (`"vivo": "orbita"`). `motor/estadio.js` (nave, gradas por sector, fila y color, motores, torre) y `motor/orbita.js` (espacio, Tierra, planetas con anillos, estelas).
 - Aprendido: en planos enormes el desenfoque debe ser muy bajo (.0009 a .002) o la nave parece una maqueta.
 - Comparte cápsulas, 666, ventanal, planetas, desierto, móvil, botones y 13 frases con `capsula-666`, que se hace en otra rama. Buscar allí antes de fabricar nada.

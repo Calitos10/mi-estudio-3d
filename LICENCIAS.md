@@ -37,3 +37,4 @@
 | Figtree (de @fontsource/figtree 6.0.1, convertida a TTF) | OFL 1.1, texto en motor/fuentes | Subtítulos palabra a palabra, botones y grabados |
 | `biblioteca/escenarios/` lanzamiento, orbita, pasillo-capsulas, pared-capsulas, desierto-cristales y espacio-movil; `biblioteca/objetos/` capsula, nave, torre-lanzamiento, modulo-pasillo, puerta-redonda, pasarela, ventanal y barra-cierre | Creados por código: `fabricas/escenarios/` y `motor/espacio.js` | Propio |
 | Voces de `proyectos/capsula-666` | ElevenLabs, plan Starter: Ricky | 605 caracteres hasta ahora (dos muestras y tres tomas descartadas) |
+| `biblioteca/objetos/movil/fotos/nave-estadio.jpg` | Fotograma propio del escenario `nave-estadio` | Pantalla del móvil |

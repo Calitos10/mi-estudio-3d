@@ -6,7 +6,7 @@ import { HDRLoader } from 'three/examples/jsm/loaders/HDRLoader.js';
 import { crearActor } from './actores.js';
 import { crearCapas, crearEspejo, crearMarcador } from './capas.js';
 import { crearCielo, crearFotones, crearPrisma } from './luz.js';
-import { crearOrbita } from './orbita.js';
+import { crearOrbita, posarEstadio } from './orbita.js';
 import { animarConjuntos, crearBarras, crearBotones, crearCalcas, crearConjuntos, crearFuego, crearNubes, crearUniverso } from './espacio.js';
 import { crearAcabado, crearFijo, crearHumo, crearPantalla, crearPolvo, crearReflejo, entorno } from './cine.js';
 const suave = x => { x = Math.min(1, Math.max(0, x)); return x * x * x * (x * (6 * x - 15) + 10); };
@@ -168,9 +168,10 @@ async function prepararCapas(m, base, e, p, objetos, actores, semilla) {
 async function montarEspacio(e, p, objetos, azar, w, h) {
   const x = p.espacio ?? {}, l = cine.espacio = [], cj = cine.conjuntos, com = cine.capas; cine.adornos = []; if (x.calcas?.some(q => q.tipo === 'texto') || x.botones) await document.fonts.load('800 40px Figtree');
   const pon = (q, dato) => { if (q.o) s.add(q.o); l.push(Object.assign(q, { dato })); return q; };
-  if (e.universo) { s.background = null; const q = pon(crearUniverso({ ...e.universo, ...x.universo, lejos: e.lejos ?? 50 }, r, azar)); if (e.universo.sin_reflejo) cine.adornos.push(q.o); }
+  let cielo; if (e.universo) { s.background = null; const q = cielo = pon(crearUniverso({ ...e.universo, ...x.universo, lejos: e.lejos ?? 50 }, r, azar)); if (e.universo.sin_reflejo) cine.adornos.push(q.o); }
   for (const q of e.telones ?? []) { const o = new T.Mesh(new T.PlaneGeometry(...q.tam), new T.MeshBasicMaterial()); o.position.fromArray(q.pos); o.rotation.y = (q.giro ?? 0) * Math.PI / 180; s.add(o); if (q.solo_reflejo) { o.visible = false; cj.solo.push(o); } const k = new T.Color(q.color); l.push({ animar: () => o.material.color.copy(k).multiply(com.luzSala.value) }); } // chapa lisa que tapa lo que hay detrás de las rendijas
   for (const q of e.brillos ?? []) { const o = new T.Mesh(new T.PlaneGeometry(...q.tam), new T.MeshBasicMaterial({ side: T.DoubleSide })); o.position.fromArray(q.pos); o.rotation.x = Math.PI / 2 * .6; o.visible = false; s.add(o); cj.solo.push(o); l.push({ animar: () => o.material.color.set(q.color).multiplyScalar(q.fuerza * (com.niveles[q.capa]?.value ?? 1)) }); }
+  if (x.estadio) { const q = posarEstadio(r, s, x.estadio, cielo, azar); cine.adornos.push(q.o); l.push({ animar: t => q.animar(t, c, tramo) }); }
   if (x.calcas) cine.adornos.push(pon(crearCalcas(x.calcas, cj, com)).o); if (x.barras) cine.adornos.push(pon(await crearBarras(x.barras, cj, com, objetos, cine.mapaDe)).o);
   if (x.fuego) { const d = cj.sueltos[x.fuego.de]; const f = crearFuego(x.fuego, d, com.niveles.fuego, azar); l.push({ animar: t => f.animar(t, x.fuego) }); }
   for (const [n, { g, d }] of Object.entries(cj?.sueltos ?? {})) if (d.ojo) { // cristal del ojo de buey: oscuro, o con lo que se ve dentro
