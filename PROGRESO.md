@@ -1,7 +1,13 @@
 # Progreso
 
-- **Fase actual:** 0, terminada y pendiente de aprobación. No empezar la fase 1 sin ella.
-- **Rama:** `fase-0-analisis`. Sin subir: GitHub rechaza la escritura hasta instalar la app de Claude.
+- **Fase 0:** aprobada el 30-12-2026.
+- **Fase 1:** construida, **sin terminar**. Falta generar la voz real.
+- **Rama:** `fase-1-cadena-minima`.
+
+## Siguiente paso
+1. En una sesión de claude.ai/code cuyo entorno tenga el secreto de ElevenLabs: `npm ci`, `npm test` y `node estudio.mjs crear prueba-minima`.
+2. Comprobar que la cuenta puede usar la voz, que los subtítulos coinciden con el audio y que dos ejecuciones dan el mismo archivo.
+3. Enseñar el vídeo al usuario y esperar su aprobación antes de la fase 2.
 
 ## Datos confirmados por el usuario
 - ElevenLabs: plan Starter (de pago).
@@ -10,8 +16,7 @@
 
 ## Para continuar en otra sesión
 1. Leer `PLAN.md`, sobre todo las decisiones (apartado 4).
-2. Comprobar acceso a api.elevenlabs.io y a la clave, sin mostrarla nunca.
-3. Los archivos de `pruebas/fase0/` son el código de las mediciones, con rutas del entorno original. No son el motor.
+2. Los archivos de `pruebas/fase0/` son el código de las mediciones, con rutas del entorno original. No son el motor.
 
 ## Aprendido
 - La luz horneada se guarda en HDR con la curva sRGB aplicada: hay que pasarla a lineal al leerla o sale lavada.

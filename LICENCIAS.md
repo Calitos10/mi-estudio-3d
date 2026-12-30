@@ -6,6 +6,9 @@
 | Three.js 0.188.0 | MIT | Dibujo de fotogramas |
 | Rhubarb Lip Sync | MIT y otras permisivas | Movimiento de boca |
 | FFmpeg 6.1.1 | LGPL/GPL según compilación | Montaje |
-| Oswald, Montserrat (paquetes 6.0.1) | OFL 1.1 | Candidatas para subtítulos |
+| Oswald SemiBold (de @fontsource/oswald 6.0.1, convertida a TTF) | OFL 1.1, texto en motor/fuentes | Subtítulos |
+| playwright-core 1.56.1 | Apache 2.0 | Controla el navegador que dibuja |
+| esbuild 0.25.12, Ajv 8.21.0 | MIT | Preparar el código y validar guiones |
+| Escenario pasillo-puerta y ambiente sonoro | Propios, hechos por código | Vídeo de prueba |
 | Voces de ElevenLabs | Plan gratuito: no comercial y con atribución. Planes de pago: uso comercial | Voces |
 | referencia_1.mp4, referencia_2.mp4 | De terceros (@ultimadecision2) | Solo análisis. No se reutiliza nada |

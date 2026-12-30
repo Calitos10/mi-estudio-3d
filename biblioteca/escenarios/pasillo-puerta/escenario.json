@@ -1,0 +1,16 @@
+{
+  "nombre": "Pasillo nocturno con puerta",
+  "origen": "Creado por código: fabricas/escenarios/pasillo_puerta.py",
+  "licencia": "Propio",
+  "modelo": "modelo.glb",
+  "luz": "luz.hdr",
+  "malla_con_luz_fija": "estatico",
+  "ocultar": ["movil", "pant"],
+  "fondo": "#05060f",
+  "luces": [
+    { "tipo": "foco", "color": "#7088ff", "fuerza": 22, "desde": [-0.8, 2.5, 2.6], "hacia": [0.2, 0.9, 0], "angulo": 0.6 },
+    { "tipo": "punto", "color": "#ff7a22", "fuerza": 1.2, "desde": [0, 0.12, 0.25] },
+    { "tipo": "cielo", "color": "#5560c0", "suelo": "#3a1c10", "fuerza": 0.9 }
+  ],
+  "piezas": { "pomo": { "mallas": ["manilla", "cuello"], "eje": [0, 0, 1], "centro": [0.38, 1.02, 0.09] } }
+}

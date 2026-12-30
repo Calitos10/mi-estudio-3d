@@ -1,0 +1,46 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import { ejecutar } from './util.mjs';
+const FUENTES = path.resolve(import.meta.dirname, 'fuentes');
+const esc = s => s.replace(/\\/g, '\\\\').replace(/:/g, '\\:').replace(/'/g, "\\'");
+
+export function medir(f) {
+  const t = ejecutar('ffmpeg', ['-hide_banner', '-nostats', '-i', f, '-vn', '-af', 'loudnorm=print_format=json', '-f', 'null', '-']).stderr;
+  const j = JSON.parse(t.slice(t.lastIndexOf('{'), t.lastIndexOf('}') + 1));
+  return { lufs: Number(j.input_i), pico: Number(j.input_tp) };
+}
+// Ambiente hecho por código (ruido grave y zumbido); baja solo cuando hay voz.
+export function mezclar({ voces, dur, semilla, vol, dir }) {
+  const bruto = path.join(dir, 'mezcla.wav'), sal = path.join(dir, 'audio.wav');
+  const ent = ['-f', 'lavfi', '-i', `anoisesrc=color=brown:seed=${semilla}:r=48000:a=0.5:d=${dur}`, '-f', 'lavfi', '-i', `sine=f=55:r=48000:d=${dur}`];
+  voces.forEach(v => ent.push('-i', v.mp3));
+  let f = `[0]lowpass=f=320,volume=0.35[r];[1]tremolo=f=0.2:d=0.6,volume=0.5[z];[r][z]amix=2:normalize=0,afade=t=in:d=0.4,afade=t=out:st=${Math.max(0, dur - .5)}:d=0.5,aformat=channel_layouts=stereo[amb]`;
+  if (voces.length) {
+    f += ';' + voces.map((v, i) => `[${i + 2}]aresample=48000,aformat=channel_layouts=stereo,adelay=${Math.round(v.inicio * 1000)}:all=1[v${i}]`).join(';');
+    f += `;${voces.map((_, i) => `[v${i}]`).join('')}amix=${voces.length}:normalize=0,apad=whole_dur=${dur},asplit[va][vb];[amb][va]sidechaincompress=threshold=0.02:ratio=8:attack=40:release=400[ab];[ab][vb]amix=2:normalize=0[m]`;
+  } else f += ';[amb]anull[m]';
+  ejecutar('ffmpeg', ['-v', 'error', '-y', ...ent, '-filter_complex', f, '-map', '[m]', '-t', String(dur), '-ar', '48000', '-c:a', 'pcm_f32le', bruto]);
+  // Con voz se lleva al volumen objetivo; sin voz el ambiente queda bajo.
+  const g = (voces.length ? vol.objetivo_lufs : -30) - medir(bruto).lufs, lim = 10 ** ((vol.pico_max_dbtp - .7) / 20);
+  ejecutar('ffmpeg', ['-v', 'error', '-y', '-i', bruto, '-af', `volume=${g.toFixed(2)}dB,aresample=192000,alimiter=limit=${lim.toFixed(4)}:level=0,aresample=48000`, '-c:a', 'pcm_s24le', sal]);
+  return sal;
+}
+export function montar({ trozos, audio, ass, dir, salida, dur, titulo }) {
+  const lista = path.join(dir, 'lista.txt');
+  fs.writeFileSync(lista, trozos.map(f => `file '${f.replace(/'/g, "'\\''")}'\n`).join(''));
+  ejecutar('ffmpeg', ['-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', lista, '-i', audio, '-map', '0:v', '-map', '1:a', '-vf', `subtitles=filename='${esc(ass)}':fontsdir='${esc(FUENTES)}'`, '-t', String(dur),
+    '-c:v', 'libx264', '-preset', 'medium', '-crf', '17', '-pix_fmt', 'yuv420p', '-threads', '2', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709',
+    '-c:a', 'aac', '-b:a', '192k', '-map_metadata', '-1', '-fflags', '+bitexact', '-flags:v', '+bitexact', '-flags:a', '+bitexact', '-metadata', `title=${titulo}`, '-movflags', '+faststart', salida]);
+}
+export function comprobar(f, { tam, fps, dur, conVoz, vol }) {
+  const i = JSON.parse(ejecutar('ffprobe', ['-v', 'error', '-count_packets', '-show_streams', '-show_format', '-of', 'json', f]).stdout);
+  const v = i.streams.find(x => x.codec_type === 'video'), a = i.streams.find(x => x.codec_type === 'audio'), m = medir(f), q = [];
+  const ok = (n, c, d) => q.push({ prueba: n, bien: !!c, dato: d });
+  ok('Tamaño', v.width === tam[0] && v.height === tam[1], `${v.width}x${v.height}`);
+  ok('Fotogramas', +v.nb_read_packets === Math.round(dur * fps) && v.r_frame_rate === `${fps}/1`, `${v.nb_read_packets} a ${v.r_frame_rate}`);
+  ok('Formatos', v.codec_name === 'h264' && a?.codec_name === 'aac', `${v.codec_name} y ${a?.codec_name}`);
+  ok('Duración', Math.abs(+i.format.duration - dur) < .08, `${(+i.format.duration).toFixed(2)} s`);
+  ok('Sin saturar', m.pico <= vol.pico_max_dbtp + .1, `pico ${m.pico} dBTP`);
+  if (conVoz) ok('Volumen', Math.abs(m.lufs - vol.objetivo_lufs) <= 1.5, `${m.lufs} LUFS`);
+  return q;
+}

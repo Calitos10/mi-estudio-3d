@@ -1,0 +1,13 @@
+{
+  "formato": { "9:16": [1080, 1920], "16:9": [1920, 1080], "1:1": [1080, 1080] },
+  "fps": 30,
+  "volumen": { "objetivo_lufs": -14, "pico_max_dbtp": -1 },
+  "voz": {
+    "modelo": "eleven_multilingual_v2",
+    "formato": "mp3_44100_128",
+    "ajustes": { "stability": 0.5, "similarity_boost": 0.75, "style": 0.2, "use_speaker_boost": true },
+    "semilla": 7,
+    "limite_caracteres": 3000
+  },
+  "subtitulos": { "fuente": "Oswald", "altura": 0.17, "tamano": 0.056, "max_letras_linea": 22, "margen_lateral": 0.09 }
+}

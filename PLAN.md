@@ -1,6 +1,6 @@
 # Plan del estudio 3D (fase 0)
 
-Estado: **pendiente de aprobación**. Mediciones hechas el 30-12-2026.
+Estado: **aprobado** el 30-12-2026. Mediciones hechas el 30-12-2026.
 
 ## 1. Qué enseñan las referencias
 

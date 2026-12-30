@@ -1,0 +1,62 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { validar } from '../estudio.mjs';
+import { ajustar, ass, lineas, srt, trocear } from '../motor/subtitulos.mjs';
+import { contarCaracteres, explicar, generarVoz, rutaVoz, tiemposEstimados } from '../motor/voz.mjs';
+import { medir, mezclar } from '../motor/montaje.mjs';
+import { ejecutar } from '../motor/util.mjs';
+const raiz = path.resolve(import.meta.dirname, '..'), ej = () => JSON.parse(fs.readFileSync(path.join(raiz, 'proyectos/prueba-minima/proyecto.json')));
+
+test('acepta el proyecto de ejemplo y rechaza los erróneos', () => {
+  validar(ej());
+  const a = ej(); a.planos[0].dialogos[0].personaje = 'nadie'; assert.throws(() => validar(a), /nadie/);
+  const b = ej(); delete b.titulo; assert.throws(() => validar(b), /titulo/);
+});
+test('los subtítulos conservan el texto, caben y no se pisan', () => {
+  const x = '¿Quién llama a estas horas? Mamá, no abras: la señora de la escalera ya estaba dentro cuando llegué. ¡Corre!';
+  const s = ajustar(trocear(tiemposEstimados(x), 22), 60);
+  assert.equal(s.map(y => y.texto).join(' '), x);
+  s.forEach((y, i) => { const l = lineas(y.texto, 22); assert.ok(l.length <= 2 && l.every(z => z.length <= 22)); assert.ok(y.fin > y.inicio); if (s[i + 1]) assert.ok(y.fin <= s[i + 1].inicio); });
+});
+test('formato de tiempos en SRT y ASS', () => {
+  const s = [{ texto: 'Hola', inicio: 59.9996, fin: 61.5, color: '#7fd4f7' }];
+  assert.match(srt(s, 22), /00:01:00,000 --> 00:01:01,500/);
+  assert.match(ass(s, [1080, 1920], { fuente: 'Oswald', altura: .17, tamano: .042, max_letras_linea: 22, margen_lateral: .09 }), /0:01:00\.00,0:01:01\.50.*&H00F7D47F/);
+});
+test('la voz guardada se reutiliza y cambiar el texto la invalida', () => {
+  const d = fs.mkdtempSync(path.join(os.tmpdir(), 'voz-')), cfg = { modelo: 'm', ajustes: {}, semilla: 1, formato: 'f' }, l = { texto: 'Hola' };
+  const r = rutaVoz(d, l, 'v', cfg); fs.writeFileSync(r.mp3, 'x'); fs.writeFileSync(r.json, '{}');
+  assert.equal(generarVoz(d, l, 'v', cfg).nuevo, false);
+  assert.notEqual(rutaVoz(d, { texto: 'Adiós' }, 'v', cfg).mp3, r.mp3);
+  assert.equal(contarCaracteres([l, l]), 8); assert.match(explicar('401'), /clave/); assert.match(explicar('000'), /conexión/);
+});
+test('la mezcla con voz llega al volumen objetivo sin saturar', () => {
+  const d = fs.mkdtempSync(path.join(os.tmpdir(), 'mez-')), mp3 = path.join(d, 'v.mp3'); // tono que hace de voz
+  ejecutar('ffmpeg', ['-v', 'error', '-f', 'lavfi', '-i', 'sine=f=300:d=2', '-af', 'tremolo=f=4:d=0.9', mp3]);
+  const m = medir(mezclar({ voces: [{ mp3, inicio: .5 }], dur: 4, semilla: 7, vol: { objetivo_lufs: -14, pico_max_dbtp: -1 }, dir: d }));
+  assert.ok(m.pico <= -1, `pico ${m.pico}`); assert.ok(Math.abs(m.lufs + 14) < 1.5, `volumen ${m.lufs}`);
+});
+test('no hay claves guardadas en el proyecto', () => {
+  for (const f of ejecutar('git', ['ls-files', '-co', '--exclude-standard'], { cwd: raiz }).stdout.trim().split('\n')) {
+    if (/\.(mp4|glb|hdr|ttf|png|mp3)$/.test(f) || !fs.existsSync(path.join(raiz, f))) continue;
+    assert.doesNotMatch(fs.readFileSync(path.join(raiz, f), 'utf8'), /\bsk_[0-9a-f]{20,}/, f);
+  }
+});
+test('pide la voz bien y guarda audio y tiempos sin guardar la clave (servidor de prueba local)', async () => {
+  const { spawn } = await import('node:child_process'); const { once } = await import('node:events');
+  const srv = spawn(process.execPath, ['-e', `require('http').createServer((q,r)=>{let b='';q.on('data',d=>b+=d);q.on('end',()=>{const t=JSON.parse(b).text,c=[...t];if(q.headers['xi-api-key']!=='clave-falsa'){r.statusCode=401;return r.end('{}')}r.end(JSON.stringify({audio_base64:Buffer.from('audio').toString('base64'),alignment:{characters:c,character_start_times_seconds:c.map((_,i)=>i/10),character_end_times_seconds:c.map((_,i)=>(i+1)/10)}}))})}).listen(0,'127.0.0.1',function(){console.log(this.address().port)})`]);
+  const antes = process.env.ELEVENLABS_API_KEY;
+  try {
+    const puerto = String((await once(srv.stdout, 'data'))[0]).trim(), d = fs.mkdtempSync(path.join(os.tmpdir(), 'api-'));
+    const cfg = { modelo: 'm', ajustes: {}, semilla: 1, formato: 'mp3', url: `http://127.0.0.1:${puerto}` }, l = { texto: '¿Quién "llama"? ñ' };
+    process.env.ELEVENLABS_API_KEY = 'clave-falsa';
+    const r = generarVoz(d, l, 'v', cfg);
+    assert.equal(r.nuevo, true); assert.equal(fs.readFileSync(r.mp3, 'utf8'), 'audio'); assert.equal(r.tiempos.letras.join(''), l.texto);
+    assert.equal(generarVoz(d, l, 'v', cfg).nuevo, false);
+    for (const f of fs.readdirSync(d)) assert.ok(!fs.readFileSync(path.join(d, f), 'utf8').includes('clave-falsa'));
+    process.env.ELEVENLABS_API_KEY = 'mala'; assert.throws(() => generarVoz(d, { texto: 'otra' }, 'v', cfg), /no acepta la clave/);
+  } finally { srv.kill(); if (antes === undefined) delete process.env.ELEVENLABS_API_KEY; else process.env.ELEVENLABS_API_KEY = antes; }
+});

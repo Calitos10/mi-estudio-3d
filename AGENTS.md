@@ -1,0 +1,12 @@
+# Instrucciones para la IA
+
+Lee `PROGRESO.md` y `PLAN.md` antes de tocar nada. El usuario es principiante, vive en España y no ejecuta nada en su ordenador: háblale claro y entrega los vídeos para descargar.
+
+- Prepara la sesión con `npm ci`. Pruebas: `npm test`. Vídeo: `node estudio.mjs crear <proyecto>`.
+- El guion vive en `proyectos/<nombre>/proyecto.json` (reglas en `esquemas/`). No escribas código para un vídeo concreto.
+- `--sin-voz` es solo para borradores. Nunca lo entregues como vídeo terminado.
+- Clave de ElevenLabs: secreto de red del entorno (encabezado `xi-api-key`) o `ELEVENLABS_API_KEY`. No la pidas, muestres, escribas ni uses si aparece en el chat.
+- Pide permiso antes de superar 3000 caracteres, gastar en otro servicio, publicar o borrar.
+- `referencia_*.mp4` es solo para análisis: no copiar personajes, guiones, marca ni imágenes.
+- Mira fotogramas de cada plano antes de entregar. No digas que has oído algo.
+- Termina cada fase con pruebas, resultado y fallos, y espera aprobación. Actualiza `PROGRESO.md` y `LICENCIAS.md`.
