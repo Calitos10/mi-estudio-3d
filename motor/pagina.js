@@ -5,7 +5,7 @@ import { EXRLoader } from 'three/examples/jsm/loaders/EXRLoader.js';
 import { HDRLoader } from 'three/examples/jsm/loaders/HDRLoader.js';
 import { crearActor } from './actores.js';
 import { crearCapas, crearEspejo, crearMarcador } from './capas.js';
-import { crearAcabado, crearFijo, crearPantalla, crearPolvo, crearReflejo, entorno } from './cine.js';
+import { crearAcabado, crearFijo, crearHumo, crearPantalla, crearPolvo, crearReflejo, entorno } from './cine.js';
 const suave = x => { x = Math.min(1, Math.max(0, x)); return x * x * x * (x * (6 * x - 15) + 10); };
 const v = a => new T.Vector3(...a);
 let r, s, c, plano, piezas, fases, cine;
@@ -50,6 +50,7 @@ window.preparar = async ({ plano: p, escenario: e, objetos = {}, actores = {}, t
   fases = Array.from({ length: 6 }, () => azar() * Math.PI * 2);
   if (!cine) return;
   s.add(c); cine.lente = p.camara.desenfoque ? { fuerza: p.camara.desenfoque, foco: 1 } : null; cine.acabado = crearAcabado(r, s, c, { ...e.acabado, ...p.acabado }, w, h, cine.lente);
+  cine.humos = (e.humos ?? []).map(crearHumo); cine.humos.forEach(h => s.add(h.o));
   if (p.polvo) { cine.polvo = crearPolvo(azar, encuadre(p.duracion / 2).mira); s.add(cine.polvo.o); }
   if (e.capas) return; const largo = !!Object.values(e.pases)[0].lampara; if (largo) cine.gente.forEach(a => { a.raiz.visible = false; }); cine.entorno = entorno(r, s, p.camara.reflejos ?? e.reflejos_desde ?? [0, 1.1, 1]); cine.gente.forEach(a => { a.raiz.visible = true; });
 };
@@ -167,7 +168,7 @@ function capasListas() {
   r.toneMapping = T.NoToneMapping; r.shadowMap.needsUpdate = true; u.espejando.value = 1;
   const id = Object.values(u.niveles).map(n => Math.round(n.value * 25)).join() + (plano.acciones ?? []).map(() => Object.values(piezas).map(q => [q.g.visible, ...q.g.position.toArray().map(x => x.toFixed(2))])).join();
   if (cine.id !== id) { // el brillo del metal y de la piel sigue a las luces que hay encendidas
-    cine.id = id; u.cubo.value = cine.nada.texture; quita([...cine.sombras, ...cine.gente.map(a => a.raiz), ...cine.puestos.map(q => q.grupo), ...(cine.polvo ? [cine.polvo.o] : [])], () => cine.ojo.update(r, s)); u.cubo.value = cine.cubo.texture;
+    cine.id = id; u.cubo.value = cine.nada.texture; quita([...cine.sombras, ...cine.gente.map(a => a.raiz), ...cine.puestos.map(q => q.grupo), ...(cine.polvo ? [cine.polvo.o] : []), ...(cine.humos ?? []).map(h => h.o)], () => cine.ojo.update(r, s)); u.cubo.value = cine.cubo.texture;
     cine.ent?.dispose(); cine.ent = cine.pmrem.fromCubemap(cine.cubo.texture); s.environment = cine.ent.texture; s.environmentIntensity = 1;
   }
   for (const x of Object.values(cine.espejos)) quita([...cine.sombras, ...x.q.mallas.map(n => cine.mallas[n])], () => x.dibujar(c));
@@ -183,7 +184,7 @@ function animarCine(t) {
     grupo.rotation.set(...[b.x + Math.sin(t * .9 + fases[3]) * .5, b.y + Math.sin(t * 1.1 + fases[4]) * .7, b.z + Math.sin(t * .8 + fases[5]) * .5].map(x => x * Math.PI / 180));
     pan?.dibujar(t);
   }
-  cine.polvo?.animar(t, c.position); cine.gente.forEach((a, i) => { a.animar(t, c.position); if (i < 2) a.pisadas.forEach((q, j) => u.huella.value[i * 2 + j].copy(q)); });
+  cine.polvo?.animar(t, c.position); (cine.humos ?? []).forEach(h => h.animar(t, c.position)); cine.gente.forEach((a, i) => { a.animar(t, c.position); if (i < 2) a.pisadas.forEach((q, j) => u.huella.value[i * 2 + j].copy(q)); });
   if (cine.capas) return animarCapas(t);
   const niv = { luna: 1, rendija: 1, lampara: 1, ...plano.ambiente }; let lam = niv.lampara;
   let g = 1; u.pie.value.forEach(p => p.set(9, 0));

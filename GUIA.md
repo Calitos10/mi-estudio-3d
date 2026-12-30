@@ -9,6 +9,7 @@ Para el usuario: escribe la idea en el chat («una comedia de 25 s en una cocina
 4. `node estudio.mjs revisar <nombre> [p03 p07]`: mide cada plano, prueba hasta 5 cámaras y guarda la elegida en `camaras.json`. Si dice OJO, cambia el guion de ese plano. Unos 2 min 30 s para 12 planos.
 5. `node estudio.mjs mirar <nombre> [segundos]`: mira fotogramas de todos los planos. El revisor no ve gestos raros, piezas atravesadas ni si se entiende el chiste.
 6. `node estudio.mjs crear <nombre>`: vídeo y control de calidad.
+7. Transcribe también el vídeo terminado: el control de cada toma puede pasar por alto un tartamudeo (pasó con «Ca-Café Lunes»). Si ocurre, cambia la etiqueta de esa frase y regraba solo esa.
 
 ## El guion corto
 - `categoria`: comedia, terror, misterio, romance, aventura, drama, anuncio o explicacion. Decide luz de relleno, ritmo, cámara, color y música (`motor/estilos.json`).
@@ -22,6 +23,8 @@ Una lista de piezas en `fabricas/escenarios/decorados/<nombre>.json`, sin códig
 1. `python fabricas/escenarios/decorado.py <lista> --vista imagen.png` (2 min) para verlo.
 2. `--hornear carpeta --tam .4 --muestras 8` para probar; `--tam .72 --muestras 10` para el bueno (menos de 10 min).
 3. Copia la carpeta a `biblioteca/escenarios/<nombre>`.
+
+Vapor: `humos` en `escenario`, con el punto y la altura.
 
 En la lista van también los `sitios` (dónde se sienta o está cada personaje), los `detalles` (objetos para primeros planos) y los planos `generales`. Hace falta fondo largo en las direcciones de cámara: otra habitación, una ventana. Python con `bpy` 5.x, `numpy` y `scikit-image`.
 

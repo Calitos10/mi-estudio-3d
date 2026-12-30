@@ -204,7 +204,7 @@
             "tristeza",
             "enfado",
             "alegria",
-            "sospecha"
+            "sospecha", "dormido"
            ]
           },
           "fuerza": {
@@ -282,7 +282,7 @@
              "tristeza",
              "enfado",
              "alegria",
-             "sospecha"
+             "sospecha", "dormido"
             ]
            },
            "fuerza": {

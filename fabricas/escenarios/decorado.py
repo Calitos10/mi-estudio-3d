@@ -21,6 +21,7 @@ class Pz:
     def bola(s, x, y, z, r, m, k=(1, 1, 1)): o = bola('p', s.p(x, y, z), r * s.e, m, s.g, (k[0], k[2], k[1])); o.rotation_euler[2] = s.a; return o
     def tubo(s, pts, r, m): return tubo('p', [s.p(*q) for q in pts], r * s.e, m, s.g)
     def luz(s, x, y, z, e, c, capa, hacia=None, tam=.12, t='POINT'): l = luz(t, 'l', s.p(x, y, z), e, col(c), s.p(*hacia) if hacia else None, **({'size': tam} if t == 'AREA' else {'shadow_soft_size': tam})); LUC.setdefault(capa, []).append(l); return l
+    def texto(s, t, x, y, z, alto, m, inc=0): return letrero('p', t, s.p(x, y, z), alto * s.e, m, s.g, (math.pi / 2 + R(inc), 0, s.a), .0012)
 rnd = random.random
 
 def habitacion(q, d):
@@ -28,6 +29,7 @@ def habitacion(q, d):
     x0, x1, z0, z1, H = d['x0'], d['x1'], d['z0'], d['z1'], d['alto']; W = M(d.get('pared', '#e8dcc4'), .85, 'suave'); Z = M(d.get('zocalo', '#f4efe4'), .5); G = .12
     if d.get('techo', True): q.caja((x0 + x1) / 2, H + .05, (z0 + z1) / 2, x1 - x0 + .24, .1, z1 - z0 + .24, M(d.get('color_techo', '#f3eee2'), .9, 'suave'), 0)
     a = q.g; q.g = 'suelo' if d.get('principal', True) else a; s = d.get('suelo', {}); c = [M(k, s.get('brillo', .35), s.get('tex', 'pintura')) for k in s.get('colores', ['#d9c7a5', '#c2ab84'])]
+    q.caja((x0 + x1) / 2, -.035, (z0 + z1) / 2, x1 - x0, .02, z1 - z0, M('#2a1a10', .9), 0)   # base oscura: por las juntas no se ve el vacío
     if s.get('tipo') == 'tablas':
         n = round((x1 - x0) / .14); u = (x1 - x0) / n
         for i in range(n):
@@ -82,11 +84,15 @@ def cuadro(q, d):
     w, h = d.get('ancho', .5), d.get('alto', .65); q.caja(0, 0, 0, w + .06, h + .06, .03, M(d.get('marco', '#b87a45'), .4, 'maderaZ'), .006); q.caja(0, 0, .014, w, h, .008, M(d.get('fondo', '#f6e9cf'), .8), 0); c = d.get('colores', ['#e0694b', '#f0b95a', '#41708c'])
     for i in range(3): r = w * (.30 - .07 * i); q.cil((i - 1) * w * .17, (1 - i) * h * .17, .020 + i * .002, r, .002, M(c[i % len(c)], .8), eje='z', bis=0)
 def reloj(q, d):
+    if 'hora' in d:
+        h, mi = d['hora']; k = M('#30302e', .5); q.cil(0, 0, 0, .17, .04, M(d.get('color', '#30302e'), .35), eje='z'); q.cil(0, 0, .018, .145, .012, M('#fffaf0', .5), eje='z', bis=0); [q.caja(.12 * math.sin(i * math.pi / 6), .12 * math.cos(i * math.pi / 6), .027, .010, .010, .003, k, 0) for i in range(12)]
+        for g, L, w, z in ((h * 30 + mi / 2, .075, .012, .029), (mi * 6, .115, .008, .031)): v = (math.sin(R(g)), math.cos(R(g))); q.tubo([(-v[0] * .015, -v[1] * .015, z), (v[0] * L, v[1] * L, z)], w / 2, k)
+        return
     q.cil(0, 0, 0, .17, .04, M('#e0694b', .35), eje='z'); q.cil(0, 0, .018, .145, .012, M('#fffaf0', .5), eje='z', bis=0); [q.caja(.12 * math.sin(i * math.pi / 6), .12 * math.cos(i * math.pi / 6), .027, .010, .010, .003, M('#30302e', .5), 0) for i in range(12)]; q.caja(.022, .030, .029, .010, .085, .003, M('#30302e', .5), 0, (0, 0, 40)); q.caja(-.045, .015, .031, .008, .115, .003, M('#30302e', .5), 0, (0, 0, -72))
 def planta(q, d):
     h = d.get('alto', .5); q.cil(0, .07 * h / .5, 0, .055 * h / .5, .14 * h / .5, M(d.get('color', '#c9683f'), .7), r2=.075 * h / .5)
     for i in range(int(d.get('hojas', 16))): a, inc = i * 2.4, .15 + .85 * rnd(); L = h * (.45 + .45 * rnd()); v = Vector((math.cos(a) * math.sin(inc), math.sin(a) * math.sin(inc), math.cos(inc))); b = Vector(q.p(0, .13 * h / .5, 0)); o = bola('p', b + v * L * .52, .5, M(random.choice(['#3f8f4f', '#2f7a45', '#66a85a']), .5), q.g, (.12 * h, .010, L)); o.rotation_mode = 'QUATERNION'; o.rotation_quaternion = v.to_track_quat('Z', 'Y')
-def taza(q, d): q.cil(0, .045, 0, .036, .09, M(d.get('color', '#41708c'), .2), r2=.042); q.cil(0, .083, 0, .037, .006, M('#3a2013', .15), bis=0); q.tubo([(.036, .07, 0), (.068, .065, 0), (.068, .03, 0), (.036, .022, 0)], .006, M(d.get('color', '#41708c'), .2))
+def taza(q, d): q.cil(0, .045, 0, .036, .09, M(d.get('color', '#41708c'), .2), r2=.042); q.cil(0, .0895, 0, .0375, .003, M('#3a1d0e', .8), bis=0); q.tubo([(.0405 * math.cos(i * math.pi / 16), .0905, .0405 * math.sin(i * math.pi / 16)) for i in range(33)], .0026, M(d.get('color', '#41708c'), .2)); q.tubo([(.036, .07, 0), (.068, .065, 0), (.068, .03, 0), (.036, .022, 0)], .006, M(d.get('color', '#41708c'), .2))
 def plato(q, d): m = M(d.get('color', '#8fc7e8'), .15); q.cil(0, .006, 0, .075, .010, m, r2=.125, bis=.002); q.cil(0, .012, 0, .118, .004, M('#ffffff', .15), r2=.128, bis=.001)
 def cafetera(q, d): m = M('#c9ced0', .25, m=1); k = M('#2b2b2b', .4); q.cil(0, .05, 0, .06, .10, m, r2=.045); q.cil(0, .14, 0, .042, .09, m, r2=.06); q.cil(0, .195, 0, .058, .02, m, r2=.01); q.bola(0, .215, 0, .012, k); q.tubo([(.05, .18, 0), (.10, .17, 0), (.095, .09, 0)], .009, k)
 def frutero(q, d): q.cil(0, .035, 0, .06, .07, M('#f7f1e3', .3), r2=.15); [q.bola(.075 * math.cos(i * 1.3), .085 + .02 * (i % 2), .075 * math.sin(i * 1.3), .042, M(c, .4)) for i, c in enumerate(('#e5602f', '#f0b23a', '#d8412f', '#f0b23a', '#8fb53a'))]
@@ -115,8 +121,45 @@ def exterior(q, d):
     L = d.get('ancho', 9); q.caja(0, 2, -4, L * 1.6, 9, .02, M(d.get('cielo', '#8fd0f5'), .9, e=d.get('brillo', 1.6)), 0)
     for i in range(5): x = -L * .45 + i * L * .22 + rnd() * .4; h = 1.6 + 1.5 * rnd(); q.caja(x, h / 2 - .8, -3.2, 1.3, h + .8, .6, M(random.choice(['#f3c9a0', '#f7e3b5', '#e8a48f', '#cfe0d8']), .9, 'pintura', e=.5), .01); q.cil(x, h - .2, -3.2, .95, .5, M('#c9683f', .8, e=.35), r2=.02, bis=0); [q.caja(x + a, h * .35 + b, -2.89, .2, .3, .02, M('#5f86a0', .3), 0) for a in (-.3, .3) for b in (0, .6)]
     for i in range(7): x = -L * .42 + i * L * .14 + rnd() * .3; q.cil(x, -.1, -1.9, .05, 1.2, M('#7a5230', .8)); [q.bola(x + (rnd() - .5) * .5, .75 + (rnd() - .3) * .5, -1.9 + (rnd() - .5) * .4, .32 + .12 * rnd(), M(random.choice(['#5fa84f', '#79bb5a', '#4a9450']), .9, 'pintura', e=.25)) for _ in range(5)]
+def barra(q, d):
+    """Barra de bar a lo largo de z, con listones en las dos caras y reposapiés en la izquierda."""
+    L, h, w = d['largo'], d.get('alto', .96), d.get('ancho', .56); C = M(d.get('color', '#2f5d50'), .5, 'suave'); q.caja(0, (h - .05) / 2 + .05, 0, w - .14, h - .10, L - .08, C, .004); q.caja(0, .04, 0, w - .18, .08, L - .12, M('#2b2b2b', .7)); q.caja(0, h - .025, 0, w, .05, L, M(d.get('tapa', '#a8703f'), .28, 'maderaZ'), .012); n = round(L / .09); u = (L - .08) / n
+    for i in range(n): [q.caja(s * (w / 2 - .062), h / 2, -L / 2 + .04 + (i + .5) * u, .02, h - .14, u - .012, C, .006) for s in (-1, 1)]
+    m = round((w - .14) / .09); [q.caja((i + .5 - m / 2) * (w - .14) / m, h / 2, L / 2 - .032, (w - .14) / m - .012, h - .14, .02, C, .006) for i in range(m)]
+    q.cil(-w / 2 - .03, .20, 0, .018, L - .3, M('#d9a441', .25, m=1), eje='z')
+def taburete(q, d):
+    a = d.get('asiento', .68); m = M('#2b2b2b', .4, m=1); q.cil(0, a - .03, 0, .185, .06, M(d.get('color', '#b5522f'), .55, 'tela'), bis=.018); q.cil(0, a - .066, 0, .17, .012, M('#d9a441', .3, m=1)); q.cil(0, a / 2, 0, .022, a - .1, m); q.cil(0, .012, 0, .20, .022, m, r2=.17); q.tubo([(.15 * math.cos(i * math.pi / 10), .25, .15 * math.sin(i * math.pi / 10)) for i in range(21)], .010, m); [q.tubo([(0, .25, 0), (.15 * math.cos(k), .25, .15 * math.sin(k))], .008, m) for k in (0, 2.1, 4.2)]
+def espresso(q, d):
+    m, k, r = M('#cfd3d4', .22, m=1), M('#2b2b2b', .4), M(d.get('color', '#b5322b'), .25); q.caja(0, .30, -.03, .74, .26, .42, r, .03); q.caja(0, .445, -.03, .72, .03, .40, m, .008); q.caja(0, .09, -.10, .70, .18, .26, m, .01); q.caja(0, .035, .05, .72, .05, .44, m, .008); q.caja(0, .30, .185, .60, .12, .012, m, .004)
+    for x in (-.18, .18): q.cil(x, .155, .10, .045, .05, m); q.cil(x, .13, .10, .038, .03, k); q.cil(x, .13, .20, .013, .15, k, eje='z'); q.cil(x + .09, .32, .20, .022, .03, k, eje='z'); q.caja(x - .07, .32, .194, .05, .05, .006, M('#fff3d0', .4), .002)
+    for s in (-1, 1): q.tubo([(s * .33, .22, .16), (s * .36, .16, .20), (s * .355, .07, .21)], .007, m)
+    for i in range(7): q.cil(-.27 + i * .09, .46 + .03, -.03 + .08 * (i % 2), .035, .06, M(random.choice(['#ffffff', '#f3e4cb', '#b5522f']), .2), r2=.042)
+def paquete(q, d):
+    """Bolsa de producto: papel, etiqueta con marca y cierre doblado. marca, lema."""
+    p = M(d.get('papel', '#2f5d50'), .55, 'suave'); w, h, g = .15, .235, .085; o = q.caja(0, h / 2, 0, w, h, g, p, .012)
+    for v in o.data.vertices:
+        if v.co.z > .05: v.co.y *= .45
+    q.caja(0, h + .012, 0, w + .004, .034, .024, p, .005); q.caja(0, h + .012, .0135, w + .008, .012, .004, M('#d9a441', .3, m=1), .001); f = g / 2
+    q.caja(0, .098, f + .0008, w - .026, .122, .0022, M('#fff3dc', .75), .001); t = M(d.get('tinta', '#b5522f'), .6); q.texto(d.get('marca', 'LUNES'), 0, .098, f + .003, .040, t); q.texto(d.get('linea', 'CAFÉ'), 0, .134, f + .003, .018, M('#2f5d50', .6)); q.texto(d.get('lema', 'nunca es tarde'), 0, .062, f + .003, .0125, M('#2f5d50', .6)); [q.caja(0, y, f + .0028, w - .05, .0016, .001, t, 0) for y in (.120, .075)]
+def granos(q, d):
+    """Granos de café esparcidos. ancho, fondo, cuantos, libre: radio sin granos en el centro."""
+    i = 0
+    while i < d.get('cuantos', 60):
+        x, z = (rnd() - .5) * d.get('ancho', .4), (rnd() - .5) * d.get('fondo', .3)
+        if math.hypot(x, z) < d.get('libre', 0): continue
+        i += 1; a = rnd() * 3.1; o = q.bola(x, .0042, z, .0062, M(random.choice(['#4a2612', '#5a3018', '#3d1f0f']), .3), (.95, .68, 1.35)); o.rotation_euler[2] = a; c, s = math.cos(-a), math.sin(-a); q.tubo([(x + s * k, .0083 - abs(k) * .12, z + c * k) for k in (-.0065, -.002, .002, .0065)], .0006, M('#1f0f07', .7))
+def azulejos(q, d):
+    """Paño de azulejos alargados, mirando a +z. ancho, alto."""
+    W, H, a, b = d['ancho'], d['alto'], .15, .075; q.caja(0, H / 2, -.006, W, H, .008, M('#d8d2c4', .9), 0)
+    for j in range(int(H / b)):
+        x = -W / 2 - (a / 2 if j % 2 else 0)
+        while x < W / 2 - .01: x0, x1 = max(x, -W / 2), min(x + a, W / 2); x1 - x0 > .01 and q.caja((x0 + x1) / 2, (j + .5) * b, 0, x1 - x0 - .005, b - .005, .012, M(random.choice(d.get('colores', ['#2f6b5b', '#33705f', '#2a6153'])), .15), .003); x += a
+def pizarra(q, d):
+    w, h = d.get('ancho', .8), d.get('alto', 1.1); q.caja(0, 0, 0, w + .07, h + .07, .03, M('#a8703f', .45, 'maderaZ'), .006); q.caja(0, 0, .013, w, h, .008, M('#26302d', .85, 'suave'), 0); c = M('#f6efe0', .9); q.texto(d['lineas'][0], 0, h * .36, .019, h * .115, M('#f0b95a', .9)); n = len(d['lineas']) - 1
+    for i, t in enumerate(d['lineas'][1:]): q.texto(t, 0, h * (.19 - .60 * i / max(1, n - 1)), .019, h * .070, c)
+def rotulo(q, d): q.texto(d['texto'], 0, 0, .012, d.get('alto', .3), M(d.get('color', '#ffd08a'), .4, e=d.get('luz', 0), capa='lampara' if d.get('luz') else None))
 def caja_simple(q, d): q.caja(0, d['tam'][1] / 2, 0, *d['tam'], M(d.get('color', '#e8dcc4'), d.get('brillo', .6), d.get('tex', 'liso'), e=d.get('luz', 0)), d.get('bisel', .01))
-CATALOGO = {k: v for k, v in globals().items() if k in ('habitacion', 'encimera', 'nevera', 'mesa_redonda', 'silla', 'estante', 'lampara_colgante', 'cuadro', 'reloj', 'planta', 'taza', 'plato', 'cafetera', 'frutero', 'caja_rosa', 'sofa', 'alfombra', 'lampara_pie', 'donut', 'migas', 'paloma', 'exterior', 'caja_simple')}
+CATALOGO = {k: v for k, v in globals().items() if k in ('habitacion', 'encimera', 'nevera', 'mesa_redonda', 'silla', 'estante', 'lampara_colgante', 'cuadro', 'reloj', 'planta', 'taza', 'plato', 'cafetera', 'frutero', 'caja_rosa', 'sofa', 'alfombra', 'lampara_pie', 'donut', 'migas', 'paloma', 'exterior', 'caja_simple', 'barra', 'taburete', 'espresso', 'paquete', 'granos', 'azulejos', 'pizarra', 'rotulo')}
 for d in D['piezas']:
     if d['pieza'] not in CATALOGO: raise SystemExit(f"No existe la pieza {d['pieza']}. Hay: {', '.join(sorted(CATALOGO))}")
     g = d.get('suelta') or d.get('grupo', 'muebles'); q = Pz(d, g); CATALOGO[d['pieza']](q, d)

@@ -25,3 +25,5 @@
 | `biblioteca/escenarios/cocina` y su catálogo de piezas | Creados por código: `fabricas/escenarios/decorado.py` | Propio |
 | Música de `motor/musica.mjs` y sonidos nuevos (cocina, mordisco, arrullo, plop) | Propios, hechos por código | `el-ultimo-donut` |
 | Voces de `proyectos/el-ultimo-donut` | ElevenLabs, plan Starter: Marina (Nora) y Ricky (Tomás) | 376 caracteres |
+| `biblioteca/escenarios/cafeteria` y marca «Café Lunes» | Creados por código; marca inventada para el ejercicio. Antes de usarla en un negocio real habría que comprobar que está libre | Propio |
+| Voces de `proyectos/anuncio-cafe-lunes` | ElevenLabs, plan Starter: Marina (Nora) y Ricky (Tomás) | 337 caracteres, más una frase regrabada (unos 100) |

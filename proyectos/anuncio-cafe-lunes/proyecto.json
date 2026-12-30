@@ -1,0 +1,1693 @@
+{
+ "titulo": "Café Lunes",
+ "formato": "9:16",
+ "semilla": 5,
+ "uso": "personal",
+ "categoria": "anuncio",
+ "personajes": {
+  "nora": {
+   "nombre": "Nora",
+   "color": "#ffd24a",
+   "voz": "GB7fZx4ubHWxbBE05abF",
+   "modelo": "nora"
+  },
+  "tomas": {
+   "nombre": "Tomás",
+   "color": "#8fd0ff",
+   "modelo": "tomas"
+  }
+ },
+ "planos": [
+  {
+   "id": "p01",
+   "escenario": "cafeteria",
+   "duracion": 2.4,
+   "sala": "cafe",
+   "sonido": "cafeteria",
+   "acabado": {
+    "saturacion": 1.16,
+    "contraste": 1.06,
+    "vineta": 0.14
+   },
+   "altura_subtitulos": 0.79,
+   "camara": {
+    "fov": 46,
+    "pulso": 0.001,
+    "desenfoque": 0.012,
+    "claves": [
+     {
+      "t": 0,
+      "pos": [
+       -0.35,
+       1.62,
+       3.95
+      ],
+      "mira": [
+       0,
+       1.12,
+       -0.1
+      ],
+      "foco": [
+       -0.62,
+       1.54,
+       0
+      ]
+     },
+     {
+      "t": 2.4,
+      "pos": [
+       -0.324,
+       1.582,
+       3.645
+      ],
+      "mira": [
+       0,
+       1.12,
+       -0.1
+      ],
+      "foco": [
+       -0.62,
+       1.54,
+       0
+      ]
+     }
+    ]
+   },
+   "luces": [
+    {
+     "color": "#ffe0b0",
+     "fuerza": 2,
+     "desde": [
+      -3.2,
+      2.7,
+      1.5
+     ],
+     "hacia": [
+      0.02,
+      1.512,
+      0
+     ],
+     "sombra": true,
+     "alcance": 1.5
+    },
+    {
+     "color": "#ffe9cf",
+     "fuerza": 1.8,
+     "desde": [
+      0.767,
+      2.256,
+      1.676
+     ],
+     "hacia": [
+      0.02,
+      1.512,
+      0
+     ]
+    },
+    {
+     "color": "#ffd9a0",
+     "fuerza": 2.16,
+     "desde": [
+      -0.646,
+      2.374,
+      -1.468
+     ],
+     "hacia": [
+      0.02,
+      1.512,
+      0
+     ]
+    }
+   ],
+   "actores": [
+    {
+     "personaje": "nora",
+     "pos": [
+      0.66,
+      0
+     ],
+     "giro": -90,
+     "emociones": [
+      {
+       "t": 0,
+       "emocion": "calma",
+       "fuerza": 1,
+       "dura": 0.05
+      }
+     ],
+     "cabeza": [
+      {
+       "t": 0,
+       "dura": 0.05,
+       "giro": [
+        -1.754,
+        0,
+        0
+       ]
+      }
+     ],
+     "tronco": [
+      {
+       "t": 0,
+       "dura": 0.25,
+       "giro": [
+        0,
+        0,
+        0
+       ]
+      }
+     ],
+     "mira": [
+      {
+       "t": 0,
+       "a": [
+        -0.62,
+        1.54,
+        0
+       ]
+      }
+     ],
+     "manos": [
+      {
+       "t": 0,
+       "dura": 0.05,
+       "lado": "izq",
+       "en": [
+        0.26,
+        1.01,
+        0.15
+       ],
+       "dedos": [
+        -1,
+        -0.05,
+        -0.3
+       ],
+       "palma": [
+        0,
+        -1,
+        0
+       ]
+      },
+      {
+       "t": 0,
+       "dura": 0.05,
+       "lado": "der",
+       "en": [
+        0.26,
+        1.01,
+        -0.15
+       ],
+       "dedos": [
+        -1,
+        -0.05,
+        0.3
+       ],
+       "palma": [
+        0,
+        -1,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "personaje": "tomas",
+     "pos": [
+      -0.62,
+      0
+     ],
+     "giro": 90,
+     "sentado": {
+      "asiento": 0.68,
+      "brazos": 0.93,
+      "ancho": 0.2,
+      "pie": 0.17,
+      "avance": 0.27,
+      "manta": false
+     },
+     "emociones": [
+      {
+       "t": 0,
+       "emocion": "cansancio",
+       "fuerza": 1,
+       "dura": 0.05
+      },
+      {
+       "t": 0.9,
+       "emocion": "dormido",
+       "fuerza": 1,
+       "dura": 0.9
+      }
+     ],
+     "cabeza": [
+      {
+       "t": 0,
+       "dura": 0.05,
+       "giro": [
+        34,
+        -6.965,
+        6
+       ]
+      },
+      {
+       "t": 0.9,
+       "dura": 0.9,
+       "giro": [
+        44,
+        -6.965,
+        9
+       ]
+      }
+     ],
+     "tronco": [
+      {
+       "t": 0,
+       "dura": 0.25,
+       "giro": [
+        0,
+        -2.128,
+        0
+       ]
+      },
+      {
+       "t": 0.9,
+       "dura": 1.1,
+       "giro": [
+        8,
+        -2.128,
+        0
+       ]
+      }
+     ],
+     "mira": [
+      {
+       "t": 0,
+       "a": [
+        -0.092,
+        1.035,
+        0.09
+       ]
+      },
+      {
+       "t": 0.9,
+       "a": [
+        -0.092,
+        1.035,
+        0.09
+       ]
+      }
+     ],
+     "manos": [
+      {
+       "t": 0,
+       "dura": 0.05,
+       "lado": "izq",
+       "en": [
+        -0.22,
+        1.01,
+        -0.15
+       ],
+       "dedos": [
+        1,
+        -0.05,
+        0.3
+       ],
+       "palma": [
+        0,
+        -1,
+        0
+       ]
+      },
+      {
+       "t": 0,
+       "dura": 0.05,
+       "lado": "der",
+       "en": [
+        -0.22,
+        1.01,
+        0.15
+       ],
+       "dedos": [
+        1,
+        -0.05,
+        -0.3
+       ],
+       "palma": [
+        0,
+        -1,
+        0
+       ]
+      }
+     ]
+    }
+   ],
+   "conjunto": true
+  },
+  {
+   "id": "p02",
+   "escenario": "cafeteria",
+   "duracion": 3.6333333333333333,
+   "sala": "cafe",
+   "sonido": "cafeteria",
+   "acabado": {
+    "saturacion": 1.16,
+    "contraste": 1.06,
+    "vineta": 0.14
+   },
+   "altura_subtitulos": 0.79,
+   "sujeto": "tomas",
+   "camara": {
+    "fov": 30,
+    "pulso": 0.001,
+    "desenfoque": 0.02,
+    "claves": [
+     {
+      "t": 0,
+      "pos": [
+       0.019,
+       1.529,
+       0.417
+      ],
+      "mira": [
+       -0.659,
+       1.494,
+       0.014
+      ],
+      "foco": [
+       -0.619,
+       1.529,
+       0.014
+      ]
+     },
+     {
+      "t": 3.6333333333333333,
+      "pos": [
+       -0.047,
+       1.526,
+       0.378
+      ],
+      "mira": [
+       -0.659,
+       1.494,
+       0.014
+      ],
+      "foco": [
+       -0.619,
+       1.529,
+       0.014
+      ]
+     }
+    ]
+   },
+   "luces": [
+    {
+     "color": "#ffe0b0",
+     "fuerza": 2,
+     "desde": [
+      -3.2,
+      2.7,
+      1.5
+     ],
+     "hacia": [
+      -0.62,
+      1.54,
+      0
+     ],
+     "sombra": true,
+     "alcance": 1.5
+    },
+    {
+     "color": "#ffe9cf",
+     "fuerza": 1.8,
+     "desde": [
+      1.212,
+      2.217,
+      0.121
+     ],
+     "hacia": [
+      -0.62,
+      1.54,
+      0
+     ]
+    },
+    {
+     "color": "#ffd9a0",
+     "fuerza": 2.16,
+     "desde": [
+      -2.229,
+      2.46,
+      -0.095
+     ],
+     "hacia": [
+      -0.62,
+      1.54,
+      0
+     ]
+    }
+   ],
+   "actores": [
+    {
+     "personaje": "nora",
+     "pos": [
+      0.66,
+      0
+     ],
+     "giro": -90,
+     "emociones": [
+      {
+       "t": 0,
+       "emocion": "calma",
+       "fuerza": 1,
+       "dura": 0.05
+      }
+     ],
+     "cabeza": [
+      {
+       "t": 0,
+       "dura": 0.05,
+       "giro": [
+        -1.754,
+        0,
+        0
+       ]
+      }
+     ],
+     "tronco": [
+      {
+       "t": 0,
+       "dura": 0.25,
+       "giro": [
+        0,
+        0,
+        0
+       ]
+      }
+     ],
+     "mira": [
+      {
+       "t": 0,
+       "a": [
+        -0.62,
+        1.54,
+        0
+       ]
+      }
+     ],
+     "manos": [
+      {
+       "t": 0,
+       "dura": 0.05,
+       "lado": "izq",
+       "en": [
+        0.26,
+        1.01,
+        0.15
+       ],
+       "dedos": [
+        -1,
+        -0.05,
+        -0.3
+       ],
+       "palma": [
+        0,
+        -1,
+        0
+       ]
+      },
+      {
+       "t": 0,
+       "dura": 0.05,
+       "lado": "der",
+       "en": [
+        0.26,
+        1.01,
+        -0.15
+       ],
+       "dedos": [
+        -1,
+        -0.05,
+        0.3
+       ],
+       "palma": [
+        0,
+        -1,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "personaje": "tomas",
+     "pos": [
+      -0.62,
+      0
+     ],
+     "giro": 90,
+     "sentado": {
+      "asiento": 0.68,
+      "brazos": 0.93,
+      "ancho": 0.2,
+      "pie": 0.17,
+      "avance": 0.27,
+      "manta": false
+     },
+     "emociones": [
+      {
+       "t": 0,
+       "emocion": "cansancio",
+       "fuerza": 1,
+       "dura": 0.05
+      },
+      {
+       "t": 0.8,
+       "emocion": "dormido",
+       "fuerza": 1,
+       "dura": 1
+      },
+      {
+       "t": 2,
+       "emocion": "cansancio",
+       "fuerza": 1,
+       "dura": 0.2
+      },
+      {
+       "t": 2.5,
+       "emocion": "dormido",
+       "fuerza": 1,
+       "dura": 0.7
+      }
+     ],
+     "cabeza": [
+      {
+       "t": 0,
+       "dura": 0.05,
+       "giro": [
+        5.754,
+        0,
+        5
+       ]
+      },
+      {
+       "t": 0.8,
+       "dura": 1,
+       "giro": [
+        17.754,
+        0,
+        9
+       ]
+      },
+      {
+       "t": 2,
+       "dura": 0.2,
+       "giro": [
+        3.754,
+        0,
+        2
+       ]
+      },
+      {
+       "t": 2.5,
+       "dura": 0.7,
+       "giro": [
+        18.754,
+        0,
+        10
+       ]
+      }
+     ],
+     "tronco": [
+      {
+       "t": 0,
+       "dura": 0.25,
+       "giro": [
+        0,
+        0,
+        0
+       ]
+      },
+      {
+       "t": 0.8,
+       "dura": 1.2,
+       "giro": [
+        0,
+        0,
+        0
+       ]
+      },
+      {
+       "t": 2,
+       "dura": 0.4,
+       "giro": [
+        0,
+        0,
+        0
+       ]
+      },
+      {
+       "t": 2.5,
+       "dura": 0.8999999999999999,
+       "giro": [
+        0,
+        0,
+        0
+       ]
+      }
+     ],
+     "mira": [
+      {
+       "t": 0,
+       "a": [
+        0.66,
+        1.484,
+        0
+       ]
+      },
+      {
+       "t": 0.8,
+       "a": [
+        0.66,
+        1.484,
+        0
+       ]
+      },
+      {
+       "t": 2,
+       "a": [
+        0.66,
+        1.484,
+        0
+       ]
+      },
+      {
+       "t": 2.5,
+       "a": [
+        0.66,
+        1.484,
+        0
+       ]
+      }
+     ],
+     "manos": [
+      {
+       "t": 0,
+       "dura": 0.05,
+       "lado": "izq",
+       "en": [
+        -0.22,
+        1.01,
+        -0.15
+       ],
+       "dedos": [
+        1,
+        -0.05,
+        0.3
+       ],
+       "palma": [
+        0,
+        -1,
+        0
+       ]
+      },
+      {
+       "t": 0,
+       "dura": 0.05,
+       "lado": "der",
+       "en": [
+        -0.22,
+        1.01,
+        0.15
+       ],
+       "dedos": [
+        1,
+        -0.05,
+        -0.3
+       ],
+       "palma": [
+        0,
+        -1,
+        0
+       ]
+      }
+     ]
+    }
+   ],
+   "dialogos": [
+    {
+     "personaje": "nora",
+     "texto": "[warm, knowing, storyteller, playful pause] Hay lunes... y lunes.",
+     "inicio": 0.35
+    }
+   ]
+  },
+  {
+   "id": "p03",
+   "escenario": "cafeteria",
+   "duracion": 3.6333333333333333,
+   "sala": "cafe",
+   "sonido": "cafeteria",
+   "acabado": {
+    "saturacion": 1.16,
+    "contraste": 1.06,
+    "vineta": 0.14
+   },
+   "altura_subtitulos": 0.79,
+   "camara": {
+    "fov": 33,
+    "pulso": 0.001,
+    "desenfoque": 0.026000000000000002,
+    "claves": [
+     {
+      "t": 0,
+      "pos": [
+       -0.192,
+       1.195,
+       0.71
+      ],
+      "mira": [
+       -0.092,
+       1.035,
+       0.09
+      ],
+      "foco": [
+       -0.092,
+       1.035,
+       0.09
+      ]
+     },
+     {
+      "t": 3.6333333333333333,
+      "pos": [
+       -0.177,
+       1.17,
+       0.615
+      ],
+      "mira": [
+       -0.092,
+       1.035,
+       0.09
+      ],
+      "foco": [
+       -0.092,
+       1.035,
+       0.09
+      ]
+     }
+    ]
+   },
+   "luces": [
+    {
+     "color": "#ffe0b0",
+     "fuerza": 2,
+     "desde": [
+      -3.2,
+      2.7,
+      1.5
+     ],
+     "hacia": [
+      -0.092,
+      1.035,
+      0.09
+     ],
+     "sombra": true,
+     "alcance": 0.35
+    },
+    {
+     "color": "#ffe9cf",
+     "fuerza": 1.8,
+     "desde": [
+      0.522,
+      2.13,
+      1.76
+     ],
+     "hacia": [
+      -0.092,
+      1.035,
+      0.09
+     ]
+    },
+    {
+     "color": "#ffd9a0",
+     "fuerza": 2.16,
+     "desde": [
+      -0.641,
+      1.589,
+      -1.373
+     ],
+     "hacia": [
+      -0.092,
+      1.035,
+      0.09
+     ]
+    }
+   ],
+   "ruidos": [
+    {
+     "tipo": "taza",
+     "t": 0.05,
+     "volumen": 0.25
+    }
+   ],
+   "dialogos": [
+    {
+     "personaje": "nora",
+     "texto": "[warm, inviting, soft commercial voice] Para los segundos, Café Lunes.",
+     "inicio": 0.35
+    }
+   ]
+  },
+  {
+   "id": "p04",
+   "escenario": "cafeteria",
+   "duracion": 2.933333333333333,
+   "sala": "cafe",
+   "sonido": "cafeteria",
+   "acabado": {
+    "saturacion": 1.16,
+    "contraste": 1.06,
+    "vineta": 0.14
+   },
+   "altura_subtitulos": 0.79,
+   "sujeto": "tomas",
+   "camara": {
+    "fov": 32,
+    "pulso": 0.001,
+    "desenfoque": 0.02,
+    "claves": [
+     {
+      "t": 0,
+      "pos": [
+       0.313,
+       1.508,
+       0.583
+      ],
+      "mira": [
+       -0.623,
+       1.418,
+       0.008
+      ],
+      "foco": [
+       -0.623,
+       1.528,
+       0.008
+      ]
+     },
+     {
+      "t": 2.933333333333333,
+      "pos": [
+       0.182,
+       1.495,
+       0.503
+      ],
+      "mira": [
+       -0.623,
+       1.418,
+       0.008
+      ],
+      "foco": [
+       -0.623,
+       1.528,
+       0.008
+      ]
+     }
+    ]
+   },
+   "luces": [
+    {
+     "color": "#ffe0b0",
+     "fuerza": 2,
+     "desde": [
+      -3.2,
+      2.7,
+      1.5
+     ],
+     "hacia": [
+      -0.62,
+      1.54,
+      0
+     ],
+     "sombra": true,
+     "alcance": 1.5
+    },
+    {
+     "color": "#ffe9cf",
+     "fuerza": 1.8,
+     "desde": [
+      1.213,
+      2.193,
+      0.085
+     ],
+     "hacia": [
+      -0.62,
+      1.54,
+      0
+     ]
+    },
+    {
+     "color": "#ffd9a0",
+     "fuerza": 2.16,
+     "desde": [
+      -2.231,
+      2.481,
+      -0.063
+     ],
+     "hacia": [
+      -0.62,
+      1.54,
+      0
+     ]
+    }
+   ],
+   "actores": [
+    {
+     "personaje": "nora",
+     "pos": [
+      0.66,
+      0
+     ],
+     "giro": -90,
+     "emociones": [
+      {
+       "t": 0,
+       "emocion": "calma",
+       "fuerza": 1,
+       "dura": 0.05
+      }
+     ],
+     "cabeza": [
+      {
+       "t": 0,
+       "dura": 0.05,
+       "giro": [
+        -1.754,
+        0,
+        0
+       ]
+      }
+     ],
+     "tronco": [
+      {
+       "t": 0,
+       "dura": 0.25,
+       "giro": [
+        0,
+        0,
+        0
+       ]
+      }
+     ],
+     "mira": [
+      {
+       "t": 0,
+       "a": [
+        -0.62,
+        1.54,
+        0
+       ]
+      }
+     ],
+     "manos": [
+      {
+       "t": 0,
+       "dura": 0.05,
+       "lado": "izq",
+       "en": [
+        0.26,
+        1.01,
+        0.15
+       ],
+       "dedos": [
+        -1,
+        -0.05,
+        -0.3
+       ],
+       "palma": [
+        0,
+        -1,
+        0
+       ]
+      },
+      {
+       "t": 0,
+       "dura": 0.05,
+       "lado": "der",
+       "en": [
+        0.26,
+        1.01,
+        -0.15
+       ],
+       "dedos": [
+        -1,
+        -0.05,
+        0.3
+       ],
+       "palma": [
+        0,
+        -1,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "personaje": "tomas",
+     "pos": [
+      -0.62,
+      0
+     ],
+     "giro": 90,
+     "sentado": {
+      "asiento": 0.68,
+      "brazos": 0.93,
+      "ancho": 0.2,
+      "pie": 0.17,
+      "avance": 0.27,
+      "manta": false
+     },
+     "emociones": [
+      {
+       "t": 0,
+       "emocion": "dormido",
+       "fuerza": 1,
+       "dura": 0.05
+      },
+      {
+       "t": 0.5,
+       "emocion": "sorpresa",
+       "fuerza": 1,
+       "dura": 0.18
+      },
+      {
+       "t": 1,
+       "emocion": "alegria",
+       "fuerza": 1,
+       "dura": 0.3
+      }
+     ],
+     "cabeza": [
+      {
+       "t": 0,
+       "dura": 0.05,
+       "giro": [
+        34,
+        -6.965,
+        5
+       ]
+      },
+      {
+       "t": 0.5,
+       "dura": 0.18,
+       "giro": [
+        1.754,
+        0,
+        0
+       ]
+      },
+      {
+       "t": 1,
+       "dura": 0.3,
+       "giro": [
+        1.754,
+        0,
+        0
+       ]
+      }
+     ],
+     "tronco": [
+      {
+       "t": 0,
+       "dura": 0.25,
+       "giro": [
+        0,
+        -2.128,
+        0
+       ]
+      },
+      {
+       "t": 0.5,
+       "dura": 0.38,
+       "giro": [
+        0,
+        0,
+        0
+       ]
+      },
+      {
+       "t": 1,
+       "dura": 0.5,
+       "giro": [
+        0,
+        0,
+        0
+       ]
+      }
+     ],
+     "mira": [
+      {
+       "t": 0,
+       "a": [
+        -0.092,
+        1.035,
+        0.09
+       ]
+      },
+      {
+       "t": 0.5,
+       "a": [
+        0.66,
+        1.484,
+        0
+       ]
+      },
+      {
+       "t": 1,
+       "a": [
+        0.66,
+        1.484,
+        0
+       ]
+      }
+     ],
+     "manos": [
+      {
+       "t": 0,
+       "dura": 0.05,
+       "lado": "izq",
+       "en": [
+        -0.22,
+        1.01,
+        -0.15
+       ],
+       "dedos": [
+        1,
+        -0.05,
+        0.3
+       ],
+       "palma": [
+        0,
+        -1,
+        0
+       ]
+      },
+      {
+       "t": 0,
+       "dura": 0.05,
+       "lado": "der",
+       "en": [
+        -0.22,
+        1.01,
+        0.15
+       ],
+       "dedos": [
+        1,
+        -0.05,
+        -0.3
+       ],
+       "palma": [
+        0,
+        -1,
+        0
+       ]
+      },
+      {
+       "t": 1,
+       "dura": 0.5,
+       "lado": "der",
+       "en": [
+        -0.19,
+        1.11,
+        0.1
+       ],
+       "dedos": [
+        1,
+        0.1,
+        -0.1
+       ],
+       "palma": [
+        0,
+        1,
+        0
+       ],
+       "forma": "abierta"
+      }
+     ]
+    }
+   ],
+   "dialogos": [
+    {
+     "personaje": "tomas",
+     "texto": "[bursting with energy, shouting joyfully] ¡Buenos días!",
+     "inicio": 0.75
+    }
+   ]
+  },
+  {
+   "id": "p05",
+   "escenario": "cafeteria",
+   "duracion": 3.5,
+   "sala": "cafe",
+   "sonido": "cafeteria",
+   "acabado": {
+    "saturacion": 1.16,
+    "contraste": 1.06,
+    "vineta": 0.14
+   },
+   "altura_subtitulos": 0.79,
+   "silencio": true,
+   "sujeto": "nora",
+   "camara": {
+    "fov": 28,
+    "pulso": 0.001,
+    "desenfoque": 0.02,
+    "claves": [
+     {
+      "t": 0,
+      "pos": [
+       -1.476,
+       1.636,
+       0.252
+      ],
+      "mira": [
+       0.662,
+       1.385,
+       -0.093
+      ],
+      "foco": [
+       0.662,
+       1.485,
+       -0.003
+      ]
+     },
+     {
+      "t": 3.5,
+      "pos": [
+       -1.368,
+       1.623,
+       0.235
+      ],
+      "mira": [
+       0.662,
+       1.385,
+       -0.093
+      ],
+      "foco": [
+       0.662,
+       1.485,
+       -0.003
+      ]
+     }
+    ]
+   },
+   "luces": [
+    {
+     "color": "#ffe0b0",
+     "fuerza": 2,
+     "desde": [
+      -3.2,
+      2.7,
+      1.5
+     ],
+     "hacia": [
+      0.66,
+      1.484,
+      0
+     ],
+     "sombra": true,
+     "alcance": 1.5
+    },
+    {
+     "color": "#ffe9cf",
+     "fuerza": 1.8,
+     "desde": [
+      -0.82,
+      2.297,
+      1.079
+     ],
+     "hacia": [
+      0.66,
+      1.484,
+      0
+     ]
+    },
+    {
+     "color": "#ffd9a0",
+     "fuerza": 2.16,
+     "desde": [
+      1.953,
+      2.285,
+      -0.956
+     ],
+     "hacia": [
+      0.66,
+      1.484,
+      0
+     ]
+    }
+   ],
+   "actores": [
+    {
+     "personaje": "nora",
+     "pos": [
+      0.66,
+      0
+     ],
+     "giro": -90,
+     "emociones": [
+      {
+       "t": 0,
+       "emocion": "calma",
+       "fuerza": 1,
+       "dura": 0.05
+      },
+      {
+       "t": 2,
+       "emocion": "sospecha",
+       "fuerza": 1,
+       "dura": 0.3
+      }
+     ],
+     "cabeza": [
+      {
+       "t": 0,
+       "dura": 0.05,
+       "giro": [
+        -1.754,
+        0,
+        0
+       ]
+      },
+      {
+       "t": 2,
+       "dura": 0.3,
+       "giro": [
+        -1.754,
+        0,
+        6
+       ]
+      }
+     ],
+     "tronco": [
+      {
+       "t": 0,
+       "dura": 0.25,
+       "giro": [
+        0,
+        0,
+        0
+       ]
+      },
+      {
+       "t": 2,
+       "dura": 0.5,
+       "giro": [
+        0,
+        0,
+        0
+       ]
+      }
+     ],
+     "mira": [
+      {
+       "t": 0,
+       "a": [
+        -0.62,
+        1.54,
+        0
+       ]
+      },
+      {
+       "t": 2,
+       "a": [
+        -0.62,
+        1.54,
+        0
+       ]
+      }
+     ],
+     "manos": [
+      {
+       "t": 0,
+       "dura": 0.05,
+       "lado": "izq",
+       "en": [
+        0.26,
+        1.01,
+        0.15
+       ],
+       "dedos": [
+        -1,
+        -0.05,
+        -0.3
+       ],
+       "palma": [
+        0,
+        -1,
+        0
+       ]
+      },
+      {
+       "t": 0,
+       "dura": 0.05,
+       "lado": "der",
+       "en": [
+        0.26,
+        1.01,
+        -0.15
+       ],
+       "dedos": [
+        -1,
+        -0.05,
+        0.3
+       ],
+       "palma": [
+        0,
+        -1,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "personaje": "tomas",
+     "pos": [
+      -0.62,
+      0
+     ],
+     "giro": 90,
+     "sentado": {
+      "asiento": 0.68,
+      "brazos": 0.93,
+      "ancho": 0.2,
+      "pie": 0.17,
+      "avance": 0.27,
+      "manta": false
+     },
+     "emociones": [
+      {
+       "t": 0,
+       "emocion": "alegria",
+       "fuerza": 1,
+       "dura": 0.05
+      }
+     ],
+     "cabeza": [
+      {
+       "t": 0,
+       "dura": 0.05,
+       "giro": [
+        1.754,
+        0,
+        0
+       ]
+      }
+     ],
+     "tronco": [
+      {
+       "t": 0,
+       "dura": 0.25,
+       "giro": [
+        0,
+        0,
+        0
+       ]
+      }
+     ],
+     "mira": [
+      {
+       "t": 0,
+       "a": [
+        0.66,
+        1.484,
+        0
+       ]
+      }
+     ],
+     "manos": [
+      {
+       "t": 0,
+       "dura": 0.05,
+       "lado": "izq",
+       "en": [
+        -0.22,
+        1.01,
+        -0.15
+       ],
+       "dedos": [
+        1,
+        -0.05,
+        0.3
+       ],
+       "palma": [
+        0,
+        -1,
+        0
+       ]
+      },
+      {
+       "t": 0,
+       "dura": 0.05,
+       "lado": "der",
+       "en": [
+        -0.22,
+        1.01,
+        0.15
+       ],
+       "dedos": [
+        1,
+        -0.05,
+        -0.3
+       ],
+       "palma": [
+        0,
+        -1,
+        0
+       ]
+      }
+     ]
+    }
+   ],
+   "dialogos": [
+    {
+     "personaje": "nora",
+     "texto": "[deadpan, flat calm, dry humor] Son las cinco de la tarde.",
+     "inicio": 0.6
+    }
+   ]
+  },
+  {
+   "id": "p06",
+   "escenario": "cafeteria",
+   "duracion": 5,
+   "sala": "cafe",
+   "sonido": "cafeteria",
+   "acabado": {
+    "saturacion": 1.16,
+    "contraste": 1.06,
+    "vineta": 0.14
+   },
+   "altura_subtitulos": 0.79,
+   "camara": {
+    "fov": 30,
+    "pulso": 0.001,
+    "desenfoque": 0.026000000000000002,
+    "claves": [
+     {
+      "t": 0,
+      "pos": [
+       0.005,
+       1.18,
+       0.62
+      ],
+      "mira": [
+       0.055,
+       1.06,
+       -0.3
+      ],
+      "foco": [
+       0.055,
+       1.06,
+       -0.3
+      ]
+     },
+     {
+      "t": 5,
+      "pos": [
+       0.013,
+       1.162,
+       0.478
+      ],
+      "mira": [
+       0.055,
+       1.06,
+       -0.3
+      ],
+      "foco": [
+       0.055,
+       1.06,
+       -0.3
+      ]
+     }
+    ]
+   },
+   "luces": [
+    {
+     "color": "#ffe0b0",
+     "fuerza": 2,
+     "desde": [
+      -3.2,
+      2.7,
+      1.5
+     ],
+     "hacia": [
+      0.055,
+      1.06,
+      -0.3
+     ],
+     "sombra": true,
+     "alcance": 0.35
+    },
+    {
+     "color": "#ffe9cf",
+     "fuerza": 1.8,
+     "desde": [
+      0.86,
+      1.967,
+      1.333
+     ],
+     "hacia": [
+      0.055,
+      1.06,
+      -0.3
+     ]
+    },
+    {
+     "color": "#ffd9a0",
+     "fuerza": 2.16,
+     "desde": [
+      -0.662,
+      1.779,
+      -1.729
+     ],
+     "hacia": [
+      0.055,
+      1.06,
+      -0.3
+     ]
+    }
+   ],
+   "ruidos": [
+    {
+     "tipo": "campana",
+     "t": 0.05,
+     "volumen": 0.15
+    }
+   ],
+   "dialogos": [
+    {
+     "personaje": "nora",
+     "texto": "[warm smile in voice, smooth confident tagline, clear start] Café Lunes. Nunca es tarde para despertar.",
+     "inicio": 0.35
+    }
+   ]
+  }
+ ]
+}

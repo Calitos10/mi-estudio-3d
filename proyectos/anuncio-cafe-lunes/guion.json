@@ -1,0 +1,15 @@
+{
+ "titulo": "Café Lunes", "categoria": "anuncio", "escenario": "cafeteria", "sonido": "cafeteria", "semilla": 5,
+ "personajes": {
+  "nora": { "nombre": "Nora", "color": "#ffd24a", "voz": "GB7fZx4ubHWxbBE05abF", "modelo": "nora", "sitio": "barra" },
+  "tomas": { "nombre": "Tomás", "color": "#8fd0ff", "modelo": "tomas", "sitio": "taburete" }
+ },
+ "escenas": [
+  { "plano": "general", "dura": 2.4, "a": "tomas", "actuan": { "tomas": [{ "emocion": "cansancio", "mira": "taza", "gesto": "mesa", "cabeza": [6, 0, 6] }, { "t": 0.9, "emocion": "dormido", "dura": 0.9, "cabeza": [16, 0, 9], "inclina": 8 }], "nora": { "emocion": "calma", "mira": "tomas", "gesto": "mesa" } } },
+  { "plano": "muycerca", "a": "tomas", "distancia": 1.12, "actuan": { "tomas": [{ "emocion": "cansancio", "mira": "nora", "cabeza": [4, 0, 5] }, { "t": 0.8, "emocion": "dormido", "dura": 1.0, "cabeza": [16, 0, 9] }, { "t": 2.0, "emocion": "cansancio", "dura": 0.2, "cabeza": [2, 0, 2] }, { "t": 2.5, "emocion": "dormido", "dura": 0.7, "cabeza": [17, 0, 10] }] }, "dialogos": [{ "personaje": "nora", "texto": "[warm, knowing, storyteller, playful pause] Hay lunes... y lunes." }] },
+  { "plano": "detalle", "detalle": "taza", "ruidos": [{ "tipo": "taza", "t": 0.05, "volumen": 0.25 }], "dialogos": [{ "personaje": "nora", "texto": "[warm, inviting, soft commercial voice] Para los segundos, Café Lunes." }] },
+  { "plano": "primer", "a": "tomas", "actuan": { "tomas": [{ "emocion": "dormido", "mira": "taza", "gesto": "mesa", "cabeza": [6, 0, 5] }, { "t": 0.5, "emocion": "sorpresa", "mira": "nora", "dura": 0.18 }, { "t": 1.0, "emocion": "alegria", "gesto": "ofrecer", "dura": 0.3 }] }, "entrada": 0.75, "cola": 0.6, "dialogos": [{ "personaje": "tomas", "texto": "[bursting with energy, shouting joyfully] ¡Buenos días!" }] },
+  { "plano": "hombro", "a": "nora", "silencio": true, "entrada": 0.6, "cola": 0.8, "actuan": { "nora": [{ "emocion": "calma", "mira": "tomas", "gesto": "mesa" }, { "t": 2.0, "emocion": "sospecha", "dura": 0.3, "cabeza": [0, 0, 6] }], "tomas": { "emocion": "alegria", "mira": "nora", "gesto": "mesa" } }, "dialogos": [{ "personaje": "nora", "texto": "[deadpan, flat calm, dry humor] Son las cinco de la tarde." }] },
+  { "plano": "detalle", "detalle": "paquete", "cola": 1.4, "ruidos": [{ "tipo": "campana", "t": 0.05, "volumen": 0.15 }], "dialogos": [{ "personaje": "nora", "texto": "[warm smile in voice, smooth confident tagline, clear start] Café Lunes. Nunca es tarde para despertar." }] }
+ ]
+}

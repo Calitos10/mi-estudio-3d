@@ -1,0 +1,211 @@
+{
+ "nombre": "Cafetería de barrio por la tarde, con barra larga",
+ "fondo": "#ffd9a0",
+ "sin_sombra": [
+  "fuera"
+ ],
+ "humos": [
+  {
+   "en": [
+    -0.1,
+    1.0605,
+    0.09
+   ],
+   "alto": 0.22,
+   "fuerza": 0.8
+  }
+ ],
+ "luces": [
+  {
+   "tipo": "cielo",
+   "color": "#fff0dc",
+   "suelo": "#a9764a",
+   "fuerza": 0.5
+  }
+ ],
+ "salas": {
+  "cafe": {
+   "min": [
+    -3.6,
+    0,
+    -4.2
+   ],
+   "max": [
+    2.2,
+    2.9,
+    4.3
+   ],
+   "centro": [
+    -0.3,
+    1.4,
+    1.1
+   ]
+  }
+ },
+ "espejos": {
+  "suelo": {
+   "mallas": [
+    "suelo"
+   ],
+   "punto": [
+    0,
+    0,
+    0
+   ],
+   "normal": [
+    0,
+    1,
+    0
+   ]
+  }
+ },
+ "acabado": {
+  "exposicion": 1.0,
+  "brillo": 0.12,
+  "umbral": 2.2,
+  "saturacion": 1.12,
+  "contraste": 1.08,
+  "vineta": 0.22
+ },
+ "sitios": {
+  "taburete": {
+   "pos": [
+    -0.62,
+    0
+   ],
+   "giro": 90,
+   "sentado": {
+    "asiento": 0.68,
+    "brazos": 0.93,
+    "ancho": 0.2,
+    "pie": 0.17,
+    "avance": 0.27
+   },
+   "mesa": 0.96
+  },
+  "barra": {
+   "pos": [
+    0.66,
+    0
+   ],
+   "giro": -90,
+   "mesa": 0.96
+  }
+ },
+ "detalles": {
+  "taza": {
+   "en": [
+    -0.092,
+    1.035,
+    0.09
+   ],
+   "desde": [
+    -0.1,
+    0.16,
+    0.62
+   ],
+   "fov": 33
+  },
+  "paquete": {
+   "en": [
+    0.055,
+    1.06,
+    -0.3
+   ],
+   "desde": [
+    -0.05,
+    0.12,
+    0.92
+   ],
+   "fov": 30
+  }
+ },
+ "generales": [
+  {
+   "pos": [
+    -0.35,
+    1.62,
+    3.95
+   ],
+   "mira": [
+    0,
+    1.12,
+    -0.1
+   ],
+   "fov": 46
+  },
+  {
+   "pos": [
+    -0.9,
+    1.5,
+    3.8
+   ],
+   "mira": [
+    0.05,
+    1.1,
+    -0.1
+   ],
+   "fov": 48
+  }
+ ],
+ "luz_actores": {
+  "principal": {
+   "desde": [
+    -3.2,
+    2.7,
+    1.5
+   ],
+   "color": "#ffe0b0",
+   "fuerza": 2.0
+  },
+  "relleno": {
+   "color": "#ffe9cf",
+   "fuerza": 1.5
+  },
+  "contra": {
+   "color": "#ffd9a0",
+   "fuerza": 1.8
+  }
+ },
+ "origen": "Creado por código: fabricas/escenarios/decorado.py cafeteria.json",
+ "licencia": "Propio",
+ "modelo": "modelo.glb",
+ "capas": [
+  "dia",
+  "lampara"
+ ],
+ "pases": {
+  "muros": {
+   "dia": "dia-muros.exr",
+   "lampara": "lampara-muros.exr"
+  },
+  "suelo": {
+   "dia": "dia-suelo.exr",
+   "lampara": "lampara-suelo.exr"
+  },
+  "barra": {
+   "dia": "dia-barra.exr",
+   "lampara": "lampara-barra.exr"
+  },
+  "muebles": {
+   "dia": "dia-muebles.exr",
+   "lampara": "lampara-muebles.exr"
+  },
+  "taza": {
+   "dia": "dia-taza.exr",
+   "lampara": "lampara-taza.exr"
+  },
+  "paquete": {
+   "dia": "dia-paquete.exr",
+   "lampara": "lampara-paquete.exr"
+  },
+  "fuera": {
+   "dia": "dia-fuera.exr"
+  },
+  "granos": {
+   "dia": "dia-granos.exr",
+   "lampara": "lampara-granos.exr"
+  }
+ },
+ "piezas": {}
+}

@@ -7,11 +7,25 @@
 - **Fase 4a:** aprobada (`la-escalera-cine`). Es el nivel de referencia para todos los vídeos, con decorados distintos.
 - **Fase 4b:** aprobada (`planta-menos-tres`, 48 s).
 - **Fase 5:** aprobada (`el-ultimo-donut`, comedia de 32 s).
-- **Fase 6:** guiones del anuncio y de la explicación propuestos en el chat. Falta que el usuario los apruebe antes de grabar voz.
+- **Fase 6:** guiones aprobados. Anuncio `anuncio-cafe-lunes` hecho, pendiente de que el usuario lo apruebe. Después, la explicación «¿Por qué el cielo es azul?».
 - **Rama:** `fase-1-cadena-minima`.
 
 ## Siguiente paso
-Fase 6 de `PLAN.md`: un anuncio y una explicación con el mismo motor, cuando el usuario apruebe los guiones. Cómo se hace un vídeo: `GUIA.md`.
+Esperar la aprobación del anuncio y seguir con la explicación. Guion aprobado, en una azotea con macetas, ciudad y cielo:
+1. Los dos miran arriba. Nora: «Tomás, ¿por qué el cielo es azul?»
+2. Tomás, encantado: «La luz del sol parece blanca, pero lleva todos los colores.»
+3. Detalle, un cristal reparte la luz en un arcoíris. Tomás: «Al entrar en el aire, choca con él. Y el azul rebota mucho más que el rojo.»
+4. Cielo con puntos azules rebotando. Tomás: «Por eso te llega azul desde todos lados.»
+5. Nora, pensando: «¿Y al atardecer?»
+6. La luz cambia a naranja. Tomás: «La luz cruza más aire. El azul se pierde por el camino y queda el naranja.»
+7. Los dos de espaldas ante el atardecer. Nora: «Qué bonito.» Tomás: «De nada.»
+ Cómo se hace un vídeo: `GUIA.md`.
+
+## Resultado de la fase 6: anuncio
+- `anuncio-cafe-lunes`: 21 s, 6 planos, decorado nuevo `cafeteria`, marca inventada. Mismo motor: guion en datos y categoría `anuncio`.
+- Piezas nuevas del catálogo: barra, taburete, máquina de café, paquete con marca, granos, azulejos, pizarra y rótulo. Motor: vapor, cara `dormido`, reposapiés, ambiente `cafeteria`.
+- Arreglado para todos los vídeos: la camiseta de Tomás asomaba por la axila, las juntas del suelo dejaban ver el fondo, las tazas no enseñaban el café.
+- Una frase salía con tartamudeo («Ca-Café») y se regrabó.
 
 ## Resultado de la fase 5
 - `el-ultimo-donut`: comedia de 31,7 s, 12 planos, decorado nuevo `cocina`. Sale entero de `guion.json`; `proyecto.json` no se tocó a mano. 376 caracteres, todas las frases correctas a la primera.

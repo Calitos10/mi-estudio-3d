@@ -66,6 +66,15 @@ class Objetivo extends Pass {
   }
 }
 
+// Vapor de una taza: una cortina suave que siempre mira a la cámara.
+export function crearHumo({ en, alto, ancho = alto * .75, fuerza = .5 }) {
+  const u = { t: { value: 0 }, fuerza: { value: fuerza } }, g = new T.PlaneGeometry(ancho, alto); g.translate(0, alto / 2, 0);
+  const o = new T.Mesh(g, new T.ShaderMaterial({ uniforms: u, transparent: true, depthWrite: false, vertexShader: 'varying vec2 q; void main(){ q = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }',
+    fragmentShader: `uniform float t, fuerza; varying vec2 q; float h(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5); } float n(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f); return mix(mix(h(i), h(i + vec2(1, 0)), f.x), mix(h(i + vec2(0, 1)), h(i + vec2(1, 1)), f.x), f.y); }
+      void main(){ float y = q.y, x = (q.x - .5) * 2. + (n(vec2(y * 2.2 - t * .55, 3.)) - .5) * 1.1 * y; float hilo = 0.; for (int i = 0; i < 3; i++) { float c = (float(i) - 1.) * .22 + (n(vec2(y * 3. - t * .8, float(i) * 9.)) - .5) * .9 * y; float w = .07 + .16 * y; hilo += exp(-pow((x - c) / w, 2.)) * pow(n(vec2(x * 2., y * 4. - t * 1.1 + float(i) * 5.)), 1.6) * 1.5; }
+      float a = hilo * smoothstep(0., .10, y) * pow(1. - y, 1.4) * smoothstep(1., .35, abs(q.x - .5) * 2.) * fuerza; gl_FragColor = vec4(vec3(1., .9, .78), clamp(a, 0., .8)); }` })); o.position.fromArray(en); o.frustumCulled = false;
+  return { o, animar: (t, ojo) => { u.t.value = t + 20; o.rotation.y = Math.atan2(ojo.x - en[0], ojo.z - en[2]); } };
+}
 // Motas de polvo que flotan delante de la cámara.
 export function crearPolvo(azar, centro) {
   const n = 170, p = new Float32Array(n * 3), base = Array.from({ length: n }, () => [centro.x + (azar() - .5) * 1.8, .1 + azar() * 2.2, centro.z + (azar() - .5) * 4.5, azar() * 6.28]), g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(p, 3));
