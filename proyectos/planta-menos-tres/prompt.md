@@ -1,4 +1,4 @@
-# Planta menos tres (fase 4b, unos 45 s) — guion pendiente de aprobación
+# Planta menos tres (fase 4b, unos 45 s) — guion aprobado
 Nora trabaja sola de noche. Tomás, el vigilante, la avisa por el interfono. El ascensor baja más de lo que debería.
 Voces: Nora = Marina; Tomás = Ricky (por interfono). Decorados nuevos: oficina (azul), ascensor (ámbar), garaje (verde).
 

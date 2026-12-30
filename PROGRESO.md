@@ -5,13 +5,13 @@
 - **Fase 2:** aprobada el 30-12-2026 (`proyectos/la-llamada`).
 - **Fase 3:** el usuario da por buenas animación, luz y colores. Pide más cine: profundidad, posiciones y cámara (reglas al final de `PLAN.md`).
 - **Fase 4a:** aprobada (`la-escalera-cine`). Es el nivel de referencia para todos los vídeos, con decorados distintos.
-- **Fase 4b:** guion de `planta-menos-tres` escrito (`prompt.md`), **pendiente de aprobación**. Sin construir ni gastar voz.
+- **Fase 4b:** guion de `planta-menos-tres` aprobado. Voces grabadas (8 frases, primera toma buena, 486 caracteres) en `audio/`. Tres bocetos de decorado y maqueta de voces en `bocetos/`, **pendientes de aprobación**. Fábrica: `fabricas/escenarios/planta.py <oficina|ascensor|garaje> --vista imagen.png` (piezas comunes en `taller.py`). Todavía solo hace bocetos: falta hornear y exportar los decorados al motor.
 - **Rama:** `fase-1-cadena-minima`.
 
 ## Siguiente paso
 Fase 3. Diseños de Nora y Tomás **aprobados** (`proyectos/fase-3-personajes/diseno.png`). Son diseños propios (`fabricas/personajes/personaje.py`, `python personaje.py <nora|tomas> <neutro|miedo|habla|enfado> --paso .17 salida.png`).
 Hecho: modelo animable (`personaje.py <nombre> exportar --paso .10 carpeta`, 1 min; resultado en `biblioteca/personajes/`), cara y cabeza (`motor/actores.js`) y boca desde el audio (`motor/habla.mjs`: letras ajustadas a las palabras transcritas y al volumen). Se usa eso en lugar de Rhubarb, que solo reconoce bien el inglés y habría que compilar.
-Con el guion aprobado: grabar las voces, fabricar oficina, ascensor y garaje, y animar la historia. Falta en el motor: puertas que se deslizan, marcador de planta, espejo vertical, voz con sonido de interfono y luces que se apagan por zonas.
+Con los bocetos aprobados: hornear oficina, ascensor y garaje, y animar la historia. Falta en el motor: puertas que se deslizan, marcador de planta, espejo vertical, voz con sonido de interfono y luces que se apagan por zonas.
 Prueba `prueba-nora`: 8,9 s, control de calidad bien, unos 5 min 30 s de render. El movimiento de la boca coincide mejor con el volumen entre 0 y 33 ms de retraso. `node estudio.mjs mirar <proyecto> [segundos...]` dibuja fotogramas sueltos con la boca ya movida.
 Voces: Tomás es Ricky, aprobado por el usuario, que también aceptó una voz de mujer para Nora. Eligió **Marina** `GB7fZx4ubHWxbBE05abF` entre las tres pruebas de `proyectos/fase-3-personajes/casting/` (tomas sueltas en `audio/`): Sofia `eZxqQzb5CuYo3Kl6EXfZ`, Elena `tXgbXPnsMpKXkuTgvE3h`, Marina `GB7fZx4ubHWxbBE05abF`. Gasto: 532 caracteres.
 Guion de la conversación (propio): Nora «Tomás... hay alguien en la escalera.» Tomás «Lo sé. Lleva ahí desde que tú llegaste.» Nora «Yo no he llegado. Yo vivo aquí.»
