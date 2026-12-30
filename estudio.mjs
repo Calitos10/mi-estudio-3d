@@ -19,6 +19,7 @@ export function validar(p) {
       for (const d of q.dialogos ?? []) {
         if (/[\[\]]/.test(d.texto.replace(/\[[^\[\]]+\]/g, ''))) e.push(`${q.id}: hay un corchete sin cerrar o una etiqueta vacía en "${d.texto}".`);
         else if (!quitarEtiquetas(d.texto)) e.push(`${q.id}: un diálogo solo tiene etiquetas, sin texto.`);
+        else if (!d.texto.trim().startsWith('[')) e.push(`${q.id}: falta la interpretación al principio de "${d.texto}" (por ejemplo "[low voice, serious warning] ...").`);
       }
       for (const a of q.acciones ?? []) if (a.fin <= a.inicio) e.push(`${q.id}: una acción termina antes de empezar.`);
     }
@@ -32,6 +33,7 @@ export async function crear(nombre, op = {}) {
   const dir = path.join(RAIZ, 'proyectos', nombre), f = path.join(dir, 'proyecto.json');
   if (!fs.existsSync(f)) throw new ErrorEstudio(`No existe proyectos/${nombre}/proyecto.json`);
   const p = validar(leerJSON(f)), cfg = leerJSON(path.join(RAIZ, 'config/config.json')), tam = cfg.formato[p.formato], fps = cfg.fps, di = op.aviso ?? console.log;
+  for (const x of Object.values(p.personajes)) x.voz ??= cfg.voz.voz_por_defecto;
   const lineas = p.planos.flatMap(q => q.dialogos ?? []), audioDir = path.join(dir, 'audio');
   if (!op.sinVoz) {
     if (!/^eleven_v[34]/.test(cfg.voz.modelo) && lineas.some(l => l.texto.includes('['))) throw new ErrorEstudio(`El modelo ${cfg.voz.modelo} leería en alto las etiquetas entre corchetes. Usa eleven_v4.`);
@@ -44,7 +46,7 @@ export async function crear(nombre, op = {}) {
   for (const q of p.planos) {
     let dur = q.duracion;
     for (const d of q.dialogos ?? []) {
-      const pj = p.personajes[d.personaje], v = op.sinVoz ? { tiempos: tiemposEstimados(d.texto) } : generarVoz(audioDir, d, pj.voz, cfg.voz);
+      const pj = p.personajes[d.personaje], v = op.sinVoz ? { tiempos: tiemposEstimados(d.texto) } : generarVoz(audioDir, d, pj.voz, cfg.voz, di);
       const largo = v.mp3 ? duracionDe(v.mp3) : v.tiempos.fin.at(-1);
       dur = Math.max(dur, d.inicio + largo + .4);
       if (v.mp3) voces.push({ mp3: v.mp3, inicio: t0 + d.inicio });

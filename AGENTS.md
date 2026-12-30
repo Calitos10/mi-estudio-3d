@@ -4,8 +4,8 @@ Lee `PROGRESO.md` y `PLAN.md` antes de tocar nada. El usuario es principiante, v
 
 - Prepara la sesión con `npm ci`. Pruebas: `npm test`. Vídeo: `node estudio.mjs crear <proyecto>`.
 - El guion vive en `proyectos/<nombre>/proyecto.json` (reglas en `esquemas/`). No escribas código para un vídeo concreto.
-- Voz: Ricky con `eleven_v4`. Ninguna frase plana: cada una lleva en `texto` etiquetas en inglés entre corchetes con emoción, intención y ritmo según lo que pasa en la escena (`[low voice, serious warning] No abras.`). No salen en los subtítulos, pero cuentan como caracteres.
-- `eleven_v4` puede repetir o añadir palabras: transcribe cada toma y compárala con el guion antes de entregar.
+- Voz: siempre Ricky con `eleven_v4` e interpretación, por decisión del usuario (`config/config.json`). No la cambies sin que lo pida. Ninguna frase plana: cada una lleva en `texto` etiquetas en inglés entre corchetes con emoción, intención y ritmo según lo que pasa en la escena (`[low voice, serious warning] No abras.`). No salen en los subtítulos, pero cuentan como caracteres.
+- `eleven_v4` puede repetir o añadir palabras: el motor transcribe cada toma y descarta las que no dicen el guion.
 - `--sin-voz` es solo para borradores. Nunca lo entregues como vídeo terminado.
 - Clave de ElevenLabs: secreto de red del entorno (encabezado `xi-api-key`) o `ELEVENLABS_API_KEY`. No la pidas, muestres, escribas ni uses si aparece en el chat.
 - Pide permiso antes de superar 3000 caracteres, gastar en otro servicio, publicar o borrar.

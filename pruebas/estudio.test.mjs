@@ -26,7 +26,7 @@ test('las etiquetas de interpretación no salen en los subtítulos ni mueven los
   const s = trocear(sinEtiquetas({ texto: x, letras, inicio: letras.map((_, i) => i / 10), fin: letras.map((_, i) => (i + 1) / 10) }), 22);
   assert.deepEqual(s.map(y => y.texto), ['No abras.', 'Ya estoy dentro.']);
   assert.equal(s[0].inicio, x.indexOf('No') / 10); assert.equal(s[1].inicio, x.indexOf('Ya') / 10);
-  for (const mal of ['[susurra No abras.', '[susurra]', '[] Hola']) { const p = ej(); p.planos[0].dialogos[0].texto = mal; assert.throws(() => validar(p), /p01/); }
+  for (const mal of ['[susurra No abras.', '[susurra]', '[] Hola', 'Hola sin interpretación']) { const p = ej(); p.planos[0].dialogos[0].texto = mal; assert.throws(() => validar(p), /p01/); }
 });
 test('formato de tiempos en SRT y ASS', () => {
   const s = [{ texto: 'Hola', inicio: 59.9996, fin: 61.5, color: '#7fd4f7' }];
@@ -45,6 +45,17 @@ test('la mezcla con voz llega al volumen objetivo sin saturar', () => {
   ejecutar('ffmpeg', ['-v', 'error', '-f', 'lavfi', '-i', 'sine=f=300:d=2', '-af', 'tremolo=f=4:d=0.9', mp3]);
   const m = medir(mezclar({ voces: [{ mp3, inicio: .5 }], dur: 4, semilla: 7, vol: { objetivo_lufs: -14, pico_max_dbtp: -1 }, dir: d }));
   assert.ok(m.pico <= -1, `pico ${m.pico}`); assert.ok(Math.abs(m.lufs + 14) < 1.5, `volumen ${m.lufs}`);
+});
+test('una toma con palabras repetidas se descarta y se pide otra (servidor de prueba local)', async () => {
+  const { spawn } = await import('node:child_process'); const { once } = await import('node:events');
+  const srv = spawn(process.execPath, ['-e', `let n=0;require('http').createServer((q,r)=>{let b='';q.on('data',d=>b+=d);q.on('end',()=>{if(q.url.includes('speech-to-text'))return r.end(JSON.stringify({text:n<2?'Yo, yo ya estoy dentro':'¡Yo ya estoy dentro!'}));n++;const c=[...JSON.parse(b).text];r.end(JSON.stringify({audio_base64:Buffer.from('toma'+n).toString('base64'),alignment:{characters:c,character_start_times_seconds:c.map((_,i)=>i),character_end_times_seconds:c.map((_,i)=>i+1)}}))})}).listen(0,'127.0.0.1',function(){console.log(this.address().port)})`]);
+  try {
+    const puerto = String((await once(srv.stdout, 'data'))[0]).trim(), d = fs.mkdtempSync(path.join(os.tmpdir(), 'tom-'));
+    const cfg = { modelo: 'm', ajustes: {}, semilla: 1, formato: 'mp3', revision: 'x', tomas_maximas: 3, url: `http://127.0.0.1:${puerto}` };
+    const r = generarVoz(d, { texto: '[frío] Yo ya estoy dentro.' }, 'v', cfg);
+    assert.equal(fs.readFileSync(r.mp3, 'utf8'), 'toma2'); assert.equal(fs.readdirSync(d).length, 2);
+    assert.throws(() => generarVoz(d, { texto: '[frío] Otra cosa.' }, 'v', cfg), /Ninguna de las 3/); assert.equal(fs.readdirSync(d).length, 2);
+  } finally { srv.kill(); }
 });
 test('no hay claves guardadas en el proyecto', () => {
   for (const f of ejecutar('git', ['ls-files', '-co', '--exclude-standard'], { cwd: raiz }).stdout.trim().split('\n')) {

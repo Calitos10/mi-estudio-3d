@@ -24,27 +24,43 @@ export function rutaVoz(carpeta, linea, voz, cfg) {
   return { mp3: path.join(carpeta, `${id}.mp3`), json: path.join(carpeta, `${id}.json`) };
 }
 
-export function generarVoz(carpeta, linea, voz, cfg) {
-  const r = rutaVoz(carpeta, linea, voz, cfg);
-  if (fs.existsSync(r.mp3) && fs.existsSync(r.json)) return { ...r, tiempos: leerJSON(r.json), nuevo: false };
-  const cuerpo = { text: linea.texto, model_id: cfg.modelo, voice_settings: cfg.ajustes, seed: cfg.semilla };
-  const url = `${cfg.url ?? "https://api.elevenlabs.io"}/v1/text-to-speech/${voz}/with-timestamps?output_format=${cfg.formato}`;
+// Lo que se dice, sin signos ni mayúsculas, para comparar la toma con el guion.
+export const normalizar = x => quitarEtiquetas(x).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9ñ]+/g, ' ').trim();
+
+// Todo entra por la entrada estándar: así la clave no aparece en la lista de procesos.
+function pedir(url, lineas) {
   const clave = process.env.ELEVENLABS_API_KEY;
-  // Todo entra por la entrada estándar: así la clave no aparece en la lista de procesos.
-  const conf = [`url = ${JSON.stringify(url)}`, 'silent', 'max-time = 120', 'header = "Content-Type: application/json"',
-    clave ? `header = ${JSON.stringify('xi-api-key: ' + clave)}` : '', `data-raw = ${JSON.stringify(JSON.stringify(cuerpo))}`,
-    'write-out = "\\n%{http_code}"'].filter(Boolean).join('\n');
+  const conf = [`url = ${JSON.stringify(url)}`, 'silent', 'max-time = 120', clave ? `header = ${JSON.stringify('xi-api-key: ' + clave)}` : '', ...lineas, 'write-out = "\\n%{http_code}"'].filter(Boolean).join('\n');
   const p = spawnSync('curl', ['-K', '-'], { input: conf, encoding: 'utf8', maxBuffer: 1 << 28 });
   if (p.error) throw new ErrorEstudio(`No se puede ejecutar curl: ${p.error.message}`);
   const corte = p.stdout.lastIndexOf('\n'), estado = p.stdout.slice(corte + 1).trim(), texto = p.stdout.slice(0, corte);
   if (estado !== '200') throw new ErrorEstudio(explicar(estado, texto));
-  const d = JSON.parse(texto);
-  if (!d.audio_base64 || !d.alignment) throw new ErrorEstudio('ElevenLabs ha respondido sin audio o sin tiempos.');
+  return JSON.parse(texto);
+}
+
+export function generarVoz(carpeta, linea, voz, cfg, aviso = () => { }) {
+  const r = rutaVoz(carpeta, linea, voz, cfg);
+  if (fs.existsSync(r.mp3) && fs.existsSync(r.json)) return { ...r, tiempos: leerJSON(r.json), nuevo: false };
+  const base = cfg.url ?? 'https://api.elevenlabs.io', tomas = cfg.revision ? cfg.tomas_maximas ?? 3 : 1;
   fs.mkdirSync(carpeta, { recursive: true });
-  const tiempos = { texto: linea.texto, letras: d.alignment.characters, inicio: d.alignment.character_start_times_seconds, fin: d.alignment.character_end_times_seconds };
-  fs.writeFileSync(r.mp3, Buffer.from(d.audio_base64, 'base64'));
-  fs.writeFileSync(r.json, JSON.stringify(tiempos));
-  return { ...r, tiempos, nuevo: true };
+  const prueba = r.mp3 + '.toma.mp3'; let oido = '';
+  try {
+    for (let i = 0; i < tomas; i++) {
+      const cuerpo = { text: linea.texto, model_id: cfg.modelo, voice_settings: cfg.ajustes, seed: cfg.semilla + i };
+      const d = pedir(`${base}/v1/text-to-speech/${voz}/with-timestamps?output_format=${cfg.formato}`, ['header = "Content-Type: application/json"', `data-raw = ${JSON.stringify(JSON.stringify(cuerpo))}`]);
+      if (!d.audio_base64 || !d.alignment) throw new ErrorEstudio('ElevenLabs ha respondido sin audio o sin tiempos.');
+      fs.writeFileSync(prueba, Buffer.from(d.audio_base64, 'base64'));
+      if (cfg.revision) { // eleven_v4 puede repetir o añadir palabras: se transcribe y se compara
+        oido = pedir(`${base}/v1/speech-to-text`, [`form-string = "model_id=${cfg.revision}"`, 'form-string = "language_code=es"', 'form-string = "tag_audio_events=false"', `form = ${JSON.stringify(`file=@"${prueba}"`)}`]).text ?? '';
+        if (normalizar(oido) !== normalizar(linea.texto)) { aviso(`Toma ${i + 1} descartada: se oye "${oido}".`); continue; }
+        aviso(`Toma ${i + 1} correcta: se oye "${oido}".`);
+      }
+      const tiempos = { texto: linea.texto, letras: d.alignment.characters, inicio: d.alignment.character_start_times_seconds, fin: d.alignment.character_end_times_seconds };
+      fs.writeFileSync(r.json, JSON.stringify(tiempos)); fs.renameSync(prueba, r.mp3);
+      return { ...r, tiempos, nuevo: true };
+    }
+  } finally { fs.rmSync(prueba, { force: true }); }
+  throw new ErrorEstudio(`Ninguna de las ${tomas} tomas dice exactamente "${quitarEtiquetas(linea.texto)}". La última: "${oido}". Cambia un poco el texto o las etiquetas.`);
 }
 
 export function explicar(estado, texto = '') {

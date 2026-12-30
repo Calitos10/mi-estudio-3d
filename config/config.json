@@ -3,10 +3,13 @@
   "fps": 30,
   "volumen": { "objetivo_lufs": -14, "pico_max_dbtp": -1 },
   "voz": {
+    "voz_por_defecto": "yv3vt90rgveHul7WsJb3",
     "modelo": "eleven_v4",
     "formato": "mp3_44100_128",
     "ajustes": { "stability": 0.5, "similarity_boost": 0.75 },
     "semilla": 7,
+    "revision": "scribe_v2",
+    "tomas_maximas": 3,
     "limite_caracteres": 3000
   },
   "subtitulos": { "fuente": "Oswald", "altura": 0.17, "tamano": 0.056, "max_letras_linea": 22, "margen_lateral": 0.09 }

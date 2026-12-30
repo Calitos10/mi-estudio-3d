@@ -3,7 +3,7 @@
   "formato": "9:16",
   "semilla": 7,
   "uso": "personal",
-  "personajes": { "llamada": { "nombre": "La llamada", "voz": "yv3vt90rgveHul7WsJb3", "color": "#7fd4f7" } },
+  "personajes": { "llamada": { "nombre": "La llamada", "color": "#7fd4f7" } },
   "planos": [
     {
       "id": "p01",
