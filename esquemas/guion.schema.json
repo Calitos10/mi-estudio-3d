@@ -279,6 +279,10 @@
           "hacia": {
            "type": "string",
            "description": "A dónde señala, si no es a donde mira"
+          },
+          "come": {
+           "type": "number",
+           "description": "Segundos moviendo un poco las manos sobre el plato"
           }
          }
         },
@@ -358,6 +362,10 @@
            "hacia": {
             "type": "string",
             "description": "A dónde señala, si no es a donde mira"
+           },
+           "come": {
+            "type": "number",
+            "description": "Segundos moviendo un poco las manos sobre el plato"
            }
           }
          }

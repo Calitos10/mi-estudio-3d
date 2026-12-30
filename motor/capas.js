@@ -2,17 +2,18 @@
 import * as T from 'three';
 
 // maps: { capa: textura }. c.niveles: { capa: { value } }. espejo: { textura, matriz, limpio }
-export function crearCapas(mapas, c, espejo) {
-  const n = Object.keys(mapas), u = { cubo: c.cubo, cajaA: c.cajaA, cajaB: c.cajaB, centro: c.centro, huella: c.huella, espejando: c.espejando, niebla: c.niebla, densidad: c.densidad, tiempo: c.tiempo, vidrio: { value: espejo?.vidrio ?? 0 }, espejo: { value: espejo?.textura ?? null }, aEspejo: { value: espejo?.matriz ?? null } };
+export function crearCapas(mapas, c, espejo, tono = {}) { // tono: { color, viveza } para apagar una parte del decorado
+  const n = Object.keys(mapas), u = { cubo: c.cubo, cajaA: c.cajaA, cajaB: c.cajaB, centro: c.centro, huella: c.huella, espejando: c.espejando, niebla: c.niebla, densidad: c.densidad, tiempo: c.tiempo, tono: { value: new T.Color(tono.color ?? '#ffffff') }, viveza: { value: tono.viveza ?? 1 }, vidrio: { value: espejo?.vidrio ?? 0 }, espejo: { value: espejo?.textura ?? null }, aEspejo: { value: espejo?.matriz ?? null } };
   for (const k of n) { u['m_' + k] = { value: mapas[k] }; u['n_' + k] = c.niveles[k]; }
   return new T.ShaderMaterial({ ...(espejo?.vidrio && { transparent: true, blending: T.AdditiveBlending }),
     defines: { ...(espejo?.vidrio && { VIDRIO: 1 }), ...(espejo && { ESPEJO: 1 }), ...(espejo?.limpio && { LIMPIO: 1 }), ...(espejo?.charcos && { CHARCOS: 1 }) }, uniforms: u,
     vertexShader: 'attribute vec4 color; varying vec4 vB; varying vec2 vUv; varying vec3 vP, vN; void main(){ vB = color; vUv = vec2(uv.x, 1. - uv.y); vec4 p = modelMatrix * vec4(position, 1.); vP = p.xyz; vN = mat3(modelMatrix) * normal; gl_Position = projectionMatrix * viewMatrix * p; }',
-    fragmentShader: `uniform sampler2D espejo; ${n.map(k => `uniform sampler2D m_${k}; uniform float n_${k};`).join(' ')} uniform samplerCube cubo; uniform vec3 cajaA, cajaB, centro, niebla, huella[4]; uniform float densidad, espejando, tiempo, vidrio; uniform mat4 aEspejo; varying vec4 vB; varying vec2 vUv; varying vec3 vP, vN;
+    fragmentShader: `uniform sampler2D espejo; ${n.map(k => `uniform sampler2D m_${k}; uniform float n_${k};`).join(' ')} uniform samplerCube cubo; uniform vec3 cajaA, cajaB, centro, niebla, huella[4]; uniform float densidad, espejando, tiempo, vidrio, viveza; uniform vec3 tono; uniform mat4 aEspejo; varying vec4 vB; varying vec2 vUv; varying vec3 vP, vN;
       vec3 tope(vec3 c){ return c * min(1., 9. / max(max(c.r, max(c.g, c.b)), .001)); }
       float az(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5); }
       float nube(vec2 p){ float s = 0., a = .5; for (int i = 0; i < 4; i++) { vec2 e = floor(p), f = fract(p); f = f * f * (3. - 2. * f); s += a * mix(mix(az(e), az(e + vec2(1, 0)), f.x), mix(az(e + vec2(0, 1)), az(e + vec2(1, 1)), f.x), f.y); p = p * 2.1 + 7.3; a *= .5; } return s; }
       void main(){ vec3 c = vec3(0.); ${n.map(k => `if (n_${k} > 0.) c += tope(texture2D(m_${k}, vUv).rgb) * n_${k};`).join(' ')}
+        c = mix(vec3(dot(c, vec3(.3, .59, .11))), c, viveza) * tono;
         vec3 V = cameraPosition - vP; float D = length(V); V /= D; vec3 N = normalize(vN); if (dot(N, V) < 0.) N = -N; float NV = clamp(dot(N, V), 0., 1.), rug = vB.a;
         #ifndef LIMPIO
         for (int i = 0; i < 4; i++) { vec2 q = vP.xz - huella[i].xy; c *= 1. - huella[i].z * exp(-max(vP.y, 0.) * 14.) * (.62 * exp(-dot(q, q) / .012) + .25 * exp(-dot(q, q) / .07)); }

@@ -984,6 +984,12 @@
     }
    }
   },
-  "sombra": 0.3
+  "sombra": 0.3,
+  "tonos": {
+   "fuera": {
+    "color": "#6f86b8",
+    "viveza": 0.35
+   }
+  }
  }
 }

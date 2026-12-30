@@ -44,11 +44,15 @@ export function dirigir(g, { duracionVoz, variantes = {}, centros = {} }) {
       };
       for (const [j, k] of claves.entries()) {
         const v = estado[n], d = j ? k.dura ?? .45 : .05; Object.assign(v, Object.fromEntries(Object.entries({ fuerza: k.emocion ? 1 : undefined, ...k }).filter(([c, x]) => ['emocion', 'fuerza', 'mira', 'gesto'].includes(c) && x !== undefined)));
-        a.emociones.push({ t: k.t, emocion: v.emocion, fuerza: v.fuerza, dura: d }); if (!GESTOS[v.gesto]) falla(`no conozco el gesto "${v.gesto}". Hay: ${Object.keys(GESTOS).join(', ')}.`); if (!j || k.gesto) GESTOS[v.gesto](k.t, j ? .5 : .05, k);
+        a.emociones.push({ t: k.t, emocion: v.emocion, fuerza: v.fuerza, dura: d }); if (!GESTOS[v.gesto]) falla(`no conozco el gesto "${v.gesto}". Hay: ${Object.keys(GESTOS).join(', ')}.`); if (!j || k.gesto) GESTOS[v.gesto](j ? k.t : -1, j ? .5 : .05, k); // el gesto de partida ya está hecho en el primer fotograma
         // Los ojos van al punto; la cabeza hace casi todo el giro y el tronco acompaña.
         const cam = v.mira === 'camara', u = cam ? null : gira(menos(punto(n, v.mira), H), -giro * G), y = cam ? null : Math.atan2(u[0], u[2]) / G, x = cam ? 0 : -Math.atan2(u[1], Math.hypot(u[0], u[2])) / G; a.mira.push({ t: k.t, a: cam ? 'camara' : red(punto(n, v.mira)) });
         const lim = (z, m) => Math.max(-m, Math.min(m, z)), ext = k.cabeza ?? [0, 0, 0]; a._cam ??= []; if (cam) a._cam.push([a.cabeza.length, ext]); a.cabeza.push({ t: k.t, dura: d, giro: red([lim((x ?? 0) * .7, 28) + ext[0], lim((y ?? 0) * .72, 62) + ext[1], ext[2]]) }); a.tronco.push({ t: k.t, dura: d + .2, giro: red([k.inclina ?? q.inclina ?? 0, lim((y ?? 0) * .22, 22), 0]) });
       }
+      for (const m of claves) if (m.come) for (let k = 0, x = m.t + .15 + .37 * (estan.indexOf(n) % 3); x < m.t + m.come; k++, x += .75 + .2 * ((k + estan.indexOf(n)) % 3)) { // manos que se mueven un poco sobre el plato
+        const u = k % 2 ? 0 : 1, l = k % 4 < 2 ? 'der' : 'izq', sg = l === 'der' ? -1 : 1; mano(x, l, [sg * mx * (1 + .10 * u), my + .022 * u, mz + .03 * u], [-sg * (q.manos ? .75 : .3), -.05 - .12 * u, 1], [0, -1, 0], null, .5);
+      }
+      a.manos.sort((x, y) => x.t - y.t);
       for (const m of claves) if (m.mastica) (a.mastica ??= []).push({ t: m.t, dura: m.mastica }); if (s.actuan?.[n] && [s.actuan[n]].flat().some(k => k.temblor)) a.temblor = [s.actuan[n]].flat().find(k => k.temblor).temblor; const acc = [s.accesorios?.[n] ?? g.personajes[n].accesorio].flat().filter(Boolean); if (acc.length) a.accesorios = acc; return a;
     });
     // Cámara: cada plano tiene varias versiones y el revisor se queda con la mejor.
