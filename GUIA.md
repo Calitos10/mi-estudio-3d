@@ -3,12 +3,13 @@
 Para el usuario: escribe la idea en el chat («una comedia de 25 s en una cocina»). La IA propone el guion, tú lo cambias o lo apruebas, y recibes el vídeo para descargar.
 
 ## Pasos de la IA
+0. `npm ci` y `node estudio.mjs comprobar`: dice si falta algo. No gasta caracteres.
 1. Idea en `proyectos/<nombre>/prompt.md`. Guion corto en `guion.json` (reglas en `esquemas/guion.schema.json`, ejemplo en `proyectos/el-ultimo-donut`). Enséñalo antes de gastar voz.
 2. `node estudio.mjs planificar <nombre>`: comprueba el guion y dice la duración.
 3. `node estudio.mjs voces <nombre>`: graba y comprueba las frases. Las ya grabadas no se pagan otra vez.
 4. `node estudio.mjs revisar <nombre> [p03 p07]`: mide cada plano, prueba hasta 5 cámaras y guarda la elegida en `camaras.json`. Si dice OJO, cambia el guion de ese plano. Unos 2 min 30 s para 12 planos.
 5. `node estudio.mjs mirar <nombre> [segundos]`: mira fotogramas de todos los planos. El revisor no ve gestos raros, piezas atravesadas ni si se entiende el chiste.
-6. `node estudio.mjs crear <nombre>`: vídeo y control de calidad.
+6. `node estudio.mjs crear <nombre>`: vídeo y control de calidad. Vuelve a planificar desde `guion.json` antes de dibujar. Tarda (36 s de vídeo, entre 20 y 35 min): lánzalo en segundo plano. Si se corta, repite la orden y sigue donde estaba.
 7. Transcribe también el vídeo terminado: el control de cada toma puede pasar por alto un tartamudeo (pasó con «Ca-Café Lunes»). Si ocurre, cambia la etiqueta de esa frase y regraba solo esa. No uses `[clear]` en las etiquetas: la voz carraspea.
 
 ## El guion corto
@@ -19,6 +20,8 @@ Para el usuario: escribe la idea en el chat («una comedia de 25 s en una cocina
 - `distancia`: más de 1 aleja la cámara.
 
 ## Decorados nuevos
+Primero `bash fabricas/preparar.sh` (menos de un minuto): instala Blender para Python en `.cache/blender` y dice qué `python` usar abajo.
+
 Una lista de piezas en `fabricas/escenarios/decorados/<nombre>.json`, sin código. Si falta una pieza, se añade al catálogo de `decorado.py` y queda para siempre.
 1. `python fabricas/escenarios/decorado.py <lista> --vista imagen.png` (2 min) para verlo.
 2. `--hornear carpeta --tam .4 --muestras 8` para probar; `--tam .72 --muestras 10` para el bueno (menos de 10 min).
@@ -30,7 +33,10 @@ Para explicar la luz: `rayos` (atraviesa el prisma del escenario) y `fotones` (`
 
 Vapor: `humos` en `escenario`, con el punto y la altura.
 
-En la lista van también los `sitios` (dónde se sienta o está cada personaje), los `detalles` (objetos para primeros planos) y los planos `generales`. Hace falta fondo largo en las direcciones de cámara: otra habitación, una ventana. Python con `bpy` 5.x, `numpy` y `scikit-image`.
+En la lista van también los `sitios` (dónde se sienta o está cada personaje), los `detalles` (objetos para primeros planos) y los planos `generales`. Hace falta fondo largo en las direcciones de cámara: otra habitación, una ventana.
+
+## Caché
+Los trozos dibujados se guardan en `.cache/planos` (máximo 3 GB; se borra lo más antiguo). Cambiar un guion redibuja solo los planos tocados; cambiar el motor o un decorado, todo lo que lo use. La caché no va al repositorio: en una sesión nueva se dibuja todo otra vez.
 
 ## Lo que todavía no hace solo
 Personajes nuevos, y que el director ponga a andar a alguien (el motor sí sabe: `pasos` en `proyecto.json`).

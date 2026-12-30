@@ -1,11 +1,19 @@
 # mi-estudio-3d
 
-Convierte un guion en un vídeo de animación 3D. Está en construcción: ahora mismo funcionan la cadena completa con voz real (fase 1) y la calidad de imagen de la fase 2, pendiente de aprobar. El avance está en `PROGRESO.md` y el plan en `PLAN.md`.
+Convierte una idea en un vídeo vertical de animación 3D, con voces, música y subtítulos.
 
-## Cómo se usa
-No tienes que instalar nada. Abre una sesión en [claude.ai/code](https://claude.ai/code) con este repositorio y pide lo que quieras. Para seguir construyendo: «Lee PROGRESO.md y continúa».
+## Pedir un vídeo
+No tienes que instalar nada.
+1. Abre una sesión en [claude.ai/code](https://claude.ai/code) con este repositorio.
+2. Escribe tu idea: «Haz una comedia de 30 segundos en una peluquería». Puedes decir duración, tono, personajes y cómo acaba.
+3. La IA te enseña el guion. Cámbialo o apruébalo: hasta entonces no se gasta voz.
+4. Recibes el vídeo en el chat para descargarlo. **Guárdalo:** los vídeos no se quedan en el repositorio.
 
-## Dónde va la clave de ElevenLabs
+Categorías: comedia, terror, misterio, romance, aventura, drama, anuncio y explicación.
+
+Tiempos aproximados: entre 20 y 35 minutos de dibujo para un vídeo de 36 segundos, y más si hace falta un decorado nuevo. Un vídeo así gasta entre 400 y 800 caracteres de ElevenLabs.
+
+## Clave de ElevenLabs
 En claude.ai/code, edita tu entorno y abre **Network secrets → Add secret**:
 
 | Campo | Valor |
@@ -15,12 +23,10 @@ En claude.ai/code, edita tu entorno y abre **Network secrets → Add secret**:
 | Prefix | vacío |
 | Value | tu clave |
 
-Así la clave no pasa por el chat ni por el repositorio, y ese dominio queda permitido. El secreto solo funciona en sesiones de ese entorno.
+Así la clave no pasa por el chat ni por el repositorio. Solo funciona en sesiones de ese entorno.
 
-## Órdenes (las ejecuta Claude)
-- `node estudio.mjs crear prueba-minima`: vídeo completo, con voz.
-- `node estudio.mjs crear prueba-minima --sin-voz`: borrador para revisar la imagen.
-- `node estudio.mjs mirar la-llamada`: unos fotogramas de cada plano para revisar la imagen.
-- `npm test`: pruebas.
+## Si algo falla
+Pídele a la IA: «Ejecuta comprobar». Repasa programa, navegador, biblioteca, espacio y conexión con ElevenLabs, sin gastar caracteres. Si se corta a medias, «continúa»: lo grabado y dibujado se aprovecha mientras la sesión siga viva.
 
-Lo que no cambia se reutiliza: si cambias un plano, solo se vuelve a dibujar ese plano.
+## Para la IA
+Pasos en `GUIA.md`, avance en `PROGRESO.md`, plan en `PLAN.md`. Órdenes: `comprobar`, `planificar`, `voces`, `revisar`, `mirar` y `crear` (`node estudio.mjs <orden> <proyecto>`).

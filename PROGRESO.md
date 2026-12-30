@@ -7,11 +7,22 @@
 - **Fase 4a:** aprobada (`la-escalera-cine`). Es el nivel de referencia para todos los vídeos, con decorados distintos.
 - **Fase 4b:** aprobada (`planta-menos-tres`, 48 s).
 - **Fase 5:** aprobada (`el-ultimo-donut`, comedia de 32 s).
-- **Fase 6:** anuncio `anuncio-cafe-lunes` aprobado. Explicación `por-que-el-cielo-es-azul` hecha, pendiente de que el usuario la apruebe.
+- **Fase 6:** aprobada (`anuncio-cafe-lunes` y `por-que-el-cielo-es-azul`).
+- **Fase 7:** hecha, pendiente de que el usuario la apruebe.
 - **Rama:** `fase-1-cadena-minima`.
 
 ## Siguiente paso
-Esperar la aprobación de la explicación. Con ella se cierra la fase 6 y sigue la fase 7 de `PLAN.md`. Cómo se hace un vídeo: `GUIA.md`.
+Esperar la aprobación de la fase 7, la última de `PLAN.md`. Falta pasar esta rama a `main`, que es lo que abre una sesión nueva: necesita permiso del usuario. Después, vídeos nuevos según `GUIA.md`.
+
+## Resultado de la fase 7
+- Prueba desde cero: repositorio descargado en una carpeta vacía, `npm ci` (2 s) y vídeo completo `por-que-el-cielo-es-azul` sin gastar voz. Sonido idéntico al aprobado; imagen indistinguible, no idéntica bit a bit (PSNR medio 58 dB, mínimo 50).
+- Averías provocadas durante ese vídeo: con el navegador caído, repite el trozo solo; con el programa cortado, sigue donde estaba al repetir la orden.
+- `crear` replanifica siempre desde `guion.json` y comprueba que existe todo antes de gastar voz. `comprobar` repasa la sesión sin gastar.
+- 18 guiones rotos a propósito: los 18 dan un mensaje claro en español. Antes, tres soltaban un error interno y dos se aceptaban sin avisar.
+- Caché con límite de 3 GB. Repetir un vídeo sin cambios: 1 min 10 s. Dibujar 36 s desde cero: unos 20 min.
+- Un fotograma de cada tres planos de los 10 proyectos antiguos: se siguen dibujando con el motor actual.
+- `fabricas/preparar.sh` instala Blender para Python en menos de un minuto. `npm test`: 26 de 26.
+- Límites: los de `GUIA.md` (personajes nuevos y andar no son automáticos). Comedia, anuncio, explicación e intriga se han visto en vídeo; el resto de categorías solo pasa pruebas.
 
 ## Resultado de la fase 6: explicación
 - `por-que-el-cielo-es-azul`: 36 s, 7 planos, decorado nuevo `azotea` con dos luces horneadas (día y atardecer). 637 caracteres, más una frase regrabada porque la voz carraspeaba.
