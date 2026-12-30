@@ -10,5 +10,6 @@ Lee `PROGRESO.md` y `PLAN.md` antes de tocar nada. El usuario es principiante, v
 - Clave de ElevenLabs: secreto de red del entorno (encabezado `xi-api-key`) o `ELEVENLABS_API_KEY`. No la pidas, muestres, escribas ni uses si aparece en el chat.
 - Pide permiso antes de superar 3000 caracteres, gastar en otro servicio, publicar o borrar.
 - `referencia_*.mp4` es solo para análisis: no copiar personajes, guiones, marca ni imágenes.
+- Estilo aprobado por el usuario para todos los vídeos: calidad, cámara, planos, colores, profundidad y texturas de `proyectos/la-escalera-cine`, con las reglas de cine del final de `PLAN.md`. El decorado debe cambiar de un vídeo a otro; el nivel, no.
 - Mira fotogramas de cada plano antes de entregar. No digas que has oído algo.
 - Termina cada fase con pruebas, resultado y fallos, y espera aprobación. Actualiza `PROGRESO.md` y `LICENCIAS.md`.
