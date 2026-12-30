@@ -9,10 +9,14 @@
 - **Fase 5:** aprobada (`el-ultimo-donut`, comedia de 32 s).
 - **Fase 6:** aprobada (`anuncio-cafe-lunes` y `por-que-el-cielo-es-azul`).
 - **Fase 7:** aprobada. `PLAN.md` está completo.
-- **Rama:** todo está en `main`.
+- **Rama:** `claude/happy-franklin-7pi6on` reúne `claude/zealous-hypatia-ah49a5`, `claude/admiring-cray-vhfi7i` y `fase-1-cadena-minima`. `main` sigue en «3:07»; no tocarla sin permiso.
 
 ## Siguiente paso
-Vídeo `capsula-666`: terminado y entregado, pendiente de que el usuario lo vea y lo apruebe. 53,5 s, 10 planos, sin ninguna marca. Decorados y voz aprobados.
+Vídeo `ventana-404` (ciudad de noche, 54 s): paso 1 entregado, a la espera de aprobación. Encargo, propuestas y prueba de tiempo en `proyectos/ventana-404/prompt.md`; frases en `voz.json` (14 frases, 1.223 caracteres). Voz gastada: 0. Después, paso 2: `motor/ciudad.js` y un fotograma por plano.
+- Unión de ramas: 9 archivos con choques, resueltos conservando lo de las dos partes. 36 pruebas bien y 7 fotogramas de `capsula-666`, `nave-estadio` y `cuatro-platos` idénticos a los de sus ramas.
+- `comprobar` ya no da por incompletos los decorados hechos solo con objetos repetidos.
+
+Vídeo `capsula-666`: terminado; al usuario le encanta y es la referencia de `ventana-404`. 53,5 s, 10 planos, sin ninguna marca. Decorados y voz aprobados.
 - Gastado en voz: 1.863 caracteres. El guion son 1.308; el resto son tomas descartadas: 369 por un fallo del control (corregido) y 186 de «¿Y quién duerme ahí dentro? Tú.», que `eleven_v4` repetía. De la última toma se recortó la parte buena.
 - Nuevo: 6 escenarios y 8 objetos en la biblioteca, cámara libre, subtítulos palabra a palabra, `ritmo_voz`, música espacial con giro inquietante y tensión hasta un golpe, música que baja con la voz, y sonidos de nave, motores, barras y golpe (sin escuchar, solo medidos).
 - Aprendido: conviene mirar de cerca los detalles pequeños (ojos, letras) antes del dibujo completo; un cambio en `motor/*.js` del navegador obliga a dibujarlo todo. El vídeo entero tarda unos 22 minutos.

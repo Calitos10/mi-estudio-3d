@@ -1,0 +1,16 @@
+[
+ {"planos": "1", "de": 0, "a": 5, "texto": "[hushed wonder, intriguing, steady pace] Esta ciudad tiene cien mil ventanas y no hay ni una encendida.", "cifras": {"cien mil": "100.000"}},
+ {"planos": "2", "de": 5, "a": 10, "texto": "[quiet, melancholic, then firm on the condition] Lleva años a oscuras, y no amanecerá hasta que se enciendan todas."},
+ {"planos": "3", "de": 10, "a": 13, "texto": "[playful curiosity, leaning in, ending with a soft, certain answer] ¿Y quién enciende la primera?... Tú."},
+ {"planos": "4", "de": 13, "a": 18, "texto": "[inviting, sincere, growing excitement] Cada persona que me sigue enciende una ventana, con su nombre en el cristal."},
+ {"planos": "5", "de": 18, "a": 21, "texto": "[quiet, wistful, slower] Y ahora mismo está todo apagado."},
+ {"planos": "6", "de": 21, "a": 23.5, "texto": "[hopeful, energy rising] Con mil, vuelven las farolas."},
+ {"planos": "6", "de": 23.5, "a": 26.5, "texto": "[bold, moved, building up] Con diez mil, arranca el último tren.", "cifras": {"diez mil": "10.000"}},
+ {"planos": "6", "de": 26.5, "a": 29, "texto": "[awed, soaring, softening at the end] Y con cien mil, amanece.", "cifras": {"cien mil": "100.000"}},
+ {"planos": "7", "de": 29, "a": 31, "texto": "[suddenly low, confidential, ominous] Bueno... todo apagado no."},
+ {"planos": "8", "de": 31, "a": 34.2, "texto": "[grave, slow, unsettling storytelling] La cuatrocientos cuatro ya estaba encendida.", "cifras": {"cuatrocientos cuatro": "404"}},
+ {"planos": "8", "de": 34.2, "a": 39, "texto": "[chilling, hushed, slow, a pause before the last line] Está en la cuarta planta. Y ese edificio solo tiene tres."},
+ {"planos": "9", "de": 39, "a": 46, "texto": "[conspiratorial, inviting, unhurried list] Dime en comentarios dónde vives: en el ático, junto a la estación o enfrente de la cuatrocientos cuatro.", "cifras": {"cuatrocientos cuatro": "404"}},
+ {"planos": "10", "de": 46, "a": 49.5, "texto": "[urgent, low, tense] Sígueme y enciende la tuya antes de que te vea."},
+ {"planos": "11", "de": 49.5, "a": 54, "texto": "[warm but sly, almost smiling] Y mándaselo a quien quieras tener de vecino."}
+]
