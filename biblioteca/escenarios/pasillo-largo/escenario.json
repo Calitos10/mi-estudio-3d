@@ -1,0 +1,87 @@
+{
+  "nombre": "Pasillo largo de noche: puerta con luna en un extremo, sillón y lámpara en el otro",
+  "origen": "Creado por código: fabricas/escenarios/pasillo_noche.py --fondo si",
+  "licencia": "Propio",
+  "modelo": "modelo.glb",
+  "pases": {
+    "cerca": {
+      "luna": "luna-cerca.exr",
+      "rendija": "rendija-cerca.exr",
+      "lampara": "lampara-cerca.exr"
+    },
+    "resto": {
+      "luna": "luna-resto.exr",
+      "rendija": "rendija-resto.exr",
+      "lampara": "lampara-resto.exr"
+    },
+    "suelo": {
+      "luna": "luna-suelo.exr",
+      "rendija": "rendija-suelo.exr",
+      "lampara": "lampara-suelo.exr"
+    }
+  },
+  "fondo": "#05060f",
+  "reflejos_desde": [
+    0,
+    1.3,
+    2.4
+  ],
+  "acabado": {
+    "exposicion": 1.5,
+    "brillo": 0.16,
+    "umbral": 1.6,
+    "saturacion": 1.12,
+    "contraste": 1.1,
+    "vineta": 0.4
+  },
+  "luces": [
+    {
+      "tipo": "cielo",
+      "color": "#5b78c8",
+      "suelo": "#3a2016",
+      "fuerza": 0.35
+    }
+  ],
+  "piezas": {
+    "pomo": {
+      "mallas": [
+        "manilla",
+        "cuello",
+        "punta",
+        "codo"
+      ],
+      "eje": [
+        0,
+        0,
+        1
+      ],
+      "centro": [
+        0.405,
+        1.02,
+        0.068
+      ]
+    }
+  },
+  "sitios": {
+    "puerta": "z = 0",
+    "perchero": "x -0.85, z 0.86",
+    "consola con planta": "x 0.8, z 2.7",
+    "sillon": {
+      "pos": [
+        -0.1,
+        6.4
+      ],
+      "giro": 180,
+      "sentado": {
+        "asiento": 0.49,
+        "brazos": 0.685,
+        "ancho": 0.37
+      }
+    },
+    "lampara": [
+      0.64,
+      1.52,
+      6.59
+    ]
+  }
+}

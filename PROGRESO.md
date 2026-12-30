@@ -4,16 +4,25 @@
 - **Fase 1:** aprobada el 30-12-2026, con la versión 1 de la voz.
 - **Fase 2:** aprobada el 30-12-2026 (`proyectos/la-llamada`).
 - **Fase 3:** el usuario da por buenas animación, luz y colores. Pide más cine: profundidad, posiciones y cámara (reglas al final de `PLAN.md`).
-- **Fase 4:** sin empezar. Propuesta la 4a (volver a rodar `la-escalera`), **pendiente de que el usuario diga que sí**.
+- **Fase 4a:** `la-escalera-cine` entregada, **pendiente de la aprobación del usuario**. Después, 4b: historia de 45 s con tres escenarios.
 - **Rama:** `fase-1-cadena-minima`.
 
 ## Siguiente paso
 Fase 3. Diseños de Nora y Tomás **aprobados** (`proyectos/fase-3-personajes/diseno.png`). Son diseños propios (`fabricas/personajes/personaje.py`, `python personaje.py <nora|tomas> <neutro|miedo|habla|enfado> --paso .17 salida.png`).
 Hecho: modelo animable (`personaje.py <nombre> exportar --paso .10 carpeta`, 1 min; resultado en `biblioteca/personajes/`), cara y cabeza (`motor/actores.js`) y boca desde el audio (`motor/habla.mjs`: letras ajustadas a las palabras transcritas y al volumen). Se usa eso en lugar de Rhubarb, que solo reconoce bien el inglés y habría que compilar.
-Fase 4a. Falta en el motor: desenfoque de fondo y cambio de foco, recorridos de cámara con varios puntos (hoy solo va de A a B), personajes que se desplazan, brazos y manos. Falta en el escenario: un pasillo con fondo que se pueda filmar en los dos sentidos (el actual está pensado para mirar hacia la puerta).
+Si aprueba la 4a, proponer guion para la 4b (45 s, tres escenarios) con el mismo lenguaje.
 Prueba `prueba-nora`: 8,9 s, control de calidad bien, unos 5 min 30 s de render. El movimiento de la boca coincide mejor con el volumen entre 0 y 33 ms de retraso. `node estudio.mjs mirar <proyecto> [segundos...]` dibuja fotogramas sueltos con la boca ya movida.
 Voces: Tomás es Ricky, aprobado por el usuario, que también aceptó una voz de mujer para Nora. Eligió **Marina** `GB7fZx4ubHWxbBE05abF` entre las tres pruebas de `proyectos/fase-3-personajes/casting/` (tomas sueltas en `audio/`): Sofia `eZxqQzb5CuYo3Kl6EXfZ`, Elena `tXgbXPnsMpKXkuTgvE3h`, Marina `GB7fZx4ubHWxbBE05abF`. Gasto: 532 caracteres.
 Guion de la conversación (propio): Nora «Tomás... hay alguien en la escalera.» Tomás «Lo sé. Lleva ahí desde que tú llegaste.» Nora «Yo no he llegado. Yo vivo aquí.»
+
+## Resultado de la fase 4a
+- El usuario enseñó como referencia un vídeo de terror en un metro (grabación de pantalla, no guardada en el repositorio). Solo se tomó el lenguaje: planos de 2 a 5 s, algo cerca y fondo largo desenfocado, encuadre descentrado, detalles, punto de vista y cámara con motivo. No copiar personajes, guion ni imágenes.
+- `pasillo-largo` (`pasillo_noche.py --fondo si`): 7,4 m, filmable en los dos sentidos; luz en tres capas (luna, rendija, lámpara). Unos 19 min de horneado.
+- Motor: `camara.claves` (recorrido con `pos`, `mira`, `foco`, `fov`, `inclina`), `desenfoque`, `polvo`, `ambiente`, reflejo del suelo, sombras de los personajes en el decorado, efecto `lampara` con `falla`.
+- Personajes: cuerpo entero con esqueleto. `pasos` (andar), `manos` (llevar una mano a un punto), `tronco`, `sentado`, `hasta` (desaparecer). Dos formas de mano: `relajada` y `abierta`.
+- Ojo: mirando hacia +z la derecha de la pantalla es -x. En `cabeza`, `tronco` y `mira`, giro positivo es hacia la izquierda del personaje.
+- `la-escalera-cine`: 22,4 s, cinco planos, control de calidad bien (-15,0 LUFS, pico -1,5 dBTP), `npm test` 15 de 15, transcripción final correcta, 0 caracteres nuevos. Render: unos 2 s por fotograma, más de 20 min en total.
+- Límites: Nora anda poco y de espaldas; las manos no mueven los dedos; el cuadro del fondo está vacío; al desenfocar a Nora sus ojos quedan como dos manchas claras. Si se repiten `la-escalera` o `prueba-nora`, saldrán con los cuerpos nuevos.
 
 ## Resultado de la fase 3
 - `node estudio.mjs crear la-escalera`: 15,0 s, tres planos (los dos juntos, Tomás, Nora). Control de calidad bien (-14,8 LUFS, pico -1,6 dBTP). `npm test`: 14 de 14. La transcripción de la mezcla final dice el guion completo.

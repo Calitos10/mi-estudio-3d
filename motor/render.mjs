@@ -26,7 +26,7 @@ export async function renderizar({ planos, tam, fps, semilla, cache, aviso = () 
       objetos[objeto] = leerJSON(path.join(d, 'objeto.json')); extra.push(objetos[objeto], fs.readFileSync(path.join(d, objetos[objeto].modelo)));
     }
     const actores = losActores(plano); for (const [n, d] of Object.entries(actores)) extra.push(d, fs.readFileSync(path.join(RAIZ, 'biblioteca/personajes', n, d.modelo)));
-    const luces = escenario.pases ? Object.values(escenario.pases).flatMap(x => [x.luna, x.rendija]) : [escenario.luz];
+    const luces = escenario.pases ? Object.values(escenario.pases).flatMap(x => Object.values(x)) : [escenario.luz];
     const id = huella(js, plano, escenario, fs.readFileSync(path.join(dir, escenario.modelo)), ...luces.map(f => fs.readFileSync(path.join(dir, f))), ...extra, tam, fps, semilla);
     const total = Math.round(plano.duracion * fps);
     for (let a = 0; a < total; a += TROZO) {

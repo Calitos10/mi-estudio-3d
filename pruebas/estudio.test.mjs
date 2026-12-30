@@ -108,3 +108,10 @@ test('las letras se ajustan a las palabras oídas y el cuerpo de un personaje es
   assert.ok(Math.abs(g[0][0].a - 1) < 1e-6 && Math.abs(g[1].at(-1).b - 4) < 1e-6);
   const n = JSON.parse(fs.readFileSync(path.join(raiz, 'proyectos/prueba-nora/proyecto.json'))); validar(n); delete n.personajes.nora.modelo; assert.throws(() => validar(n), /modelo/);
 });
+
+test('la escena de cine es válida y suena cuando pisa, cuando pasan tras la puerta y cuando falla la lámpara', async () => {
+  const { sonidosDe } = await import('../motor/sonidos.mjs'), n = JSON.parse(fs.readFileSync(path.join(raiz, 'proyectos/la-escalera-cine/proyecto.json'))); validar(n);
+  const a = sonidosDe(n.planos[0], 10), pis = a.filter(x => x.tipo === 'pisada'), q = n.planos[0].actores[0].pasos[0]; assert.ok(a.some(x => x.tipo === 'paso')); assert.ok(pis.length >= 4 && pis.every(x => x.inicio >= 10 + q.t && x.inicio <= 10 + q.t + q.dura + .01));
+  assert.equal(sonidosDe(n.planos[4], 0).filter(x => x.tipo === 'lampara').length, 2);
+  delete n.planos[0].camara.claves; assert.throws(() => validar(n));
+});
