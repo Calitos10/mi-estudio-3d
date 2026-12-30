@@ -8,9 +8,10 @@ import { ajustar, ass, lineas, srt, trocear } from '../motor/subtitulos.mjs';
 import { contarCaracteres, explicar, generarVoz, rutaVoz, sinEtiquetas, tiemposEstimados } from '../motor/voz.mjs';
 import { ajustarLetras, habla } from '../motor/habla.mjs';
 import { medir, mezclar } from '../motor/montaje.mjs';
-import { ejecutar } from '../motor/util.mjs';
+import { duracionDe, ejecutar } from '../motor/util.mjs';
+import { musicaEspacial } from '../motor/musica.mjs';
 import { agrupar, assPalabras, medirTexto, palabrasDe } from '../motor/palabras.mjs';
-import { enLetra } from '../motor/voz.mjs';
+import { aRitmo, enLetra } from '../motor/voz.mjs';
 const raiz = path.resolve(import.meta.dirname, '..'), ej = () => JSON.parse(fs.readFileSync(path.join(raiz, 'proyectos/prueba-minima/proyecto.json')));
 
 test('acepta el proyecto de ejemplo y rechaza los erróneos', () => {
@@ -203,3 +204,14 @@ test('subtítulos palabra a palabra: cifras, grupos y recuadro', () => {
   assert.ok(g.every(x => x.length > 1), 'ninguna palabra suelta'); assert.ok(medirTexto('MM', 50) > medirTexto('ii', 50));
   const a = assPalabras(g, [1080, 1920], { destaca: ['nadie'] }); assert.equal(a.match(/\\p1/g).length, 1); assert.match(a, /100\.000/); assert.doesNotMatch(a, /cien/);
 });
+test('ritmo de voz: acorta el audio y los tiempos a la vez, sin tocar la grabación', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'ritmo-')), mp3 = path.join(dir, 'a.mp3'); ejecutar('ffmpeg', ['-v', 'error', '-f', 'lavfi', '-i', 'sine=300:duration=2', mp3]); const antes = fs.readFileSync(mp3);
+  const v = { mp3, tiempos: { letras: ['a'], inicio: [1], fin: [2], palabras: [{ texto: 'a', inicio: 1, fin: 2 }] } }, r = aRitmo(v, 1.25, path.join(dir, 't'));
+  assert.equal(r.tiempos.fin[0], 1.6); assert.equal(r.tiempos.palabras[0].inicio, .8); assert.ok(Math.abs(duracionDe(r.mp3) - 1.6) < .08);
+  assert.deepEqual(fs.readFileSync(mp3), antes); assert.equal(v.tiempos.fin[0], 2); assert.equal(aRitmo(v, undefined, dir), v); fs.rmSync(dir, { recursive: true });
+});
+test('música espacial: cambia de carácter en el plano elegido y la tensión acaba en el golpe', () => {
+  const m = JSON.parse(fs.readFileSync(new URL('../motor/estilos.json', import.meta.url))).espacial.musica, n = musicaEspacial(m, [{ de: 0, a: 10, fuerza: 1 }, { de: 10, a: 25, fuerza: 1, inquieta: true, final: 22 }], 5);
+  assert.ok(n.filter(x => x.tipo === 'colchon').every(x => x.inicio < 10)); assert.ok(n.filter(x => x.tipo === 'bruma').every(x => x.inicio >= 9.7)); assert.ok(n.some(x => x.tipo === 'latido')); const s = n.find(x => x.tipo === 'subida'); assert.ok(s.inicio + s.dur <= 22);
+});
+test('"?..." es una pausa para la voz y no se escribe', () => { const letras = [...'¿Quién?... Tú.'], t = { letras, inicio: letras.map((_, i) => i * .1), fin: letras.map((_, i) => i * .1 + .1) }; assert.deepEqual(palabrasDe(t, null, {}).map(w => w.texto), ['¿Quién?', 'Tú.']); });

@@ -1274,6 +1274,9 @@
   },
   "ritmo_voz": {
    "type": "number"
+  },
+  "musica": {
+   "type": "object"
   }
  }
 }

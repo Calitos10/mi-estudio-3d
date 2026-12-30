@@ -17,6 +17,9 @@ export function palabrasDe(t, exactas, cifras = {}) {
   let l = [], p = null; t.letras.forEach((c, i) => { if (/\s/.test(c)) { p = null; return; } if (!p) l.push(p = { texto: '', inicio: t.inicio[i], fin: t.fin[i] }); p.texto += c; p.fin = t.fin[i]; });
   if (exactas?.length === l.length) l = l.map((w, i) => ({ ...w, inicio: exactas[i].inicio, fin: exactas[i].fin }));
   for (const [dicho, escrito] of Object.entries(cifras)) { const d = dicho.split(' ').map(limpia); for (let i = 0; i + d.length <= l.length; i++) if (d.every((x, k) => limpia(l[i + k].texto) === x)) { const u = l[i + d.length - 1]; l.splice(i, d.length, { texto: escrito + (u.texto.match(/[^\p{L}\p{N}]+$/u)?.[0] ?? ''), inicio: l[i].inicio, fin: u.fin }); } }
+  for (const w of l) w.texto = w.texto.replace(/([?!])\.+$/, '$1'); // "?..." es una pausa para la voz, no se escribe
+  // La transcripción suele escribir las cifras juntas: se prueba con ellas ya cambiadas.
+  if (exactas?.length === l.length) l = l.map((w, i) => ({ ...w, inicio: exactas[i].inicio, fin: exactas[i].fin }));
   return l;
 }
 // Grupos de una o dos líneas; se corta al acabar la frase y, si ya hay bastante, en las comas.

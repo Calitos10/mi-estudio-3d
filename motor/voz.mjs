@@ -3,7 +3,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
-import { ErrorEstudio, huella, leerJSON } from './util.mjs';
+import { ejecutar, ErrorEstudio, huella, leerJSON } from './util.mjs';
 
 export const contarCaracteres = lineas => lineas.reduce((n, l) => n + [...l.texto].length, 0);
 
@@ -73,6 +73,12 @@ export function generarVoz(carpeta, linea, voz, cfg, aviso = () => { }) {
 // ¿Responde ElevenLabs y acepta la clave? Consulta la voz: no gasta caracteres.
 export const hayVoz = cfg => `responde, voz "${pedir(`${cfg.url ?? 'https://api.elevenlabs.io'}/v1/voices/${cfg.voz_por_defecto}`, []).name}"`;
 const lasPalabras = d => (d.words ?? []).filter(w => w.type === 'word').map(w => ({ texto: w.text, inicio: w.start, fin: w.end }));
+// La misma voz algo más rápida o más lenta, sin cambiar el tono. No toca la grabación original.
+export function aRitmo(v, ritmo, dir) {
+  if (!ritmo || ritmo === 1) return v; const q = x => x / ritmo, t = v.tiempos, tiempos = { ...t, inicio: t.inicio.map(q), fin: t.fin.map(q), ...(t.palabras && { palabras: t.palabras.map(w => ({ ...w, inicio: q(w.inicio), fin: q(w.fin) })) }) };
+  if (!v.mp3) return { ...v, tiempos }; fs.mkdirSync(dir, { recursive: true }); const wav = path.join(dir, `${path.basename(v.mp3, '.mp3')}-${ritmo}.wav`);
+  if (!fs.existsSync(wav)) ejecutar('ffmpeg', ['-v', 'error', '-y', '-i', v.mp3, '-af', `atempo=${ritmo}`, '-c:a', 'pcm_s16le', wav]); return { ...v, mp3: wav, tiempos };
+}
 // Para grabaciones anteriores a guardar las palabras: las pide una vez y las deja junto al audio.
 export function completarPalabras(r, cfg) {
   if (r.tiempos.palabras || !cfg.revision) return r.tiempos.palabras;
