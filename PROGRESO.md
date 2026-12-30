@@ -2,11 +2,14 @@
 
 - **Fase 0:** aprobada el 30-12-2026.
 - **Fase 1:** aprobada el 30-12-2026, con la versión 1 de la voz.
-- **Fase 2:** construida el 30-12-2026 (`proyectos/la-llamada`). **Pendiente de que el usuario la apruebe.**
+- **Fase 2:** aprobada el 30-12-2026 (`proyectos/la-llamada`).
+- **Fase 3:** empezada. Primero, diseño de los dos personajes; animar solo cuando el usuario los apruebe.
 - **Rama:** `fase-1-cadena-minima`.
 
 ## Siguiente paso
-Esperar la opinión del usuario sobre `la-llamada`. Después, fase 3: dos personajes que conversan 15 s.
+Fase 3. Hoja de diseño de Nora y Tomás en `proyectos/fase-3-personajes/diseno.png`, **pendiente de que el usuario la apruebe**. Son diseños propios (`fabricas/personajes/personaje.py`, `python personaje.py <nora|tomas> <neutro|miedo|habla|enfado> --paso .17 salida.png`).
+Después: exportar al motor con malla común y deformaciones (boca, párpados, cejas), Rhubarb para la boca, manos y brazos, y la conversación de 15 s. Todavía no está hecho nada de eso: las expresiones actuales son modelos sueltos, no animación.
+Antes de la conversación: preguntar qué voz lleva cada personaje, porque el usuario quiere siempre a Ricky y aquí hablan dos.
 
 ## Resultado de la fase 2
 - `node estudio.mjs crear la-llamada`: 10,2 s, dos planos. Control de calidad bien (-15,1 LUFS, pico -1,5 dBTP). `npm test`: 12 de 12.

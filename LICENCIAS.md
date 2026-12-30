@@ -11,6 +11,7 @@
 | esbuild 0.25.12, Ajv 8.21.0 | MIT | Preparar el código y validar guiones |
 | Escenario pasillo-puerta y ambiente sonoro | Propios, hechos por código | Vídeo de prueba |
 | Voces de ElevenLabs | Plan gratuito: no comercial y con atribución. Planes de pago: uso comercial | Voces |
+| Personajes Nora y Tomás | Propios, hechos por código | Fase 3 |
 | scikit-image 0.26.0 | BSD | Fabricar la malla de la mano |
 | Escenario pasillo-noche, objeto mano-movil, pantalla de llamada, sonidos de pasos y pomo | Propios, hechos por código | Vídeo de la fase 2 |
 | Audios de `proyectos/*/audio` | Generados en ElevenLabs con plan Starter y la voz `yv3vt90rgveHul7WsJb3` | Voces de los vídeos |
