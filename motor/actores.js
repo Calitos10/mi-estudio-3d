@@ -7,6 +7,9 @@ export const EMOCIONES = {
   miedo: { parpado: -.17, cejas: .55, pena: .95, sonrisa: -.45, ancho: .25, abre: .07 }, sorpresa: { parpado: -.2, cejas: 1, pena: .2, abre: .2 },
   tristeza: { parpado: .14, cejas: -.05, pena: 1, sonrisa: -.6 }, enfado: { parpado: .10, cejas: -.55, pena: -.7, sonrisa: -.45 }, alegria: { parpado: .08, cejas: .3, sonrisa: 1, ancho: .3 }, sospecha: { parpado: .2, cejas: -.25, pena: -.3, sonrisa: -.2 }
 };
+const ACCESORIOS = { // x, y, z, radio, color, estirado
+  glaseado: [[.030, -.052, .088, .0085, '#f26d9b', 1.5, .8], [.041, -.057, .083, .0055, '#f26d9b', 1.2, .9], [-.026, -.082, .089, .008, '#f26d9b', 1.4, .7], [-.034, -.078, .087, .005, '#f26d9b'], [.012, -.094, .092, .006, '#f26d9b', .8, 1.4], [.022, -.088, .093, .002, '#ffd23a', 1.8, .7], [-.022, -.060, .093, .002, '#4db6e8', .7, 1.8], [.046, -.076, .078, .002, '#ffffff', 1.6, .8]]
+};
 export async function crearActor(d, datos, semilla) {
   const bin = await (await fetch(`/biblioteca/personajes/${datos.modelo}/${d.modelo}`)).arrayBuffer();
   const raiz = new T.Group(), H = d.huesos, B = Object.fromEntries(H.orden.map(n => [n, new T.Bone()])), cabeza = new T.Group(), mallas = [], ojos = [], manos = { I: [], D: [] }, mantas = [];
@@ -32,7 +35,7 @@ export async function crearActor(d, datos, semilla) {
     if (p.hueso === 'ojo') { for (const c of d.ojos) { const o = nueva(T.Mesh); o.position.fromArray(c); cabeza.add(o); ojos.push(o); } continue; }
     if (p.hueso === 'muneca') { for (const L of ['I', 'D']) { const o = nueva(T.Mesh); if (L === 'D') o.scale.x = -1; o.name = p.nombre.split('-')[1]; B['muneca' + L].add(o); manos[L].push(o); } continue; }
     if (p.hueso === 'pie') { for (const L of ['I', 'D']) B['pie' + L].add(nueva(T.Mesh)); continue; }
-    if (p.hueso === 'cadera') { const o = nueva(T.Mesh); o.visible = !!datos.sentado; B.cadera.add(o); mantas.push(o); continue; }
+    if (p.hueso === 'cadera') { const o = nueva(T.Mesh); o.visible = !!datos.sentado && datos.sentado.manta !== false; B.cadera.add(o); mantas.push(o); continue; }
     let o;
     if (p.hueso === 'cuello' || p.hueso === 'piel') { // piel del cuello y ropa: cada punto se reparte entre varios huesos
       let si, sw;
@@ -41,6 +44,9 @@ export async function crearActor(d, datos, semilla) {
       g.setAttribute('skinIndex', new T.BufferAttribute(si, 4)); g.setAttribute('skinWeight', new T.BufferAttribute(sw, 4)); o = nueva(T.SkinnedMesh); raiz.add(o); o.updateMatrixWorld(true); o.bind(esqueleto);
     } else { o = nueva(T.Mesh); (p.hueso === 'cabeza' ? cabeza : tronco).add(o); }
     if (p.defs.length) mallas.push({ o, i: Object.fromEntries(p.defs.map((q, i) => [q.nombre, i])) });
+  }
+  for (const n of datos.accesorios ?? []) for (const [x, y, z, r, c, sx = 1, sy = 1] of ACCESORIOS[n]) { // adornos pegados a la cara
+    const o = new T.Mesh(new T.SphereGeometry(r, 16, 12), new T.MeshPhysicalMaterial({ color: c, roughness: .3, clearcoat: .6 })); o.position.set(x, y, z); o.scale.set(sx, sy, .38); o.castShadow = true; cabeza.add(o);
   }
   // Dónde está el cuerpo y dónde pisa cada pie en el instante t. Cada desplazamiento se reparte en pasos.
   const sit = datos.sentado, altura = sit ? sit.asiento + .10 - H.cadera[1] : (datos.altura ?? d.altura) - .016;
@@ -77,6 +83,7 @@ export async function crearActor(d, datos, semilla) {
     const e = clave(datos.emociones, t, .35, k => Object.fromEntries(Object.entries(EMOCIONES[k.emocion]).map(([n, x]) => [n, x * (k.fuerza ?? 1)])), mz) ?? {};
     let abre = 0, redondo = 0, ancho = 0, cierra = 0, voz = 0;
     for (const h of datos.habla ?? []) { const x = (t - h.inicio) * RITMO, i = Math.floor(x), u = x - i; if (i < 0 || i >= h.abre.length - 1) continue; const l = k => h[k][i] * (1 - u) + h[k][i + 1] * u; abre = l('abre'); redondo = l('redondo'); ancho = l('ancho'); cierra = l('cierra'); voz = l('fuerza'); }
+    let masca = 0; for (const q of datos.mastica ?? []) if (t >= q.t && t < q.t + q.dura) masca = .5 - .5 * Math.cos((t - q.t) * 13.5);
     // Cabeza: posturas del guion, más un vaivén pequeño y acentos al hablar.
     const [cx, cy, cz] = clave(datos.cabeza, t, .6, k => k.giro, mv) ?? [0, 0, 0], ola = (a, b, i) => Math.sin(t * a + f[i]) * .6 + Math.sin(t * b + f[i + 1]) * .4, nervio = datos.temblor ?? 0;
     cuello.rotation.set((cx + ola(.9, 2.1, 0) * .9 - voz * 1.8 + Math.sin(t * 31 + f[6]) * nervio * .25) * G, (cy + ola(.7, 1.7, 2) * 1.3 + Math.sin(t * 27 + f[7]) * nervio * .3) * G, (cz + ola(.6, 1.3, 4) * .9 + voz * .6) * G, 'YXZ');
@@ -102,9 +109,10 @@ export async function crearActor(d, datos, semilla) {
     let par = 0; for (const p of parpadeos) { const q = t - p; if (q > 0 && q < .24) par = Math.max(par, q < .075 ? suave(q / .075) : 1 - suave((q - .095) / .145)); }
     const pp = lim(d.reposo.parpado + (e.parpado ?? 0) - lim(mira[1], -16, 16) * .008, -.25, .8), cl = pp + (1 - pp) * par, ab = lim(abre * .82 + (e.abre ?? 0) * (1 - cierra), 0, 1);
     const w = { mandibula: ab, cerrar: lim(1 - suave(ab / .30) * (1 - cierra), 0, 1), redondo: redondo * .85, ancho: ancho * .55 + (e.ancho ?? 0) * (1 - redondo), sonrisa: e.sonrisa ?? 0, cejas: (e.cejas ?? 0) + voz * .16, pena: e.pena ?? 0, parpado50: cl < .5 ? 2 * cl : 2 - 2 * cl, parpado100: cl < .5 ? 0 : 2 * cl - 1 };
+    if (masca) { w.mandibula = Math.max(w.mandibula, .20 * masca); w.cerrar = Math.max(w.cerrar, .9); w.redondo = Math.max(w.redondo, .35 * masca); }
     for (const { o, i } of mallas) for (const [k, j] of Object.entries(i)) o.morphTargetInfluences[j] = w[k];
   };
-  return { raiz, animar, pisadas };
+  return { raiz, animar, pisadas, cabeza };
 }
 // Tejido de punto: columnas de puntadas en V dibujadas en relieve. De lejos se desvanece para que no parpadee.
 function punto(m, paso) {

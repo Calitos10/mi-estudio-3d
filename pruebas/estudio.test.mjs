@@ -132,3 +132,24 @@ test('el interfono, el ascensor, las puertas y los apagones suenan en su momento
   const s = sonidosDe({ duracion: 4, sonido: 'ascensor', acciones: [{ pieza: 'p', tipo: 'deslizar', sonido: 'puertas', inicio: 1, fin: 2 }], efectos: [{ tipo: 'planta', valor: '-2', inicio: .5 }, { tipo: 'planta', valor: '-3', inicio: 1 }, { tipo: 'luz', capa: 'z', a: 0, inicio: 3, fin: 3.1 }] }, 10, [{ por: 'interfono', inicio: 11, dur: 1 }, { inicio: 12, dur: 1 }]);
   assert.deepEqual(s.map(x => x.tipo), ['ascensor', 'tic', 'interfono', 'puertas', 'campana', 'apagon'].sort((a, b) => s.findIndex(x => x.tipo === a) - s.findIndex(x => x.tipo === b))); assert.equal(s.find(x => x.tipo === 'apagon').inicio, 13); assert.ok(Math.abs(s.find(x => x.tipo === 'interfono').inicio - 10.86) < .001);
 });
+
+const guion = (mas = {}) => ({ titulo: 'x', categoria: 'comedia', escenario: 'cocina', personajes: { nora: { nombre: 'Nora', color: '#ffffff', modelo: 'nora', sitio: 'silla-izquierda' }, tomas: { nombre: 'Tomás', color: '#ffffff', modelo: 'tomas', sitio: 'silla-derecha' } }, escenas: [{ plano: 'general', dura: 2 }, { plano: 'primer', dialogos: [{ personaje: 'tomas', texto: '[calm] Hola.' }, { personaje: 'nora', texto: '[calm] Adiós.' }] }, { plano: 'detalle', detalle: 'plato', dura: 1, piezas: { donut: false } }, { plano: 'hombro', a: 'nora', dura: 1 }], ...mas });
+test('el director convierte un guion corto en un proyecto válido, en todas las categorías y cámaras', async () => {
+  const { dirigir, VARIANTES } = await import('../motor/director.mjs'), estilos = JSON.parse(fs.readFileSync(path.join(raiz, 'motor/estilos.json')));
+  for (const categoria of Object.keys(estilos)) for (let v = 0; v < VARIANTES; v++) validar(dirigir(guion({ categoria }), { duracionVoz: () => 1, variantes: { p01: v, p02: v, p03: v, p04: v } }));
+  const p = dirigir(guion(), { duracionVoz: () => 1 }), [a, b, c, d] = p.planos; assert.equal(a.conjunto, true); assert.equal(b.sujeto, 'tomas'); assert.ok(b.dialogos[1].inicio >= b.dialogos[0].inicio + 1 && b.duracion > b.dialogos[1].inicio + 1, 'las frases no se pisan');
+  assert.equal(c.acciones[0].tipo, 'ocultar'); assert.ok(!c.actores); assert.ok(d.camara.claves[0].pos[0] > .78, 'la cámara va detrás de Tomás'); assert.ok(d.acciones.some(x => x.pieza === 'donut'), 'el dónut sigue sin estar');
+});
+test('el director explica los errores del guion', async () => {
+  const { dirigir } = await import('../motor/director.mjs'), va = g => () => dirigir(guion(g), { duracionVoz: () => 1 });
+  assert.throws(va({ categoria: 'opera' }), /comedia/); assert.throws(va({ escenario: 'luna' }), /luna/); assert.throws(va({ escenas: [{ plano: 'detalle', detalle: 'nada' }] }), /plato/); assert.throws(va({ escenas: [{ plano: 'general', sitios: { nora: 'tejado' } }] }), /silla-izquierda/);
+});
+test('el revisor detecta a quien sale cortado, tapado, a oscuras o de espaldas', async () => {
+  const { juzgar } = await import('../motor/director.mjs'), bien = { personaje: 'nora', dentro: 1, tapado: 0, luz: .5, tam: .3, arriba: .1, cara: .8 }, nota = (x, p = { sujeto: 'nora' }) => juzgar([{ actores: [{ ...bien, ...x }] }], p);
+  assert.equal(nota({}).nota, 0); for (const [x, m] of [[{ dentro: .5 }, /cortado/], [{ tapado: .6 }, /tapado/], [{ luz: .05 }, /oscuras/], [{ cara: -.6 }, /espaldas/]]) assert.match(nota(x).motivos.join(), m);
+  assert.ok(nota({ dentro: 0 }, { conjunto: true }).nota > 1, 'en un plano general tienen que salir todos'); assert.equal(nota({ dentro: 0 }, {}).nota, 0);
+});
+test('la música sigue el estilo, se repite igual y calla cuando toca', async () => {
+  const { musicaDe } = await import('../motor/musica.mjs'), m = JSON.parse(fs.readFileSync(path.join(raiz, 'motor/estilos.json'))).comedia.musica, a = musicaDe(m, 12, 3, [[4, 6]]);
+  assert.deepEqual(a, musicaDe(m, 12, 3, [[4, 6]])); assert.ok(a.length > 20); assert.ok(!a.some(n => n.inicio > 4.02 && n.inicio < 5.95)); assert.deepEqual(musicaDe(undefined, 9, 1), []);
+});

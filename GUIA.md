@@ -1,0 +1,29 @@
+# De una idea a un vídeo
+
+Para el usuario: escribe la idea en el chat («una comedia de 25 s en una cocina»). La IA propone el guion, tú lo cambias o lo apruebas, y recibes el vídeo para descargar.
+
+## Pasos de la IA
+1. Idea en `proyectos/<nombre>/prompt.md`. Guion corto en `guion.json` (reglas en `esquemas/guion.schema.json`, ejemplo en `proyectos/el-ultimo-donut`). Enséñalo antes de gastar voz.
+2. `node estudio.mjs planificar <nombre>`: comprueba el guion y dice la duración.
+3. `node estudio.mjs voces <nombre>`: graba y comprueba las frases. Las ya grabadas no se pagan otra vez.
+4. `node estudio.mjs revisar <nombre> [p03 p07]`: mide cada plano, prueba hasta 5 cámaras y guarda la elegida en `camaras.json`. Si dice OJO, cambia el guion de ese plano. Unos 2 min 30 s para 12 planos.
+5. `node estudio.mjs mirar <nombre> [segundos]`: mira fotogramas de todos los planos. El revisor no ve gestos raros, piezas atravesadas ni si se entiende el chiste.
+6. `node estudio.mjs crear <nombre>`: vídeo y control de calidad.
+
+## El guion corto
+- `categoria`: comedia, terror, misterio, romance, aventura, drama, anuncio o explicacion. Decide luz de relleno, ritmo, cámara, color y música (`motor/estilos.json`).
+- `plano`: `general` (todos), `primer`, `muycerca`, `hombro` (por encima del otro), `detalle` (un objeto).
+- `a`: a quién se ve. `actuan`: emoción, a qué mira, gesto (mesa, senalar, pensar, ofrecer, encoger, taparse, libre) y `mastica`, con `t` para cambiar a mitad de plano. Lo que no se dice sigue igual que en el plano anterior.
+- `piezas` y `cambios`: objetos que aparecen o desaparecen. `ruidos`: sonidos sueltos. `silencio`: sin música en ese plano, para que respire un chiste o un susto.
+- `distancia`: más de 1 aleja la cámara.
+
+## Decorados nuevos
+Una lista de piezas en `fabricas/escenarios/decorados/<nombre>.json`, sin código. Si falta una pieza, se añade al catálogo de `decorado.py` y queda para siempre.
+1. `python fabricas/escenarios/decorado.py <lista> --vista imagen.png` (2 min) para verlo.
+2. `--hornear carpeta --tam .4 --muestras 8` para probar; `--tam .72 --muestras 10` para el bueno (menos de 10 min).
+3. Copia la carpeta a `biblioteca/escenarios/<nombre>`.
+
+En la lista van también los `sitios` (dónde se sienta o está cada personaje), los `detalles` (objetos para primeros planos) y los planos `generales`. Hace falta fondo largo en las direcciones de cámara: otra habitación, una ventana. Python con `bpy` 5.x, `numpy` y `scikit-image`.
+
+## Lo que todavía no hace solo
+Personajes nuevos, y que el director ponga a andar a alguien (el motor sí sabe: `pasos` en `proyecto.json`).

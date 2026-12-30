@@ -42,14 +42,14 @@ window.preparar = async ({ plano: p, escenario: e, objetos = {}, actores = {}, t
   for (const [n, q] of Object.entries(e.piezas ?? {})) {
     const g = new T.Group(); g.position.copy(v(q.centro)); s.add(g); s.updateMatrixWorld(true);
     for (const x of q.mallas) { const o = m.getObjectByName(x); if (!o) throw new Error(`Falta la malla ${x}`); g.attach(o); }
-    piezas[n] = { g, centro: v(q.centro), eje: q.eje && v(q.eje).normalize() };
+    g.visible = !q.oculta; piezas[n] = { g, oculta: !!q.oculta, centro: v(q.centro), eje: q.eje && v(q.eje).normalize() };
   }
   for (const a of p.acciones ?? []) if (!piezas[a.pieza]) throw new Error(`El escenario no tiene la pieza "${a.pieza}"`);
   c = new T.PerspectiveCamera(p.camara.fov, w / h, .05, 50);
     let z = (semilla ^ 0x9e3779b9) >>> 0; const azar = () => { z = (z + 0x6d2b79f5) >>> 0; let t = Math.imul(z ^ z >>> 15, 1 | z); t ^= t + Math.imul(t ^ t >>> 7, 61 | t); return ((t ^ t >>> 14) >>> 0) / 4294967296; };
   fases = Array.from({ length: 6 }, () => azar() * Math.PI * 2);
   if (!cine) return;
-  s.add(c); cine.lente = p.camara.desenfoque ? { fuerza: p.camara.desenfoque, foco: 1 } : null; cine.acabado = crearAcabado(r, s, c, e.acabado ?? {}, w, h, cine.lente);
+  s.add(c); cine.lente = p.camara.desenfoque ? { fuerza: p.camara.desenfoque, foco: 1 } : null; cine.acabado = crearAcabado(r, s, c, { ...e.acabado, ...p.acabado }, w, h, cine.lente);
   if (p.polvo) { cine.polvo = crearPolvo(azar, encuadre(p.duracion / 2).mira); s.add(cine.polvo.o); }
   if (e.capas) return; const largo = !!Object.values(e.pases)[0].lampara; if (largo) cine.gente.forEach(a => { a.raiz.visible = false; }); cine.entorno = entorno(r, s, p.camara.reflejos ?? e.reflejos_desde ?? [0, 1.1, 1]); cine.gente.forEach(a => { a.raiz.visible = true; });
 };
@@ -70,8 +70,8 @@ window.dibujar = t => {
   c.position.copy(q0.pos).add(new T.Vector3(tiembla(0), tiembla(1), 0));
   c.lookAt(q0.mira.clone().add(new T.Vector3(tiembla(2) * .5, 0, 0))); if (q0.inclina) c.rotateZ(q0.inclina * Math.PI / 180); if (c.fov !== q0.fov) { c.fov = q0.fov; c.updateProjectionMatrix(); }
   if (cine?.lente) { const f = q0.foco; c.updateMatrixWorld(); cine.lente.foco = Math.max(.12, f ? (f.length === 3 ? -v(f).applyMatrix4(c.matrixWorldInverse).z : f[0]) : c.position.distanceTo(q0.mira)); }
-  for (const q of Object.values(piezas)) { q.g.quaternion.identity(); q.g.position.copy(q.centro); }
-  for (const a of plano.acciones ?? []) { const q = piezas[a.pieza]; if (a.tipo === 'deslizar') { q.g.position.addScaledVector(v(a.mueve), suave((t - a.inicio) / (a.fin - a.inicio))); continue; } q.g.quaternion.multiply(new T.Quaternion().setFromAxisAngle(q.eje, a.grados * Math.PI / 180 * suave((t - a.inicio) / (a.fin - a.inicio)))); }
+  for (const q of Object.values(piezas)) { q.g.quaternion.identity(); q.g.position.copy(q.centro); q.g.visible = !q.oculta; }
+  for (const a of plano.acciones ?? []) { const q = piezas[a.pieza]; if (a.tipo === 'ocultar' || a.tipo === 'mostrar') { if (t >= a.inicio) q.g.visible = a.tipo === 'mostrar'; continue; } if (a.tipo === 'deslizar') { q.g.position.addScaledVector(v(a.mueve), suave((t - a.inicio) / (a.fin - a.inicio))); continue; } q.g.quaternion.multiply(new T.Quaternion().setFromAxisAngle(q.eje, a.grados * Math.PI / 180 * suave((t - a.inicio) / (a.fin - a.inicio)))); }
   if (!cine) return r.render(s, c);
   animarCine(t); if (cine.capas) capasListas(); else cine.reflejo?.dibujar(c);
   cine.acabado(t);
@@ -110,13 +110,27 @@ async function poblar(p, objetos, actores, semilla) {
   for (const [i, q] of (p.actores ?? []).entries()) { const a = await crearActor(actores[q.modelo], q, semilla * 31 + i * 977); s.add(a.raiz); gente.push(a); }
   for (const l of p.luces ?? []) { // luces propias del plano, para personajes y objetos
     const o = new T.DirectionalLight(l.color, l.fuerza); o.position.copy(v(l.desde)); o.target.position.copy(v(l.hacia)); s.add(o, o.target); if (l.con) lamparas.push([o, l]);
-    if (l.sombra) { o.castShadow = true; const k = o.shadow.camera; const z = l.alcance ?? .55; k.left = k.bottom = -z; k.right = k.top = z; k.near = .05; k.far = 4 + z * 3; o.shadow.mapSize.set(2048, 2048); o.shadow.bias = -.0012; o.shadow.normalBias = .008; o.shadow.radius = 5; }
+    if (l.sombra) { o.castShadow = true; const k = o.shadow.camera; const z = l.alcance ?? .55; k.left = k.bottom = -z; k.right = k.top = z; k.near = .05; k.far = 4 + z * 3; o.shadow.mapSize.set(2048, 2048); const fina = z < .5 ? .25 : 1; o.shadow.bias = -.0012 * fina; o.shadow.normalBias = .008 * fina; o.shadow.radius = 5; }
   }
   return { puestos, gente, lamparas };
 }
 const tramo = (claves, t) => { // interpolación suave entre posiciones clave
   let i = claves.findIndex(k => k.t > t); if (i < 0) i = claves.length; const a = claves[Math.max(0, i - 1)], b = claves[Math.min(i, claves.length - 1)];
   const u = b.t > a.t ? suave((t - a.t) / (b.t - a.t)) : 0; return [0, 1].map(j => { const n = ['pos', 'giro'][j]; return v(a[n]).lerp(v(b[n]), u); });
+};
+// Para el revisor: cuánto se ve de cada personaje, qué lo tapa y qué luz tiene en la cara.
+window.medir = () => {
+  const L = document.createElement('canvas'), W = L.width = r.domElement.width, H = L.height = r.domElement.height, x = L.getContext('2d', { willReadFrequently: true }); x.drawImage(r.domElement, 0, 0);
+  const solidas = []; for (const o of Object.values(cine.mallas ?? {})) o.traverse(q => { let v = true; for (let k = q; k; k = k.parent) v &&= k.visible; if (q.isMesh && v && !q.material.isShadowMaterial) solidas.push(q); });
+  const ojo = c.getWorldPosition(new T.Vector3()), rayo = new T.Raycaster(), corta = (p, lejos) => { rayo.set(ojo, p.clone().sub(ojo).normalize()); rayo.far = Math.max(.01, lejos); return rayo.intersectObjects(solidas, false)[0]?.distance; };
+  const frente = c.getWorldDirection(new T.Vector3()), lado = new T.Vector3().crossVectors(frente, c.up).normalize(), cab = cine.gente.map(a => a.cabeza.getWorldPosition(new T.Vector3()));
+  return { dentro_decorado: corta(ojo.clone().add(frente), .22) != null, actores: cine.gente.map((a, i) => {
+    const C = cab[i], R = .125, pts = [[0, 0], [.6, 0], [-.6, 0], [0, .6], [0, -.6], [.45, .45], [-.45, .45], [.45, -.45], [-.45, -.45]].map(([u, w]) => C.clone().addScaledVector(lado, u * R).add(new T.Vector3(0, w * R, 0))), D = C.distanceTo(ojo);
+    const tapa = pts.filter(p => { const d = p.distanceTo(ojo), u = p.clone().sub(ojo).normalize(); if (corta(p, d - .14) != null) return true; return cab.some((q, j) => { if (j === i) return false; const k = q.clone().sub(ojo).dot(u); if (k < .05 || k > d - .2) return false; const e = ojo.clone().addScaledVector(u, k); return e.distanceTo(q) < .13 || (e.y < q.y - .12 && Math.hypot(e.x - q.x, e.z - q.z) < .2); }); }).length / pts.length;
+    const n = C.clone().project(c), h = R / D / Math.tan(c.fov * Math.PI / 360), an = h / c.aspect, den = (z, q) => Math.max(0, Math.min(1, z + q) - Math.max(-1, z - q)) / (2 * q), dentro = n.z < 1 && n.z > -1 ? den(n.x, an) * den(n.y, h) : 0;
+    let luz = 0; if (dentro > .3) { const g = Math.max(2, h * H * .35 | 0), px = x.getImageData(Math.max(0, Math.min(W - g, (n.x + 1) / 2 * W - g / 2)) | 0, Math.max(0, Math.min(H - g, (1 - n.y) / 2 * H - g * .3)) | 0, g, g).data; for (let k = 0; k < px.length; k += 4) luz += (px[k] * .3 + px[k + 1] * .59 + px[k + 2] * .11) / 255; luz /= px.length / 4; }
+    const cara = a.cabeza.getWorldDirection(new T.Vector3()).dot(ojo.clone().sub(C).normalize()); return { personaje: plano.actores[i].personaje, centro: C.toArray(), cara, dentro, tapado: tapa, luz, tam: h, arriba: (1 - n.y - h) / 2 };
+  }) };
 };
 // Una luz que cambia de nivel, de golpe, poco a poco o fallando.
 function cambia(n, x, t) {
@@ -133,7 +147,7 @@ async function prepararCapas(m, base, e, p, objetos, actores, semilla) {
   for (const [n, f] of Object.entries(e.pases)) {
     const o = mallas[n] = m.getObjectByName(n); if (!o) throw new Error(`Falta la malla ${n} en el escenario`);
     const mp = {}; for (const [k, x] of Object.entries(f)) mp[k] = await mapa(x);
-    const esp = Object.values(espejos).find(x => x.q.mallas.includes(n)), mat = crearCapas(mp, com, esp); o.traverse(x => { if (x.isMesh) x.material = mat; });
+    const esp = Object.values(espejos).find(x => x.q.mallas.includes(n)), mat = crearCapas(mp, com, esp); o.traverse(x => { if (x.isMesh) { x.material = mat; if (e.piezas?.[n]) x.castShadow = true; } });
     if (p.luces?.some(l => l.sombra) && !esp?.limpio && !e.sin_sombra?.includes(n)) { const l = []; o.traverse(x => { if (x.isMesh) l.push(x); }); for (const x of l) { const k = new T.Mesh(x.geometry, new T.ShadowMaterial({ opacity: p.sombra ?? .5, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -2, depthWrite: false })); k.receiveShadow = true; x.add(k); sombras.push(k); } }
   }
   const res = await poblar(p, objetos, actores, semilla); if (e.niebla) s.fog = new T.FogExp2('#000000', e.niebla.densidad);
@@ -151,7 +165,7 @@ function animarCapas(t) {
 function capasListas() {
   const u = cine.capas, tono = r.toneMapping, quita = (l, f) => { const a = l.map(o => o.visible); l.forEach(o => { o.visible = false; }); f(); l.forEach((o, i) => { o.visible = a[i]; }); };
   r.toneMapping = T.NoToneMapping; r.shadowMap.needsUpdate = true; u.espejando.value = 1;
-  const id = Object.values(u.niveles).map(n => Math.round(n.value * 25)).join() + (plano.acciones ?? []).map(() => Object.values(piezas).map(q => q.g.position.toArray().map(x => x.toFixed(2)))).join();
+  const id = Object.values(u.niveles).map(n => Math.round(n.value * 25)).join() + (plano.acciones ?? []).map(() => Object.values(piezas).map(q => [q.g.visible, ...q.g.position.toArray().map(x => x.toFixed(2))])).join();
   if (cine.id !== id) { // el brillo del metal y de la piel sigue a las luces que hay encendidas
     cine.id = id; u.cubo.value = cine.nada.texture; quita([...cine.sombras, ...cine.gente.map(a => a.raiz), ...cine.puestos.map(q => q.grupo), ...(cine.polvo ? [cine.polvo.o] : [])], () => cine.ojo.update(r, s)); u.cubo.value = cine.cubo.texture;
     cine.ent?.dispose(); cine.ent = cine.pmrem.fromCubemap(cine.cubo.texture); s.environment = cine.ent.texture; s.environmentIntensity = 1;

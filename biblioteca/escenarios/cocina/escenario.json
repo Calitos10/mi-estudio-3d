@@ -1,0 +1,263 @@
+{
+ "nombre": "Cocina luminosa por la mañana, con salón y recibidor",
+ "fondo": "#a9d8f2",
+ "sin_sombra": [
+  "fuera"
+ ],
+ "luces": [
+  {
+   "tipo": "cielo",
+   "color": "#fff4e0",
+   "suelo": "#c9a070",
+   "fuerza": 0.55
+  }
+ ],
+ "salas": {
+  "cocina": {
+   "min": [
+    -2.3,
+    0,
+    -2.6
+   ],
+   "max": [
+    2.3,
+    2.6,
+    4.4
+   ],
+   "centro": [
+    0,
+    1.35,
+    0.9
+   ]
+  }
+ },
+ "espejos": {
+  "suelo": {
+   "mallas": [
+    "suelo"
+   ],
+   "punto": [
+    0,
+    0,
+    0
+   ],
+   "normal": [
+    0,
+    1,
+    0
+   ]
+  }
+ },
+ "acabado": {
+  "exposicion": 1.0,
+  "brillo": 0.1,
+  "umbral": 2.2,
+  "saturacion": 1.12,
+  "contraste": 1.06,
+  "vineta": 0.2
+ },
+ "sitios": {
+  "silla-izquierda": {
+   "pos": [
+    -0.78,
+    0
+   ],
+   "giro": 90,
+   "sentado": {
+    "asiento": 0.47,
+    "brazos": 0.72,
+    "ancho": 0.2
+   },
+   "mesa": 0.75
+  },
+  "silla-derecha": {
+   "pos": [
+    0.78,
+    0
+   ],
+   "giro": -90,
+   "sentado": {
+    "asiento": 0.47,
+    "brazos": 0.72,
+    "ancho": 0.2
+   },
+   "mesa": 0.75
+  },
+  "encimera": {
+   "pos": [
+    -0.3,
+    -1.75
+   ],
+   "giro": 0
+  },
+  "puerta": {
+   "pos": [
+    -1.8,
+    -0.2
+   ],
+   "giro": 90
+  }
+ },
+ "detalles": {
+  "plato": {
+   "en": [
+    0,
+    0.79,
+    0.05
+   ],
+   "desde": [
+    0.1,
+    0.34,
+    0.5
+   ]
+  },
+  "ventana": {
+   "en": [
+    -0.2,
+    1.28,
+    -2.7
+   ],
+   "desde": [
+    0.12,
+    0.14,
+    1.0
+   ]
+  },
+  "reloj": {
+   "en": [
+    1.18,
+    2.12,
+    -2.55
+   ],
+   "desde": [
+    -0.1,
+    -0.25,
+    1.0
+   ]
+  }
+ },
+ "generales": [
+  {
+   "pos": [
+    -0.75,
+    1.62,
+    3.95
+   ],
+   "mira": [
+    0.0,
+    0.98,
+    -0.1
+   ],
+   "fov": 49
+  },
+  {
+   "pos": [
+    0.9,
+    1.35,
+    3.95
+   ],
+   "mira": [
+    0.0,
+    1.0,
+    -0.1
+   ],
+   "fov": 49
+  }
+ ],
+ "luz_actores": {
+  "principal": {
+   "desde": [
+    -0.6,
+    2.4,
+    -2.4
+   ],
+   "color": "#fff0d6",
+   "fuerza": 2.0
+  },
+  "relleno": {
+   "color": "#ffe9cf",
+   "fuerza": 1.7
+  },
+  "contra": {
+   "color": "#fff6e6",
+   "fuerza": 1.6
+  }
+ },
+ "origen": "Creado por código: fabricas/escenarios/decorado.py cocina.json",
+ "licencia": "Propio",
+ "modelo": "modelo.glb",
+ "capas": [
+  "dia",
+  "lampara"
+ ],
+ "pases": {
+  "muros": {
+   "dia": "dia-muros.exr",
+   "lampara": "lampara-muros.exr"
+  },
+  "suelo": {
+   "dia": "dia-suelo.exr",
+   "lampara": "lampara-suelo.exr"
+  },
+  "muebles": {
+   "dia": "dia-muebles.exr",
+   "lampara": "lampara-muebles.exr"
+  },
+  "mesa": {
+   "dia": "dia-mesa.exr",
+   "lampara": "lampara-mesa.exr"
+  },
+  "donut": {
+   "dia": "dia-donut.exr",
+   "lampara": "lampara-donut.exr"
+  },
+  "migas": {
+   "dia": "dia-migas.exr",
+   "lampara": "lampara-migas.exr"
+  },
+  "paloma": {
+   "dia": "dia-paloma.exr"
+  },
+  "salon": {
+   "dia": "dia-salon.exr",
+   "lampara": "lampara-salon.exr"
+  },
+  "fuera": {
+   "dia": "dia-fuera.exr"
+  }
+ },
+ "piezas": {
+  "donut": {
+   "mallas": [
+    "donut"
+   ],
+   "centro": [
+    0,
+    0,
+    0
+   ]
+  },
+  "migas": {
+   "mallas": [
+    "migas"
+   ],
+   "centro": [
+    0,
+    0,
+    0
+   ],
+   "oculta": true
+  },
+  "paloma": {
+   "mallas": [
+    "paloma"
+   ],
+   "centro": [
+    0,
+    0,
+    0
+   ],
+   "oculta": true
+  }
+ }
+}

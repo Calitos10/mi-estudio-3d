@@ -1,0 +1,328 @@
+{
+ "titulo": "El último dónut",
+ "categoria": "comedia",
+ "escenario": "cocina",
+ "sonido": "cocina",
+ "semilla": 12,
+ "personajes": {
+  "nora": {
+   "nombre": "Nora",
+   "color": "#ffd24a",
+   "voz": "GB7fZx4ubHWxbBE05abF",
+   "modelo": "nora",
+   "sitio": "silla-izquierda"
+  },
+  "tomas": {
+   "nombre": "Tomás",
+   "color": "#8fd0ff",
+   "modelo": "tomas",
+   "sitio": "silla-derecha"
+  }
+ },
+ "escenas": [
+  {
+   "plano": "general",
+   "dura": 1.9,
+   "a": "tomas",
+   "actuan": {
+    "nora": {
+     "emocion": "sospecha",
+     "mira": "plato"
+    },
+    "tomas": {
+     "emocion": "sospecha",
+     "mira": "plato"
+    }
+   }
+  },
+  {
+   "plano": "detalle",
+   "detalle": "plato",
+   "dialogos": [
+    {
+     "personaje": "tomas",
+     "texto": "[deadly serious, slow, western standoff] Queda uno."
+    }
+   ],
+   "cola": 0.5
+  },
+  {
+   "plano": "primer",
+   "a": "nora",
+   "actuan": {
+    "nora": [
+     {
+      "emocion": "calma",
+      "mira": "tomas"
+     },
+     {
+      "t": 1.2,
+      "emocion": "alegria",
+      "fuerza": 0.5,
+      "gesto": "ofrecer"
+     }
+    ],
+    "tomas": {
+     "mira": "nora"
+    }
+   },
+   "dialogos": [
+    {
+     "personaje": "nora",
+     "texto": "[calm, overly polite, fake generosity] Tranquilo. Somos adultos."
+    }
+   ]
+  },
+  {
+   "plano": "muycerca",
+   "a": "tomas",
+   "dura": 1.3,
+   "silencio": true,
+   "actuan": {
+    "tomas": [
+     {
+      "emocion": "sospecha",
+      "mira": "nora"
+     },
+     {
+      "t": 0.6,
+      "mira": "plato",
+      "dura": 0.15
+     }
+    ]
+   }
+  },
+  {
+   "plano": "muycerca",
+   "a": "nora",
+   "dura": 1.3,
+   "silencio": true,
+   "actuan": {
+    "nora": [
+     {
+      "emocion": "sospecha",
+      "mira": "tomas"
+     },
+     {
+      "t": 0.6,
+      "mira": "plato",
+      "dura": 0.15
+     }
+    ]
+   }
+  },
+  {
+   "plano": "primer",
+   "a": "tomas",
+   "actuan": {
+    "tomas": [
+     {
+      "emocion": "sorpresa",
+      "mira": "nora"
+     },
+     {
+      "t": 0.2,
+      "gesto": "senalar",
+      "hacia": "ventana",
+      "dura": 0.2
+     },
+     {
+      "t": 1.7,
+      "mira": "plato",
+      "dura": 0.12
+     },
+     {
+      "t": 2.0,
+      "mira": "nora",
+      "dura": 0.12
+     }
+    ]
+   },
+   "dialogos": [
+    {
+     "personaje": "tomas",
+     "texto": "[suddenly alarmed, pointing, terrible acting] ¡Mira! ¡Una paloma con sombrero!"
+    }
+   ],
+   "distancia": 1.6
+  },
+  {
+   "plano": "hombro",
+   "a": "nora",
+   "cola": 0.8,
+   "actuan": {
+    "nora": [
+     {
+      "emocion": "sorpresa",
+      "fuerza": 0.6,
+      "mira": "tomas",
+      "gesto": "mesa"
+     },
+     {
+      "t": 0.35,
+      "mira": "ventana"
+     }
+    ],
+    "tomas": {
+     "mira": "plato",
+     "emocion": "alegria",
+     "gesto": "mesa"
+    }
+   },
+   "dialogos": [
+    {
+     "personaje": "nora",
+     "texto": "[curious, confused] ¿Dónde?"
+    }
+   ],
+   "ruidos": [
+    {
+     "tipo": "mordisco",
+     "t": 1.2,
+     "volumen": 0.4
+    },
+    {
+     "tipo": "mordisco",
+     "t": 1.6,
+     "volumen": 0.35
+    }
+   ],
+   "cambios": [
+    {
+     "pieza": "donut",
+     "ver": false,
+     "t": 1.1
+    }
+   ]
+  },
+  {
+   "plano": "detalle",
+   "detalle": "plato",
+   "silencio": true,
+   "piezas": {
+    "donut": false,
+    "migas": true
+   },
+   "dialogos": [
+    {
+     "personaje": "nora",
+     "texto": "[suspicious, slow] Tomás... ¿y el dónut?"
+    }
+   ]
+  },
+  {
+   "plano": "muycerca",
+   "a": "tomas",
+   "mover": "quieta",
+   "accesorios": {
+    "tomas": "glaseado"
+   },
+   "actuan": {
+    "tomas": [
+     {
+      "emocion": "sorpresa",
+      "fuerza": 0.5,
+      "mira": "nora",
+      "mastica": 0.7
+     },
+     {
+      "t": 1.9,
+      "mastica": 1.2,
+      "mira": [
+       -0.6,
+       1.85,
+       0.55
+      ]
+     }
+    ]
+   },
+   "dialogos": [
+    {
+     "personaje": "tomas",
+     "texto": "[mouth full, muffled, innocent] ¿Qué dónut?",
+     "inicio": 0.75
+    }
+   ],
+   "cola": 0.9
+  },
+  {
+   "plano": "primer",
+   "a": "nora",
+   "actuan": {
+    "nora": [
+     {
+      "emocion": "calma",
+      "mira": "tomas"
+     },
+     {
+      "t": 0.9,
+      "emocion": "alegria",
+      "gesto": "encoger"
+     }
+    ],
+    "tomas": {
+     "emocion": "sorpresa",
+     "mira": "nora"
+    }
+   },
+   "accesorios": {
+    "tomas": "glaseado"
+   },
+   "dialogos": [
+    {
+     "personaje": "nora",
+     "texto": "[cheerful, casual, sweet revenge] Ah, menos mal. Ese se me cayó al suelo."
+    }
+   ]
+  },
+  {
+   "plano": "muycerca",
+   "a": "tomas",
+   "dura": 2.6,
+   "silencio": true,
+   "accesorios": {
+    "tomas": "glaseado"
+   },
+   "actuan": {
+    "tomas": [
+     {
+      "emocion": "sorpresa",
+      "fuerza": 0.4,
+      "mira": "nora",
+      "mastica": 0.8
+     },
+     {
+      "t": 0.9,
+      "emocion": "miedo",
+      "fuerza": 0.8,
+      "dura": 0.6
+     },
+     {
+      "t": 1.5,
+      "mira": "camara",
+      "dura": 0.3
+     }
+    ]
+   }
+  },
+  {
+   "plano": "detalle",
+   "detalle": "ventana",
+   "dura": 2.4,
+   "piezas": {
+    "paloma": true
+   },
+   "ruidos": [
+    {
+     "tipo": "plop",
+     "t": 0.1
+    },
+    {
+     "tipo": "arrullo",
+     "t": 0.6,
+     "volumen": 0.3
+    }
+   ]
+  }
+ ]
+}

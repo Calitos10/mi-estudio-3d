@@ -6,7 +6,9 @@ import { ErrorEstudio, duracionDe, ejecutar, leerJSON } from './motor/util.mjs';
 import { energia, habla } from './motor/habla.mjs';
 import { completarPalabras, contarCaracteres, generarVoz, quitarEtiquetas, rutaVoz, sinEtiquetas, tiemposEstimados } from './motor/voz.mjs';
 import { ajustar, ass, srt, trocear } from './motor/subtitulos.mjs';
-import { muestras, renderizar } from './motor/render.mjs';
+import { dirigir, juzgar, VARIANTES } from './motor/director.mjs';
+import { musicaDe } from './motor/musica.mjs';
+import { medirPlanos, muestras, renderizar } from './motor/render.mjs';
 import { escribirSonidos, sonidosDe } from './motor/sonidos.mjs';
 import { comprobar, mezclar, montar } from './motor/montaje.mjs';
 const RAIZ = import.meta.dirname;
@@ -63,13 +65,15 @@ export async function crear(nombre, op = {}) {
     }
     dur = Math.ceil(dur * fps - 1e-6) / fps; planos.push({ ...conActores(q, p, bocas), duracion: dur }); sonidos.push(...sonidosDe({ ...q, duracion: dur }, t0, voces.filter(v => v.inicio >= t0))); t0 += dur;
   }
+  const est = p.categoria && leerJSON(path.join(RAIZ, 'motor/estilos.json'))[p.categoria]; let tq = 0; const calla = planos.flatMap(q => { const a = tq; tq += q.duracion; return q.silencio ? [[a, tq]] : []; });
+  if (est?.musica) sonidos.push(...musicaDe(est.musica, t0, p.semilla, calla));
   const listos = ajustar(subs.sort((a, b) => a.inicio - b.inicio), t0), tmp = path.join(dir, '.temporal'), sal = path.join(dir, 'salida');
   fs.mkdirSync(tmp, { recursive: true }); fs.mkdirSync(sal, { recursive: true });
   const r = await renderizar({ planos, tam, fps, semilla: p.semilla, cache: path.join(RAIZ, '.cache/planos'), aviso: di });
   di(`Imagen: ${r.hechos} trozos nuevos, ${r.reutilizados} reutilizados.`);
   const base = path.join(sal, op.sinVoz ? `${nombre}-borrador-sin-voz` : nombre), ruta = path.join(tmp, 'subtitulos.ass');
   fs.writeFileSync(ruta, ass(listos, tam, cfg.subtitulos)); fs.writeFileSync(base + '.srt', srt(listos, cfg.subtitulos.max_letras_linea));
-  montar({ trozos: r.trozos, audio: mezclar({ voces, efectos: sonidos.length ? escribirSonidos(sonidos, t0, p.semilla, path.join(tmp, 'efectos.wav')) : null, dur: t0, semilla: p.semilla, vol: cfg.volumen, dir: tmp }), ass: ruta, dir: tmp, salida: base + '.mp4', dur: t0, titulo: p.titulo });
+  montar({ trozos: r.trozos, audio: mezclar({ voces, efectos: sonidos.length ? escribirSonidos(sonidos, t0, p.semilla, path.join(tmp, 'efectos.wav')) : null, dur: t0, semilla: p.semilla, vol: cfg.volumen, dir: tmp, fondo: est?.fondo }), ass: ruta, dir: tmp, salida: base + '.mp4', dur: t0, titulo: p.titulo });
   ejecutar('ffmpeg', ['-v', 'error', '-y', '-ss', String(listos.length ? (listos[0].inicio + listos[0].fin) / 2 : t0 / 2), '-i', base + '.mp4', '-frames:v', '1', '-update', '1', base + '-portada.png']);
   if (p.publicacion) fs.writeFileSync(base + '-publicacion.txt', p.publicacion + '\n');
   const control = comprobar(base + '.mp4', { tam, fps, dur: t0, conVoz: voces.length > 0, vol: cfg.volumen });
@@ -78,6 +82,35 @@ export async function crear(nombre, op = {}) {
   if (op.sinVoz) di('AVISO: borrador SIN VOZ. Los tiempos de los subtítulos son estimados.');
   di(`Listo: ${path.relative(RAIZ, base)}.mp4`);
   return { mp4: base + '.mp4', subs: listos, ...r };
+}
+
+// Del guion corto (guion.json) al proyecto. Con las voces ya grabadas usa su duración real; si no, la estima.
+const leerGuion = nombre => {
+  if (!/^[a-z0-9-]+$/.test(nombre ?? '')) throw new ErrorEstudio('Indica el nombre de un proyecto de la carpeta proyectos/.'); const dir = path.join(RAIZ, 'proyectos', nombre), f = path.join(dir, 'guion.json'); if (!fs.existsSync(f)) throw new ErrorEstudio(`No existe proyectos/${nombre}/guion.json`);
+  const g = leerJSON(f), ok = new Ajv({ allErrors: true, strict: false }).compile(leerJSON(path.join(RAIZ, 'esquemas/guion.schema.json'))); if (!ok(g)) throw new ErrorEstudio('El guion tiene errores:\n- ' + ok.errors.map(x => `${x.instancePath || 'guion'}: ${x.message}`).join('\n- ')); return { dir, g };
+};
+export function planificar(nombre, elegido) {
+  const fc = path.join(RAIZ, 'proyectos', nombre ?? '', 'camaras.json'), { variantes = {}, centros = {} } = elegido ?? (fs.existsSync(fc) ? leerJSON(fc) : {}); // lo que decidió el revisor
+  const { dir, g } = leerGuion(nombre), cfg = leerJSON(path.join(RAIZ, 'config/config.json')); let estimadas = 0;
+  const duracionVoz = d => { const pj = g.personajes[d.personaje]; if (!pj) throw new ErrorEstudio(`El personaje "${d.personaje}" no existe.`); const v = rutaVoz(path.join(dir, 'audio'), d, pj.voz ?? cfg.voz.voz_por_defecto, cfg.voz); if (fs.existsSync(v.mp3)) return duracionDe(v.mp3); estimadas++; return tiemposEstimados(d.texto).fin.at(-1); };
+  const p = validar(dirigir(g, { duracionVoz, variantes, centros })); fs.writeFileSync(path.join(dir, 'proyecto.json'), JSON.stringify(p, null, 1) + '\n'); return { p, estimadas, dur: p.planos.reduce((s, q) => s + q.duracion, 0) };
+}
+// Graba solo las voces, para conocer su duración antes de colocar las cámaras.
+export function voces(nombre, di = console.log) {
+  const { dir, g } = leerGuion(nombre), cfg = leerJSON(path.join(RAIZ, 'config/config.json')), l = g.escenas.flatMap(s => s.dialogos ?? []); planificar(nombre);
+  if (contarCaracteres(l) > cfg.voz.limite_caracteres) throw new ErrorEstudio(`El guion supera ${cfg.voz.limite_caracteres} caracteres.`); di(`Voz: ${contarCaracteres(l)} caracteres en total.`); for (const d of l) generarVoz(path.join(dir, 'audio'), d, g.personajes[d.personaje].voz ?? cfg.voz.voz_por_defecto, cfg.voz, di);
+}
+// Mide cada plano y, si algo sale cortado, tapado o a oscuras, prueba otras cámaras y se queda con la mejor.
+export async function revisar(nombre, solo = [], di = console.log) {
+  const fc = path.join(leerGuion(nombre).dir, 'camaras.json'), antes = solo.length && fs.existsSync(fc) ? leerJSON(fc) : {}, mejor = {}, elegidas = { ...antes.variantes }, centros = { ...antes.centros }, toca = id => !solo.length || solo.includes(id); if (!solo.length) fs.rmSync(fc, { force: true });
+  const mide = q => medirPlanos({ planos: q.map(x => conActores(x, p, {})), semilla: p.semilla }); let { p } = planificar(nombre, { variantes: Object.fromEntries(Object.entries(elegidas).filter(([id]) => !toca(id))) }), faltan = p.planos.map(q => q.id).filter(toca); if (!faltan.length) throw new ErrorEstudio(`No existe el plano ${solo.join(', ')}.`); const suyos = p.planos.filter(q => toca(q.id));
+  (await mide(suyos)).forEach((m, i) => { const c = centros[suyos[i].id] = {}; for (const a of m[0].actores) c[a.personaje] = [0, 1, 2].map(k => m.reduce((s, x) => s + x.actores.find(b => b.personaje === a.personaje).centro[k], 0) / m.length); });
+  for (let v = 0; v < VARIANTES && faltan.length; v++) {
+    ({ p } = planificar(nombre, { variantes: { ...elegidas, ...Object.fromEntries(faltan.map(id => [id, v])) }, centros })); const q = p.planos.filter(x => faltan.includes(x.id)), m = await mide(q);
+    q.forEach((x, i) => { const j = juzgar(m[i], x); if (!mejor[x.id] || j.nota < mejor[x.id].nota - .01) { mejor[x.id] = { ...j, v }; elegidas[x.id] = v; } }); faltan = faltan.filter(id => mejor[id].nota > .15);
+  }
+  for (const [id, x] of Object.entries(mejor)) di(`${x.nota <= .15 ? 'BIEN ' : 'OJO  '} ${id}: cámara ${x.v}${x.motivos.length ? ` (${x.nota}): ${x.motivos.join('; ')}` : ''}`);
+  const red = (k, x) => typeof x === 'number' ? Math.round(x * 1000) / 1000 : x; fs.writeFileSync(fc, JSON.stringify({ variantes: elegidas, centros }, red, 1) + '\n'); planificar(nombre); return mejor;
 }
 
 // Unos fotogramas de cada plano, para revisar la imagen antes de hacer el vídeo.
@@ -95,11 +128,14 @@ export async function mirar(nombre, tiempos) {
 if (process.argv[1] && fs.realpathSync(process.argv[1]) === path.join(RAIZ, 'estudio.mjs')) {
   const [orden, nombre, ...x] = process.argv.slice(2);
   try {
-    const raras = orden === 'mirar' ? x.filter(o => !(Number(o) >= 0)) : x.filter(o => !['--sin-voz', '--autorizo-caracteres'].includes(o));
+    const raras = orden === 'mirar' ? x.filter(o => !(Number(o) >= 0)) : orden === 'revisar' ? x.filter(o => !/^p\d+$/.test(o)) : x.filter(o => !['--sin-voz', '--autorizo-caracteres'].includes(o));
     if (raras.length) throw new ErrorEstudio(`No conozco la opción ${raras.join(' ')}`);
     const op = { sinVoz: x.includes('--sin-voz'), autorizoCaracteres: x.includes('--autorizo-caracteres') };
     if (orden === 'mirar') await mirar(nombre, x.map(Number));
     else if (orden === 'crear') await crear(nombre, op);
-    else throw new ErrorEstudio('Uso: node estudio.mjs crear <proyecto> [--sin-voz] [--autorizo-caracteres], o node estudio.mjs mirar <proyecto>');
+    else if (orden === 'planificar') { const r = planificar(nombre); console.log(`Planos: ${r.p.planos.length}. Duración: ${r.dur.toFixed(1)} s${r.estimadas ? ` (${r.estimadas} frases sin grabar: tiempo estimado)` : ''}.`); }
+    else if (orden === 'voces') voces(nombre);
+    else if (orden === 'revisar') await revisar(nombre, x);
+    else throw new ErrorEstudio('Uso: node estudio.mjs crear <proyecto> [--sin-voz] [--autorizo-caracteres], o node estudio.mjs planificar | voces | revisar | mirar <proyecto>');
   } catch (e) { if (!(e instanceof ErrorEstudio)) throw e; console.error('ERROR: ' + e.message); process.exit(1); }
 }

@@ -22,6 +22,13 @@ const recetas = {
   ascensor: (r, d) => { let b = 0; return [d, t => { b += (r() - b) * .02; return (Math.sin(2 * Math.PI * 49 * t) * .5 + Math.sin(2 * Math.PI * 98.6 * t) * .3 + Math.sin(2 * Math.PI * 147 * t + Math.sin(t * 5)) * .12 + b * 3) * (.85 + .15 * Math.sin(t * 7.3)) * Math.min(1, t * 5, (d - t) * 5); }]; },
   oficina: (r, d) => { let b = 0; return [d, t => { b += (r() - b) * .05; return (b * 1.3 + Math.sin(2 * Math.PI * 120 * t) * .05) * Math.min(1, t * 5, (d - t) * 5); }]; },
   garaje: (r, d) => { let b = 0; return [d, t => { b += (r() - b) * .012; const g = t % 2.3 - 1.1; return (b * 5 + Math.sin(2 * Math.PI * 100 * t) * .10 + Math.sin(2 * Math.PI * 200.6 * t) * .05 + (g > 0 ? Math.sin(2 * Math.PI * (900 + 700 * Math.exp(-g * 30)) * g) * Math.exp(-g * 26) * .5 : 0)) * Math.min(1, t * 5, (d - t) * 5); }]; },
+  // Una nota pulsada: pizzicato o arpa según lo que tarde en apagarse.
+  nota: (r, d, s) => [Math.min(4, 5 / s.caida), t => { const f = s.hz, k = Math.exp(-t * s.caida); return (Math.sin(2 * Math.PI * f * t) + .45 * Math.sin(4 * Math.PI * f * t) * Math.exp(-t * s.caida) + .22 * Math.sin(6 * Math.PI * f * t) * Math.exp(-t * s.caida * 2) + r() * .25 * Math.exp(-t * 260)) * k * Math.min(1, t * 700); }],
+  // Cocina de mañana: tictac y algún pájaro fuera.
+  cocina: (r, d) => { let b = 0; const p = Array.from({ length: Math.ceil(d / 1.7) }, (_, i) => i * 1.7 + .4 + Math.abs(r()) * .9); return [d, t => { b += (r() - b) * .04; const c = t % 1, q = p.reduce((s, a) => { const u = t - a; if (u < 0 || u > .34) return s; const w = u % .115; return s + Math.sin(2 * Math.PI * (3100 + 900 * Math.sin(w * 55) + (a % 1) * 500) * w) * Math.sin(Math.PI * Math.min(1, w / .085)) * .16; }, 0); return (b * .5 + Math.sin(2 * Math.PI * (c < .5 ? 2100 : 1750) * (t % .5)) * Math.exp(-(t % .5) * 190) * .22 + q) * Math.min(1, t * 5, (d - t) * 5); }]; },
+  mordisco: r => { const g = Array.from({ length: 9 }, () => Math.abs(r()) * .16); let b = 0; return [.4, t => { b += (r() - b) * .5; return g.reduce((s, a) => t < a ? s : s + b * Math.exp(-(t - a) * 75), 0) * .9; }]; },
+  arrullo: () => [1.3, t => { const u = t % .62, f = 330 + 60 * Math.sin(Math.PI * Math.min(1, u / .5)); return Math.sin(2 * Math.PI * f * t) * (.75 + .25 * Math.sin(2 * Math.PI * 26 * t)) * Math.max(0, Math.sin(Math.PI * Math.min(1, u / .5))) * .5; }],
+  plop: () => [.2, t => Math.sin(2 * Math.PI * (260 * t + 900 * t * t)) * Math.exp(-t * 26) * .8],
   // Muelle que cede, con chirrido metálico, y golpe del pestillo al final.
   pomo: (r, d) => { let b = 0; return [d + .3, t => {
     b += (r() - b) * .3; const u = t / d, roce = u < 1 ? Math.sin(Math.PI * u) * (Math.sin(2 * Math.PI * (310 + 90 * u) * t + 3 * Math.sin(2 * Math.PI * 23 * t)) * .1 + b * .16) * (.6 + .4 * Math.sin(2 * Math.PI * 31 * t)) : 0;
@@ -32,6 +39,7 @@ export function sonidosDe(plano, t0, voces = []) {
   const s = [];
   if (plano.sonido) s.push({ tipo: plano.sonido, inicio: Math.max(0, t0 - .1), dur: plano.duracion + .2, vol: .10 });
   for (const v of voces) if (v.por === 'interfono') s.push({ tipo: 'interfono', inicio: Math.max(0, v.inicio - .14), dur: v.dur + .26, vol: .20 });
+  for (const x of plano.ruidos ?? []) s.push({ tipo: x.tipo, inicio: t0 + x.t, dur: .3, vol: x.volumen ?? .3 });
   for (const e of plano.efectos ?? []) if (e.tipo === 'planta') s.push({ tipo: e.valor === '-3' ? 'campana' : 'tic', inicio: t0 + e.inicio, dur: .2, vol: e.valor === '-3' ? .16 : .22 }); else if (e.tipo === 'luz' && e.a < .1) s.push({ tipo: e.falla ? 'lampara' : 'apagon', inicio: t0 + e.inicio, dur: e.fin - e.inicio, vol: e.falla ? .20 : .42 });
   for (const a of plano.acciones ?? []) if (a.sonido) s.push({ tipo: a.sonido, inicio: t0 + a.inicio, dur: a.fin - a.inicio, vol: .3 });
   for (const e of plano.efectos ?? []) if (e.tipo === 'pies') { const n = e.pasos ?? 4; for (const i of [0, 1]) for (let k = 0; k <= n; k++) { const x = (k + .625 - i * .5) / n; if (x > 0 && x <= 1) s.push({ tipo: 'paso', inicio: t0 + e.inicio + x * (e.fin - e.inicio), dur: .38, vol: .5 }); } }
@@ -45,7 +53,7 @@ export function sonidosDe(plano, t0, voces = []) {
 }
 export function escribirSonidos(lista, dur, semilla, ruta) {
   const x = new Float32Array(Math.ceil(dur * HZ));
-  lista.forEach((s, n) => { const [d, f] = recetas[s.tipo](azar(semilla * 1000 + n), s.dur), a = Math.round(s.inicio * HZ); for (let i = 0; i < d * HZ && a + i < x.length; i++) x[a + i] += f(i / HZ) * s.vol * Math.min(1, i / 60, (d * HZ - i) / 400); });
+  lista.forEach((s, n) => { const [d, f] = recetas[s.tipo](azar(semilla * 1000 + n), s.dur, s), a = Math.round(s.inicio * HZ); for (let i = 0; i < d * HZ && a + i < x.length; i++) x[a + i] += f(i / HZ) * s.vol * Math.min(1, i / 60, (d * HZ - i) / 400); });
   const h = Buffer.alloc(44); h.write('RIFF', 0); h.writeUInt32LE(36 + x.length * 4, 4); h.write('WAVEfmt ', 8); h.writeUInt32LE(16, 16); h.writeUInt16LE(3, 20); h.writeUInt16LE(1, 22); h.writeUInt32LE(HZ, 24); h.writeUInt32LE(HZ * 4, 28); h.writeUInt16LE(4, 32); h.writeUInt16LE(32, 34); h.write('data', 36); h.writeUInt32LE(x.length * 4, 40);
   fs.writeFileSync(ruta, Buffer.concat([h, Buffer.from(x.buffer)])); return ruta;
 }

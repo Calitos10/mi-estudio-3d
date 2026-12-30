@@ -1,0 +1,381 @@
+{
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "titulo",
+  "categoria",
+  "personajes",
+  "escenas"
+ ],
+ "properties": {
+  "titulo": {
+   "type": "string"
+  },
+  "categoria": {
+   "type": "string"
+  },
+  "formato": {
+   "type": "string"
+  },
+  "semilla": {
+   "type": "integer"
+  },
+  "uso": {
+   "type": "string"
+  },
+  "publicacion": {
+   "type": "string"
+  },
+  "escenario": {
+   "type": "string"
+  },
+  "sonido": {
+   "type": "string"
+  },
+  "personajes": {
+   "type": "object",
+   "additionalProperties": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "nombre",
+     "color"
+    ],
+    "properties": {
+     "nombre": {
+      "type": "string"
+     },
+     "color": {
+      "type": "string"
+     },
+     "voz": {
+      "type": "string"
+     },
+     "modelo": {
+      "type": "string"
+     },
+     "sitio": {
+      "type": "string"
+     },
+     "accesorio": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "escenas": {
+   "type": "array",
+   "minItems": 1,
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "plano"
+    ],
+    "properties": {
+     "plano": {
+      "enum": [
+       "general",
+       "primer",
+       "muycerca",
+       "hombro",
+       "detalle"
+      ]
+     },
+     "a": {
+      "type": "string",
+      "description": "A quién se ve; si falta, quien habla"
+     },
+     "detalle": {
+      "type": "string"
+     },
+     "general": {
+      "type": "number"
+     },
+     "escenario": {
+      "type": "string"
+     },
+     "sala": {
+      "type": "string"
+     },
+     "sonido": {
+      "type": "string"
+     },
+     "dura": {
+      "type": "number"
+     },
+     "entrada": {
+      "type": "number"
+     },
+     "cola": {
+      "type": "number"
+     },
+     "mover": {
+      "enum": [
+       "acercar",
+       "alejar",
+       "quieta"
+      ]
+     },
+     "inclina": {
+      "type": "number"
+     },
+     "altura": {
+      "type": "number"
+     },
+     "version": {
+      "type": "number"
+     },
+     "con_gente": {
+      "type": "boolean"
+     },
+     "silencio": {
+      "type": "boolean"
+     },
+     "altura_subtitulos": {
+      "type": "number"
+     },
+     "sitios": {
+      "type": "object"
+     },
+     "piezas": {
+      "type": "object",
+      "additionalProperties": {
+       "type": "boolean"
+      }
+     },
+     "cambios": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "pieza",
+        "ver",
+        "t"
+       ],
+       "properties": {
+        "pieza": {
+         "type": "string"
+        },
+        "ver": {
+         "type": "boolean"
+        },
+        "t": {
+         "type": "number"
+        }
+       }
+      }
+     },
+     "accesorios": {
+      "type": "object"
+     },
+     "ambiente": {
+      "type": "object"
+     },
+     "efectos": {
+      "type": "array"
+     },
+     "ruidos": {
+      "type": "array"
+     },
+     "actuan": {
+      "type": "object",
+      "additionalProperties": {
+       "oneOf": [
+        {
+         "type": "object",
+         "additionalProperties": false,
+         "required": [],
+         "properties": {
+          "t": {
+           "type": "number"
+          },
+          "dura": {
+           "type": "number"
+          },
+          "emocion": {
+           "enum": [
+            "neutro",
+            "calma",
+            "cansancio",
+            "miedo",
+            "sorpresa",
+            "tristeza",
+            "enfado",
+            "alegria",
+            "sospecha"
+           ]
+          },
+          "fuerza": {
+           "type": "number"
+          },
+          "mira": {
+           "oneOf": [
+            {
+             "type": "string"
+            },
+            {
+             "type": "array",
+             "items": {
+              "type": "number"
+             },
+             "minItems": 3,
+             "maxItems": 3
+            }
+           ]
+          },
+          "gesto": {
+           "enum": [
+            "libre",
+            "mesa",
+            "senalar",
+            "pensar",
+            "ofrecer",
+            "encoger",
+            "taparse"
+           ]
+          },
+          "cabeza": {
+           "type": "array",
+           "items": {
+            "type": "number"
+           },
+           "minItems": 3,
+           "maxItems": 3
+          },
+          "inclina": {
+           "type": "number"
+          },
+          "mastica": {
+           "type": "number"
+          },
+          "temblor": {
+           "type": "number"
+          },
+          "hacia": {
+           "type": "string",
+           "description": "A dónde señala, si no es a donde mira"
+          }
+         }
+        },
+        {
+         "type": "array",
+         "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [],
+          "properties": {
+           "t": {
+            "type": "number"
+           },
+           "dura": {
+            "type": "number"
+           },
+           "emocion": {
+            "enum": [
+             "neutro",
+             "calma",
+             "cansancio",
+             "miedo",
+             "sorpresa",
+             "tristeza",
+             "enfado",
+             "alegria",
+             "sospecha"
+            ]
+           },
+           "fuerza": {
+            "type": "number"
+           },
+           "mira": {
+            "oneOf": [
+             {
+              "type": "string"
+             },
+             {
+              "type": "array",
+              "items": {
+               "type": "number"
+              },
+              "minItems": 3,
+              "maxItems": 3
+             }
+            ]
+           },
+           "gesto": {
+            "enum": [
+             "libre",
+             "mesa",
+             "senalar",
+             "pensar",
+             "ofrecer",
+             "encoger",
+             "taparse"
+            ]
+           },
+           "cabeza": {
+            "type": "array",
+            "items": {
+             "type": "number"
+            },
+            "minItems": 3,
+            "maxItems": 3
+           },
+           "inclina": {
+            "type": "number"
+           },
+           "mastica": {
+            "type": "number"
+           },
+           "temblor": {
+            "type": "number"
+           },
+           "hacia": {
+            "type": "string",
+            "description": "A dónde señala, si no es a donde mira"
+           }
+          }
+         }
+        }
+       ]
+      }
+     },
+     "dialogos": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "personaje",
+        "texto"
+       ],
+       "properties": {
+        "personaje": {
+         "type": "string"
+        },
+        "texto": {
+         "type": "string"
+        },
+        "por": {
+         "type": "string"
+        },
+        "inicio": {
+         "type": "number"
+        },
+        "pausa": {
+         "type": "number"
+        }
+       }
+      }
+     },
+     "distancia": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "description": "1 es lo normal; más, cámara más lejos"
+     }
+    }
+   }
+  }
+ }
+}
