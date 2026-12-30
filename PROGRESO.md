@@ -15,7 +15,7 @@
 Vídeos nuevos a partir de la idea del usuario, según `GUIA.md`. Primero el guion, y esperar su aprobación antes de gastar voz.
 
 ## Vídeo «3:07» (reel de miedo)
-- `a-las-3-07` y `a-las-3-07-b`: 27,7 s, 10 planos, dos ganchos que solo cambian en los 3 primeros segundos. Pendiente de que el usuario lo apruebe. 231 caracteres.
+- `a-las-3-07` y `a-las-3-07-b`: 27,7 s, 10 planos, dos ganchos que solo cambian en los 3 primeros segundos. Aprobado por el usuario. 231 caracteres.
 - Nuevo: decorado `cocina-noche` (cocina con pasillo largo, 4 luces), móvil apoyado con chat, audio, grabación y reflejo, reloj digital, voces por móvil y por pasillo, figura de fondo, rótulos, portada elegida y final en bucle.
 - Límite: Nora no puede sostener el móvil; se apoya en una taza.
 
