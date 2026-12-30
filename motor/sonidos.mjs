@@ -9,14 +9,30 @@ const recetas = {
   pisada: r => { let b = 0; return [.22, t => { b += (r() - b) * .22; return Math.sin(2 * Math.PI * (96 * t + .7 * (1 - Math.exp(-t * 60)))) * Math.exp(-t * 34) * .7 + b * Math.exp(-t * 42) * 1.1 + b * .25 * Math.exp(-Math.abs(t - .07) * 60); }]; },
   // Bombilla que falla: zumbido de red entrecortado y chasquidos.
   lampara: (r, d) => { const c = Array.from({ length: 7 }, () => Math.abs(r()) * d); return [d + .05, t => { const on = Math.sin(t * 41) * Math.sin(t * 17.3) > -.1 ? 1 : .15, z = Math.sin(2 * Math.PI * 100 * t) + .6 * Math.sin(2 * Math.PI * 200 * t + 1) + .35 * Math.sin(2 * Math.PI * 700 * t); return z * .12 * on * Math.min(1, (d - t) * 20 + .05) + c.reduce((s, a) => t < a ? s : s + r() * .5 * Math.exp(-(t - a) * 420), 0); }]; },
+  // Puertas correderas: arranque, roce grave y golpe al llegar.
+  puertas: (r, d) => { let b = 0, h = 0; return [d + .4, t => { const w = r(); b += (w - b) * .06; h += (w - h) * .4; const u = Math.min(1, t / d), roce = t < d ? Math.sin(Math.PI * u) ** .5 * (b * 1.5 + (h - b) * .10 + Math.sin(2 * Math.PI * (68 + 20 * u) * t) * .13) : 0; return roce + [.01, d].reduce((s, a) => t < a ? s : s + Math.exp(-(t - a) * 22) * (Math.sin(2 * Math.PI * 74 * (t - a)) * .7 + b * 1.5), 0); }]; },
+  // Timbre de llegada, un poco desafinado.
+  campana: () => [2.2, t => [[784, 1], [1571, .45], [2362, .2], [787.5, .7]].reduce((s, [f, a]) => s + a * Math.sin(2 * Math.PI * f * t), 0) * Math.exp(-t * 2.4) * .4 * Math.min(1, t * 300)],
+  tic: r => [.12, t => (Math.sin(2 * Math.PI * 1250 * t) * .5 + r() * .25) * Math.exp(-t * 85)],
+  // Se corta la corriente de una zona: golpe de contactor y eco grande.
+  apagon: r => { let b = 0; return [1.8, t => { b += (r() - b) * .09; return Math.sin(2 * Math.PI * (47 * t + 1.6 * (1 - Math.exp(-t * 30)))) * Math.exp(-t * 7) + b * 2.6 * Math.exp(-t * 4) + r() * .5 * Math.exp(-t * 150); }]; },
+  // Chasquido y soplo del interfono mientras habla alguien.
+  interfono: (r, d) => { let b = 0, h = 0; return [d + .1, t => { const w = r(); b += (w - b) * .35; h += (b - h) * .05; const u = t < .05 ? 1 : t > d - .05 ? .9 : .10; return (b - h) * u * (.8 + .2 * Math.sin(t * 57)) + (t < .02 || (t > d && t < d + .02) ? w * .8 : 0); }]; },
+  // Ambientes de cada lugar.
+  ascensor: (r, d) => { let b = 0; return [d, t => { b += (r() - b) * .02; return (Math.sin(2 * Math.PI * 49 * t) * .5 + Math.sin(2 * Math.PI * 98.6 * t) * .3 + Math.sin(2 * Math.PI * 147 * t + Math.sin(t * 5)) * .12 + b * 3) * (.85 + .15 * Math.sin(t * 7.3)) * Math.min(1, t * 5, (d - t) * 5); }]; },
+  oficina: (r, d) => { let b = 0; return [d, t => { b += (r() - b) * .05; return (b * 1.3 + Math.sin(2 * Math.PI * 120 * t) * .05) * Math.min(1, t * 5, (d - t) * 5); }]; },
+  garaje: (r, d) => { let b = 0; return [d, t => { b += (r() - b) * .012; const g = t % 2.3 - 1.1; return (b * 5 + Math.sin(2 * Math.PI * 100 * t) * .10 + Math.sin(2 * Math.PI * 200.6 * t) * .05 + (g > 0 ? Math.sin(2 * Math.PI * (900 + 700 * Math.exp(-g * 30)) * g) * Math.exp(-g * 26) * .5 : 0)) * Math.min(1, t * 5, (d - t) * 5); }]; },
   // Muelle que cede, con chirrido metálico, y golpe del pestillo al final.
   pomo: (r, d) => { let b = 0; return [d + .3, t => {
     b += (r() - b) * .3; const u = t / d, roce = u < 1 ? Math.sin(Math.PI * u) * (Math.sin(2 * Math.PI * (310 + 90 * u) * t + 3 * Math.sin(2 * Math.PI * 23 * t)) * .1 + b * .16) * (.6 + .4 * Math.sin(2 * Math.PI * 31 * t)) : 0;
     const g = [.02, d].reduce((s, a) => t < a ? s : s + Math.exp(-(t - a) * 60) * (Math.sin(2 * Math.PI * 1850 * (t - a)) * .16 + Math.sin(2 * Math.PI * 720 * (t - a)) * .25 + b * .4), 0); return roce + g; }]; }
 };
 // Qué suena y cuándo, a partir de lo que ocurre en los planos.
-export function sonidosDe(plano, t0) {
+export function sonidosDe(plano, t0, voces = []) {
   const s = [];
+  if (plano.sonido) s.push({ tipo: plano.sonido, inicio: Math.max(0, t0 - .1), dur: plano.duracion + .2, vol: .10 });
+  for (const v of voces) if (v.por === 'interfono') s.push({ tipo: 'interfono', inicio: Math.max(0, v.inicio - .14), dur: v.dur + .26, vol: .20 });
+  for (const e of plano.efectos ?? []) if (e.tipo === 'planta') s.push({ tipo: e.valor === '-3' ? 'campana' : 'tic', inicio: t0 + e.inicio, dur: .2, vol: e.valor === '-3' ? .16 : .22 }); else if (e.tipo === 'luz' && e.a < .1) s.push({ tipo: e.falla ? 'lampara' : 'apagon', inicio: t0 + e.inicio, dur: e.fin - e.inicio, vol: e.falla ? .20 : .42 });
   for (const a of plano.acciones ?? []) if (a.sonido) s.push({ tipo: a.sonido, inicio: t0 + a.inicio, dur: a.fin - a.inicio, vol: .3 });
   for (const e of plano.efectos ?? []) if (e.tipo === 'pies') { const n = e.pasos ?? 4; for (const i of [0, 1]) for (let k = 0; k <= n; k++) { const x = (k + .625 - i * .5) / n; if (x > 0 && x <= 1) s.push({ tipo: 'paso', inicio: t0 + e.inicio + x * (e.fin - e.inicio), dur: .38, vol: .5 }); } }
   for (const e of plano.efectos ?? []) if (e.tipo === 'lampara' && e.falla) s.push({ tipo: 'lampara', inicio: t0 + e.inicio, dur: e.fin - e.inicio, vol: .22 });

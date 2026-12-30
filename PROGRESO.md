@@ -16,6 +16,13 @@ Prueba `prueba-nora`: 8,9 s, control de calidad bien, unos 5 min 30 s de render.
 Voces: Tomás es Ricky, aprobado por el usuario, que también aceptó una voz de mujer para Nora. Eligió **Marina** `GB7fZx4ubHWxbBE05abF` entre las tres pruebas de `proyectos/fase-3-personajes/casting/` (tomas sueltas en `audio/`): Sofia `eZxqQzb5CuYo3Kl6EXfZ`, Elena `tXgbXPnsMpKXkuTgvE3h`, Marina `GB7fZx4ubHWxbBE05abF`. Gasto: 532 caracteres.
 Guion de la conversación (propio): Nora «Tomás... hay alguien en la escalera.» Tomás «Lo sé. Lleva ahí desde que tú llegaste.» Nora «Yo no he llegado. Yo vivo aquí.»
 
+## Resultado de la fase 4b
+- `planta-menos-tres`: 11 planos, 48 s, dos decorados nuevos: `oficina` y `sotano` (ascensor y garaje en uno solo, para que las puertas se abran de verdad). Sin caracteres nuevos: usa las voces ya aprobadas.
+- Fabricar un decorado: `python fabricas/escenarios/planta.py <oficina|sotano> --hornear carpeta --tam .72 --muestras 10` (unos 10 min cada uno; `--tam .35 --muestras 8` para probar en 2 o 3 min). Después se copian los `.exr` y `modelo.glb` a `biblioteca/escenarios/<nombre>`; `escenario.json` se escribe a mano.
+- Capas de luz libres (`motor/capas.js`): `escenario.json` lista `capas`, y cada malla tiene un mapa por capa. En el guion: `ambiente` (nivel de cada capa) y efecto `luz` con `capa`, `a` y `falla`. Las luces del plano siguen a una capa con `con`.
+- También nuevo: `espejos` (suelo con charcos, mármol, espejo de pared), `niebla`, `sala` (qué zona se refleja en el metal), marcador del ascensor (`planta` y efecto `planta`), piezas que se deslizan (`tipo: deslizar`, `mueve`), voz `por: interfono`, `sonido` de ambiente por plano y sonidos de puertas, timbre, interfono y apagón.
+- Mirando hacia -z la derecha de la pantalla es +x; mirando hacia +z es -x.
+
 ## Resultado de la fase 4a
 - El usuario enseñó como referencia un vídeo de terror en un metro (grabación de pantalla, no guardada en el repositorio). Solo se tomó el lenguaje: planos de 2 a 5 s, algo cerca y fondo largo desenfocado, encuadre descentrado, detalles, punto de vista y cámara con motivo. No copiar personajes, guion ni imágenes.
 - `pasillo-largo` (`pasillo_noche.py --fondo si`): 7,4 m, filmable en los dos sentidos; luz en tres capas (luna, rendija, lámpara). Unos 19 min de horneado.

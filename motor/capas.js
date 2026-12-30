@@ -1,0 +1,67 @@
+// Decorados con capas de luz libres: cada capa se enciende y se apaga por separado. Reflejos en suelo, espejos y metal, niebla y marcador.
+import * as T from 'three';
+
+// maps: { capa: textura }. c.niveles: { capa: { value } }. espejo: { textura, matriz, limpio }
+export function crearCapas(mapas, c, espejo) {
+  const n = Object.keys(mapas), u = { cubo: c.cubo, cajaA: c.cajaA, cajaB: c.cajaB, centro: c.centro, huella: c.huella, espejando: c.espejando, niebla: c.niebla, densidad: c.densidad, espejo: { value: espejo?.textura ?? null }, aEspejo: { value: espejo?.matriz ?? null } };
+  for (const k of n) { u['m_' + k] = { value: mapas[k] }; u['n_' + k] = c.niveles[k]; }
+  return new T.ShaderMaterial({
+    defines: { ...(espejo && { ESPEJO: 1 }), ...(espejo?.limpio && { LIMPIO: 1 }), ...(espejo?.charcos && { CHARCOS: 1 }) }, uniforms: u,
+    vertexShader: 'attribute vec4 color; varying vec4 vB; varying vec2 vUv; varying vec3 vP, vN; void main(){ vB = color; vUv = vec2(uv.x, 1. - uv.y); vec4 p = modelMatrix * vec4(position, 1.); vP = p.xyz; vN = mat3(modelMatrix) * normal; gl_Position = projectionMatrix * viewMatrix * p; }',
+    fragmentShader: `uniform sampler2D espejo; ${n.map(k => `uniform sampler2D m_${k}; uniform float n_${k};`).join(' ')} uniform samplerCube cubo; uniform vec3 cajaA, cajaB, centro, niebla, huella[4]; uniform float densidad, espejando; uniform mat4 aEspejo; varying vec4 vB; varying vec2 vUv; varying vec3 vP, vN;
+      vec3 tope(vec3 c){ return c * min(1., 9. / max(max(c.r, max(c.g, c.b)), .001)); }
+      float az(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5); }
+      float nube(vec2 p){ float s = 0., a = .5; for (int i = 0; i < 4; i++) { vec2 e = floor(p), f = fract(p); f = f * f * (3. - 2. * f); s += a * mix(mix(az(e), az(e + vec2(1, 0)), f.x), mix(az(e + vec2(0, 1)), az(e + vec2(1, 1)), f.x), f.y); p = p * 2.1 + 7.3; a *= .5; } return s; }
+      void main(){ vec3 c = vec3(0.); ${n.map(k => `if (n_${k} > 0.) c += tope(texture2D(m_${k}, vUv).rgb) * n_${k};`).join(' ')}
+        vec3 V = cameraPosition - vP; float D = length(V); V /= D; vec3 N = normalize(vN); if (dot(N, V) < 0.) N = -N; float NV = clamp(dot(N, V), 0., 1.), rug = vB.a;
+        #ifndef LIMPIO
+        for (int i = 0; i < 4; i++) { vec2 q = vP.xz - huella[i].xy; c *= 1. - huella[i].z * exp(-max(vP.y, 0.) * 14.) * (.62 * exp(-dot(q, q) / .012) + .25 * exp(-dot(q, q) / .07)); }
+        #endif
+        vec3 F = vB.rgb + (max(vec3(1. - rug), vB.rgb) - vB.rgb) * pow(1. - NV, 5.);
+        #ifdef ESPEJO
+        if (espejando < .5) { vec4 e = aEspejo * vec4(vP, 1.); vec2 g = e.xy / e.w;
+          #ifdef LIMPIO
+          c = tope(texture2D(espejo, g).rgb) * vec3(.80, .82, .79);
+          #else
+          float agua = 0.;
+          #ifdef CHARCOS
+          float k = nube(vP.xz * .62 + 3.1); agua = smoothstep(.50, .565, k); g += (vec2(nube(vP.xz * 5.), nube(vP.zx * 5.)) - .47) * mix(.030, .004, agua);
+          #endif
+          float r = mix(rug, .03, agua), an = mix(.0004, .011, r); vec3 s = vec3(0.); float t = 0.;
+          for (int i = -2; i <= 2; i++) for (int j = -3; j <= 3; j++) { float w = exp(-float(i * i) * .3 - float(j * j) * .16); s += w * min(texture2D(espejo, g + vec2(float(i), float(j) * 1.9) * an / max(.5, e.w * .35)).rgb, vec3(6.)); t += w; }
+          c *= 1. - .45 * agua; float arriba = step(.7, N.y) * step(vP.y, .012); c += s / t * arriba * mix(1.1 * (1. - r) * (.05 + .95 * pow(1. - NV, 4.)), .10 + .90 * pow(1. - NV, 3.), agua);
+          #endif
+        }
+        #else
+        if (rug < .75) { vec3 R = reflect(-V, N), a = (cajaA - vP) / R, b = (cajaB - vP) / R, m = max(a, b); float t = max(0., min(m.x, min(m.y, m.z))); c *= 1. - .5 * vB.r * step(.1, vB.r); c += min(textureLod(cubo, (vP + R * t - centro) * vec3(-1, 1, 1), 1. + rug * 6.5).rgb, vec3(5.)) * F * (1. - rug * .55); }
+        #endif
+        c = mix(niebla, c, exp(-densidad * densidad * D * D)); gl_FragColor = vec4(c, 1.); }`
+  });
+}
+
+// Reflejo plano en cualquier superficie: suelo, espejo de pared...
+export function crearEspejo(r, s, w, h, punto, normal) {
+  const rt = new T.WebGLRenderTarget(w, h, { type: T.HalfFloatType, samples: 2 }), k = new T.PerspectiveCamera(), matriz = new T.Matrix4(), plano = new T.Plane(), P = new T.Vector3(...punto), N = new T.Vector3(...normal), q = new T.Vector4(), pc = new T.Vector4();
+  return { textura: rt.texture, matriz, dibujar(c) {
+    c.updateMatrixWorld(); const ojo = new T.Vector3().setFromMatrixPosition(c.matrixWorld), rot = new T.Matrix4().extractRotation(c.matrixWorld), v = P.clone().sub(ojo); if (v.dot(N) > 0) return;
+    v.reflect(N).negate().add(P); const m = P.clone().sub(new T.Vector3(0, 0, -1).applyMatrix4(rot).add(ojo)).reflect(N).negate().add(P);
+    k.position.copy(v); k.up.set(0, 1, 0).applyMatrix4(rot).reflect(N); k.lookAt(m); k.near = c.near; k.far = c.far; k.updateMatrixWorld(); k.projectionMatrix.copy(c.projectionMatrix);
+    matriz.set(.5, 0, 0, .5, 0, .5, 0, .5, 0, 0, .5, .5, 0, 0, 0, 1).multiply(k.projectionMatrix).multiply(k.matrixWorldInverse);
+    // Solo se dibuja lo que está delante del espejo.
+    plano.setFromNormalAndCoplanarPoint(N, P).applyMatrix4(k.matrixWorldInverse); pc.set(plano.normal.x, plano.normal.y, plano.normal.z, plano.constant); const e = k.projectionMatrix.elements;
+    q.set((Math.sign(pc.x) + e[8]) / e[0], (Math.sign(pc.y) + e[9]) / e[5], -1, (1 + e[10]) / e[14]); pc.multiplyScalar(2 / pc.dot(q)); e[2] = pc.x; e[6] = pc.y; e[10] = pc.z + 1 - .003; e[14] = pc.w; k.projectionMatrixInverse.copy(k.projectionMatrix).invert();
+    r.setRenderTarget(rt); r.clear(); r.render(s, k); r.setRenderTarget(null);
+  } };
+}
+
+// Marcador de planta de siete segmentos.
+export function crearMarcador(d) {
+  const W = 256, H = 112, l = document.createElement('canvas'); l.width = W; l.height = H; const g = l.getContext('2d'), t = new T.CanvasTexture(l); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 8;
+  const o = new T.Mesh(new T.PlaneGeometry(d.ancho, d.alto), new T.MeshBasicMaterial({ map: t, color: new T.Color(1, 1, 1).multiplyScalar(d.brillo ?? 3) })); o.position.set(...d.centro); o.rotation.y = (d.giro ?? 0) * Math.PI / 180;
+  const SEG = { 0: 'abcdef', 1: 'bc', 2: 'abged', 3: 'abgcd', 4: 'fgbc', 5: 'afgcd', 6: 'afgedc', 7: 'abc', 8: 'abcdefg', 9: 'abcdfg', '-': 'g' }, R = { a: [8, 0, 32, 9], b: [39, 8, 9, 30], c: [39, 46, 9, 30], d: [8, 75, 32, 9], e: [0, 46, 9, 30], f: [0, 8, 9, 30], g: [8, 37.5, 32, 9] }; let puesto = null;
+  return { o, poner(v, flecha) {
+    if (puesto === v + flecha) return; puesto = v + flecha; g.fillStyle = '#0a0202'; g.fillRect(0, 0, W, H); const x0 = 166 - [...v].length * 31;
+    [...v].forEach((k, i) => { for (const [n, q] of Object.entries(R)) { g.fillStyle = SEG[k]?.includes(n) ? '#ff3a12' : '#1d0503'; g.fillRect(x0 + i * 62 + q[0], 14 + q[1], q[2], q[3]); } });
+    g.fillStyle = flecha ? '#ff3a12' : '#1d0503'; g.beginPath(); g.moveTo(26, 42); g.lineTo(66, 42); g.lineTo(46, 76); g.fill(); t.needsUpdate = true;
+  } };
+}

@@ -4,6 +4,7 @@ import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { EXRLoader } from 'three/examples/jsm/loaders/EXRLoader.js';
 import { HDRLoader } from 'three/examples/jsm/loaders/HDRLoader.js';
 import { crearActor } from './actores.js';
+import { crearCapas, crearEspejo, crearMarcador } from './capas.js';
 import { crearAcabado, crearFijo, crearPantalla, crearPolvo, crearReflejo, entorno } from './cine.js';
 const suave = x => { x = Math.min(1, Math.max(0, x)); return x * x * x * (x * (6 * x - 15) + 10); };
 const v = a => new T.Vector3(...a);
@@ -17,7 +18,7 @@ window.preparar = async ({ plano: p, escenario: e, objetos = {}, actores = {}, t
   s = new T.Scene(); s.background = new T.Color(e.fondo);
   const base = `/biblioteca/escenarios/${p.escenario}/`;
   const m = (await new GLTFLoader().loadAsync(base + e.modelo)).scene; s.add(m);
-  if (e.pases) cine = await prepararCine(m, base, e, p, objetos, actores, semilla); else {
+  if (e.capas) cine = await prepararCapas(m, base, e, p, objetos, actores, semilla); else if (e.pases) cine = await prepararCine(m, base, e, p, objetos, actores, semilla); else {
   const d = new HDRLoader().setDataType(T.FloatType).parse(await (await fetch(base + e.luz)).arrayBuffer());
   // Blender guarda este HDR con la curva sRGB; se deshace para trabajar en lineal.
   for (let i = 0; i < d.data.length; i++) if (i % 4 < 3) { const x = d.data[i]; d.data[i] = x <= .04045 ? x / 12.92 : Math.pow((x + .055) / 1.055, 2.4); }
@@ -41,7 +42,7 @@ window.preparar = async ({ plano: p, escenario: e, objetos = {}, actores = {}, t
   for (const [n, q] of Object.entries(e.piezas ?? {})) {
     const g = new T.Group(); g.position.copy(v(q.centro)); s.add(g); s.updateMatrixWorld(true);
     for (const x of q.mallas) { const o = m.getObjectByName(x); if (!o) throw new Error(`Falta la malla ${x}`); g.attach(o); }
-    piezas[n] = { g, eje: v(q.eje).normalize() };
+    piezas[n] = { g, centro: v(q.centro), eje: q.eje && v(q.eje).normalize() };
   }
   for (const a of p.acciones ?? []) if (!piezas[a.pieza]) throw new Error(`El escenario no tiene la pieza "${a.pieza}"`);
   c = new T.PerspectiveCamera(p.camara.fov, w / h, .05, 50);
@@ -50,7 +51,7 @@ window.preparar = async ({ plano: p, escenario: e, objetos = {}, actores = {}, t
   if (!cine) return;
   s.add(c); cine.lente = p.camara.desenfoque ? { fuerza: p.camara.desenfoque, foco: 1 } : null; cine.acabado = crearAcabado(r, s, c, e.acabado ?? {}, w, h, cine.lente);
   if (p.polvo) { cine.polvo = crearPolvo(azar, encuadre(p.duracion / 2).mira); s.add(cine.polvo.o); }
-  const largo = !!Object.values(e.pases)[0].lampara; if (largo) cine.gente.forEach(a => { a.raiz.visible = false; }); cine.entorno = entorno(r, s, p.camara.reflejos ?? e.reflejos_desde ?? [0, 1.1, 1]); cine.gente.forEach(a => { a.raiz.visible = true; });
+  if (e.capas) return; const largo = !!Object.values(e.pases)[0].lampara; if (largo) cine.gente.forEach(a => { a.raiz.visible = false; }); cine.entorno = entorno(r, s, p.camara.reflejos ?? e.reflejos_desde ?? [0, 1.1, 1]); cine.gente.forEach(a => { a.raiz.visible = true; });
 };
 // Recorrido con varios puntos: curva suave que pasa por todos y sale y llega sin tirones.
 function curva(k, campo, t, defecto, recta) { // recta: sin inercia, para que el foco no se adelante
@@ -69,10 +70,10 @@ window.dibujar = t => {
   c.position.copy(q0.pos).add(new T.Vector3(tiembla(0), tiembla(1), 0));
   c.lookAt(q0.mira.clone().add(new T.Vector3(tiembla(2) * .5, 0, 0))); if (q0.inclina) c.rotateZ(q0.inclina * Math.PI / 180); if (c.fov !== q0.fov) { c.fov = q0.fov; c.updateProjectionMatrix(); }
   if (cine?.lente) { const f = q0.foco; c.updateMatrixWorld(); cine.lente.foco = Math.max(.12, f ? (f.length === 3 ? -v(f).applyMatrix4(c.matrixWorldInverse).z : f[0]) : c.position.distanceTo(q0.mira)); }
-  for (const q of Object.values(piezas)) q.g.quaternion.identity();
-  for (const a of plano.acciones ?? []) { const q = piezas[a.pieza]; q.g.quaternion.multiply(new T.Quaternion().setFromAxisAngle(q.eje, a.grados * Math.PI / 180 * suave((t - a.inicio) / (a.fin - a.inicio)))); }
+  for (const q of Object.values(piezas)) { q.g.quaternion.identity(); q.g.position.copy(q.centro); }
+  for (const a of plano.acciones ?? []) { const q = piezas[a.pieza]; if (a.tipo === 'deslizar') { q.g.position.addScaledVector(v(a.mueve), suave((t - a.inicio) / (a.fin - a.inicio))); continue; } q.g.quaternion.multiply(new T.Quaternion().setFromAxisAngle(q.eje, a.grados * Math.PI / 180 * suave((t - a.inicio) / (a.fin - a.inicio)))); }
   if (!cine) return r.render(s, c);
-  animarCine(t); cine.reflejo?.dibujar(c);
+  animarCine(t); if (cine.capas) capasListas(); else cine.reflejo?.dibujar(c);
   cine.acabado(t);
 };
 
@@ -88,6 +89,10 @@ async function prepararCine(m, base, e, p, objetos, actores, semilla) {
   if (reflejo && p.luces?.some(l => l.sombra)) for (const n of Object.keys(e.pases)) { // los personajes dan sombra sobre el decorado ya iluminado
     const l = []; m.getObjectByName(n).traverse(x => { if (x.isMesh) l.push(x); }); for (const x of l) { const k = new T.Mesh(x.geometry, new T.ShadowMaterial({ opacity: p.sombra ?? .5, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -2, depthWrite: false })); k.receiveShadow = true; x.add(k); oculta.push(k); }
   }
+  return { uni, reflejo, ...await poblar(p, objetos, actores, semilla) };
+}
+// Objetos en mano, personajes y luces propias del plano.
+async function poblar(p, objetos, actores, semilla) {
   const puestos = [];
   for (const q of p.objetos ?? []) {
     const d = objetos[q.objeto], g = (await new GLTFLoader().loadAsync(`/biblioteca/objetos/${q.objeto}/${d.modelo}`)).scene, grupo = new T.Group(); grupo.add(g);
@@ -107,12 +112,53 @@ async function prepararCine(m, base, e, p, objetos, actores, semilla) {
     const o = new T.DirectionalLight(l.color, l.fuerza); o.position.copy(v(l.desde)); o.target.position.copy(v(l.hacia)); s.add(o, o.target); if (l.con) lamparas.push([o, l]);
     if (l.sombra) { o.castShadow = true; const k = o.shadow.camera; const z = l.alcance ?? .55; k.left = k.bottom = -z; k.right = k.top = z; k.near = .05; k.far = 4 + z * 3; o.shadow.mapSize.set(2048, 2048); o.shadow.bias = -.0012; o.shadow.normalBias = .008; o.shadow.radius = 5; }
   }
-  return { uni, puestos, gente, reflejo, lamparas };
+  return { puestos, gente, lamparas };
 }
 const tramo = (claves, t) => { // interpolación suave entre posiciones clave
   let i = claves.findIndex(k => k.t > t); if (i < 0) i = claves.length; const a = claves[Math.max(0, i - 1)], b = claves[Math.min(i, claves.length - 1)];
   const u = b.t > a.t ? suave((t - a.t) / (b.t - a.t)) : 0; return [0, 1].map(j => { const n = ['pos', 'giro'][j]; return v(a[n]).lerp(v(b[n]), u); });
 };
+// Una luz que cambia de nivel, de golpe, poco a poco o fallando.
+function cambia(n, x, t) {
+  if (t < x.inicio) return n; const k = Math.min(1, (t - x.inicio) / Math.max(.01, x.fin - x.inicio)), b = k < 1 && x.falla ? (Math.sin(t * 41 + fases[2]) * Math.sin(t * 17.3 + fases[4]) > -.1 ? 1 : .08) : 1;
+  return (n + (x.a - n) * (x.falla ? (k < 1 ? 0 : 1) : suave(k))) * b;
+}
+// ---- Escenarios con capas de luz libres ----
+async function prepararCapas(m, base, e, p, objetos, actores, semilla) {
+  const val = x => ({ value: x }), niveles = Object.fromEntries(e.capas.map(k => [k, val(1)])), sala = e.salas?.[p.sala ?? Object.keys(e.salas)[0]] ?? { min: [-5, 0, -5], max: [5, 3, 5], centro: [0, 1.2, 0] }, centro = p.camara.reflejos ?? sala.centro;
+  const cubo = new T.WebGLCubeRenderTarget(128, { type: T.HalfFloatType, generateMipmaps: true, minFilter: T.LinearMipmapLinearFilter }), ojo = new T.CubeCamera(.05, 40, cubo), nada = new T.WebGLCubeRenderTarget(1); ojo.position.set(...centro);
+  const com = { niveles, cubo: val(cubo.texture), cajaA: val(v(sala.min)), cajaB: val(v(sala.max)), centro: val(v(centro)), huella: val(Array.from({ length: 4 }, () => new T.Vector3())), espejando: val(0), niebla: val(new T.Color(0, 0, 0)), densidad: val(e.niebla?.densidad ?? 0) }, carga = new EXRLoader();
+  const mapa = async f => { const t = await carga.loadAsync(base + f); t.colorSpace = T.NoColorSpace; t.minFilter = T.LinearMipmapLinearFilter; t.magFilter = T.LinearFilter; t.generateMipmaps = true; t.anisotropy = 8; t.needsUpdate = true; return t; };
+  const W = r.domElement.width, H = r.domElement.height, espejos = Object.fromEntries((p.espejos ?? Object.keys(e.espejos ?? {})).map(k => { const q = e.espejos[k], f = q.limpio ? .8 : .5; return [k, Object.assign(crearEspejo(r, s, W * f | 0, H * f | 0, q.punto, q.normal), { q, limpio: q.limpio, charcos: q.charcos })]; })), sombras = [], mallas = {};
+  for (const [n, f] of Object.entries(e.pases)) {
+    const o = mallas[n] = m.getObjectByName(n); if (!o) throw new Error(`Falta la malla ${n} en el escenario`);
+    const mp = {}; for (const [k, x] of Object.entries(f)) mp[k] = await mapa(x);
+    const esp = Object.values(espejos).find(x => x.q.mallas.includes(n)), mat = crearCapas(mp, com, esp); o.traverse(x => { if (x.isMesh) x.material = mat; });
+    if (p.luces?.some(l => l.sombra) && !esp?.limpio && !e.sin_sombra?.includes(n)) { const l = []; o.traverse(x => { if (x.isMesh) l.push(x); }); for (const x of l) { const k = new T.Mesh(x.geometry, new T.ShadowMaterial({ opacity: p.sombra ?? .5, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -2, depthWrite: false })); k.receiveShadow = true; x.add(k); sombras.push(k); } }
+  }
+  const res = await poblar(p, objetos, actores, semilla); if (e.niebla) s.fog = new T.FogExp2('#000000', e.niebla.densidad);
+  const marcador = e.marcador && crearMarcador(e.marcador); if (marcador) s.add(marcador.o);
+  r.shadowMap.autoUpdate = false; return { capas: com, e, uni: com, espejos, sombras, mallas, marcador, ojo, cubo, nada, pmrem: new T.PMREMGenerator(r), ...res };
+}
+function animarCapas(t) {
+  const u = cine.capas, x0 = plano.efectos ?? [];
+  for (const [k, n] of Object.entries(u.niveles)) { let g = plano.ambiente?.[k] ?? 1; for (const x of x0) if (x.tipo === 'luz' && x.capa === k) g = cambia(g, x, t); n.value = g; }
+  for (const [o, l] of cine.lamparas) o.intensity = l.fuerza * (u.niveles[l.con]?.value ?? 1);
+  if (cine.e.niebla) { const z = cine.e.niebla, k = z.capas.reduce((a, c) => a + u.niveles[c].value, 0) / z.capas.length; u.niebla.value.set(z.color).multiplyScalar(k * (z.fuerza ?? 1)); s.fog.color.copy(u.niebla.value); s.background = u.niebla.value.clone(); }
+  if (cine.marcador) { let p = plano.planta ?? ''; for (const x of x0) if (x.tipo === 'planta' && t >= x.inicio) p = x.valor; cine.marcador.poner(p, x0.some(x => x.tipo === 'planta' && t < x.inicio)); }
+}
+// Antes de cada fotograma: sombras una sola vez, y reflejos sin los adornos que no se ven en ellos.
+function capasListas() {
+  const u = cine.capas, tono = r.toneMapping, quita = (l, f) => { const a = l.map(o => o.visible); l.forEach(o => { o.visible = false; }); f(); l.forEach((o, i) => { o.visible = a[i]; }); };
+  r.toneMapping = T.NoToneMapping; r.shadowMap.needsUpdate = true; u.espejando.value = 1;
+  const id = Object.values(u.niveles).map(n => Math.round(n.value * 25)).join() + (plano.acciones ?? []).map(() => Object.values(piezas).map(q => q.g.position.toArray().map(x => x.toFixed(2)))).join();
+  if (cine.id !== id) { // el brillo del metal y de la piel sigue a las luces que hay encendidas
+    cine.id = id; u.cubo.value = cine.nada.texture; quita([...cine.sombras, ...cine.gente.map(a => a.raiz), ...cine.puestos.map(q => q.grupo), ...(cine.polvo ? [cine.polvo.o] : [])], () => cine.ojo.update(r, s)); u.cubo.value = cine.cubo.texture;
+    cine.ent?.dispose(); cine.ent = cine.pmrem.fromCubemap(cine.cubo.texture); s.environment = cine.ent.texture; s.environmentIntensity = 1;
+  }
+  for (const x of Object.values(cine.espejos)) quita([...cine.sombras, ...x.q.mallas.map(n => cine.mallas[n])], () => x.dibujar(c));
+  u.espejando.value = 0; r.toneMapping = tono;
+}
 function animarCine(t) {
   const n = plano.camara.pulso ?? 0, u = cine.uni;
   for (const { q, grupo, pan } of cine.puestos) {
@@ -124,11 +170,12 @@ function animarCine(t) {
     pan?.dibujar(t);
   }
   cine.polvo?.animar(t, c.position); cine.gente.forEach((a, i) => { a.animar(t, c.position); if (i < 2) a.pisadas.forEach((q, j) => u.huella.value[i * 2 + j].copy(q)); });
+  if (cine.capas) return animarCapas(t);
   const niv = { luna: 1, rendija: 1, lampara: 1, ...plano.ambiente }; let lam = niv.lampara;
   let g = 1; u.pie.value.forEach(p => p.set(9, 0));
   for (const x of plano.efectos ?? []) {
     if (x.tipo === 'parpadeo' && t >= x.inicio && t <= x.fin) g *= 1 - x.fuerza * Math.abs(Math.sin(t * 23 + fases[0]) * Math.sin(t * 9.1 + fases[1]));
-    if (x.tipo === 'lampara' && t >= x.inicio) { const k = Math.min(1, (t - x.inicio) / Math.max(.01, x.fin - x.inicio)), b = k < 1 && x.falla ? (Math.sin(t * 41 + fases[2]) * Math.sin(t * 17.3 + fases[4]) > -.1 ? 1 : .08) : 1; lam = (lam + (x.a - lam) * (x.falla ? (k < 1 ? 0 : 1) : suave(k))) * b; }
+    if (x.tipo === 'lampara') lam = cambia(lam, x, t);
     if (x.tipo === 'pies' && t >= x.inicio) { // dos pasos alternos hasta quedarse quieto ante la puerta
       const k = Math.min(1, (t - x.inicio) / (x.fin - x.inicio)), pasos = x.pasos ?? 4;
       for (const i of [0, 1]) { const f = k * pasos + i * .5, e = Math.floor(f) + suave((f % 1) * 1.6), av = Math.min(1, Math.max(0, (e - i * .5) / pasos)); u.pie.value[i].set(x.desde + (x.hasta - x.desde) * (k >= 1 ? 1 : av) + (i ? .085 : -.085), .048); }

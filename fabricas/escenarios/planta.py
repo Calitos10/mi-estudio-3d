@@ -1,7 +1,10 @@
 """Decorados de «Planta menos tres»: oficina, ascensor y garaje. Diseño propio.
-Uso: python planta.py <oficina|ascensor|garaje> --vista imagen.png [--muestras N]"""
+Boceto: python planta.py <oficina|ascensor|garaje> --vista imagen.png [--muestras N]
+Para el motor: python planta.py <oficina|sotano> --hornear carpeta [--tam 1] [--muestras 28]. "sotano" une ascensor y garaje: las puertas se abren de verdad."""
 import os; exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'taller.py')).read())
-CUAL = A[1]
+CUAL = A[1]; HOR = op('--hornear', '')
+def boceto(*a, **k):
+    if not HOR: vista(*a, **k)
 negro = mat('negro', (.012, .013, .018), .4); acero = mat('acero', (.55, .56, .58), .3, 1, tex=cepillado); laton = mat('laton', (.83, .50, .17), .27, 1); blanco = mat('blanco', (.50, .49, .45), .5)
 
 if CUAL == 'oficina':   # 6,4 x 10 m; ventanal a la izquierda, ascensor al fondo
@@ -14,9 +17,10 @@ if CUAL == 'oficina':   # 6,4 x 10 m; ventanal a la izquierda, ascensor al fondo
         for j in range(9):
             if j % 3 == 1 and i in (1, 4): continue
             caja('placa', (-2.75 + i * 1.1, .6 + j * 1.1, Z + .02), (1.08, 1.08, .03), techo, bis=.006)
-    apag = mat('difusor', (.30, .33, .38), .4)
+    apag = mat('difusor', (.30, .33, .38), .4); enc = mat('difusorOn', (1, .80, .55), e=5.)
     for i in (1, 4):
-        for j in (1, 4, 7): x, y = -2.75 + i * 1.1, .6 + j * 1.1; caja('luminaria', (x, y, Z + .03), (1.0, 1.0, .02), apag, bis=0); [caja('lama', (x, y - .4 + k * .2, Z + .01), (1.0, .012, .04), blanco, bis=0) for k in range(5)]; [caja('lama', (x - .4 + k * .2, y, Z + .01), (.012, 1.0, .04), blanco, bis=0) for k in range(5)]
+        for j in (1, 4, 7): x, y = -2.75 + i * 1.1, .6 + j * 1.1; caja('luminaria', (x, y, Z + .03), (1.0, 1.0, .02), enc if HOR and j == 4 else apag, bis=0); [caja('lama', (x, y - .4 + k * .2, Z + .01), (1.0, .012, .04), blanco, bis=0) for k in range(5)]; [caja('lama', (x - .4 + k * .2, y, Z + .01), (.012, 1.0, .04), blanco, bis=0) for k in range(5)]
+    if HOR: caja('delante', (0, -1.55, Z / 2), (2 * X, .1, Z), pared, bis=0); caja('dchaD', (X + .05, -.75, Z / 2), (.1, 1.5, Z), pared, bis=0); caja('izqD', (-X, -.75, Z / 2), (.12, 1.5, Z), pared, bis=0); caja('sueloD', (0, -.75, -.01), (2 * X, 1.5, .02), moq, 'suelo', 0); caja('techoD', (0, -.75, Z + .02), (2 * X, 1.5, .03), techo, bis=0); caja('puertaD', (1.2, -1.49, 1.02), (.92, .04, 2.04), perfil, bis=.01)
     caja('dcha', (X + .05, Y / 2, Z / 2), (.1, Y, Z), pared, bis=0); caja('zocD', (X - .01, Y / 2, .06), (.02, Y, .12), perfil, bis=.004)
     # Ventanal con ciudad de noche
     caja('antepecho', (-X, Y / 2, .35), (.12, Y, .7), pared, bis=.01); caja('repisa', (-X + .08, Y / 2, .715), (.26, Y, .03), blanco, bis=.008); caja('dintel', (-X, Y / 2, Z - .1), (.12, Y, .3), pared, bis=0)
@@ -65,9 +69,10 @@ if CUAL == 'oficina':   # 6,4 x 10 m; ventanal a la izquierda, ascensor al fondo
     for z in range(3): caja('pizarra', (X - .02, 4.1, 1.5), (.03, 1.7, 1.0), blanco, bis=.01) if z == 0 else tubo('trazo', [(X - .038, 3.5 + z * .3 + q * .17, 1.35 + z * .13 + .15 * math.sin(q * 1.4)) for q in range(6)], .006, (rojo, tela)[z - 1])
     luz('AREA', 'ciudad', (-6, 4.5, 3.2), 620, (.30, .48, 1), (0, 5, .6), shape='RECTANGLE', size=9, size_y=3); luz('AREA', 'cielo', (0, 5, 2.6), 16, (.30, .42, 1), (0, 5, 0), shape='RECTANGLE', size=6, size_y=9)
     luz('SPOT', 'flexo', (.93, 7.37, 1.24), 170, (1, .58, .24), (.6, 7.35, .74), spot_size=R(125), spot_blend=.7, shadow_soft_size=.03); luz('POINT', 'rebote', (.55, 7.45, .95), 14, (1, .60, .30), shadow_soft_size=.25); luz('AREA', 'ledL', (.27, .66, .95), .35, (1, .12, .05), (.2, .6, .7), size=.06); luz('POINT', 'botonLz', (-.2, 9.8, 1.12), 1.3, (1, .5, .2)); luz('POINT', 'salidaL', (.75, 9.7, 2.4), 2.2, (.1, 1, .4))
-    vista((.13, -.30, 1.04), (.10, 7.2, .98), 48, op('--vista', ''), foco=7.6, exposicion=.7, f=1.6)
+    boceto((.13, -.30, 1.04), (.10, 7.2, .98), 48, op('--vista', ''), foco=7.6, exposicion=.7, f=1.6)
 
-if CUAL == 'ascensor':   # 1,7 x 1,6 m; puertas en Y = 0, espejo al fondo
+ANTES = set(bpy.data.objects) if CUAL != 'sotano' else None
+if CUAL == 'ascensor' or CUAL == 'sotano':   # 1,7 x 1,6 m; puertas en Y = 0, espejo al fondo
     X, Y, Z = .85, 1.6, 2.32
     mad = mat('nogal', (.13, .062, .034), .32, tex=madera((9, 9, .9))); marco = mat('marcoL', (.50, .40, .27), .32, 1, tex=cepillado); suel1, suel2 = mat('marmol', (.30, .25, .19), .22, tex=pintura), mat('marmol2', (.055, .035, .028), .22, tex=pintura); esp = mat('espejo', (.82, .84, .82), .02, 1); techo = mat('techo', (.13, .08, .05), .5)
     for i in range(6):
@@ -87,15 +92,22 @@ if CUAL == 'ascensor':   # 1,7 x 1,6 m; puertas en Y = 0, espejo al fondo
     # Frente: puertas, dintel con marcador y botonera
     pa = mat('hoja', (.55, .45, .32), .34, 1, tex=cepillado)
     for s in (-1, 1): caja('puerta', (s * .275, -.02, 1.03), (.548, .035, 2.06), pa, 'metal', .003); [caja('nervio', (s * (.10 + .115 * k), -.0, 1.03), (.012, .012, 1.9), laton, 'metal', .003) for k in range(4)]; caja('frente', (s * .70, -.02, Z / 2), (.30, .07, Z), marco, bis=.006)
-    caja('dintel', (0, -.02, 2.20), (1.12, .07, .26), marco, bis=.006); caja('cajaM', (0, .022, 2.19), (.40, .02, .17), negro, bis=.006); letrero('cifra', '-3', (0, .036, 2.19), .13, mat('cifra', (1, .20, .03), e=7), rot=(R(90), 0, R(180)))
+    caja('dintel', (0, -.02, 2.20), (1.12, .07, .26), marco, bis=.006); caja('cajaM', (0, .022, 2.19), (.40, .02, .17), negro, bis=.006); HOR or letrero('cifra', '-3', (0, .036, 2.19), .13, mat('cifra', (1, .20, .03), e=7), rot=(R(90), 0, R(180)))
     caja('botonera', (.70, .022, 1.20), (.17, .014, .62), acero, bis=.005); luzb = mat('botonOn', (1, .55, .16), e=12); num = mat('num', (.02, .02, .02), .5)
     for k, t in enumerate(('0', '1', '2', '3', '4')): cil('boton', (.70, .034, .99 + k * .085), .026, .014, luzb if t == '0' else blanco, rot=(R(90), 0, 0), bis=.003); letrero('n', t, (.70, .0425, .99 + k * .085), .030, num, rot=(R(90), 0, R(180)), grueso=.0005)
     cil('alarma', (.70, .034, .925), .02, .014, mat('alarma', (.6, .04, .02), .4), rot=(R(90), 0, 0), bis=.003); [caja('rej', (.70, .031, 1.42 + .012 * k), (.09, .004, .005), negro, bis=0) for k in range(6)]
     luz('AREA', 'plafonL', (0, .8, 2.27), 17, (1, .74, .46), (0, .8, 0), size=1.25); luz('AREA', 'cifraL', (0, .08, 2.15), .8, (1, .18, .04), (0, .8, 1.2), size=.25)
-    if '--frente' in A: vista((-.25, 1.50, 1.42), (.18, 0, 1.42), 66, op('--vista', ''), exposicion=.1)
+    if HOR: pass
+    elif '--frente' in A: vista((-.25, 1.50, 1.42), (.18, 0, 1.42), 66, op('--vista', ''), exposicion=.1)
     else: vista((.60, .16, 1.48), (-.22, 1.6, 1.36), 66, op('--vista', ''), exposicion=.1)
 
-if CUAL == 'garaje':   # 12 x 26 m; el ascensor queda en Y = 0
+if CUAL == 'sotano':   # el ascensor se gira: queda detrás de sus puertas, mirando al garaje
+    from mathutils import Matrix
+    for o in list(bpy.data.objects): o.matrix_world = Matrix.Rotation(math.pi, 4, 'Z') @ o.matrix_world
+    for o in GR: GR[o] = {'puerta': 'puertaI' if o.matrix_world.translation.x < 0 else 'puertaD', 'suelo': 'sueloC', 'espejo': 'espejo'}.get('puerta' if GR[o] == 'metal' else ('espejo' if o.name.startswith('espejo') else GR[o]), 'cabina')
+    if len({'puertaI', 'puertaD'} & set(GR.values())) != 2: raise SystemExit('faltan puertas')
+    DE_CABINA = set(GR)
+if CUAL in ('garaje', 'sotano'):   # 12 x 26 m; el ascensor queda en Y = 0
     X, Y, Z = 6., 26., 2.7
     horm = mat('hormigon', (.21, .23, .21), .85, tex=hormigon); osc = mat('hormigonO', (.12, .135, .125), .9, tex=hormigon); suelo_ = mat('suelo', (.10, .115, .105), .38, tex=hormigon); amar = mat('amarillo', (.62, .40, .03), .6, tex=pintura); nega = mat('franja', (.018, .02, .02), .6); lin = mat('linea', (.42, .44, .38), .7, tex=pintura); tubM = mat('tuberia', (.26, .06, .035), .5, tex=pintura); tubG = mat('conducto', (.33, .36, .36), .4, .6, tex=pintura)
     b = [x for x in suelo_.node_tree.nodes if x.type == 'BSDF_PRINCIPLED'][0]; r_ = ruido(suelo_.node_tree, .55, 3., a=.47, b=.56); q_ = nodo(suelo_.node_tree, 'ShaderNodeMapRange'); q_.inputs[3].default_value = .62; q_.inputs[4].default_value = .05; une(suelo_.node_tree, r_, q_.inputs[0]); une(suelo_.node_tree, q_.outputs[0], b.inputs['Roughness'])   # charcos
@@ -109,25 +121,48 @@ if CUAL == 'garaje':   # 12 x 26 m; el ascensor queda en Y = 0
             letrero('planta', '-3', (x, y - .236, 1.75), .34, mat('num', (.45, .47, .40), .7))
             for j in range(2): yy = y + j * 2.1; caja('raya', (s * 4.4, yy, .003), (2.7, .09, .005), lin, 'suelo', 0)
     # Fluorescentes: unos encendidos y otros no
-    on = mat('tuboOn', (.62, 1, .74), e=22); off = mat('tuboOff', (.3, .34, .31), .4)
+    ons = [mat(f'tuboOn{i}', (.62, 1, .74), e=22) for i in range(3)]; zona = {0: 0, 2: 1, 4: 2, 5: 2}; off = mat('tuboOff', (.3, .34, .31), .4)
     for k in range(6):
-        y = 1.5 + k * 4.2; e = k not in (1, 3); caja('regleta', (0, y, Z - .07), (.16, 1.4, .06), blanco, bis=.01); [cil('tubo', (q, y, Z - .115), .016, 1.28, on if e else off, rot=(R(90), 0, 0), bis=0) for q in (-.045, .045)]
-        if e: luz('AREA', 'fluor', (0, y, Z - .16), (34, 0, 42, 0, 46, 60)[k], (.58, 1, .70), (0, y, 0), shape='RECTANGLE', size=.2, size_y=1.3)
+        y = 1.5 + k * 4.2; e = k not in (1, 3); caja('regleta', (0, y, Z - .07), (.16, 1.4, .06), blanco, bis=.01); [cil('tubo', (q, y, Z - .115), .016, 1.28, ons[zona[k]] if e else off, rot=(R(90), 0, 0), bis=0) for q in (-.045, .045)]
+        if e: luz('AREA', f'fluor{zona[k]}', (0, y, Z - .16), (34, 0, 42, 0, 46, 60)[k], (.58, 1, .70), (0, y, 0), shape='RECTANGLE', size=.2, size_y=1.3)
     for x, r, m_ in ((-1.25, .055, tubM), (-1.05, .04, tubM), (1.3, .15, tubG)): cil('tuberia', (x, Y / 2, Z - .36 if r < .1 else Z - .5), r, Y, m_, rot=(R(90), 0, 0), bis=0); [cil('brida', (x, 1 + k * 3.1, Z - .36 if r < .1 else Z - .5), r + .018, .07, m_, rot=(R(90), 0, 0), bis=.006) for k in range(8)]
     # Coches bajo lonas
     def lona(x, y, g, c):
         M = mat('lona', c, .8, tex=pintura); bpy.ops.mesh.primitive_grid_add(x_subdivisions=70, y_subdivisions=120, size=1, location=(x, y, 0), rotation=(0, 0, R(g))); o = bpy.context.object; f = lambda q, a, b_: max(0, min(1, (q - a) / (b_ - a)))
         for v in o.data.vertices:
             a, b2 = v.co.x * 2.1, v.co.y * 4.9; q = lambda e0, e1, w_: (lambda t: t * t * (3 - 2 * t))(f(w_, e0, e1)); lado = q(0, .16, 1.0 - abs(a)); morro = q(0, .22, 2.35 - abs(b2)); m = min(lado, morro)
-            perfil_ = .80 + .10 * q(-2.3, -1.2, b2) * q(-2.3, -1.6, -b2) + .52 * q(-1.75, -.75, b2) * q(-1.25, -.25, -b2) * q(.12, .42, 1.0 - abs(a)); z = m * perfil_ + .012 * m * math.sin(b2 * 5 + a * 7); pl = .035 * (1 - m) * math.sin((a if abs(b2) > 2.1 else b2) * 15 + 2 * math.sin(b2 * 3)); v.co = (a + (math.copysign(pl, a) if abs(a) > .85 else 0), b2 + (math.copysign(pl, b2) if abs(b2) > 2.1 else 0), max(.004, z))
+            perfil_ = .80 + .10 * q(-2.3, -1.2, b2) * q(-2.3, -1.6, -b2) + .52 * q(-1.75, -.75, b2) * q(-1.25, -.25, -b2) * q(.12, .42, 1.0 - abs(a)); z = m * perfil_ + .012 * m * math.sin(b2 * 5 + a * 7); pl = .035 * (1 - m) * math.sin((a if abs(b2) > 2.1 else b2) * 15 + 2 * math.sin(b2 * 3)); v.co = (a + (math.copysign(pl, a) if abs(a) > .85 else 0), b2 + (math.copysign(pl, b2) if abs(b2) > 2.1 else 0), max(.17, z)); v.co.y *= .88
         bpy.ops.object.shade_smooth(); o.data.materials.append(M); GR[o] = 'resto'
         for q in (-1, 1):
-            for w_ in (-1.45, 1.5): c_, s_ = math.cos(R(g)), math.sin(R(g)); cil('rueda', (x + q * .86 * c_ - w_ * s_, y + q * .86 * s_ + w_ * c_, .30), .30, .2, negro, rot=(0, R(90), R(g)))
-    lona(-4.35, 5.8, 88, (.10, .16, .22)); lona(4.4, 9.9, 91, (.34, .32, .27)); lona(-4.4, 18.4, 90, (.24, .10, .07)); lona(4.3, 3.7, 86, (.12, .20, .15))
+            for w_ in (-1.45, 1.5): c_, s_ = math.cos(R(g)), math.sin(R(g)); cil('rueda', (x + q * .86 * c_ - w_ * .88 * s_, y + q * .86 * s_ + w_ * .88 * c_, .30), .30, .2, negro, rot=(0, R(90), R(g)))
+    lona(-3.75, 8.9, 89, (.10, .16, .22)); lona(3.75, 8.8, 91, (.34, .32, .27)); lona(-3.75, 17.3, 90, (.24, .10, .07)); lona(3.75, 4.75, 88, (.12, .20, .15))
     # Garita al fondo, extintor, cono, desagüe, carrito
     caja('garita', (3.6, 23.6, 1.1), (2.0, 1.8, 2.2), horm, bis=.03); caja('cristalG', (3.2, 22.69, 1.45), (1.0, .02, .8), mat('ventG', (1, .70, .32), e=1.6), bis=0); luz('AREA', 'garitaL', (3.2, 22.6, 1.45), 14, (1, .65, .3), (3.0, 20, .4), size=.9)
     cil('extintor', (-2.35, 2.33, .95), .065, .42, mat('extR', (.55, .03, .02), .35)); cil('boquilla', (-2.35, 2.33, 1.19), .02, .08, negro); [(cil('cono', (x, y, .24), .15, .46, mat('naranja', (.75, .16, .02), .5), r2=.025), caja('baseC', (x, y, .015), (.36, .36, .03), nega, bis=.01), cil('banda', (x, y, .27), .099, .09, lin, r2=.072)) for x, y in ((1.55, 4.3), (1.9, 5.0))]
     for k in range(14): caja('rejaD', (0, 1.0 + .0, .004), (.0, 0, 0), nega, bis=0) if k < 0 else caja('rejaD', (-.65 + k * .1, 7.0, .004), (.03, .3, .006), nega, 'suelo', 0)
     for k in range(4): tubo('gotera', [(-1.25 + .3 * k, 9 + 3 * k, Z - .4), (-1.25 + .3 * k, 9 + 3 * k, Z - .52)], .012, tubM)
     caja('flecha', (0, 5.0, .003), (.14, 1.5, .004), lin, 'suelo', 0); [caja('flecha', (q * .19, 5.62, .003), (.14, .62, .004), lin, 'suelo', 0, rot=(0, 0, R(q * 42))) for q in (-1, 1)]; letrero('salidaG', 'SALIDA', (-3.6, Y - .13, 2.2), .24, mat('verdeL', (.08, 1, .35), e=4))
-    vista((-.35, -.6, 1.25), (.12, 12, 1.05), 54, op('--vista', ''), exposicion=.35, niebla=.022, fondo=(0, 0, 0))
+    boceto((-.35, -.6, 1.25), (.12, 12, 1.05), 54, op('--vista', ''), exposicion=.35, niebla=.022, fondo=(0, 0, 0))
+    if CUAL == 'sotano':
+        for q in (-1, 1): caja('muro', (q * 3.46, -.03, Z / 2), (5.1, .14, Z), horm, bis=0)
+        caja('muroA', (0, -.03, 2.53), (1.84, .14, .40), horm, bis=0); letrero('nivel', '-3', (1.35, .045, 1.75), .42, mat('num', (.45, .47, .40), .7), rot=(R(90), 0, R(180)))
+        for o in GR:
+            if o not in DE_CABINA: GR[o] = 'sueloG' if GR[o] == 'suelo' else 'garaje'
+
+if HOR:
+    L_ = lambda *n: [o for o in bpy.data.objects if o.type == 'LIGHT' and o.name.split('.')[0] in n]; M_ = lambda *n: [m for m in bpy.data.materials if m.name.split('.')[0] in n]
+    if CUAL == 'oficina':
+        [luz('AREA', 'techoL', (x, 5.0, 2.68), 48, (1, .80, .54), (x, 5.0, 0), size=1.0) for x in (-1.65, 1.65)]
+        for o in GR:
+            y = o.matrix_world.translation.y; n = o.name.split('.')[0]
+            if GR[o] == 'resto' and n not in ('placa', 'luminaria', 'lama', 'dcha', 'dchaD', 'izqD', 'montante', 'pizarra', 'zocD'): GR[o] = 'delante' if .1 < y < .9 and abs(o.matrix_world.translation.x) < 1.1 and n not in ('estor', 'sueloD') else 'fondo' if y > 6.4 else 'resto'
+        T_ = ['noche', 'flexo', 'interfono', 'techo']
+        hornear(HOR, {'noche': dict(luces=L_('ciudad', 'cielo', 'salidaL', 'botonLz'), mats=M_('v0', 'v1', 'v2', 'verdeL', 'cifra', 'botonL')), 'flexo': dict(luces=L_('flexo', 'rebote'), mats=M_('bombilla')), 'interfono': dict(luces=L_('ledL'), mats=M_('led')), 'techo': dict(luces=L_('techoL'), mats=M_('difusorOn'))},
+            {'resto': (2200, T_), 'fondo': (2000, T_), 'suelo': (1100, T_), 'delante': (1300, T_), 'fuera': (900, ['noche'])}, {'noche': (.03, .05, .13)})
+    else:
+        def puertas(J, capa, g):   # el garaje se ilumina con las puertas abiertas; el ascensor, con ellas cerradas
+            a = 0 if capa is None or g.startswith('puerta') or (capa == 'cabina' and g in ('cabina', 'sueloC', 'espejo')) else .56
+            J['puertaI'].location.x, J['puertaD'].location.x = -a, a; bpy.context.view_layer.update()
+        T_ = ['cabina', 'zona1', 'zona2', 'zona3']
+        hornear(HOR, {'cabina': dict(luces=L_('plafonL', 'cifraL'), mats=M_('plafon', 'botonOn')), 'zona1': dict(luces=L_('fluor0'), mats=M_('tuboOn0')), 'zona2': dict(luces=L_('fluor1'), mats=M_('tuboOn1')), 'zona3': dict(luces=L_('fluor2', 'garitaL'), mats=M_('tuboOn2', 'ventG', 'verdeL'))},
+            {'garaje': (2400, T_), 'sueloG': (1500, T_), 'cabina': (2000, T_[:3]), 'sueloC': (500, T_[:3]), 'puertaI': (640, T_[:2]), 'puertaD': (640, T_[:2]), 'espejo': (64, ['cabina'])}, antes=puertas)

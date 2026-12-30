@@ -16,7 +16,7 @@ export async function renderizar({ planos, tam, fps, semilla, cache, aviso = () 
   fs.mkdirSync(cache, { recursive: true });
   const js = Buffer.from((await build({ entryPoints: [path.join(RAIZ, 'motor/pagina.js')], bundle: true, write: false, minify: true })).outputFiles[0].contents);
   const salidas = [], pendientes = []; let hechos = 0, reutilizados = 0;
-  for (const { dialogos, altura_subtitulos, ...plano } of planos) { // el diálogo no cambia la imagen
+  for (const { dialogos, altura_subtitulos, sonido, ...plano } of planos) { // el diálogo no cambia la imagen
     const dir = path.join(RAIZ, 'biblioteca/escenarios', plano.escenario);
     if (!fs.existsSync(path.join(dir, 'escenario.json'))) throw new ErrorEstudio(`No existe el escenario "${plano.escenario}" en la biblioteca.`);
     const escenario = leerJSON(path.join(dir, 'escenario.json')), objetos = {}, extra = [];

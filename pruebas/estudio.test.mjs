@@ -115,3 +115,20 @@ test('la escena de cine es válida y suena cuando pisa, cuando pasan tras la pue
   assert.equal(sonidosDe(n.planos[4], 0).filter(x => x.tipo === 'lampara').length, 2);
   delete n.planos[0].camara.claves; assert.throws(() => validar(n));
 });
+
+test('planta menos tres: guion válido, voces ya grabadas, y todo lo que nombra existe en su decorado', () => {
+  const dir = path.join(raiz, 'proyectos/planta-menos-tres'), n = JSON.parse(fs.readFileSync(path.join(dir, 'proyecto.json'))); validar(n);
+  for (const q of n.planos) {
+    const e = JSON.parse(fs.readFileSync(path.join(raiz, 'biblioteca/escenarios', q.escenario, 'escenario.json')));
+    for (const k of [...Object.keys(q.ambiente ?? {}), ...(q.efectos ?? []).flatMap(x => x.capa ?? []), ...(q.luces ?? []).flatMap(x => x.con ?? [])]) assert.ok(e.capas.includes(k), `${q.id}: ${k}`);
+    for (const a of q.acciones ?? []) assert.ok(e.piezas[a.pieza]); for (const x of q.espejos ?? []) assert.ok(e.espejos[x]); if (q.sala) assert.ok(e.salas[q.sala]);
+    for (const [g, f] of Object.entries(e.pases)) for (const x of Object.values(f)) assert.ok(fs.existsSync(path.join(raiz, 'biblioteca/escenarios', q.escenario, x)), `${g}: ${x}`);
+  }
+  const mal = structuredClone(n), a = mal.planos.find(q => q.acciones).acciones[0]; delete a.mueve; assert.throws(() => validar(mal));
+});
+
+test('el interfono, el ascensor, las puertas y los apagones suenan en su momento', async () => {
+  const { sonidosDe } = await import('../motor/sonidos.mjs');
+  const s = sonidosDe({ duracion: 4, sonido: 'ascensor', acciones: [{ pieza: 'p', tipo: 'deslizar', sonido: 'puertas', inicio: 1, fin: 2 }], efectos: [{ tipo: 'planta', valor: '-2', inicio: .5 }, { tipo: 'planta', valor: '-3', inicio: 1 }, { tipo: 'luz', capa: 'z', a: 0, inicio: 3, fin: 3.1 }] }, 10, [{ por: 'interfono', inicio: 11, dur: 1 }, { inicio: 12, dur: 1 }]);
+  assert.deepEqual(s.map(x => x.tipo), ['ascensor', 'tic', 'interfono', 'puertas', 'campana', 'apagon'].sort((a, b) => s.findIndex(x => x.tipo === a) - s.findIndex(x => x.tipo === b))); assert.equal(s.find(x => x.tipo === 'apagon').inicio, 13); assert.ok(Math.abs(s.find(x => x.tipo === 'interfono').inicio - 10.86) < .001);
+});

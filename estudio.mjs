@@ -58,10 +58,10 @@ export async function crear(nombre, op = {}) {
       const largo = v.mp3 ? duracionDe(v.mp3) : v.tiempos.fin.at(-1);
       dur = Math.max(dur, d.inicio + largo + .4);
       if (q.actores?.some(a => a.personaje === d.personaje)) (bocas[d.personaje] ??= []).push(boca(v, d.inicio, largo, cfg));
-      if (v.mp3) voces.push({ mp3: v.mp3, inicio: t0 + d.inicio });
+      if (v.mp3) voces.push({ mp3: v.mp3, inicio: t0 + d.inicio, dur: largo, por: d.por });
       for (const s of trocear(sinEtiquetas(v.tiempos), cfg.subtitulos.max_letras_linea)) subs.push({ ...s, inicio: s.inicio + t0 + d.inicio, fin: s.fin + t0 + d.inicio, color: pj.color, altura: q.altura_subtitulos });
     }
-    dur = Math.ceil(dur * fps - 1e-6) / fps; planos.push({ ...conActores(q, p, bocas), duracion: dur }); sonidos.push(...sonidosDe(q, t0)); t0 += dur;
+    dur = Math.ceil(dur * fps - 1e-6) / fps; planos.push({ ...conActores(q, p, bocas), duracion: dur }); sonidos.push(...sonidosDe({ ...q, duracion: dur }, t0, voces.filter(v => v.inicio >= t0))); t0 += dur;
   }
   const listos = ajustar(subs.sort((a, b) => a.inicio - b.inicio), t0), tmp = path.join(dir, '.temporal'), sal = path.join(dir, 'salida');
   fs.mkdirSync(tmp, { recursive: true }); fs.mkdirSync(sal, { recursive: true });

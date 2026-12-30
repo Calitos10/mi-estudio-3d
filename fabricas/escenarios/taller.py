@@ -76,3 +76,46 @@ def vista(ojo, mira, angulo, ruta, foco=None, fondo=(.01, .012, .02), exposicion
     if foco: c.dof.use_dof = True; c.dof.focus_distance = foco; c.dof.aperture_fstop = f
     S.render.engine = 'CYCLES'; S.cycles.samples = op('--muestras', 40); S.cycles.max_bounces = 5; S.cycles.use_denoising = True; S.view_settings.view_transform = 'AgX'; S.view_settings.look = 'AgX - Medium High Contrast'; S.view_settings.exposure = exposicion
     S.render.resolution_x, S.render.resolution_y = 540, 960; S.render.filepath = ruta; bpy.ops.render.render(write_still=True)
+
+def limpiar(im, ruta):
+    """Quita el ruido: se fotografía el mapa de frente con el limpiador de Cycles. Guarda EXR lineal comprimido."""
+    n = im.size[0]; E = bpy.data.scenes.new('limpia'); me = bpy.data.meshes.new('l'); me.from_pydata([(-.5, -.5, 0), (.5, -.5, 0), (.5, .5, 0), (-.5, .5, 0)], [], [(0, 1, 2, 3)]); uv = me.uv_layers.new()
+    for l, q in zip(uv.data, ((0, 0), (1, 0), (1, 1), (0, 1))): l.uv = q
+    m = bpy.data.materials.new('l'); m.use_nodes = True; nt = m.node_tree; nt.nodes.clear(); i = nt.nodes.new('ShaderNodeTexImage'); i.image = im; i.interpolation = 'Closest'
+    e = nt.nodes.new('ShaderNodeEmission'); u = nt.nodes.new('ShaderNodeOutputMaterial'); nt.links.new(i.outputs[0], e.inputs[0]); nt.links.new(e.outputs[0], u.inputs[0]); me.materials.append(m)
+    E.collection.objects.link(bpy.data.objects.new('l', me)); k = bpy.data.cameras.new('l'); k.type = 'ORTHO'; k.ortho_scale = 1; o = bpy.data.objects.new('lc', k); o.location = (0, 0, 1); E.collection.objects.link(o); E.camera = o
+    E.render.engine = 'CYCLES'; E.cycles.samples = 1; E.cycles.use_denoising = True; E.cycles.denoising_input_passes = 'RGB'; E.cycles.pixel_filter_type = 'BOX'; E.cycles.filter_width = .01; E.render.resolution_x = E.render.resolution_y = n
+    f = E.render.image_settings; f.file_format = 'OPEN_EXR'; f.color_mode = 'RGB'; f.color_depth = '16'; f.exr_codec = 'DWAA'; E.render.filepath = ruta; bpy.ops.render.render(write_still=True, scene=E.name); bpy.data.scenes.remove(E)
+def hornear(sal, capas, tam, mundo=None, antes=None):
+    """Une cada grupo en una malla y guarda la luz que recibe de cada capa.
+    capas: {capa: {'luces': [...], 'mats': [materiales que brillan]}}; tam: {grupo: (píxeles, [capas])}; mundo: {capa: color}.
+    El color de cada vértice guarda cómo refleja la pieza: tono del reflejo (rgb) y rugosidad (a)."""
+    import os, time; os.makedirs(sal, exist_ok=True); esc = op('--tam', 1.); prin = lambda m: next(x for x in m.node_tree.nodes if x.type == 'BSDF_PRINCIPLED')
+    for m in bpy.data.materials:
+        if not m.use_nodes: continue
+        b = prin(m); m['r'] = b.inputs['Roughness'].default_value; m['m'] = b.inputs['Metallic'].default_value; m['c'] = list(b.inputs['Base Color'].default_value)[:3]; m['e'] = b.inputs['Emission Strength'].default_value; b.inputs['Metallic'].default_value = 0
+    J = {}
+    for g in tam:
+        os_ = [o for o in GR if GR[o] == g]
+        for o in os_:
+            m = o.data.materials[0]; k = m['m']; c = [.04 * (1 - k) + x * k for x in m['c']]; a = o.data.color_attributes.new('brillo', 'FLOAT_COLOR', 'POINT'); a.data.foreach_set('color', [*c, m['r']] * len(a.data)); [GR.pop(o)]
+        bpy.ops.object.select_all(action='DESELECT'); [o.select_set(True) for o in os_]; bpy.context.view_layer.objects.active = os_[0]; bpy.ops.object.join(); o = J[g] = bpy.context.object; o.name = o.data.name = g; bpy.ops.object.transform_apply()
+        while len(o.data.uv_layers) > 1: o.data.uv_layers.remove(o.data.uv_layers[-1])
+        bpy.ops.object.mode_set(mode='EDIT'); bpy.ops.mesh.select_all(action='SELECT'); bpy.ops.uv.smart_project(angle_limit=1.15, island_margin=.0012); bpy.ops.object.mode_set(mode='OBJECT')
+    if GR: raise SystemExit('Grupos sin hornear: ' + str(set(GR.values())))
+    w = bpy.data.worlds.new('w'); S.world = w; w.use_nodes = True; fondo = w.node_tree.nodes['Background']; S.render.engine = 'CYCLES'; S.cycles.samples = op('--muestras', 28); S.cycles.max_bounces = 5; B = S.render.bake; B.use_pass_glossy = B.use_pass_transmission = False
+    todas = [l for c in capas.values() for l in c['luces']]; brillan = [m for c in capas.values() for m in c.get('mats', [])]
+    for p, cp in capas.items():
+        for l in todas: l.hide_render = l not in cp['luces']
+        for m in bpy.data.materials:
+            if m.use_nodes and 'e' in m: prin(m).inputs['Emission Strength'].default_value = m['e'] if m in cp.get('mats', []) else 0
+        fondo.inputs[0].default_value = (*(mundo or {}).get(p, (0, 0, 0)), 1)
+        for g, (n, cs) in tam.items():
+            if p not in cs: continue
+            n = max(64, int(n * esc)); o = J[g]; antes and antes(J, p, g); im = bpy.data.images.new(f'{p}-{g}', n, n, float_buffer=True); t = time.time()
+            for m in o.data.materials: k = m.node_tree.nodes.new('ShaderNodeTexImage'); k.image = im; m.node_tree.nodes.active = k
+            bpy.ops.object.select_all(action='DESELECT'); o.hide_render = False; o.select_set(True); bpy.context.view_layer.objects.active = o; bpy.ops.object.bake(type='COMBINED', margin=5); limpiar(im, f'{sal}/{p}-{g}.exr'); bpy.data.images.remove(im); print('HORNEADO', p, g, n, round(time.time() - t), 's', flush=True)
+    antes and antes(J, None, None)
+    for g, o in J.items(): m = bpy.data.materials.new('fijo-' + g); o.data.materials.clear(); o.data.materials.append(m); o.data.color_attributes.active_color_index = 0
+    bpy.ops.object.select_all(action='DESELECT'); [o.select_set(True) for o in J.values()]
+    bpy.ops.export_scene.gltf(filepath=sal + '/modelo.glb', export_lights=False, export_cameras=False, use_selection=True, export_vertex_color='ACTIVE'); print('EXPORTADO', sal, flush=True)

@@ -1,0 +1,80 @@
+{
+ "nombre": "Oficina de noche con ventanal, flexo y ascensor",
+ "origen": "Creado por código: fabricas/escenarios/planta.py oficina",
+ "licencia": "Propio",
+ "modelo": "modelo.glb",
+ "capas": [
+  "noche",
+  "flexo",
+  "interfono",
+  "techo"
+ ],
+ "pases": {
+  "resto": {
+   "noche": "noche-resto.exr",
+   "flexo": "flexo-resto.exr",
+   "interfono": "interfono-resto.exr",
+   "techo": "techo-resto.exr"
+  },
+  "fondo": {
+   "noche": "noche-fondo.exr",
+   "flexo": "flexo-fondo.exr",
+   "interfono": "interfono-fondo.exr",
+   "techo": "techo-fondo.exr"
+  },
+  "suelo": {
+   "noche": "noche-suelo.exr",
+   "flexo": "flexo-suelo.exr",
+   "interfono": "interfono-suelo.exr",
+   "techo": "techo-suelo.exr"
+  },
+  "delante": {
+   "noche": "noche-delante.exr",
+   "flexo": "flexo-delante.exr",
+   "interfono": "interfono-delante.exr",
+   "techo": "techo-delante.exr"
+  },
+  "fuera": {
+   "noche": "noche-fuera.exr"
+  }
+ },
+ "fondo": "#02040a",
+ "sin_sombra": [
+  "fuera"
+ ],
+ "salas": {
+  "oficina": {
+   "min": [
+    -3.2,
+    0,
+    -10
+   ],
+   "max": [
+    3.2,
+    2.75,
+    1.5
+   ],
+   "centro": [
+    0.4,
+    1.3,
+    -5.2
+   ]
+  }
+ },
+ "luces": [
+  {
+   "tipo": "cielo",
+   "color": "#5b78c8",
+   "suelo": "#1a1c30",
+   "fuerza": 0.25
+  }
+ ],
+ "acabado": {
+  "exposicion": 1.5,
+  "brillo": 0.18,
+  "umbral": 1.6,
+  "saturacion": 1.12,
+  "contraste": 1.1,
+  "vineta": 0.4
+ }
+}

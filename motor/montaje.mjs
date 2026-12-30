@@ -9,6 +9,8 @@ export function medir(f) {
   const j = JSON.parse(t.slice(t.lastIndexOf('{'), t.lastIndexOf('}') + 1));
   return { lufs: Number(j.input_i), pico: Number(j.input_tp) };
 }
+// Altavoz pequeño: sin graves ni agudos, comprimido y algo saturado.
+const INTERFONO = 'highpass=f=420,highpass=f=420,lowpass=f=3000,lowpass=f=3000,acompressor=threshold=.08:ratio=5:makeup=2.5,asoftclip=type=tanh,volume=1.25,';
 // Ambiente hecho por código (ruido grave y zumbido); baja solo cuando hay voz.
 export function mezclar({ voces, efectos, dur, semilla, vol, dir }) {
   const bruto = path.join(dir, 'mezcla.wav'), sal = path.join(dir, 'audio.wav');
@@ -17,7 +19,7 @@ export function mezclar({ voces, efectos, dur, semilla, vol, dir }) {
   let f = `[0]lowpass=f=320,volume=0.35[r];[1]tremolo=f=0.2:d=0.6,volume=0.5[z];[r][z]amix=2:normalize=0,afade=t=in:d=0.4,afade=t=out:st=${Math.max(0, dur - .5)}:d=0.5,aformat=channel_layouts=stereo[amb]`;
   if (efectos) f += `;[${voces.length + 2}]aformat=channel_layouts=stereo[ef]`;
   if (voces.length) {
-    f += ';' + voces.map((v, i) => `[${i + 2}]aresample=48000,aformat=channel_layouts=stereo,adelay=${Math.round(v.inicio * 1000)}:all=1[v${i}]`).join(';');
+    f += ';' + voces.map((v, i) => `[${i + 2}]aresample=48000,${v.por === 'interfono' ? INTERFONO : ''}aformat=channel_layouts=stereo,adelay=${Math.round(v.inicio * 1000)}:all=1[v${i}]`).join(';');
     f += `;${voces.map((_, i) => `[v${i}]`).join('')}amix=${voces.length}:normalize=0,apad=whole_dur=${dur},asplit[va][vb];[amb][va]sidechaincompress=threshold=0.02:ratio=8:attack=40:release=400[ab];[ab][vb]${efectos ? '[ef]amix=3' : 'amix=2'}:normalize=0[m]`;
   } else f += efectos ? ';[amb][ef]amix=2:normalize=0[m]' : ';[amb]anull[m]';
   ejecutar('ffmpeg', ['-v', 'error', '-y', ...ent, '-filter_complex', f, '-map', '[m]', '-t', String(dur), '-ar', '48000', '-c:a', 'pcm_f32le', bruto]);
