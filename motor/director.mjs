@@ -4,7 +4,7 @@ import path from 'node:path';
 import { ErrorEstudio, leerJSON } from './util.mjs';
 const RAIZ = path.resolve(import.meta.dirname, '..'), G = Math.PI / 180;
 const mas = (a, b, k = 1) => a.map((x, i) => x + b[i] * k), menos = (a, b) => a.map((x, i) => x - b[i]), largo = a => Math.hypot(...a), uno = a => { const l = largo(a) || 1; return a.map(x => x / l); }, gira = ([x, y, z], g) => [x * Math.cos(g) + z * Math.sin(g), y, -x * Math.sin(g) + z * Math.cos(g)], red = a => a.map(x => Math.round(x * 1000) / 1000);
-export const PLANOS = ['general', 'primer', 'muycerca', 'hombro', 'detalle'];
+export const PLANOS = ['general', 'primer', 'muycerca', 'hombro', 'detalle', 'libre'];
 export const VARIANTES = 5; // formas distintas de rodar cada plano, para que el revisor elija
 
 export function dirigir(g, { duracionVoz, variantes = {}, centros = {} }) {
@@ -15,7 +15,7 @@ export function dirigir(g, { duracionVoz, variantes = {}, centros = {} }) {
   const planos = g.escenas.map((s, i) => {
     const id = `p${String(i + 1).padStart(2, '0')}`, nomEsc = s.escenario ?? g.escenario, e = decorado(nomEsc), falla = m => { throw new ErrorEstudio(`Escena ${i + 1} (${id}): ${m}`); };
     if (!PLANOS.includes(s.plano)) falla(`no conozco el plano "${s.plano}". Hay: ${PLANOS.join(', ')}.`);
-    const capas = [...new Set(Object.values(e.pases ?? {}).flatMap(x => Object.keys(x)))];
+    const capas = [...new Set([...Object.values(e.pases ?? {}).flatMap(x => Object.keys(x)), ...(e.capas ?? [])])];
     for (const x of s.efectos ?? []) if (x.tipo === 'luz' && !capas.includes(x.capa)) falla(`el escenario no tiene la luz "${x.capa}". Hay: ${capas.join(', ')}.`);
     for (const n of [...Object.keys(s.actuan ?? {}), ...Object.keys(s.sitios ?? {}), ...(s.a ? [s.a] : []), ...(s.dialogos ?? []).map(d => d.personaje)]) if (!g.personajes[n]) falla(`el personaje "${n}" no está en "personajes". Hay: ${Object.keys(g.personajes).join(', ')}.`);
     Object.assign(donde, s.sitios ?? {}); for (const [n, p] of Object.entries(g.personajes)) if (p.sitio && !(n in donde)) donde[n] = p.sitio; Object.assign(visibles, s.piezas ?? {});
@@ -26,6 +26,11 @@ export function dirigir(g, { duracionVoz, variantes = {}, centros = {} }) {
     // Tiempos: las frases van seguidas, con la pausa que pide el estilo.
     let t = s.entrada ?? .35; const dialogos = (s.dialogos ?? []).map(d => { const inicio = d.inicio ?? t; t = inicio + duracionVoz(d) + (d.pausa ?? est.entre_frases); return { personaje: d.personaje, texto: d.texto, ...(d.por && { por: d.por }), inicio: Math.round(inicio * 100) / 100 }; });
     const dur = Math.round(Math.max(s.dura ?? 0, dialogos.length ? t - est.entre_frases + (s.cola ?? est.cola) : 0, 1) * 30) / 30;
+    if (s.plano === 'libre') { // la cámara y los extras vienen escritos en el guion
+      if (!s.claves) falla('un plano "libre" necesita "claves" con el recorrido de la cámara.');
+      amb = { ...e.ambiente, ...s.ambiente }; const d = s.dura ?? dur; return { id, escenario: nomEsc, duracion: d, ...(e.salas && { sala: s.sala ?? Object.keys(e.salas)[0] }), ...(s.sonido ?? g.sonido ? { sonido: s.sonido ?? g.sonido } : {}), acabado: { ...est.acabado, ...s.acabado }, altura_subtitulos: s.altura_subtitulos ?? .17, ...(s.silencio && { silencio: true }), corte: s.cola ?? 0,
+        camara: { fov: s.fov ?? 36, pulso: s.pulso ?? est.pulso, desenfoque: s.desenfoque ?? est.desenfoque, ...(s.reflejos && { reflejos: s.reflejos }), claves: s.claves, cenida: true }, luces: [], ambiente: amb, ...(s.efectos && { efectos: s.efectos }), ...(s.ruidos && { ruidos: s.ruidos }), ...(s.espacio && { espacio: s.espacio }), ...(s.pantalla && e.movil && { objetos: [{ objeto: 'movil', en: 'mundo', pantalla: s.pantalla, claves: e.movil.claves ?? [{ t: 0, pos: e.movil.pos, giro: e.movil.giro }] }] }), ...(dialogos.length && { dialogos: dialogos.map((x, j) => ({ ...x, ...(s.dialogos[j].sigue && { sigue: true }), ...(s.dialogos[j].cifras && { cifras: s.dialogos[j].cifras }) })) }) };
+    }
     const prota = s.a ?? s.dialogos?.find(d => estan.includes(d.personaje))?.personaje ?? cuentan[0] ?? estan[0], otro = cuentan.find(n => n !== prota);
     // A qué mira cada uno: a otro personaje, a un detalle, a la cámara o a un punto.
     const punto = (n, a) => Array.isArray(a) ? a : modelos[a] ? cab(a) : e.detalles?.[a]?.en ?? falla(`${n} mira a "${a}", que no existe.`);
@@ -80,7 +85,7 @@ export function dirigir(g, { duracionVoz, variantes = {}, centros = {} }) {
       camara: { fov, pulso: s.pulso ?? est.pulso, desenfoque: est.desenfoque * (s.plano === 'detalle' ? 1.3 : s.plano === 'general' ? .6 : 1) * (s.fotones ? .3 : 1) * (s.nitido ? .45 : 1), claves }, luces, ...(gente && { actores }), ...(acciones.length && { acciones }), ...(s.efectos && { efectos: s.efectos }), ...(Object.keys(ambiente).length && { ambiente }), ...(s.rayos && { rayos: s.rayos }), ...(s.fotones && { fotones: s.fotones }), ...(s.ruidos && { ruidos: s.ruidos }), ...(s.plano === 'general' && { conjunto: true }), ...(objetos.length && { objetos }), ...(marca0 && { planta: marca0 }), ...(s.rotulos && { rotulos: s.rotulos }), ...(dialogos.length && { dialogos }) };
   });
   const personajes = Object.fromEntries(Object.entries(g.personajes).map(([n, { sitio, accesorio, fondo, oscuro, ...p }]) => [n, p]));
-  return { titulo: g.titulo, formato: g.formato ?? '9:16', semilla: g.semilla ?? 1, uso: g.uso ?? 'personal', categoria: g.categoria, ...(g.publicacion && { publicacion: g.publicacion }), ...(g.portada && { portada: g.portada }), ...(g.bucle && { bucle: true }), personajes, planos };
+  return { titulo: g.titulo, formato: g.formato ?? '9:16', semilla: g.semilla ?? 1, uso: g.uso ?? 'personal', categoria: g.categoria, ...(g.publicacion && { publicacion: g.publicacion }), ...(g.portada && { portada: g.portada }), ...(g.bucle && { bucle: true }), ...(g.subtitulos && { subtitulos: g.subtitulos }), ...(g.ritmo_voz && { ritmo_voz: g.ritmo_voz }), personajes, planos };
 }
 
 // Nota de un plano según lo que se ve: 0 perfecto. Devuelve también los motivos.

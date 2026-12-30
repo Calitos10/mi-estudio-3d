@@ -2,11 +2,11 @@
 
 Encargo: rehacer en 3D el vídeo original del usuario (@lapreviapicks), con el mismo guion, orden, ritmo y planos. Vertical 1080 x 1920, unos 56 s, un narrador (Ricky). Calidad mínima: `la-escalera-cine` y `a-las-3-07`.
 
-Estado: **paso 1, guion por planos, pendiente de aprobación**. Sin voz gastada y sin decorados.
+Estado: **paso 1 aprobado**. En marcha el paso 2 (decorados, un fotograma por plano y dos muestras de voz).
 
 - Texto, tiempos e interpretación: `voz.json`. Los números van en letra para la voz; en el subtítulo salen en cifra (100.000, 10.000, 666).
 - Subtítulos arriba y centrados: palabra dicha en blanco, anteriores atenuadas, recuadro azul en NOMBRE, NADIE, PLANETA, 666 y DESPIERTE. Nada los tapa.
-- @lapreviapicks una sola vez, pequeña y fija. Sin logotipo de Instagram ni crédito de canción.
+- Sin marcas: ni @lapreviapicks, ni logotipos, ni crédito de canción, tampoco en el cierre (decisión del usuario).
 - Persona dormida: tumbada, pelo claro, jersey azul. Si no queda bien, silueta tras el cristal y avisar.
 - La 666 ocupa siempre el mismo hueco de la misma pared, con el ventanal a su izquierda. La cápsula «TÚ» tiene otro hueco fijo.
 - Música original, espacial y emotiva; inquietante desde el plano 8. Sonidos: zumbido de nave, motores, cierre de barras, golpe al abrirse los ojos.

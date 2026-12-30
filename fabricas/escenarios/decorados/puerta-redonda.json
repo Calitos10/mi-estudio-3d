@@ -1,0 +1,79 @@
+{
+ "objeto": true,
+ "capas": [
+  "frio",
+  "rojo"
+ ],
+ "mapas": {
+  "puerta": 1000
+ },
+ "mundo": {
+  "frio": "#0a1430",
+  "rojo": "#150202"
+ },
+ "vista": {
+  "pos": [
+   0,
+   1,
+   14
+  ],
+  "mira": [
+   0,
+   1,
+   0
+  ],
+  "fov": 60
+ },
+ "piezas": [
+  {
+   "pieza": "puerta_redonda",
+   "grupo": "puerta",
+   "pos": [
+    0,
+    3.7,
+    0
+   ]
+  }
+ ],
+ "luces": [
+  {
+   "tipo": "AREA",
+   "capa": "frio",
+   "pos": [
+    0,
+    15,
+    5
+   ],
+   "hacia": [
+    0,
+    2,
+    0
+   ],
+   "ancho": 9,
+   "alto": 1,
+   "fuerza": 900,
+   "color": "#9cc2ff"
+  },
+  {
+   "tipo": "AREA",
+   "capa": "rojo",
+   "pos": [
+    0,
+    15,
+    5
+   ],
+   "hacia": [
+    0,
+    2,
+    0
+   ],
+   "ancho": 9,
+   "alto": 1,
+   "fuerza": 420,
+   "color": "#ff2a18"
+  }
+ ],
+ "escenario": {
+  "nombre": "Compuerta redonda"
+ }
+}

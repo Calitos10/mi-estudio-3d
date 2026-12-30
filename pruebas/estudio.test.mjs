@@ -9,6 +9,8 @@ import { contarCaracteres, explicar, generarVoz, rutaVoz, sinEtiquetas, tiemposE
 import { ajustarLetras, habla } from '../motor/habla.mjs';
 import { medir, mezclar } from '../motor/montaje.mjs';
 import { ejecutar } from '../motor/util.mjs';
+import { agrupar, assPalabras, medirTexto, palabrasDe } from '../motor/palabras.mjs';
+import { enLetra } from '../motor/voz.mjs';
 const raiz = path.resolve(import.meta.dirname, '..'), ej = () => JSON.parse(fs.readFileSync(path.join(raiz, 'proyectos/prueba-minima/proyecto.json')));
 
 test('acepta el proyecto de ejemplo y rechaza los erróneos', () => {
@@ -191,4 +193,13 @@ test('los subtítulos siguen a las palabras oídas si son las mismas', async () 
 });
 test('los rótulos van aparte de los subtítulos', () => {
   const t = ass([], [1080, 1920], { fuente: 'Oswald', tamano: .056, margen_lateral: .09, altura: .17, max_letras_linea: 22 }, [{ texto: '¿Tú?', inicio: 1, fin: 2 }]); assert.match(t, /Dialogue: 1,0:00:01\.00,0:00:02\.00.*¿Tú\?/);
+});
+test('números: el control de voz da por buena la misma cifra en letra o en número', () => {
+  assert.equal(enLetra(666), 'seiscientos sesenta y seis'); assert.equal(enLetra(100000), 'cien mil'); assert.equal(enLetra(1021), 'mil veintiuno');
+});
+test('subtítulos palabra a palabra: cifras, grupos y recuadro', () => {
+  const texto = 'Nave con cien mil cápsulas y no hay nadie en ninguna.', letras = [...texto], t = { letras, inicio: letras.map((_, i) => i * .05), fin: letras.map((_, i) => i * .05 + .05) };
+  const l = palabrasDe(t, null, { 'cien mil': '100.000' }), g = agrupar(l); assert.equal(l[2].texto, '100.000'); assert.ok(Math.abs(l[2].fin - l[2].inicio - .4) < .02);
+  assert.ok(g.every(x => x.length > 1), 'ninguna palabra suelta'); assert.ok(medirTexto('MM', 50) > medirTexto('ii', 50));
+  const a = assPalabras(g, [1080, 1920], { destaca: ['nadie'] }); assert.equal(a.match(/\\p1/g).length, 1); assert.match(a, /100\.000/); assert.doesNotMatch(a, /cien/);
 });

@@ -1,0 +1,69 @@
+{
+ "origen": "Escrito a mano: cielo de estrellas y móvil",
+ "licencia": "Propio",
+ "nombre": "Móvil flotando en el espacio",
+ "fondo": "#02040a",
+ "capas": [
+  "sol"
+ ],
+ "cerca": 0.01,
+ "lejos": 60,
+ "reflejo_fino": 256,
+ "ambiente": {
+  "sol": 1
+ },
+ "salas": {
+  "vacio": {
+   "min": [
+    -40,
+    -40,
+    -40
+   ],
+   "max": [
+    40,
+    40,
+    40
+   ],
+   "centro": [
+    0,
+    0,
+    0.3
+   ]
+  }
+ },
+ "movil": {
+  "pos": [
+   0,
+   0,
+   0
+  ],
+  "giro": [
+   0,
+   0,
+   0
+  ]
+ },
+ "universo": {
+  "sol": [
+   -0.75,
+   0.55,
+   -1
+  ],
+  "fuerza": 0.8
+ },
+ "generales": [
+  {
+   "pos": [
+    0,
+    0,
+    0.4
+   ],
+   "mira": [
+    0,
+    0,
+    0
+   ],
+   "fov": 36
+  }
+ ]
+}

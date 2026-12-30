@@ -1,0 +1,22 @@
+{
+ "nombre": "Tramo de pasillo",
+ "largo": 5.2,
+ "origen": "Creado por código: fabricas/escenarios/decorado.py modulo-pasillo.json",
+ "licencia": "Propio",
+ "modelo": "modelo.glb",
+ "capas": [
+  "frio",
+  "rojo"
+ ],
+ "pases": {
+  "suelo": {
+   "frio": "frio-suelo.exr",
+   "rojo": "rojo-suelo.exr"
+  },
+  "estructura": {
+   "frio": "frio-estructura.exr",
+   "rojo": "rojo-estructura.exr"
+  }
+ },
+ "piezas": {}
+}

@@ -89,7 +89,8 @@
        "primer",
        "muycerca",
        "hombro",
-       "detalle"
+       "detalle",
+       "libre"
       ]
      },
      "a": {
@@ -378,6 +379,17 @@
         },
         "pausa": {
          "type": "number"
+        },
+        "sigue": {
+         "type": "boolean",
+         "description": "La frase puede continuar durante el plano siguiente"
+        },
+        "cifras": {
+         "type": "object",
+         "additionalProperties": {
+          "type": "string"
+         },
+         "description": "Cómo se escribe en el subtítulo lo que se dice en letra: {\"cien mil\": \"100.000\"}"
         }
        }
       }
@@ -423,6 +435,35 @@
      "nitido": {
       "type": "boolean",
       "description": "Menos desenfoque: el fondo importa"
+     },
+     "claves": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+       "type": "object",
+       "required": [
+        "t",
+        "pos",
+        "mira"
+       ]
+      },
+      "description": "Solo en \"libre\": recorrido de la cámara"
+     },
+     "fov": {
+      "type": "number"
+     },
+     "desenfoque": {
+      "type": "number"
+     },
+     "reflejos": {
+      "type": "array"
+     },
+     "acabado": {
+      "type": "object"
+     },
+     "espacio": {
+      "type": "object",
+      "description": "Extras de motor/espacio.js: celdas, cambios, olas, dentro, calcas, barras, conjuntos, fuego, nubes, planetas, botones, tintes, densidad, universo, fundido"
      }
     }
    }
@@ -446,6 +487,33 @@
      "type": "number"
     }
    }
+  },
+  "subtitulos": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "estilo": {
+     "enum": [
+      "palabras"
+     ]
+    },
+    "destaca": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "altura": {
+     "type": "number"
+    }
+   },
+   "description": "\"palabras\": arriba, la palabra que se dice en blanco, las anteriores atenuadas y recuadro en las de \"destaca\""
+  },
+  "ritmo_voz": {
+   "type": "number",
+   "minimum": 0.9,
+   "maximum": 1.2,
+   "description": "Velocidad de la voz sin cambiar el tono"
   }
  }
 }
