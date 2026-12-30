@@ -22,3 +22,6 @@
 | Voz de `proyectos/prueba-nora` | ElevenLabs, plan Starter, voz Marina de su biblioteca | Voz de Nora elegida por el usuario |
 | Audios de `proyectos/fase-3-personajes` | Generados en ElevenLabs con plan Starter; voces de la biblioteca: Sofia, Elena y Marina, y la de Tomás (Ricky) | Pruebas de voz para Nora |
 | referencia_1.mp4, referencia_2.mp4 | De terceros (@ultimadecision2) | Solo análisis. No se reutiliza nada |
+| `biblioteca/escenarios/cocina` y su catálogo de piezas | Creados por código: `fabricas/escenarios/decorado.py` | Propio |
+| Música de `motor/musica.mjs` y sonidos nuevos (cocina, mordisco, arrullo, plop) | Propios, hechos por código | `el-ultimo-donut` |
+| Voces de `proyectos/el-ultimo-donut` | ElevenLabs, plan Starter: Marina (Nora) y Ricky (Tomás) | 376 caracteres |

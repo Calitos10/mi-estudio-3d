@@ -24,8 +24,12 @@ export function mezclar({ voces, efectos, dur, semilla, vol, dir, fondo = 'tenso
   } else f += efectos ? ';[amb][ef]amix=2:normalize=0[m]' : ';[amb]anull[m]';
   ejecutar('ffmpeg', ['-v', 'error', '-y', ...ent, '-filter_complex', f, '-map', '[m]', '-t', String(dur), '-ar', '48000', '-c:a', 'pcm_f32le', bruto]);
   // Con voz se lleva al volumen objetivo; sin voz el ambiente queda bajo.
-  const g = (voces.length ? vol.objetivo_lufs : -30) - medir(bruto).lufs, lim = 10 ** ((vol.pico_max_dbtp - .7) / 20);
-  ejecutar('ffmpeg', ['-v', 'error', '-y', '-i', bruto, '-af', `volume=${g.toFixed(2)}dB,aresample=192000,alimiter=limit=${lim.toFixed(4)}:level=0,aresample=48000`, '-c:a', 'pcm_s24le', sal]);
+  const g = (voces.length ? vol.objetivo_lufs : -30) - medir(bruto).lufs, prueba = path.join(dir, 'prueba.m4a');
+  // Comprimir a AAC puede subir los picos: se mide ya comprimido y, si se pasa, se baja el límite.
+  for (let lim = vol.pico_max_dbtp - .7, i = 0; i < 4; i++) {
+    ejecutar('ffmpeg', ['-v', 'error', '-y', '-i', bruto, '-af', `volume=${g.toFixed(2)}dB,aresample=192000,alimiter=limit=${(10 ** (lim / 20)).toFixed(4)}:level=0,aresample=48000`, '-c:a', 'pcm_s24le', sal]);
+    ejecutar('ffmpeg', ['-v', 'error', '-y', '-i', sal, '-c:a', 'aac', '-b:a', '192k', prueba]); const pasa = medir(prueba).pico - vol.pico_max_dbtp; if (pasa <= 0) break; lim -= pasa + .1;
+  }
   return sal;
 }
 export function montar({ trozos, audio, ass, dir, salida, dur, titulo }) {

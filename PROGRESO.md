@@ -6,16 +6,18 @@
 - **Fase 3:** el usuario da por buenas animación, luz y colores. Pide más cine: profundidad, posiciones y cámara (reglas al final de `PLAN.md`).
 - **Fase 4a:** aprobada (`la-escalera-cine`). Es el nivel de referencia para todos los vídeos, con decorados distintos.
 - **Fase 4b:** aprobada (`planta-menos-tres`, 48 s).
-- **Fase 5:** sin empezar. El usuario quiere vídeos de cualquier categoría, no solo de miedo. Explicada; falta que diga que se empiece.
+- **Fase 5:** autorizada («como tú veas más acertado»). Hecha la automatización; vídeo de prueba `el-ultimo-donut` (comedia de día). Pendiente de que el usuario lo apruebe.
 - **Rama:** `fase-1-cadena-minima`.
 
 ## Siguiente paso
-Fase 3. Diseños de Nora y Tomás **aprobados** (`proyectos/fase-3-personajes/diseno.png`). Son diseños propios (`fabricas/personajes/personaje.py`, `python personaje.py <nora|tomas> <neutro|miedo|habla|enfado> --paso .17 salida.png`).
-Hecho: modelo animable (`personaje.py <nombre> exportar --paso .10 carpeta`, 1 min; resultado en `biblioteca/personajes/`), cara y cabeza (`motor/actores.js`) y boca desde el audio (`motor/habla.mjs`: letras ajustadas a las palabras transcritas y al volumen). Se usa eso en lugar de Rhubarb, que solo reconoce bien el inglés y habría que compilar.
-Si aprueba la 4b, seguir con la fase 5 de `PLAN.md`.
-Prueba `prueba-nora`: 8,9 s, control de calidad bien, unos 5 min 30 s de render. El movimiento de la boca coincide mejor con el volumen entre 0 y 33 ms de retraso. `node estudio.mjs mirar <proyecto> [segundos...]` dibuja fotogramas sueltos con la boca ya movida.
-Voces: Tomás es Ricky, aprobado por el usuario, que también aceptó una voz de mujer para Nora. Eligió **Marina** `GB7fZx4ubHWxbBE05abF` entre las tres pruebas de `proyectos/fase-3-personajes/casting/` (tomas sueltas en `audio/`): Sofia `eZxqQzb5CuYo3Kl6EXfZ`, Elena `tXgbXPnsMpKXkuTgvE3h`, Marina `GB7fZx4ubHWxbBE05abF`. Gasto: 532 caracteres.
-Guion de la conversación (propio): Nora «Tomás... hay alguien en la escalera.» Tomás «Lo sé. Lleva ahí desde que tú llegaste.» Nora «Yo no he llegado. Yo vivo aquí.»
+Esperar la aprobación de la fase 5. Después, fase 6 de `PLAN.md`: un anuncio y una explicación con el mismo motor. Cómo se hace un vídeo: `GUIA.md`.
+
+## Resultado de la fase 5
+- `el-ultimo-donut`: comedia de 31,7 s, 12 planos, decorado nuevo `cocina`. Sale entero de `guion.json`; `proyecto.json` no se tocó a mano. 376 caracteres, todas las frases correctas a la primera.
+- Nuevo: `motor/director.mjs` (planos, cámaras, luces, gestos y tiempos), `motor/estilos.json` (8 categorías), `motor/musica.mjs`, revisor (`node estudio.mjs revisar`) y decorados por lista de piezas (`fabricas/escenarios/decorado.py`).
+- Motor: piezas que aparecen y desaparecen, masticar, glaseado en la barba, sombras finas en los detalles, desenfoque sin trama en bordes claros, y el pico de sonido se mide ya comprimido (la primera mezcla se pasaba: -0,22 dBTP).
+- Comprobado: control de calidad bien (pico por debajo de -1 dBTP), `npm test` 21 de 21, transcripción del vídeo final igual al guion, fotogramas de los 12 planos revisados. Render: unos 30 min. Horneado: menos de 10 min.
+- Límites: solo se ha hecho vídeo completo de la comedia; las otras siete categorías pasan las pruebas de guion, pero no se han visto. El director no hace andar a los personajes. No hay personajes nuevos automáticos. Los dedos no señalan por separado (señala con la mano abierta). En p06 asoma una marca mínima de piel en la manga.
 
 ## Resultado de la fase 4b
 - `planta-menos-tres`: 11 planos, 48 s, dos decorados nuevos: `oficina` y `sotano` (ascensor y garaje en uno solo, para que las puertas se abran de verdad). Sin caracteres nuevos: usa las voces ya aprobadas.
