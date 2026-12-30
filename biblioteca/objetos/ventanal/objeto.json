@@ -1,0 +1,17 @@
+{
+ "nombre": "Ventanal",
+ "origen": "Creado por código: fabricas/escenarios/decorado.py ventanal.json",
+ "licencia": "Propio",
+ "modelo": "modelo.glb",
+ "capas": [
+  "frio",
+  "rojo"
+ ],
+ "pases": {
+  "ventanal": {
+   "frio": "frio-ventanal.exr",
+   "rojo": "rojo-ventanal.exr"
+  }
+ },
+ "piezas": {}
+}

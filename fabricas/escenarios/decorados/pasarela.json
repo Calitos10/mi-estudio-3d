@@ -1,0 +1,117 @@
+{
+ "objeto": true,
+ "capas": [
+  "frio",
+  "rojo"
+ ],
+ "mapas": {
+  "pasarela": 1000
+ },
+ "mundo": {
+  "frio": "#10131c"
+ },
+ "vista": {
+  "pos": [
+   0.6,
+   0.6,
+   4
+  ],
+  "mira": [
+   0,
+   0,
+   0
+  ],
+  "fov": 26,
+  "tam": [
+   900,
+   600
+  ]
+ },
+ "piezas": [
+  {
+   "pieza": "pasarela",
+   "grupo": "pasarela"
+  }
+ ],
+ "luces": [
+  {
+   "tipo": "AREA",
+   "capa": "frio",
+   "pos": [
+    -0.8,
+    3.4,
+    2.9
+   ],
+   "hacia": [
+    0,
+    0,
+    0
+   ],
+   "ancho": 3.2,
+   "alto": 0.8,
+   "fuerza": 120,
+   "color": "#dfe9ff"
+  },
+  {
+   "tipo": "AREA",
+   "capa": "frio",
+   "pos": [
+    1.5,
+    -1.5,
+    4
+   ],
+   "hacia": [
+    0,
+    0,
+    0
+   ],
+   "ancho": 4,
+   "alto": 3,
+   "fuerza": 26,
+   "color": "#a9c4ff"
+  },
+  {
+   "tipo": "AREA",
+   "capa": "rojo",
+   "pos": [
+    0.9,
+    2.6,
+    2.2
+   ],
+   "hacia": [
+    0,
+    0,
+    0
+   ],
+   "ancho": 1.2,
+   "alto": 0.4,
+   "fuerza": 60,
+   "color": "#ff2414"
+  },
+  {
+   "tipo": "AREA",
+   "capa": "rojo",
+   "pos": [
+    -2,
+    -1.6,
+    3
+   ],
+   "hacia": [
+    0,
+    0,
+    0
+   ],
+   "ancho": 3,
+   "alto": 2,
+   "fuerza": 14,
+   "color": "#ff3a20"
+  }
+ ],
+ "escenario": {
+  "nombre": "Pasarela con barandilla",
+  "paso": [
+   2.6,
+   1.22
+  ]
+ }
+}

@@ -7,6 +7,7 @@ import { crearActor } from './actores.js';
 import { crearCapas, crearEspejo, crearMarcador } from './capas.js';
 import { crearCielo, crearFotones, crearPrisma } from './luz.js';
 import { crearOrbita } from './orbita.js';
+import { animarConjuntos, crearBarras, crearBotones, crearCalcas, crearConjuntos, crearFuego, crearNubes, crearUniverso } from './espacio.js';
 import { crearAcabado, crearFijo, crearHumo, crearPantalla, crearPolvo, crearReflejo, entorno } from './cine.js';
 const suave = x => { x = Math.min(1, Math.max(0, x)); return x * x * x * (x * (6 * x - 15) + 10); };
 const v = a => new T.Vector3(...a);
@@ -19,7 +20,7 @@ window.preparar = async ({ plano: p, escenario: e, objetos = {}, actores = {}, t
   document.body.append(r.domElement);
   s = new T.Scene(); s.background = new T.Color(e.fondo);
   const base = `/biblioteca/escenarios/${p.escenario}/`;
-  const m = e.vivo ? new T.Group() : (await new GLTFLoader().loadAsync(base + e.modelo)).scene; s.add(m);
+  const m = e.modelo ? (await new GLTFLoader().loadAsync(base + e.modelo)).scene : new T.Group(); s.add(m); m.updateMatrixWorld(true);
   if (e.vivo) cine = { puestos: [], gente: [], lamparas: [], vivo: true }; else if (e.capas) cine = await prepararCapas(m, base, e, p, objetos, actores, semilla); else if (e.pases) cine = await prepararCine(m, base, e, p, objetos, actores, semilla); else {
   const d = new HDRLoader().setDataType(T.FloatType).parse(await (await fetch(base + e.luz)).arrayBuffer());
   // Blender guarda este HDR con la curva sRGB; se deshace para trabajar en lineal.
@@ -34,7 +35,7 @@ window.preparar = async ({ plano: p, escenario: e, objetos = {}, actores = {}, t
   });
   if (!fija) throw new Error(`Falta la malla ${e.malla_con_luz_fija} en el escenario`);
   }
-  for (const l of e.luces) {
+  for (const l of e.luces ?? []) {
     if (l.tipo === 'sol') { const o = new T.DirectionalLight(l.color, l.fuerza); o.position.copy(v(l.desde)); o.target.position.copy(v(l.hacia)); s.add(o, o.target); continue; }
     if (l.tipo === 'cielo') { s.add(new T.HemisphereLight(l.color, l.suelo, l.fuerza)); continue; }
     const o = l.tipo === 'foco' ? new T.SpotLight(l.color, l.fuerza, 8, l.angulo, .7, 1.5) : new T.PointLight(l.color, l.fuerza, 2);
@@ -47,27 +48,28 @@ window.preparar = async ({ plano: p, escenario: e, objetos = {}, actores = {}, t
     g.visible = !q.oculta; piezas[n] = { g, oculta: !!q.oculta, centro: v(q.centro), eje: q.eje && v(q.eje).normalize() };
   }
   for (const a of p.acciones ?? []) if (!piezas[a.pieza]) throw new Error(`El escenario no tiene la pieza "${a.pieza}"`);
-  c = new T.PerspectiveCamera(p.camara.fov, w / h, e.vision?.[0] ?? .05, e.vision?.[1] ?? 50);
+  c = new T.PerspectiveCamera(p.camara.fov, w / h, e.cerca ?? e.vision?.[0] ?? .05, e.lejos ?? e.vision?.[1] ?? 50);
     let z = (semilla ^ 0x9e3779b9) >>> 0; const azar = () => { z = (z + 0x6d2b79f5) >>> 0; let t = Math.imul(z ^ z >>> 15, 1 | z); t ^= t + Math.imul(t ^ t >>> 7, 61 | t); return ((t ^ t >>> 14) >>> 0) / 4294967296; };
   fases = Array.from({ length: 6 }, () => azar() * Math.PI * 2);
   if (!cine) return;
-  s.add(c); if (e.vivo) { cine.mundo = await crearOrbita(r, s, e, p, azar); s.environmentIntensity = e.reflejo ?? .75; }
-  cine.lente = p.camara.desenfoque ? { fuerza: p.camara.desenfoque, foco: 1, cieloNitido: !!e.vivo } : null; cine.acabado = crearAcabado(r, s, c, { ...e.acabado, ...p.acabado }, w, h, cine.lente);
+  if (e.vivo) { cine.mundo = await crearOrbita(r, s, e, p, azar); s.environmentIntensity = e.reflejo ?? .75; } else await montarEspacio(e, p, objetos, azar, w, h);
+  s.add(c); cine.lente = p.camara.desenfoque ? { fuerza: p.camara.desenfoque, foco: 1, luces: !!p.espacio, cieloNitido: !!e.vivo } : null; cine.acabado = crearAcabado(r, s, c, { ...e.acabado, ...p.acabado }, w, h, cine.lente);
   cine.humos = (e.humos ?? []).map(crearHumo); cine.humos.forEach(h => s.add(h.o));
   cine.extras = [e.cielo && crearCielo(e.cielo, cine.uni.niveles), e.prisma && crearPrisma(e.prisma, p.rayos), p.fotones && crearFotones(p.fotones, azar)].filter(Boolean); cine.extras.forEach(x => s.add(x.o)); cine.sueltos = cine.extras.slice(e.cielo ? 1 : 0).map(x => x.o);
   if (p.polvo) { cine.polvo = crearPolvo(azar, encuadre(p.duracion / 2).mira); s.add(cine.polvo.o); }
   if (e.capas || e.vivo) return; const largo = !!Object.values(e.pases)[0].lampara; if (largo) cine.gente.forEach(a => { a.raiz.visible = false; }); cine.entorno = entorno(r, s, p.camara.reflejos ?? e.reflejos_desde ?? [0, 1.1, 1]); cine.gente.forEach(a => { a.raiz.visible = true; });
 };
 // Recorrido con varios puntos: curva suave que pasa por todos y sale y llega sin tirones.
-function curva(k, campo, t, defecto, recta) { // recta: sin inercia, para que el foco no se adelante
+function curva(k, campo, t, defecto, recta, cenida) { // cenida: nunca se pasa de los puntos marcados, aunque los tramos sean muy distintos
+  // recta: sin inercia, para que el foco no se adelante
   const a = k.filter(x => x[campo] != null).map(x => ({ t: x.t, v: [x[campo]].flat() })); if (!a.length) return defecto; if (t <= a[0].t) return a[0].v; if (t >= a.at(-1).t) return a.at(-1).v;
-  const i = a.findIndex(x => x.t > t) - 1, p = a[i], q = a[i + 1], h = q.t - p.t, u = (t - p.t) / h, pend = j => j <= 0 || j >= a.length - 1 ? null : a[j].v.map((_, c) => (a[j + 1].v[c] - a[j - 1].v[c]) / (a[j + 1].t - a[j - 1].t)), m0 = recta ? null : pend(i), m1 = recta ? null : pend(i + 1), u2 = u * u, u3 = u2 * u;
+  const i = a.findIndex(x => x.t > t) - 1, p = a[i], q = a[i + 1], h = q.t - p.t, u = (t - p.t) / h, pend = j => j <= 0 || j >= a.length - 1 ? null : a[j].v.map((_, c) => { if (!cenida) return (a[j + 1].v[c] - a[j - 1].v[c]) / (a[j + 1].t - a[j - 1].t); const d0 = (a[j].v[c] - a[j - 1].v[c]) / (a[j].t - a[j - 1].t), d1 = (a[j + 1].v[c] - a[j].v[c]) / (a[j + 1].t - a[j].t); return d0 * d1 <= 0 ? 0 : 2 * d0 * d1 / (d0 + d1); }), m0 = recta ? null : pend(i), m1 = recta ? null : pend(i + 1), u2 = u * u, u3 = u2 * u;
   return p.v.map((x, c) => (2 * u3 - 3 * u2 + 1) * x + (u3 - 2 * u2 + u) * h * (m0?.[c] ?? 0) + (3 * u2 - 2 * u3) * q.v[c] + (u3 - u2) * h * (m1?.[c] ?? 0));
 }
 function encuadre(t) {
   const k = plano.camara, u = suave(t / plano.duracion);
   if (!k.claves) return { pos: v(k.desde).lerp(v(k.hasta ?? k.desde), u), mira: v(k.mira_desde).lerp(v(k.mira_hasta ?? k.mira_desde), u), fov: k.fov, inclina: 0 };
-  return { pos: v(curva(k.claves, 'pos', t)), mira: v(curva(k.claves, 'mira', t)), fov: curva(k.claves, 'fov', t, [k.fov])[0], inclina: curva(k.claves, 'inclina', t, [0])[0], foco: curva(k.claves, 'foco', t, null, true) };
+  return { pos: v(curva(k.claves, 'pos', t, null, false, k.cenida)), mira: v(curva(k.claves, 'mira', t, null, false, k.cenida)), fov: curva(k.claves, 'fov', t, [k.fov], false, k.cenida)[0], inclina: curva(k.claves, 'inclina', t, [0], false, k.cenida)[0], foco: curva(k.claves, 'foco', t, null, true) };
 }
 window.dibujar = t => {
   const n = plano.camara.pulso ?? 0, q0 = encuadre(t);
@@ -101,7 +103,7 @@ async function poblar(p, objetos, actores, semilla) {
   const puestos = [];
   for (const q of p.objetos ?? []) {
     const d = objetos[q.objeto], g = (await new GLTFLoader().loadAsync(`/biblioteca/objetos/${q.objeto}/${d.modelo}`)).scene, grupo = new T.Group(); grupo.add(g);
-    let pan = null; const foto = d.reflejo && q.pantalla?.reflejo ? await new T.ImageLoader().loadAsync(`/biblioteca/objetos/${q.objeto}/${d.reflejo}`) : null;
+    let pan = null; const foto = d.reflejo && q.pantalla?.reflejo ? await new T.ImageLoader().loadAsync(`/biblioteca/objetos/${q.objeto}/${d.reflejo}`) : q.pantalla?.fotos ? await Promise.all(q.pantalla.fotos.map(f => new T.ImageLoader().loadAsync(`/biblioteca/objetos/${q.objeto}/fotos/${f}`))) : null; if (q.pantalla?.fotos) await document.fonts.load('800 40px Figtree');
     g.traverse(o => {
       if (!o.isMesh) return; o.frustumCulled = false; const n = o.material.name, x = d.materiales?.[n] ?? {};
       if (d.ocultar?.includes(n)) { o.visible = false; return; }
@@ -146,25 +148,45 @@ function cambia(n, x, t) {
 // ---- Escenarios con capas de luz libres ----
 async function prepararCapas(m, base, e, p, objetos, actores, semilla) {
   const val = x => ({ value: x }), niveles = Object.fromEntries(e.capas.map(k => [k, val(1)])), sala = e.salas?.[p.sala ?? Object.keys(e.salas)[0]] ?? { min: [-5, 0, -5], max: [5, 3, 5], centro: [0, 1.2, 0] }, centro = p.camara.reflejos ?? sala.centro;
-  const cubo = new T.WebGLCubeRenderTarget(128, { type: T.HalfFloatType, generateMipmaps: true, minFilter: T.LinearMipmapLinearFilter }), ojo = new T.CubeCamera(.05, 40, cubo), nada = new T.WebGLCubeRenderTarget(1); ojo.position.set(...centro);
-  const com = { niveles, cubo: val(cubo.texture), cajaA: val(v(sala.min)), cajaB: val(v(sala.max)), centro: val(v(centro)), huella: val(Array.from({ length: 4 }, () => new T.Vector3())), espejando: val(0), niebla: val(new T.Color(0, 0, 0)), densidad: val(e.niebla?.densidad ?? 0) }, carga = new EXRLoader();
-  const mapa = async f => { const t = await carga.loadAsync(base + f); t.colorSpace = T.NoColorSpace; t.minFilter = T.LinearMipmapLinearFilter; t.magFilter = T.LinearFilter; t.generateMipmaps = true; t.anisotropy = 8; t.needsUpdate = true; return t; };
+  const cubo = new T.WebGLCubeRenderTarget(e.reflejo_fino ?? 128, { type: T.HalfFloatType, generateMipmaps: true, minFilter: T.LinearMipmapLinearFilter }), ojo = new T.CubeCamera(e.cerca ?? .05, e.lejos ?? 40, cubo), nada = new T.WebGLCubeRenderTarget(1); ojo.position.set(...centro);
+  const com = { niveles, cubo: val(cubo.texture), cajaA: val(v(sala.min)), cajaB: val(v(sala.max)), centro: val(v(centro)), huella: val(Array.from({ length: 4 }, () => new T.Vector3())), espejando: val(0), niebla: val(new T.Color(0, 0, 0)), densidad: val(p.espacio?.densidad ?? e.niebla?.densidad ?? 0), luzSala: val(new T.Color(0, 0, 0)), tintes: Object.fromEntries(e.capas.map(k => [k, val(new T.Color(p.espacio?.tintes?.[k] ?? e.tintes?.[k] ?? '#ffffff'))])) }, carga = new EXRLoader();
+  const mapaDe = async (b, f) => { const t = await carga.loadAsync(b + f); t.colorSpace = T.NoColorSpace; t.minFilter = T.LinearMipmapLinearFilter; t.magFilter = T.LinearFilter; t.generateMipmaps = true; t.anisotropy = 8; t.needsUpdate = true; return t; }, mapa = f => mapaDe(base, f);
   const W = r.domElement.width, H = r.domElement.height, espejos = Object.fromEntries((p.espejos ?? Object.keys(e.espejos ?? {})).map(k => { const q = e.espejos[k], f = q.limpio ? .8 : .5; return [k, Object.assign(crearEspejo(r, s, W * f | 0, H * f | 0, q.punto, q.normal), { q, limpio: q.limpio, charcos: q.charcos })]; })), sombras = [], mallas = {};
-  for (const [n, f] of Object.entries(e.pases)) {
+  for (const [n, f] of Object.entries(e.pases ?? {})) {
     const o = mallas[n] = m.getObjectByName(n); if (!o) throw new Error(`Falta la malla ${n} en el escenario`);
     const mp = {}; for (const [k, x] of Object.entries(f)) mp[k] = await mapa(x);
-    const esp = Object.values(espejos).find(x => x.q.mallas.includes(n)), mat = crearCapas(mp, com, esp); o.traverse(x => { if (x.isMesh) { x.material = mat; if (e.piezas?.[n]) x.castShadow = true; } });
+    const esp = Object.values(espejos).find(x => x.q.mallas?.includes(n)), mat = crearCapas(mp, com, esp); o.traverse(x => { if (x.isMesh) { x.material = mat; if (e.piezas?.[n]) x.castShadow = true; } });
     if (p.luces?.some(l => l.sombra) && !esp?.limpio && !e.sin_sombra?.includes(n)) { const l = []; o.traverse(x => { if (x.isMesh) l.push(x); }); for (const x of l) { const k = new T.Mesh(x.geometry, new T.ShadowMaterial({ opacity: p.sombra ?? .5, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -2, depthWrite: false })); k.receiveShadow = true; x.add(k); sombras.push(k); } }
   }
+  for (const q of e.repetidos ?? []) if (q.espejo) q.espejo.obj = espejos[q.espejo.nombre];
+  const conjuntos = e.repetidos || e.conjuntos ? await crearConjuntos({ s, e, p, objetos, com, mapa: mapaDe }) : null;
   const res = await poblar(p, objetos, actores, semilla); if (e.niebla) s.fog = new T.FogExp2('#000000', e.niebla.densidad);
   const marcador = e.marcador && crearMarcador(e.marcador); if (marcador) s.add(marcador.o);
-  r.shadowMap.autoUpdate = false; return { capas: com, e, uni: com, espejos, sombras, mallas, marcador, ojo, cubo, nada, pmrem: new T.PMREMGenerator(r), ...res };
+  r.shadowMap.autoUpdate = false; return { capas: com, e, uni: com, conjuntos, mapaDe, semilla, espejos, sombras, mallas, marcador, ojo, cubo, nada, pmrem: new T.PMREMGenerator(r), ...res };
+}
+// Cielo, calcas, barras, fuego, humo y botones que pide el plano.
+async function montarEspacio(e, p, objetos, azar, w, h) {
+  const x = p.espacio ?? {}, l = cine.espacio = [], cj = cine.conjuntos, com = cine.capas; cine.adornos = []; if (x.calcas?.some(q => q.tipo === 'texto') || x.botones) await document.fonts.load('800 40px Figtree');
+  const pon = (q, dato) => { if (q.o) s.add(q.o); l.push(Object.assign(q, { dato })); return q; };
+  if (e.universo) { s.background = null; const q = pon(crearUniverso({ ...e.universo, ...x.universo, lejos: e.lejos ?? 50 }, r, azar)); if (e.universo.sin_reflejo) cine.adornos.push(q.o); }
+  for (const q of e.telones ?? []) { const o = new T.Mesh(new T.PlaneGeometry(...q.tam), new T.MeshBasicMaterial()); o.position.fromArray(q.pos); o.rotation.y = (q.giro ?? 0) * Math.PI / 180; s.add(o); if (q.solo_reflejo) { o.visible = false; cj.solo.push(o); } const k = new T.Color(q.color); l.push({ animar: () => o.material.color.copy(k).multiply(com.luzSala.value) }); } // chapa lisa que tapa lo que hay detrás de las rendijas
+  for (const q of e.brillos ?? []) { const o = new T.Mesh(new T.PlaneGeometry(...q.tam), new T.MeshBasicMaterial({ side: T.DoubleSide })); o.position.fromArray(q.pos); o.rotation.x = Math.PI / 2 * .6; o.visible = false; s.add(o); cj.solo.push(o); l.push({ animar: () => o.material.color.set(q.color).multiplyScalar(q.fuerza * (com.niveles[q.capa]?.value ?? 1)) }); }
+  if (x.calcas) cine.adornos.push(pon(crearCalcas(x.calcas, cj, com)).o); if (x.barras) cine.adornos.push(pon(await crearBarras(x.barras, cj, com, objetos, cine.mapaDe)).o);
+  if (x.fuego) { const d = cj.sueltos[x.fuego.de]; const f = crearFuego(x.fuego, d, com.niveles.fuego, azar); l.push({ animar: t => f.animar(t, x.fuego) }); }
+  for (const [n, { g, d }] of Object.entries(cj?.sueltos ?? {})) if (d.ojo) { // cristal del ojo de buey: oscuro, o con lo que se ve dentro
+    const f = x.ojo_de_buey?.de === n && x.ojo_de_buey, map = f ? await new T.TextureLoader().loadAsync(`/biblioteca/objetos/${n}/fotos/${f.foto}`) : null; if (map) { map.colorSpace = T.SRGBColorSpace; map.anisotropy = 8; map.repeat.set(1, map.image.width / map.image.height); map.offset.y = (1 - map.repeat.y) * (f.alto ?? .5); }
+    const o = new T.Mesh(new T.CircleGeometry(d.ojo_radio ?? .43, 64), new T.MeshBasicMaterial({ map, color: f ? new T.Color(1, 1, 1).multiplyScalar(f.brillo ?? 1) : '#0a1424' })); o.position.fromArray(d.ojo); g.add(o); }
+  if (x.fundido) { const o = document.createElement('div'); o.style.cssText = `position:absolute;left:0;top:0;width:${w}px;height:${h}px;background:#02030a`; document.body.append(o); l.push({ animar: t => { const k = Math.min(1, Math.max(0, (t - x.fundido.inicio) / x.fundido.dura)); o.style.opacity = k * k * (3 - 2 * k); } }); }
+  for (const q of x.nubes ?? []) cine.adornos.push(pon(crearNubes(q, azar)).o); if (x.botones) pon(crearBotones(x.botones, w, h));
 }
 function animarCapas(t) {
+  cine.t = t;
   const u = cine.capas, x0 = plano.efectos ?? [];
   for (const [k, n] of Object.entries(u.niveles)) { let g = plano.ambiente?.[k] ?? 1; for (const x of x0) if (x.tipo === 'luz' && x.capa === k) g = cambia(g, x, t); n.value = g; }
   for (const [o, l] of cine.lamparas) { const k = u.niveles[l.con]?.value ?? 1; o.intensity = l.fuerza * k; if (o.castShadow) o.shadow.intensity = Math.min(1, k); }
-  if (cine.e.niebla) { const z = cine.e.niebla, k = z.capas.reduce((a, c) => a + u.niveles[c].value, 0) / z.capas.length; if (z.colores) { u.niebla.value.set(0); for (const [c, x] of Object.entries(z.colores)) u.niebla.value.add(new T.Color(x).multiplyScalar(u.niveles[c].value)); } else u.niebla.value.set(z.color).multiplyScalar(k * (z.fuerza ?? 1)); s.fog.color.copy(u.niebla.value); s.background = u.niebla.value.clone(); }
+  if (cine.e.niebla) { const z = cine.e.niebla, k = z.capas.reduce((a, c) => a + u.niveles[c].value, 0) / z.capas.length; if (z.colores) { u.niebla.value.set(0); for (const [c, x] of Object.entries(z.colores)) u.niebla.value.add(new T.Color(x).multiplyScalar(u.niveles[c].value)); } else u.niebla.value.set(z.color).multiplyScalar(k * (z.fuerza ?? 1)); s.fog.color.copy(u.niebla.value); if (!cine.e.universo) s.background = u.niebla.value.clone(); }
+  u.luzSala.value.set(0); for (const [k, q] of [['frio', '#c2d6ff'], ['rojo', '#ff2212']]) if (u.niveles[k]) u.luzSala.value.add(new T.Color(q).multiply(u.tintes[k].value).multiplyScalar(u.niveles[k].value));
+  if (cine.conjuntos) animarConjuntos(cine.conjuntos, plano.espacio ?? {}, t, c, false, cine.semilla); for (const x of cine.espacio ?? []) x.animar(t, x.dato ?? c, plano.espacio);
   if (cine.marcador) { let p = plano.planta ?? ''; for (const x of x0) if (x.tipo === 'planta' && t >= x.inicio) p = x.valor; cine.marcador.poner(p, x0.some(x => x.tipo === 'planta' && t < x.inicio)); }
 }
 // Antes de cada fotograma: sombras una sola vez, y reflejos sin los adornos que no se ven en ellos.
@@ -173,10 +195,11 @@ function capasListas() {
   r.toneMapping = T.NoToneMapping; r.shadowMap.needsUpdate = true; u.espejando.value = 1;
   const id = Object.values(u.niveles).map(n => Math.round(n.value * 25)).join() + (plano.acciones ?? []).map(() => Object.values(piezas).map(q => [q.g.visible, ...q.g.position.toArray().map(x => x.toFixed(2))])).join();
   if (cine.id !== id) { // el brillo del metal y de la piel sigue a las luces que hay encendidas
-    cine.id = id; u.cubo.value = cine.nada.texture; quita([...cine.sombras, ...cine.gente.map(a => a.raiz), ...cine.puestos.map(q => q.grupo), ...(cine.polvo ? [cine.polvo.o] : []), ...(cine.humos ?? []).map(h => h.o), ...(cine.sueltos ?? [])], () => cine.ojo.update(r, s)); u.cubo.value = cine.cubo.texture;
+    cine.id = id; u.cubo.value = cine.nada.texture; if (cine.conjuntos) { animarConjuntos(cine.conjuntos, plano.espacio ?? {}, 0, cine.ojo.children[0], true, cine.semilla); cine.conjuntos.solo.forEach(o => { o.visible = true; }); }
+    quita([...(cine.conjuntos?.tapa ?? []), ...(cine.adornos ?? []), ...cine.sombras, ...cine.gente.map(a => a.raiz), ...cine.puestos.map(q => q.grupo), ...(cine.polvo ? [cine.polvo.o] : []), ...(cine.humos ?? []).map(h => h.o), ...(cine.sueltos ?? [])], () => cine.ojo.update(r, s)); u.cubo.value = cine.cubo.texture; if (cine.conjuntos) { cine.conjuntos.solo.forEach(o => { o.visible = false; }); animarConjuntos(cine.conjuntos, plano.espacio ?? {}, cine.t, c, false, cine.semilla); }
     cine.ent?.dispose(); cine.ent = cine.pmrem.fromCubemap(cine.cubo.texture); s.environment = cine.ent.texture; s.environmentIntensity = 1;
   }
-  for (const x of Object.values(cine.espejos)) quita([...cine.sombras, ...x.q.mallas.map(n => cine.mallas[n])], () => x.dibujar(c));
+  for (const x of Object.values(cine.espejos)) quita([...cine.sombras, ...(x.q.mallas ?? []).map(n => cine.mallas[n]), ...(cine.conjuntos?.repetidos ?? []).flatMap(q => [...(q.q.espejo?.obj === x ? q.grupos.filter(g => g.k === q.q.espejo.malla).flatMap(g => [g.cerca.x, g.lejos?.x]) : []), q.vidrio?.x]).filter(Boolean)], () => x.dibujar(c));
   u.espejando.value = 0; r.toneMapping = tono;
 }
 function animarCine(t) {

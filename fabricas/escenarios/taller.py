@@ -33,6 +33,7 @@ def mat(n, c, r=.6, m=0, e=0, tex=None):
     if tex: tex(nt, b, c)
     return M
 def pintura(nt, b, c): une(nt, mezcla(nt, ruido(nt, 3.5, 5., (1, 1, .35)), [x * .72 for x in c], [min(1, x * 1.28) for x in c]), b.inputs['Base Color'])
+def tejido(nt, b, c): x = mezcla(nt, ruido(nt, 420., 2.), [q * .72 for q in c], [min(1, q * 1.18) for q in c]); une(nt, mezcla(nt, ruido(nt, 7., 3.), [q * .8 for q in c], x), b.inputs['Base Color'])
 def fibra(nt, b, c): une(nt, mezcla(nt, ruido(nt, 260., 2.), [x * .5 for x in c], [x * 1.5 for x in c]), b.inputs['Base Color'])
 def madera(esc=(1, 9, 9)):
     def f(nt, b, c): une(nt, mezcla(nt, ruido(nt, 4., 7., esc), [x * .5 for x in c], [min(1, x * 1.5) for x in c]), b.inputs['Base Color'])
@@ -69,13 +70,13 @@ def luz(t, n, l, e, c, hacia=None, **k):
     if hacia is not None: o.rotation_euler = (Vector(hacia) - o.location).to_track_quat('-Z', 'Y').to_euler()
     o.visible_glossy = o.visible_camera = False   # la luz auxiliar no sale en espejos
     return o
-def vista(ojo, mira, angulo, ruta, foco=None, fondo=(.01, .012, .02), exposicion=0., niebla=0, f=1.2):
+def vista(ojo, mira, angulo, ruta, foco=None, fondo=(.01, .012, .02), exposicion=0., niebla=0, f=1.2, tam=(540, 960)):
     w = bpy.data.worlds.new('w'); S.world = w; w.use_nodes = True; w.node_tree.nodes['Background'].inputs[0].default_value = (*fondo, 1)
     if niebla: v = w.node_tree.nodes.new('ShaderNodeVolumeScatter'); v.inputs['Density'].default_value = niebla; v.inputs['Anisotropy'].default_value = .3; w.node_tree.links.new(v.outputs[0], w.node_tree.nodes['World Output'].inputs['Volume'])
     c = bpy.data.cameras.new('c'); c.sensor_fit = 'VERTICAL'; c.angle = R(angulo); o = bpy.data.objects.new('c', c); o.location = ojo; o.rotation_euler = (Vector(mira) - Vector(ojo)).to_track_quat('-Z', 'Y').to_euler(); S.collection.objects.link(o); S.camera = o; c.clip_start = .02
     if foco: c.dof.use_dof = True; c.dof.focus_distance = foco; c.dof.aperture_fstop = f
     S.render.engine = 'CYCLES'; S.cycles.samples = op('--muestras', 40); S.cycles.max_bounces = 5; S.cycles.use_denoising = True; S.view_settings.view_transform = 'AgX'; S.view_settings.look = 'AgX - Medium High Contrast'; S.view_settings.exposure = exposicion
-    S.render.resolution_x, S.render.resolution_y = 540, 960; S.render.filepath = ruta; bpy.ops.render.render(write_still=True)
+    S.render.resolution_x, S.render.resolution_y = tam; S.render.filepath = ruta; bpy.ops.render.render(write_still=True)
 
 def limpiar(im, ruta):
     """Quita el ruido: se fotografía el mapa de frente con el limpiador de Cycles. Guarda EXR lineal comprimido."""

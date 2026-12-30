@@ -1,0 +1,63 @@
+{
+ "nombre": "Cápsula de dormir",
+ "paso": [
+  2.6,
+  1.22
+ ],
+ "cristal": {
+  "ancho": 1.62,
+  "alto": 0.56,
+  "radio": 0.25,
+  "x": -0.2,
+  "z": 0.05
+ },
+ "origen": "Creado por código: fabricas/escenarios/decorado.py capsula.json",
+ "licencia": "Propio",
+ "modelo": "modelo.glb",
+ "capas": [
+  "frio",
+  "ambar",
+  "rojo"
+ ],
+ "pases": {
+  "cuerpo": {
+   "frio": "frio-cuerpo.exr",
+   "ambar": "ambar-cuerpo.exr",
+   "rojo": "rojo-cuerpo.exr"
+  },
+  "cama": {
+   "frio": "frio-cama.exr",
+   "ambar": "ambar-cama.exr",
+   "rojo": "rojo-cama.exr"
+  },
+  "camaP": {
+   "frio": "frio-camaP.exr",
+   "ambar": "ambar-camaP.exr",
+   "rojo": "rojo-camaP.exr"
+  }
+ },
+ "piezas": {
+  "cama": {
+   "mallas": [
+    "cama"
+   ],
+   "centro": [
+    0,
+    0,
+    0
+   ]
+  },
+  "camaP": {
+   "mallas": [
+    "camaP"
+   ],
+   "centro": [
+    0,
+    0,
+    0
+   ],
+   "oculta": true
+  }
+ },
+ "lejos": "lejos.glb"
+}

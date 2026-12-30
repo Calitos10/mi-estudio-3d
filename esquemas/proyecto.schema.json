@@ -52,7 +52,8 @@
     "aventura",
     "drama",
     "anuncio",
-    "explicacion"
+    "explicacion",
+    "espacial"
    ],
    "description": "Estilo de motor/estilos.json: luz, ritmo, cámara y música"
   },
@@ -203,6 +204,10 @@
           }
          }
         }
+       },
+       "cenida": {
+        "type": "boolean",
+        "description": "La curva nunca se pasa de los puntos marcados"
        }
       }
      },
@@ -300,7 +305,12 @@
           "respira",
           "chispazo",
           "latido",
-          "subida"
+          "subida",
+          "motores",
+          "cierre",
+          "golpe",
+          "grabado",
+          "encendido"
          ]
         },
         "t": {
@@ -343,7 +353,9 @@
        "cocina",
        "cafeteria",
        "azotea",
-       "nevera"
+       "nevera",
+       "nave",
+       "desierto"
       ],
       "description": "Ambiente propio del lugar"
      },
@@ -449,9 +461,7 @@
         "pantalla": {
          "type": "object",
          "additionalProperties": false,
-         "required": [
-          "nombre"
-         ],
+         "required": [],
          "properties": {
           "nombre": {
            "type": "string"
@@ -476,7 +486,8 @@
           "tipo": {
            "enum": [
             "chat",
-            "bloqueo"
+            "bloqueo",
+            "compartir"
            ]
           },
           "cambios": {
@@ -565,6 +576,32 @@
            },
            "minItems": 2,
            "maxItems": 2
+          },
+          "fotos": {
+           "type": "array",
+           "items": {
+            "type": "string"
+           },
+           "description": "compartir: imágenes de biblioteca/objetos/movil/fotos"
+          },
+          "panel": {
+           "type": "number"
+          },
+          "elige": {
+           "type": "number"
+          },
+          "envia": {
+           "type": "number"
+          },
+          "pasa": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "required": [
+             "t",
+             "foto"
+            ]
+           }
           }
          }
         },
@@ -1152,6 +1189,17 @@
         "inicio": {
          "type": "number",
          "minimum": 0
+        },
+        "sigue": {
+         "type": "boolean",
+         "description": "La frase puede continuar durante el plano siguiente"
+        },
+        "cifras": {
+         "type": "object",
+         "additionalProperties": {
+          "type": "string"
+         },
+         "description": "Cómo se escribe en el subtítulo lo que se dice en letra: {\"cien mil\": \"100.000\"}"
         }
        }
       }
@@ -1193,6 +1241,10 @@
      "corte": {
       "type": "number",
       "description": "Aire tras la última frase; negativo: el corte llega antes de que acabe el audio"
+     },
+     "espacio": {
+      "type": "object",
+      "description": "Extras de motor/espacio.js: celdas, cambios, olas, dentro, calcas, barras, conjuntos, fuego, nubes, planetas, botones, tintes, densidad, universo, fundido"
      }
     }
    }
@@ -1216,6 +1268,12 @@
      "minimum": 0
     }
    }
+  },
+  "subtitulos": {
+   "type": "object"
+  },
+  "ritmo_voz": {
+   "type": "number"
   }
  }
 }

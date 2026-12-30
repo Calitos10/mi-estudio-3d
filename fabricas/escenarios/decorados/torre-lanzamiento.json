@@ -1,0 +1,149 @@
+{
+ "objeto": true,
+ "capas": [
+  "sol",
+  "azul",
+  "fuego",
+  "luces"
+ ],
+ "mapas": {
+  "torre": 1500,
+  "brazos": 800,
+  "base": 1300
+ },
+ "mundo": {
+  "sol": "#1a1a30"
+ },
+ "vista": {
+  "pos": [
+   2,
+   9,
+   38
+  ],
+  "mira": [
+   0,
+   9,
+   0
+  ],
+  "fov": 42,
+  "exposicion": 0
+ },
+ "piezas": [
+  {
+   "pieza": "torre_lanzamiento",
+   "grupo": "torre"
+  }
+ ],
+ "luces": [
+  {
+   "tipo": "SUN",
+   "capa": "sol",
+   "pos": [
+    -12,
+    6.5,
+    7.5
+   ],
+   "hacia": [
+    0,
+    0,
+    0
+   ],
+   "fuerza": 5.2,
+   "color": "#fff1dc",
+   "suave": 2.5
+  },
+  {
+   "tipo": "AREA",
+   "capa": "azul",
+   "pos": [
+    13,
+    6,
+    -7
+   ],
+   "hacia": [
+    0,
+    10,
+    0
+   ],
+   "ancho": 10,
+   "alto": 26,
+   "fuerza": 9000,
+   "color": "#5a8dff"
+  },
+  {
+   "tipo": "AREA",
+   "capa": "azul",
+   "pos": [
+    4,
+    -16,
+    12
+   ],
+   "hacia": [
+    0,
+    4,
+    0
+   ],
+   "ancho": 30,
+   "alto": 18,
+   "fuerza": 7000,
+   "color": "#7fb0ff"
+  },
+  {
+   "tipo": "AREA",
+   "capa": "fuego",
+   "pos": [
+    0,
+    1.2,
+    0.6
+   ],
+   "hacia": [
+    0,
+    -1,
+    0.6
+   ],
+   "ancho": 3,
+   "alto": 2,
+   "fuerza": 2600,
+   "color": "#a8ccff"
+  },
+  {
+   "tipo": "AREA",
+   "capa": "fuego",
+   "pos": [
+    0,
+    2.5,
+    2
+   ],
+   "hacia": [
+    4,
+    6,
+    0
+   ],
+   "ancho": 3,
+   "alto": 3,
+   "fuerza": 2000,
+   "color": "#a8ccff"
+  },
+  {
+   "tipo": "AREA",
+   "capa": "fuego",
+   "pos": [
+    0,
+    2.5,
+    2
+   ],
+   "hacia": [
+    -4,
+    6,
+    0
+   ],
+   "ancho": 3,
+   "alto": 3,
+   "fuerza": 2000,
+   "color": "#a8ccff"
+  }
+ ],
+ "escenario": {
+  "nombre": "Torre de lanzamiento"
+ }
+}

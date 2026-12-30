@@ -1,0 +1,21 @@
+{
+ "nombre": "Pasarela con barandilla",
+ "origen": "Creado por código: fabricas/escenarios/decorado.py pasarela.json",
+ "licencia": "Propio",
+ "modelo": "modelo.glb",
+ "capas": [
+  "frio",
+  "rojo"
+ ],
+ "pases": {
+  "pasarela": {
+   "frio": "frio-pasarela.exr",
+   "rojo": "rojo-pasarela.exr"
+  }
+ },
+ "piezas": {},
+ "paso": [
+  2.6,
+  1.22
+ ]
+}

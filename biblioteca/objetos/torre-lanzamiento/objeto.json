@@ -1,0 +1,33 @@
+{
+ "nombre": "Torre de lanzamiento",
+ "origen": "Creado por código: fabricas/escenarios/decorado.py torre-lanzamiento.json",
+ "licencia": "Propio",
+ "modelo": "modelo.glb",
+ "capas": [
+  "sol",
+  "azul",
+  "fuego",
+  "luces"
+ ],
+ "pases": {
+  "torre": {
+   "sol": "sol-torre.exr",
+   "azul": "azul-torre.exr",
+   "fuego": "fuego-torre.exr",
+   "luces": "luces-torre.exr"
+  },
+  "brazos": {
+   "sol": "sol-brazos.exr",
+   "azul": "azul-brazos.exr",
+   "fuego": "fuego-brazos.exr",
+   "luces": "luces-brazos.exr"
+  },
+  "base": {
+   "sol": "sol-base.exr",
+   "azul": "azul-base.exr",
+   "fuego": "fuego-base.exr",
+   "luces": "luces-base.exr"
+  }
+ },
+ "piezas": {}
+}

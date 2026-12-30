@@ -1,0 +1,152 @@
+{
+ "nombre": "Desierto rosado con cristales",
+ "fondo": "#d9a6a0",
+ "capas_de_objetos": [
+  "sol",
+  "azul",
+  "fuego",
+  "luces"
+ ],
+ "cerca": 0.2,
+ "lejos": 700,
+ "reflejo_fino": 192,
+ "ambiente": {
+  "dia": 1,
+  "sol": 0.9,
+  "azul": 0.35,
+  "fuego": 0,
+  "luces": 0
+ },
+ "tintes": {
+  "sol": "#ffd9c0",
+  "azul": "#d9a0d8"
+ },
+ "niebla": {
+  "densidad": 0.0038,
+  "capas": [
+   "dia"
+  ],
+  "colores": {
+   "dia": "#c98d98"
+  }
+ },
+ "salas": {
+  "llano": {
+   "min": [
+    -300,
+    -300,
+    -300
+   ],
+   "max": [
+    300,
+    300,
+    300
+   ],
+   "centro": [
+    0,
+    6,
+    -4
+   ]
+  }
+ },
+ "conjuntos": [
+  {
+   "nombre": "nave",
+   "objeto": "nave",
+   "pos": [
+    -3.0,
+    0,
+    -44
+   ],
+   "sin_reflejo": true
+  }
+ ],
+ "universo": {
+  "tipo": "atmosfera",
+  "a": "#1c7f92",
+  "b": "#c97fa8",
+  "c": "#ff9f86",
+  "fuerza": 0.78,
+  "sol": [
+   -0.3,
+   0.3,
+   -1
+  ],
+  "anillo": {
+   "eje": [
+    0.22,
+    0.9,
+    -0.36
+   ],
+   "alto": 0.655,
+   "ancho": 0.07
+  },
+  "planetas": [
+   {
+    "nombre": "luna",
+    "tipo": "roca",
+    "dir": [
+     0.2,
+     0.42,
+     -1
+    ],
+    "lejos": 420,
+    "radio": 36,
+    "colores": [
+     "#8a4f86",
+     "#54305f"
+    ],
+    "aire": "#e6b0d0",
+    "nivel_aire": 0.5,
+    "sol": [
+     -0.8,
+     0.5,
+     0.3
+    ]
+   }
+  ]
+ },
+ "generales": [
+  {
+   "pos": [
+    0,
+    2.1,
+    9
+   ],
+   "mira": [
+    0,
+    4.2,
+    -30
+   ],
+   "fov": 50
+  }
+ ],
+ "origen": "Creado por código: fabricas/escenarios/decorado.py desierto-cristales.json",
+ "licencia": "Propio",
+ "modelo": "modelo.glb",
+ "capas": [
+  "dia",
+  "sol",
+  "azul",
+  "fuego",
+  "luces"
+ ],
+ "pases": {
+  "cerca": {
+   "dia": "dia-cerca.exr"
+  },
+  "lejos": {
+   "dia": "dia-lejos.exr"
+  },
+  "piedras": {
+   "dia": "dia-piedras.exr"
+  },
+  "cristales": {
+   "dia": "dia-cristales.exr"
+  },
+  "montes": {
+   "dia": "dia-montes.exr"
+  }
+ },
+ "piezas": {}
+}

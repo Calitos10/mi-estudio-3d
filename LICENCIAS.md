@@ -34,3 +34,6 @@
 | `biblioteca/texturas/tierra/dia.jpg` | «Blue Marble» de la NASA, dominio público (copia del paquete three-globe) | Superficie de la Tierra |
 | Escenario `nave-estadio`, `motor/estadio.js` y `motor/orbita.js` | Creados por código | Propio |
 | Voces de `proyectos/nave-estadio` | ElevenLabs, plan Starter: Ricky | 181 caracteres |
+| Figtree (de @fontsource/figtree 6.0.1, convertida a TTF) | OFL 1.1, texto en motor/fuentes | Subtítulos palabra a palabra, botones y grabados |
+| `biblioteca/escenarios/` lanzamiento, orbita, pasillo-capsulas, pared-capsulas, desierto-cristales y espacio-movil; `biblioteca/objetos/` capsula, nave, torre-lanzamiento, modulo-pasillo, puerta-redonda, pasarela, ventanal y barra-cierre | Creados por código: `fabricas/escenarios/` y `motor/espacio.js` | Propio |
+| Voces de `proyectos/capsula-666` | ElevenLabs, plan Starter: Ricky | 605 caracteres hasta ahora (dos muestras y tres tomas descartadas) |
