@@ -30,3 +30,4 @@ Entrega: vídeo, SRT, portada con la nave encendida sobre la Tierra, texto de pu
 - Boceto en movimiento de los planos 1 y 2: aprobado. Sonidos aprobados a este volumen: `estadio` .16, `gradas` .30 (8 golpes, 1,8 s), `gradas_fuera` .5 en 5,95 s. `motores` hecho, sin escuchar todavía por el usuario.
 - Piezas de «capsula-666» integradas. Fotogramas de los planos 4, 5, 6, 7 (desierto), 9, 10, 11 y 12 hechos y enviados: pendientes de aprobación. La 666 es siempre la casilla [14, 6] de `pared-capsulas`, junto al ventanal.
 - La nave posada en el desierto se pone con `espacio.estadio` (`posarEstadio` en `motor/orbita.js`).
+- Voz completa: 13 de las 14 frases tienen las mismas palabras que en «capsula-666» y se reutilizan (copiadas en `audio/`). No hay que grabar nada más. Falta que el usuario apruebe los planos para renderizar.
