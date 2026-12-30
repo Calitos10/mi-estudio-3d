@@ -28,6 +28,11 @@ test('las etiquetas de interpretación no salen en los subtítulos ni mueven los
   assert.equal(s[0].inicio, x.indexOf('No') / 10); assert.equal(s[1].inicio, x.indexOf('Ya') / 10);
   for (const mal of ['[susurra No abras.', '[susurra]', '[] Hola', 'Hola sin interpretación']) { const p = ej(); p.planos[0].dialogos[0].texto = mal; assert.throws(() => validar(p), /p01/); }
 });
+test('las dos líneas quedan equilibradas y la altura se puede cambiar por plano', () => {
+  assert.deepEqual(lineas('Y está diciendo tu nombre.', 22), ['Y está diciendo', 'tu nombre.']);
+  const c = { fuente: 'Oswald', altura: .17, tamano: .042, max_letras_linea: 22, margen_lateral: .09 }, s = { texto: 'Hola', inicio: 0, fin: 1, color: '#7fd4f7' };
+  assert.match(ass([{ ...s, altura: .5 }], [1080, 1920], c), /\\pos\(540,960\)/); assert.doesNotMatch(ass([s], [1080, 1920], c), /pos/);
+});
 test('formato de tiempos en SRT y ASS', () => {
   const s = [{ texto: 'Hola', inicio: 59.9996, fin: 61.5, color: '#7fd4f7' }];
   assert.match(srt(s, 22), /00:01:00,000 --> 00:01:01,500/);
@@ -56,6 +61,19 @@ test('una toma con palabras repetidas se descarta y se pide otra (servidor de pr
     assert.equal(fs.readFileSync(r.mp3, 'utf8'), 'toma2'); assert.equal(fs.readdirSync(d).length, 2);
     assert.throws(() => generarVoz(d, { texto: '[frío] Otra cosa.' }, 'v', cfg), /Ninguna de las 3/); assert.equal(fs.readdirSync(d).length, 2);
   } finally { srv.kill(); }
+});
+test('valida objetos en mano y efectos', () => {
+  const f = () => JSON.parse(fs.readFileSync(path.join(raiz, 'proyectos/la-llamada/proyecto.json'))); validar(f());
+  const a = f(); a.planos[0].objetos[0].claves[1].t = 0; assert.throws(() => validar(a), /orden/);
+  const b = f(); b.planos[1].efectos[0].fin = 0; assert.throws(() => validar(b), /efecto/);
+  const c = f(); c.planos[1].efectos[0].tipo = 'nada'; assert.throws(() => validar(c), /efectos/);
+});
+test('los pasos y el pomo suenan cuando ocurren y siempre igual', async () => {
+  const { escribirSonidos, sonidosDe } = await import('../motor/sonidos.mjs'), d = fs.mkdtempSync(path.join(os.tmpdir(), 'son-'));
+  const s = sonidosDe({ acciones: [{ sonido: 'pomo', inicio: 3, fin: 3.5 }], efectos: [{ tipo: 'pies', inicio: 0, fin: 2, pasos: 3 }] }, 1);
+  assert.equal(s.at(-1).inicio, 4); assert.equal(s.at(-1).tipo, 'pomo'); assert.ok(s.length >= 5 && s.slice(0, -1).every(x => x.inicio > 1 && x.inicio <= 3));
+  const [a, b] = ['a', 'b'].map(n => fs.readFileSync(escribirSonidos(s, 5, 7, path.join(d, n)))); assert.ok(a.equals(b));
+  const x = new Float32Array(a.buffer.slice(a.byteOffset + 44)); assert.ok(x.every(v => Math.abs(v) < 1)); assert.ok(x.some(v => Math.abs(v) > .1));
 });
 test('no hay claves guardadas en el proyecto', () => {
   for (const f of ejecutar('git', ['ls-files', '-co', '--exclude-standard'], { cwd: raiz }).stdout.trim().split('\n')) {

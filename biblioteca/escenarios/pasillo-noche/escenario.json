@@ -1,0 +1,19 @@
+{
+  "nombre": "Pasillo de noche: luna por la ventana y luz bajo la puerta",
+  "origen": "Creado por código: fabricas/escenarios/pasillo_noche.py",
+  "licencia": "Propio",
+  "modelo": "modelo.glb",
+  "pases": {
+    "cerca": { "luna": "luna-cerca.exr", "rendija": "rendija-cerca.exr" },
+    "resto": { "luna": "luna-resto.exr", "rendija": "rendija-resto.exr" }
+  },
+  "fondo": "#05060f",
+  "reflejos_desde": [0.1, 1.05, 0.9],
+  "acabado": { "exposicion": 1.5, "brillo": 0.16, "umbral": 1.6, "saturacion": 1.12, "contraste": 1.1, "vineta": 0.4 },
+  "luces": [
+    { "tipo": "sol", "color": "#c2d0ff", "fuerza": 1.7, "desde": [-1.6, 2.6, 2.6], "hacia": [0, 1, 0.6] },
+    { "tipo": "punto", "color": "#ff7a22", "fuerza": 0.5, "desde": [0, 0.1, 0.25] },
+    { "tipo": "cielo", "color": "#5b78c8", "suelo": "#5a2a14", "fuerza": 0.45 }
+  ],
+  "piezas": { "pomo": { "mallas": ["manilla", "cuello", "punta", "codo"], "eje": [0, 0, 1], "centro": [0.405, 1.02, 0.068] } }
+}

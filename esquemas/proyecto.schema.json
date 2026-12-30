@@ -18,7 +18,16 @@
         "camara": { "type": "object", "additionalProperties": false, "required": ["fov", "desde", "mira_desde"],
           "properties": { "fov": { "type": "number" }, "desde": { "$ref": "#/$defs/v3" }, "hasta": { "$ref": "#/$defs/v3" }, "mira_desde": { "$ref": "#/$defs/v3" }, "mira_hasta": { "$ref": "#/$defs/v3" }, "pulso": { "type": "number", "minimum": 0 } } },
         "acciones": { "type": "array", "items": { "type": "object", "additionalProperties": false, "required": ["pieza", "tipo", "grados", "inicio", "fin"],
-          "properties": { "pieza": { "type": "string" }, "tipo": { "enum": ["girar"] }, "grados": { "type": "number" }, "inicio": { "type": "number", "minimum": 0 }, "fin": { "type": "number", "minimum": 0 } } } },
+          "properties": { "pieza": { "type": "string" }, "tipo": { "enum": ["girar"] }, "sonido": { "enum": ["pomo"] }, "grados": { "type": "number" }, "inicio": { "type": "number", "minimum": 0 }, "fin": { "type": "number", "minimum": 0 } } } },
+        "altura_subtitulos": { "type": "number", "minimum": 0.07, "maximum": 0.8, "description": "Solo si el lugar habitual tapa algo: 0 arriba, 1 abajo" },
+        "objetos": { "type": "array", "items": { "type": "object", "additionalProperties": false, "required": ["objeto", "claves"],
+          "properties": {
+            "objeto": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+            "pantalla": { "type": "object", "additionalProperties": false, "required": ["nombre"], "properties": { "nombre": { "type": "string" }, "inicial": { "type": "string" }, "estado": { "type": "string" }, "hora": { "type": "string" }, "contador_desde": { "type": "number", "minimum": 0 }, "brillo": { "type": "number", "minimum": 0 } } },
+            "claves": { "type": "array", "minItems": 1, "description": "Posición (metros, respecto a la cámara) y giro (grados) en cada instante", "items": { "type": "object", "additionalProperties": false, "required": ["t", "pos", "giro"], "properties": { "t": { "type": "number", "minimum": 0 }, "pos": { "$ref": "#/$defs/v3" }, "giro": { "$ref": "#/$defs/v3" } } } } } } },
+        "efectos": { "type": "array", "items": { "oneOf": [
+          { "type": "object", "additionalProperties": false, "required": ["tipo", "desde", "hasta", "inicio", "fin"], "properties": { "tipo": { "const": "pies" }, "desde": { "type": "number" }, "hasta": { "type": "number" }, "inicio": { "type": "number", "minimum": 0 }, "fin": { "type": "number", "minimum": 0 }, "pasos": { "type": "integer", "minimum": 1 } } },
+          { "type": "object", "additionalProperties": false, "required": ["tipo", "fuerza", "inicio", "fin"], "properties": { "tipo": { "const": "parpadeo" }, "fuerza": { "type": "number", "minimum": 0, "maximum": 1 }, "inicio": { "type": "number", "minimum": 0 }, "fin": { "type": "number", "minimum": 0 } } } ] } },
         "dialogos": { "type": "array", "items": { "type": "object", "additionalProperties": false, "required": ["personaje", "texto", "inicio"],
           "properties": { "personaje": { "type": "string" }, "texto": { "type": "string", "minLength": 1 }, "inicio": { "type": "number", "minimum": 0 } } } }
       } } }

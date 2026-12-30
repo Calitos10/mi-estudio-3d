@@ -5,7 +5,8 @@ import Ajv from 'ajv/dist/2020.js';
 import { ErrorEstudio, duracionDe, ejecutar, leerJSON } from './motor/util.mjs';
 import { contarCaracteres, generarVoz, quitarEtiquetas, rutaVoz, sinEtiquetas, tiemposEstimados } from './motor/voz.mjs';
 import { ajustar, ass, srt, trocear } from './motor/subtitulos.mjs';
-import { renderizar } from './motor/render.mjs';
+import { muestras, renderizar } from './motor/render.mjs';
+import { escribirSonidos, sonidosDe } from './motor/sonidos.mjs';
 import { comprobar, mezclar, montar } from './motor/montaje.mjs';
 const RAIZ = import.meta.dirname;
 
@@ -21,6 +22,8 @@ export function validar(p) {
         else if (!quitarEtiquetas(d.texto)) e.push(`${q.id}: un diálogo solo tiene etiquetas, sin texto.`);
         else if (!d.texto.trim().startsWith('[')) e.push(`${q.id}: falta la interpretación al principio de "${d.texto}" (por ejemplo "[low voice, serious warning] ...").`);
       }
+      for (const o of q.objetos ?? []) if (o.claves.some((k, i) => i && k.t <= o.claves[i - 1].t)) e.push(`${q.id}: las posiciones de "${o.objeto}" no van en orden de tiempo.`);
+      for (const x of q.efectos ?? []) if (x.fin <= x.inicio) e.push(`${q.id}: un efecto termina antes de empezar.`);
       for (const a of q.acciones ?? []) if (a.fin <= a.inicio) e.push(`${q.id}: una acción termina antes de empezar.`);
     }
   }
@@ -42,7 +45,7 @@ export async function crear(nombre, op = {}) {
     if (contarCaracteres(lineas) > cfg.voz.limite_caracteres && !op.autorizoCaracteres) throw new ErrorEstudio(`El vídeo supera ${cfg.voz.limite_caracteres} caracteres. Hace falta permiso: --autorizo-caracteres`);
   }
   // Las voces mandan: si una frase dura más que su plano, el plano se alarga.
-  let t0 = 0; const planos = [], voces = [], subs = [];
+  let t0 = 0; const planos = [], voces = [], subs = [], sonidos = [];
   for (const q of p.planos) {
     let dur = q.duracion;
     for (const d of q.dialogos ?? []) {
@@ -50,9 +53,9 @@ export async function crear(nombre, op = {}) {
       const largo = v.mp3 ? duracionDe(v.mp3) : v.tiempos.fin.at(-1);
       dur = Math.max(dur, d.inicio + largo + .4);
       if (v.mp3) voces.push({ mp3: v.mp3, inicio: t0 + d.inicio });
-      for (const s of trocear(sinEtiquetas(v.tiempos), cfg.subtitulos.max_letras_linea)) subs.push({ ...s, inicio: s.inicio + t0 + d.inicio, fin: s.fin + t0 + d.inicio, color: pj.color });
+      for (const s of trocear(sinEtiquetas(v.tiempos), cfg.subtitulos.max_letras_linea)) subs.push({ ...s, inicio: s.inicio + t0 + d.inicio, fin: s.fin + t0 + d.inicio, color: pj.color, altura: q.altura_subtitulos });
     }
-    dur = Math.ceil(dur * fps - 1e-6) / fps; planos.push({ ...q, duracion: dur }); t0 += dur;
+    dur = Math.ceil(dur * fps - 1e-6) / fps; planos.push({ ...q, duracion: dur }); sonidos.push(...sonidosDe(q, t0)); t0 += dur;
   }
   const listos = ajustar(subs.sort((a, b) => a.inicio - b.inicio), t0), tmp = path.join(dir, '.temporal'), sal = path.join(dir, 'salida');
   fs.mkdirSync(tmp, { recursive: true }); fs.mkdirSync(sal, { recursive: true });
@@ -60,7 +63,7 @@ export async function crear(nombre, op = {}) {
   di(`Imagen: ${r.hechos} trozos nuevos, ${r.reutilizados} reutilizados.`);
   const base = path.join(sal, op.sinVoz ? `${nombre}-borrador-sin-voz` : nombre), ruta = path.join(tmp, 'subtitulos.ass');
   fs.writeFileSync(ruta, ass(listos, tam, cfg.subtitulos)); fs.writeFileSync(base + '.srt', srt(listos, cfg.subtitulos.max_letras_linea));
-  montar({ trozos: r.trozos, audio: mezclar({ voces, dur: t0, semilla: p.semilla, vol: cfg.volumen, dir: tmp }), ass: ruta, dir: tmp, salida: base + '.mp4', dur: t0, titulo: p.titulo });
+  montar({ trozos: r.trozos, audio: mezclar({ voces, efectos: sonidos.length ? escribirSonidos(sonidos, t0, p.semilla, path.join(tmp, 'efectos.wav')) : null, dur: t0, semilla: p.semilla, vol: cfg.volumen, dir: tmp }), ass: ruta, dir: tmp, salida: base + '.mp4', dur: t0, titulo: p.titulo });
   ejecutar('ffmpeg', ['-v', 'error', '-y', '-ss', String(listos.length ? (listos[0].inicio + listos[0].fin) / 2 : t0 / 2), '-i', base + '.mp4', '-frames:v', '1', '-update', '1', base + '-portada.png']);
   if (p.publicacion) fs.writeFileSync(base + '-publicacion.txt', p.publicacion + '\n');
   const control = comprobar(base + '.mp4', { tam, fps, dur: t0, conVoz: voces.length > 0, vol: cfg.volumen });
@@ -71,13 +74,22 @@ export async function crear(nombre, op = {}) {
   return { mp4: base + '.mp4', subs: listos, ...r };
 }
 
+// Unos fotogramas de cada plano, para revisar la imagen antes de hacer el vídeo.
+export async function mirar(nombre) {
+  const dir = path.join(RAIZ, 'proyectos', nombre ?? ''), f = path.join(dir, 'proyecto.json');
+  if (!/^[a-z0-9-]+$/.test(nombre ?? '') || !fs.existsSync(f)) throw new ErrorEstudio('Indica el nombre de un proyecto de la carpeta proyectos/.');
+  const p = validar(leerJSON(f)), cfg = leerJSON(path.join(RAIZ, 'config/config.json')), carpeta = path.join(dir, '.temporal'); fs.mkdirSync(carpeta, { recursive: true });
+  for (const q of p.planos) for (const r of await muestras({ plano: q, tam: cfg.formato[p.formato], semilla: p.semilla, tiempos: [.1, .5, .95].map(x => x * q.duracion), carpeta })) console.log(path.relative(RAIZ, r));
+}
+
 if (process.argv[1] && fs.realpathSync(process.argv[1]) === path.join(RAIZ, 'estudio.mjs')) {
   const [orden, nombre, ...x] = process.argv.slice(2);
   try {
     const raras = x.filter(o => !['--sin-voz', '--autorizo-caracteres'].includes(o));
     if (raras.length) throw new ErrorEstudio(`No conozco la opción ${raras.join(' ')}`);
     const op = { sinVoz: x.includes('--sin-voz'), autorizoCaracteres: x.includes('--autorizo-caracteres') };
-    if (orden !== 'crear') throw new ErrorEstudio('Uso: node estudio.mjs crear <proyecto> [--sin-voz] [--autorizo-caracteres]');
-    await crear(nombre, op);
+    if (orden === 'mirar') await mirar(nombre);
+    else if (orden === 'crear') await crear(nombre, op);
+    else throw new ErrorEstudio('Uso: node estudio.mjs crear <proyecto> [--sin-voz] [--autorizo-caracteres], o node estudio.mjs mirar <proyecto>');
   } catch (e) { if (!(e instanceof ErrorEstudio)) throw e; console.error('ERROR: ' + e.message); process.exit(1); }
 }

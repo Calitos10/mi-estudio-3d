@@ -16,7 +16,11 @@ export function trocear(t, max) {
 export function lineas(texto, max) {
   const r = [];
   for (const w of texto.split(' ')) r.length && (r.at(-1) + ' ' + w).length <= max ? r[r.length - 1] += ' ' + w : r.push(w);
-  return r;
+  if (r.length !== 2) return r;
+  // Dos líneas de largo parecido, sin dejar una palabra suelta.
+  const w = texto.split(' '); let mejor = r;
+  for (let i = 1; i < w.length; i++) { const p = [w.slice(0, i).join(' '), w.slice(i).join(' ')]; if (Math.max(...p.map(x => x.length)) < Math.max(...mejor.map(x => x.length))) mejor = p; }
+  return mejor;
 }
 // Deja cada subtítulo un poco más en pantalla sin pisar el siguiente ni pasar del final.
 export function ajustar(subs, final) {
@@ -33,5 +37,5 @@ export function ass(subs, [w, h], c) {
   const color = x => `&H00${x.slice(5, 7)}${x.slice(3, 5)}${x.slice(1, 3)}`.toUpperCase();
   const mg = Math.round(w * c.margen_lateral), t = Math.round(Math.max(w, h) * c.tamano);
   return `[Script Info]\nScriptType: v4.00+\nPlayResX: ${w}\nPlayResY: ${h}\nWrapStyle: 2\nScaledBorderAndShadow: yes\n\n[V4+ Styles]\nFormat: Name, Fontname, Fontsize, PrimaryColour, OutlineColour, BackColour, Bold, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV\nStyle: S,${c.fuente},${t},&H00FFFFFF,&H00140C08,&H80000000,0,1,${Math.round(t * .07)},${Math.round(t * .04)},8,${mg},${mg},${Math.round(h * c.altura)}\n\n[Events]\nFormat: Layer, Start, End, Style, Text\n` +
-    subs.map(s => `Dialogue: 0,${f(s.inicio)},${f(s.fin)},S,{\\c${color(s.color)}&\\fad(60,40)}${lineas(s.texto.replace(/[{}\\]/g, ''), c.max_letras_linea).join('\\N')}`).join('\n') + '\n';
+    subs.map(s => `Dialogue: 0,${f(s.inicio)},${f(s.fin)},S,{\\c${color(s.color)}&\\fad(60,40)${s.altura === undefined ? '' : `\\pos(${w / 2},${Math.round(h * s.altura)})`}}${lineas(s.texto.replace(/[{}\\]/g, ''), c.max_letras_linea).join('\\N')}`).join('\n') + '\n';
 }

@@ -1,0 +1,44 @@
+{
+  "titulo": "La llamada",
+  "formato": "9:16",
+  "semilla": 11,
+  "uso": "personal",
+  "personajes": { "llamada": { "nombre": "La llamada", "color": "#7fd4f7" } },
+  "planos": [
+    {
+      "id": "p01",
+      "escenario": "pasillo-noche",
+      "duracion": 6,
+      "altura_subtitulos": 0.115,
+      "camara": { "fov": 58, "desde": [-0.04, 1.5, 2.55], "hasta": [0.02, 1.45, 1.95], "mira_desde": [0.02, 1.0, 0], "mira_hasta": [0.03, 0.98, 0], "pulso": 0.006 },
+      "objetos": [{
+        "objeto": "mano-movil",
+        "pantalla": { "nombre": "Sin número", "inicial": "?", "hora": "03:07", "contador_desde": 4 },
+        "claves": [
+          { "t": 0, "pos": [0.004, -0.022, -0.215], "giro": [-6, 4, 3] },
+          { "t": 1.9, "pos": [0.002, -0.026, -0.215], "giro": [-7, 3, 2] },
+          { "t": 3.3, "pos": [-0.012, -0.088, -0.225], "giro": [-16, 8, 6] },
+          { "t": 6, "pos": [-0.012, -0.092, -0.225], "giro": [-17, 8, 6] }
+        ]
+      }],
+      "dialogos": [
+        { "personaje": "llamada", "texto": "[low voice, urgent warning] No abras esa puerta.", "inicio": 0.4 },
+        { "personaje": "llamada", "texto": "[hushed, tense, disturbed] Acabo de oír mi voz... al otro lado.", "inicio": 2.35 }
+      ]
+    },
+    {
+      "id": "p02",
+      "escenario": "pasillo-noche",
+      "duracion": 4.2,
+      "altura_subtitulos": 0.41,
+      "camara": { "fov": 50, "desde": [0.02, 1.25, 1.75], "hasta": [0.1, 1.12, 1.45], "mira_desde": [0.03, 0.55, 0], "mira_hasta": [0.13, 0.62, 0], "pulso": 0.005 },
+      "acciones": [{ "pieza": "pomo", "tipo": "girar", "sonido": "pomo", "grados": 32, "inicio": 3.2, "fin": 3.9 }],
+      "efectos": [
+        { "tipo": "pies", "desde": -0.7, "hasta": 0.05, "inicio": 0.2, "fin": 1.8, "pasos": 3 },
+        { "tipo": "parpadeo", "fuerza": 0.35, "inicio": 2.9, "fin": 3.2 }
+      ],
+      "dialogos": [{ "personaje": "llamada", "texto": "[whispering, terrified] Y está diciendo tu nombre.", "inicio": 1.2 }]
+    }
+  ],
+  "publicacion": "¿Colgarías o abrirías? 🚪📱"
+}

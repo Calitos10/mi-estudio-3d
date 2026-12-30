@@ -2,13 +2,20 @@
 
 - **Fase 0:** aprobada el 30-12-2026.
 - **Fase 1:** aprobada el 30-12-2026, con la versión 1 de la voz.
-- **Fase 2:** sin empezar.
+- **Fase 2:** construida el 30-12-2026 (`proyectos/la-llamada`). **Pendiente de que el usuario la apruebe.**
 - **Rama:** `fase-1-cadena-minima`.
 
 ## Siguiente paso
-Fase 2 (calidad): 10 s con pasillo nocturno, puerta y mano con móvil, que aguante la comparación con la referencia 1. Incluye quitar el grano, que el subtítulo no toque la pieza metálica y automatizar la comprobación de la voz con transcripción.
+Esperar la opinión del usuario sobre `la-llamada`. Después, fase 3: dos personajes que conversan 15 s.
 
-Voz aprobada: `[low voice, serious warning] No abras esa puerta. [long pause] [whispering, sinister] Yo ya estoy dentro.` En `proyectos/prueba-minima/audio` siguen también las dos tomas no elegidas.
+## Resultado de la fase 2
+- `node estudio.mjs crear la-llamada`: 10,2 s, dos planos. Control de calidad bien (-15,1 LUFS, pico -1,5 dBTP). `npm test`: 12 de 12.
+- Escenario `pasillo-noche`: luz en dos capas (luna y rendija) limpias de ruido, así la rendija puede parpadear y los pies taparla. Objeto `mano-movil` con pantalla de llamada dibujada desde el guion.
+- La mano, el móvil y el escenario son diseños propios; de la referencia solo se tomó el nivel de luz y materiales.
+- Tres trozos (156 de 306 fotogramas) dibujados otra vez desde cero: imagen idéntica. `prueba-minima` sigue dando el mismo archivo que se aprobó.
+- El render usa hasta 3 procesos a la vez: unos 3 min 30 s para 10 s de vídeo.
+- Voz: 161 caracteres, tres tomas correctas a la primera. En la mezcla final se transcribe el texto completo.
+- Límites: la mano tiene una sola postura (no mueve los dedos) y la sombra de los pies es sencilla.
 
 ## Resultado de la fase 1
 - `npm test`: 8 de 8. Control de calidad del vídeo: todo bien (6 s, 1080 x 1920, -14,4 LUFS, pico -1,6 dBTP).
@@ -29,6 +36,10 @@ Voz aprobada: `[low voice, serious warning] No abras esa puerta. [long pause] [w
 2. Los archivos de `pruebas/fase0/` son el código de las mediciones, con rutas del entorno original. No son el motor.
 
 ## Aprendido
+- Blender en una sesión nueva: `python3 -m venv` fuera del repositorio y `pip install bpy==5.3.1 scikit-image` (Python 3.13). Solo hace falta para fabricar piezas, no para hacer vídeos.
+- El compositor de Blender necesita tarjeta gráfica; el ruido se quita con el limpiador de Cycles (`limpiar` en `pasillo_noche.py`).
+- Horneado de `pasillo-noche`: `--muestras 40 --tam 1366`, unos 8 min. Con `--tam 2048 --muestras 64` pasa de media hora. Usar `--vista` para probar.
+- Los mapas EXR van con la V al revés respecto al modelo.
 - La luz horneada se guarda en HDR con la curva sRGB aplicada: hay que pasarla a lineal al leerla o sale lavada.
 - Rhubarb: compilar con Boost, CMake 3.30 o superior y `-DCMAKE_POLICY_VERSION_MINIMUM=3.5`; los modelos van en `res/sphinx` junto al programa.
 - Chrome sin gráfica: `--use-angle=swiftshader --enable-unsafe-swiftshader`.

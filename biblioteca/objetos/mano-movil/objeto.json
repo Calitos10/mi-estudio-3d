@@ -1,0 +1,16 @@
+{
+  "nombre": "Mano izquierda con móvil, en primera persona",
+  "origen": "Creado por código: fabricas/objetos/mano_movil.py",
+  "licencia": "Propio",
+  "modelo": "modelo.glb",
+  "pantalla": "pantalla",
+  "materiales": {
+    "piel": { "rugosidad": 0.5, "velo": 0.12, "color_velo": "#ff8a60" },
+    "tela": { "rugosidad": 0.95, "velo": 0.6, "color_velo": "#8fc0b0" },
+    "carcasa": { "rugosidad": 0.3, "metal": 0.7 }
+  },
+  "luces": [
+    { "color": "#a9c0ff", "fuerza": 0.007, "alcance": 0.35, "en": [0, 0.01, 0.055] },
+    { "color": "#ff8a4a", "fuerza": 0.035, "alcance": 0.5, "en": [0.13, -0.1, -0.08] }
+  ]
+}
