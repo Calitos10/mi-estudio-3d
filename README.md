@@ -1,6 +1,6 @@
 # mi-estudio-3d
 
-Convierte un guion en un vídeo de animación 3D. Está en construcción: ahora mismo funciona la cadena mínima (fase 1), a falta de la voz real. El avance está en `PROGRESO.md` y el plan en `PLAN.md`.
+Convierte un guion en un vídeo de animación 3D. Está en construcción: ahora mismo funciona la cadena mínima (fase 1), con voz real. El avance está en `PROGRESO.md` y el plan en `PLAN.md`.
 
 ## Cómo se usa
 No tienes que instalar nada. Abre una sesión en [claude.ai/code](https://claude.ai/code) con este repositorio y pide lo que quieras. Para seguir construyendo: «Lee PROGRESO.md y continúa».

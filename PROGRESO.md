@@ -1,13 +1,14 @@
 # Progreso
 
 - **Fase 0:** aprobada el 30-12-2026.
-- **Fase 1:** construida con voz real. El usuario rechazó la primera voz por plana; **pendiente de que elija versión y apruebe.**
+- **Fase 1:** aprobada el 30-12-2026, con la versión 1 de la voz.
+- **Fase 2:** sin empezar.
 - **Rama:** `fase-1-cadena-minima`.
 
 ## Siguiente paso
-El usuario elige entre dos interpretaciones de Ricky con `eleven_v4` (las dos tomas están en `proyectos/prueba-minima/audio`). Después, fase 2.
-1. La que está en `proyecto.json`: `[low voice, serious warning] No abras esa puerta. [long pause] [whispering, sinister] Yo ya estoy dentro.`
-2. `[whispering, urgent, frightened] No abras esa puerta. [slow, menacing, chilling] Yo ya estoy dentro.`
+Fase 2 (calidad): 10 s con pasillo nocturno, puerta y mano con móvil, que aguante la comparación con la referencia 1. Incluye quitar el grano, que el subtítulo no toque la pieza metálica y automatizar la comprobación de la voz con transcripción.
+
+Voz aprobada: `[low voice, serious warning] No abras esa puerta. [long pause] [whispering, sinister] Yo ya estoy dentro.` En `proyectos/prueba-minima/audio` siguen también las dos tomas no elegidas.
 
 ## Resultado de la fase 1
 - `npm test`: 8 de 8. Control de calidad del vídeo: todo bien (6 s, 1080 x 1920, -14,4 LUFS, pico -1,6 dBTP).
