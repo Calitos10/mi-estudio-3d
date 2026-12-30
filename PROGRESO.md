@@ -8,11 +8,11 @@
 - **Fase 4b:** aprobada (`planta-menos-tres`, 48 s).
 - **Fase 5:** aprobada (`el-ultimo-donut`, comedia de 32 s).
 - **Fase 6:** aprobada (`anuncio-cafe-lunes` y `por-que-el-cielo-es-azul`).
-- **Fase 7:** hecha, pendiente de que el usuario la apruebe.
-- **Rama:** `fase-1-cadena-minima`.
+- **Fase 7:** aprobada. `PLAN.md` está completo.
+- **Rama:** todo está en `main`.
 
 ## Siguiente paso
-Esperar la aprobación de la fase 7, la última de `PLAN.md`. Falta pasar esta rama a `main`, que es lo que abre una sesión nueva: necesita permiso del usuario. Después, vídeos nuevos según `GUIA.md`.
+Vídeos nuevos a partir de la idea del usuario, según `GUIA.md`. Primero el guion, y esperar su aprobación antes de gastar voz.
 
 ## Resultado de la fase 7
 - Prueba desde cero: repositorio descargado en una carpeta vacía, `npm ci` (2 s) y vídeo completo `por-que-el-cielo-es-azul` sin gastar voz. Sonido idéntico al aprobado; imagen indistinguible, no idéntica bit a bit (PSNR medio 58 dB, mínimo 50).
