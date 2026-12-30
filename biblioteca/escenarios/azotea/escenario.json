@@ -1,0 +1,265 @@
+{
+ "nombre": "Azotea con macetas y ciudad, de día y al atardecer",
+ "fondo": "#9cc8f0",
+ "sin_sombra": [
+  "ciudad"
+ ],
+ "ambiente": {
+  "dia": 1,
+  "tarde": 0
+ },
+ "cielo": {
+  "dia": {
+   "arriba": "#2f78d8",
+   "abajo": "#a6d2f6",
+   "nube": "#ffffff"
+  },
+  "tarde": {
+   "arriba": "#3f4193",
+   "medio": "#e65a68",
+   "abajo": "#ffa347",
+   "nube": "#ff8468"
+  },
+  "sol": [
+   -0.2,
+   0.13,
+   -1
+  ]
+ },
+ "niebla": {
+  "densidad": 0.022,
+  "capas": [
+   "dia",
+   "tarde"
+  ],
+  "colores": {
+   "dia": "#c4dcf0",
+   "tarde": "#f0946a"
+  }
+ },
+ "prisma": {
+  "en": [
+   1.76,
+   0.905,
+   -0.93
+  ],
+  "radio": 0.085
+ },
+ "luces": [
+  {
+   "tipo": "cielo",
+   "color": "#dcebff",
+   "suelo": "#c98a63",
+   "fuerza": 0.35
+  }
+ ],
+ "salas": {
+  "azotea": {
+   "min": [
+    -20,
+    -2,
+    -20
+   ],
+   "max": [
+    20,
+    20,
+    20
+   ],
+   "centro": [
+    0,
+    1.6,
+    1.0
+   ]
+  }
+ },
+ "espejos": {},
+ "acabado": {
+  "exposicion": 1.0,
+  "brillo": 0.12,
+  "umbral": 2.0,
+  "saturacion": 1.1,
+  "contraste": 1.06,
+  "vineta": 0.18
+ },
+ "sitios": {
+  "terraza-izquierda": {
+   "pos": [
+    -0.34,
+    -0.05
+   ],
+   "giro": 48
+  },
+  "terraza-derecha": {
+   "pos": [
+    0.36,
+    -0.45
+   ],
+   "giro": -40
+  },
+  "baranda-izquierda": {
+   "pos": [
+    -0.34,
+    -0.85
+   ],
+   "giro": 180
+  },
+  "baranda-derecha": {
+   "pos": [
+    0.36,
+    -0.85
+   ],
+   "giro": 180
+  }
+ },
+ "detalles": {
+  "prisma": {
+   "en": [
+    1.775,
+    0.895,
+    -0.93
+   ],
+   "desde": [
+    -0.02,
+    0.05,
+    0.98
+   ],
+   "fov": 36
+  },
+  "cielo": {
+   "en": [
+    0,
+    4.1,
+    -6
+   ],
+   "desde": [
+    0,
+    -2.55,
+    7.2
+   ],
+   "fov": 50
+  },
+  "horizonte": {
+   "en": [
+    -1.1,
+    2.45,
+    -8
+   ],
+   "desde": [
+    0.9,
+    -0.75,
+    8.6
+   ],
+   "fov": 46
+  },
+  "arriba": {
+   "en": [
+    0.3,
+    4.5,
+    5
+   ],
+   "desde": [
+    0,
+    0,
+    1
+   ]
+  }
+ },
+ "generales": [
+  {
+   "pos": [
+    -1.25,
+    0.95,
+    2.5
+   ],
+   "mira": [
+    0.08,
+    1.38,
+    -0.5
+   ],
+   "fov": 44
+  },
+  {
+   "pos": [
+    0.75,
+    1.4,
+    2.7
+   ],
+   "mira": [
+    0.0,
+    1.45,
+    -1.2
+   ],
+   "fov": 40
+  }
+ ],
+ "luz_actores": {
+  "dia": {
+   "principal": {
+    "desde": [
+     -1.0,
+     5.0,
+     5.5
+    ],
+    "color": "#fff1d8",
+    "fuerza": 2.9
+   },
+   "relleno": {
+    "color": "#cfe2ff",
+    "fuerza": 1.0
+   },
+   "contra": {
+    "color": "#ffffff",
+    "fuerza": 1.0
+   }
+  },
+  "tarde": {
+   "principal": {
+    "desde": [
+     -2.4,
+     3.0,
+     -9
+    ],
+    "color": "#ff9a4d",
+    "fuerza": 3.0
+   },
+   "relleno": {
+    "color": "#ffb48a",
+    "fuerza": 1.15
+   },
+   "contra": {
+    "color": "#ff9a5a",
+    "fuerza": 1.4
+   }
+  }
+ },
+ "acabado_fijo": {
+  "saturacion": 1.24,
+  "contraste": 1.14
+ },
+ "origen": "Creado por código: fabricas/escenarios/decorado.py azotea.json",
+ "licencia": "Propio",
+ "modelo": "modelo.glb",
+ "capas": [
+  "dia",
+  "tarde"
+ ],
+ "pases": {
+  "suelo": {
+   "dia": "dia-suelo.exr",
+   "tarde": "tarde-suelo.exr"
+  },
+  "muros": {
+   "dia": "dia-muros.exr",
+   "tarde": "tarde-muros.exr"
+  },
+  "cosas": {
+   "dia": "dia-cosas.exr",
+   "tarde": "tarde-cosas.exr"
+  },
+  "ciudad": {
+   "dia": "dia-ciudad.exr",
+   "tarde": "tarde-ciudad.exr"
+  }
+ },
+ "piezas": {}
+}

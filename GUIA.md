@@ -24,6 +24,10 @@ Una lista de piezas en `fabricas/escenarios/decorados/<nombre>.json`, sin códig
 2. `--hornear carpeta --tam .4 --muestras 8` para probar; `--tam .72 --muestras 10` para el bueno (menos de 10 min).
 3. Copia la carpeta a `biblioteca/escenarios/<nombre>`.
 
+Aire libre: `cielo` en `escenario` pinta un cielo que cambia con las capas `dia` y `tarde` (ejemplo: `azotea.json`), y `ambiente` dice con qué luz se empieza. Un efecto `luz` hace el cambio; el plano siguiente sigue con esa luz. `luz_actores` puede ir separada por capa.
+
+Para explicar la luz: `rayos` (atraviesa el prisma del escenario) y `fotones` (`dia` o `tarde`: el azul rebota, el rojo sigue).
+
 Vapor: `humos` en `escenario`, con el punto y la altura.
 
 En la lista van también los `sitios` (dónde se sienta o está cada personaje), los `detalles` (objetos para primeros planos) y los planos `generales`. Hace falta fondo largo en las direcciones de cámara: otra habitación, una ventana. Python con `bpy` 5.x, `numpy` y `scikit-image`.

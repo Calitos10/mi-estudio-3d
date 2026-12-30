@@ -1,0 +1,1688 @@
+{
+ "titulo": "¿Por qué el cielo es azul?",
+ "formato": "9:16",
+ "semilla": 21,
+ "uso": "personal",
+ "categoria": "explicacion",
+ "personajes": {
+  "nora": {
+   "nombre": "Nora",
+   "color": "#ffd24a",
+   "voz": "GB7fZx4ubHWxbBE05abF",
+   "modelo": "nora"
+  },
+  "tomas": {
+   "nombre": "Tomás",
+   "color": "#8fd0ff",
+   "modelo": "tomas"
+  }
+ },
+ "planos": [
+  {
+   "id": "p01",
+   "escenario": "azotea",
+   "duracion": 4.2,
+   "sala": "azotea",
+   "sonido": "azotea",
+   "acabado": {
+    "saturacion": 1.24,
+    "contraste": 1.14,
+    "vineta": 0.12
+   },
+   "altura_subtitulos": 0.79,
+   "camara": {
+    "fov": 44,
+    "pulso": 0.0008,
+    "desenfoque": 0.0072,
+    "claves": [
+     {
+      "t": 0,
+      "pos": [
+       -1.25,
+       0.95,
+       2.5
+      ],
+      "mira": [
+       0.08,
+       1.38,
+       -0.5
+      ],
+      "foco": [
+       -0.34,
+       1.498,
+       -0.05
+      ]
+     },
+     {
+      "t": 4.2,
+      "pos": [
+       -1.182,
+       0.972,
+       2.348
+      ],
+      "mira": [
+       0.08,
+       1.38,
+       -0.5
+      ],
+      "foco": [
+       -0.34,
+       1.498,
+       -0.05
+      ]
+     }
+    ]
+   },
+   "luces": [
+    {
+     "color": "#fff1d8",
+     "fuerza": 2.9,
+     "desde": [
+      -1,
+      5,
+      5.5
+     ],
+     "hacia": [
+      0.01,
+      1.548,
+      -0.25
+     ],
+     "sombra": true,
+     "alcance": 1.5,
+     "con": "dia"
+    },
+    {
+     "color": "#cfe2ff",
+     "fuerza": 1.2,
+     "desde": [
+      0.159,
+      1.938,
+      1.545
+     ],
+     "hacia": [
+      0.01,
+      1.548,
+      -0.25
+     ],
+     "con": "dia"
+    },
+    {
+     "color": "#ffffff",
+     "fuerza": 0.9,
+     "desde": [
+      -0.131,
+      2.72,
+      -1.826
+     ],
+     "hacia": [
+      0.01,
+      1.548,
+      -0.25
+     ],
+     "con": "dia"
+    }
+   ],
+   "actores": [
+    {
+     "personaje": "nora",
+     "pos": [
+      -0.34,
+      -0.05
+     ],
+     "giro": 48,
+     "emociones": [
+      {
+       "t": 0,
+       "emocion": "calma",
+       "fuerza": 1,
+       "dura": 0.05
+      },
+      {
+       "t": 0.5,
+       "emocion": "calma",
+       "fuerza": 1,
+       "dura": 0.45
+      },
+      {
+       "t": 1.6,
+       "emocion": "calma",
+       "fuerza": 1,
+       "dura": 0.45
+      }
+     ],
+     "cabeza": [
+      {
+       "t": 0,
+       "dura": 0.05,
+       "giro": [
+        -21.371,
+        -29.36,
+        0
+       ]
+      },
+      {
+       "t": 0.5,
+       "dura": 0.45,
+       "giro": [
+        -4.949,
+        51.656,
+        0
+       ]
+      },
+      {
+       "t": 1.6,
+       "dura": 0.45,
+       "giro": [
+        -21.371,
+        -29.36,
+        0
+       ]
+      }
+     ],
+     "tronco": [
+      {
+       "t": 0,
+       "dura": 0.25,
+       "giro": [
+        0,
+        -8.971,
+        0
+       ]
+      },
+      {
+       "t": 0.5,
+       "dura": 0.65,
+       "giro": [
+        0,
+        15.784,
+        0
+       ]
+      },
+      {
+       "t": 1.6,
+       "dura": 0.65,
+       "giro": [
+        0,
+        -8.971,
+        0
+       ]
+      }
+     ],
+     "mira": [
+      {
+       "t": 0,
+       "a": [
+        0.3,
+        4.5,
+        5
+       ]
+      },
+      {
+       "t": 0.5,
+       "a": [
+        0.36,
+        1.598,
+        -0.45
+       ]
+      },
+      {
+       "t": 1.6,
+       "a": [
+        0.3,
+        4.5,
+        5
+       ]
+      }
+     ],
+     "manos": [
+      {
+       "t": 0,
+       "dura": 0.05,
+       "lado": "izq"
+      },
+      {
+       "t": 0,
+       "dura": 0.05,
+       "lado": "der"
+      }
+     ]
+    },
+    {
+     "personaje": "tomas",
+     "pos": [
+      0.36,
+      -0.45
+     ],
+     "giro": -40,
+     "emociones": [
+      {
+       "t": 0,
+       "emocion": "calma",
+       "fuerza": 1,
+       "dura": 0.05
+      },
+      {
+       "t": 2.2,
+       "emocion": "alegria",
+       "fuerza": 1,
+       "dura": 0.45
+      }
+     ],
+     "cabeza": [
+      {
+       "t": 0,
+       "dura": 0.05,
+       "giro": [
+        -19.623,
+        28.346,
+        0
+       ]
+      },
+      {
+       "t": 2.2,
+       "dura": 0.45,
+       "giro": [
+        4.949,
+        -14.584,
+        0
+       ]
+      }
+     ],
+     "tronco": [
+      {
+       "t": 0,
+       "dura": 0.25,
+       "giro": [
+        0,
+        8.661,
+        0
+       ]
+      },
+      {
+       "t": 2.2,
+       "dura": 0.65,
+       "giro": [
+        0,
+        -4.456,
+        0
+       ]
+      }
+     ],
+     "mira": [
+      {
+       "t": 0,
+       "a": [
+        0.3,
+        4.5,
+        5
+       ]
+      },
+      {
+       "t": 2.2,
+       "a": [
+        -0.34,
+        1.498,
+        -0.05
+       ]
+      }
+     ],
+     "manos": [
+      {
+       "t": 0,
+       "dura": 0.05,
+       "lado": "izq"
+      },
+      {
+       "t": 0,
+       "dura": 0.05,
+       "lado": "der"
+      }
+     ]
+    }
+   ],
+   "ambiente": {
+    "dia": 1,
+    "tarde": 0
+   },
+   "conjunto": true,
+   "dialogos": [
+    {
+     "personaje": "nora",
+     "texto": "[curious, dreamy, genuine wonder] Tomás, ¿por qué el cielo es azul?",
+     "inicio": 0.6
+    }
+   ]
+  },
+  {
+   "id": "p02",
+   "escenario": "azotea",
+   "duracion": 5.533333333333333,
+   "sala": "azotea",
+   "sonido": "azotea",
+   "acabado": {
+    "saturacion": 1.24,
+    "contraste": 1.14,
+    "vineta": 0.12
+   },
+   "altura_subtitulos": 0.79,
+   "sujeto": "tomas",
+   "camara": {
+    "fov": 32,
+    "pulso": 0.0008,
+    "desenfoque": 0.012,
+    "claves": [
+     {
+      "t": 0,
+      "pos": [
+       -0.23,
+       1.576,
+       0.542
+      ],
+      "mira": [
+       0.297,
+       1.486,
+       -0.421
+      ],
+      "foco": [
+       0.297,
+       1.596,
+       -0.421
+      ]
+     },
+     {
+      "t": 5.533333333333333,
+      "pos": [
+       -0.19,
+       1.569,
+       0.469
+      ],
+      "mira": [
+       0.297,
+       1.486,
+       -0.421
+      ],
+      "foco": [
+       0.297,
+       1.596,
+       -0.421
+      ]
+     }
+    ]
+   },
+   "luces": [
+    {
+     "color": "#fff1d8",
+     "fuerza": 2.9,
+     "desde": [
+      -1,
+      5,
+      5.5
+     ],
+     "hacia": [
+      0.36,
+      1.598,
+      -0.45
+     ],
+     "sombra": true,
+     "alcance": 1.5,
+     "con": "dia"
+    },
+    {
+     "color": "#cfe2ff",
+     "fuerza": 1.2,
+     "desde": [
+      0.316,
+      2.268,
+      1.385
+     ],
+     "hacia": [
+      0.36,
+      1.598,
+      -0.45
+     ],
+     "con": "dia"
+    },
+    {
+     "color": "#ffffff",
+     "fuerza": 0.9,
+     "desde": [
+      0.388,
+      2.525,
+      -2.062
+     ],
+     "hacia": [
+      0.36,
+      1.598,
+      -0.45
+     ],
+     "con": "dia"
+    }
+   ],
+   "actores": [
+    {
+     "personaje": "nora",
+     "pos": [
+      -0.34,
+      -0.05
+     ],
+     "giro": 48,
+     "emociones": [
+      {
+       "t": 0,
+       "emocion": "calma",
+       "fuerza": 1,
+       "dura": 0.05
+      }
+     ],
+     "cabeza": [
+      {
+       "t": 0,
+       "dura": 0.05,
+       "giro": [
+        -4.949,
+        51.656,
+        0
+       ]
+      }
+     ],
+     "tronco": [
+      {
+       "t": 0,
+       "dura": 0.25,
+       "giro": [
+        0,
+        15.784,
+        0
+       ]
+      }
+     ],
+     "mira": [
+      {
+       "t": 0,
+       "a": [
+        0.36,
+        1.598,
+        -0.45
+       ]
+      }
+     ],
+     "manos": [
+      {
+       "t": 0,
+       "dura": 0.05,
+       "lado": "izq"
+      },
+      {
+       "t": 0,
+       "dura": 0.05,
+       "lado": "der"
+      }
+     ]
+    },
+    {
+     "personaje": "tomas",
+     "pos": [
+      0.36,
+      -0.45
+     ],
+     "giro": -40,
+     "emociones": [
+      {
+       "t": 0,
+       "emocion": "alegria",
+       "fuerza": 1,
+       "dura": 0.05
+      },
+      {
+       "t": 1.4,
+       "emocion": "calma",
+       "fuerza": 1,
+       "dura": 0.45
+      },
+      {
+       "t": 2.6,
+       "emocion": "alegria",
+       "fuerza": 1,
+       "dura": 0.45
+      }
+     ],
+     "cabeza": [
+      {
+       "t": 0,
+       "dura": 0.05,
+       "giro": [
+        4.949,
+        -14.584,
+        0
+       ]
+      },
+      {
+       "t": 1.4,
+       "dura": 0.45,
+       "giro": [
+        -19.623,
+        28.346,
+        0
+       ]
+      },
+      {
+       "t": 2.6,
+       "dura": 0.45,
+       "giro": [
+        4.949,
+        -14.584,
+        0
+       ]
+      }
+     ],
+     "tronco": [
+      {
+       "t": 0,
+       "dura": 0.25,
+       "giro": [
+        0,
+        -4.456,
+        0
+       ]
+      },
+      {
+       "t": 1.4,
+       "dura": 0.65,
+       "giro": [
+        0,
+        8.661,
+        0
+       ]
+      },
+      {
+       "t": 2.6,
+       "dura": 0.65,
+       "giro": [
+        0,
+        -4.456,
+        0
+       ]
+      }
+     ],
+     "mira": [
+      {
+       "t": 0,
+       "a": [
+        -0.34,
+        1.498,
+        -0.05
+       ]
+      },
+      {
+       "t": 1.4,
+       "a": [
+        0.3,
+        4.5,
+        5
+       ]
+      },
+      {
+       "t": 2.6,
+       "a": [
+        -0.34,
+        1.498,
+        -0.05
+       ]
+      }
+     ],
+     "manos": [
+      {
+       "t": 0,
+       "dura": 0.05,
+       "lado": "izq"
+      },
+      {
+       "t": 0,
+       "dura": 0.05,
+       "lado": "der"
+      },
+      {
+       "t": 2.6,
+       "dura": 0.5,
+       "lado": "der",
+       "en": [
+        0.007,
+        1.148,
+        -0.185
+       ],
+       "dedos": [
+        -0.566,
+        0.1,
+        0.83
+       ],
+       "palma": [
+        0,
+        1,
+        0
+       ],
+       "forma": "abierta"
+      }
+     ]
+    }
+   ],
+   "ambiente": {
+    "dia": 1,
+    "tarde": 0
+   },
+   "dialogos": [
+    {
+     "personaje": "tomas",
+     "texto": "[delighted to be asked, warm teacher, building excitement] La luz del sol parece blanca, pero lleva todos los colores.",
+     "inicio": 0.35
+    }
+   ]
+  },
+  {
+   "id": "p03",
+   "escenario": "azotea",
+   "duracion": 6.9,
+   "sala": "azotea",
+   "sonido": "azotea",
+   "acabado": {
+    "saturacion": 1.24,
+    "contraste": 1.14,
+    "vineta": 0.12
+   },
+   "altura_subtitulos": 0.79,
+   "camara": {
+    "fov": 36,
+    "pulso": 0.0008,
+    "desenfoque": 0.015600000000000001,
+    "claves": [
+     {
+      "t": 0,
+      "pos": [
+       1.755,
+       0.945,
+       0.05
+      ],
+      "mira": [
+       1.775,
+       0.895,
+       -0.93
+      ],
+      "foco": [
+       1.775,
+       0.895,
+       -0.93
+      ]
+     },
+     {
+      "t": 6.9,
+      "pos": [
+       1.757,
+       0.941,
+       -0.032
+      ],
+      "mira": [
+       1.775,
+       0.895,
+       -0.93
+      ],
+      "foco": [
+       1.775,
+       0.895,
+       -0.93
+      ]
+     }
+    ]
+   },
+   "luces": [
+    {
+     "color": "#fff1d8",
+     "fuerza": 2.9,
+     "desde": [
+      -1,
+      5,
+      5.5
+     ],
+     "hacia": [
+      1.775,
+      0.895,
+      -0.93
+     ],
+     "sombra": true,
+     "alcance": 0.35,
+     "con": "dia"
+    },
+    {
+     "color": "#cfe2ff",
+     "fuerza": 1.2,
+     "desde": [
+      2.641,
+      1.677,
+      0.686
+     ],
+     "hacia": [
+      1.775,
+      0.895,
+      -0.93
+     ],
+     "con": "dia"
+    },
+    {
+     "color": "#ffffff",
+     "fuerza": 0.9,
+     "desde": [
+      1.005,
+      1.724,
+      -2.344
+     ],
+     "hacia": [
+      1.775,
+      0.895,
+      -0.93
+     ],
+     "con": "dia"
+    }
+   ],
+   "ambiente": {
+    "dia": 1,
+    "tarde": 0
+   },
+   "rayos": {
+    "inicio": 0.25
+   },
+   "ruidos": [
+    {
+     "tipo": "brillo",
+     "t": 0.8,
+     "volumen": 0.12
+    }
+   ],
+   "dialogos": [
+    {
+     "personaje": "tomas",
+     "texto": "[clear, intrigued, playful emphasis on azul] Al entrar en el aire, choca con él. Y el azul rebota mucho más que el rojo.",
+     "inicio": 0.35
+    }
+   ]
+  },
+  {
+   "id": "p04",
+   "escenario": "azotea",
+   "duracion": 4.266666666666667,
+   "sala": "azotea",
+   "sonido": "azotea",
+   "acabado": {
+    "saturacion": 1.24,
+    "contraste": 1.14,
+    "vineta": 0.12
+   },
+   "altura_subtitulos": 0.79,
+   "camara": {
+    "fov": 50,
+    "pulso": 0.0008,
+    "desenfoque": 0.00468,
+    "claves": [
+     {
+      "t": 0,
+      "pos": [
+       0,
+       1.55,
+       1.2
+      ],
+      "mira": [
+       0,
+       4.1,
+       -6
+      ],
+      "foco": [
+       0,
+       4.1,
+       -6
+      ]
+     },
+     {
+      "t": 4.266666666666667,
+      "pos": [
+       0,
+       1.764,
+       0.595
+      ],
+      "mira": [
+       0,
+       4.1,
+       -6
+      ],
+      "foco": [
+       0,
+       4.1,
+       -6
+      ]
+     }
+    ]
+   },
+   "luces": [
+    {
+     "color": "#fff1d8",
+     "fuerza": 2.9,
+     "desde": [
+      -1,
+      5,
+      5.5
+     ],
+     "hacia": [
+      0,
+      4.1,
+      -6
+     ],
+     "sombra": true,
+     "alcance": 0.35,
+     "con": "dia"
+    },
+    {
+     "color": "#cfe2ff",
+     "fuerza": 1.2,
+     "desde": [
+      0.848,
+      4.266,
+      -4.492
+     ],
+     "hacia": [
+      0,
+      4.1,
+      -6
+     ],
+     "con": "dia"
+    },
+    {
+     "color": "#ffffff",
+     "fuerza": 0.9,
+     "desde": [
+      -0.754,
+      5.467,
+      -7.32
+     ],
+     "hacia": [
+      0,
+      4.1,
+      -6
+     ],
+     "con": "dia"
+    }
+   ],
+   "ambiente": {
+    "dia": 1,
+    "tarde": 0
+   },
+   "fotones": {
+    "modo": "dia"
+   },
+   "dialogos": [
+    {
+     "personaje": "tomas",
+     "texto": "[amazed, soft, revealing a secret] Por eso te llega azul desde todos lados.",
+     "inicio": 0.35
+    }
+   ]
+  },
+  {
+   "id": "p05",
+   "escenario": "azotea",
+   "duracion": 2.6,
+   "sala": "azotea",
+   "sonido": "azotea",
+   "acabado": {
+    "saturacion": 1.24,
+    "contraste": 1.14,
+    "vineta": 0.12
+   },
+   "altura_subtitulos": 0.79,
+   "sujeto": "nora",
+   "camara": {
+    "fov": 32,
+    "pulso": 0.0008,
+    "desenfoque": 0.012,
+    "claves": [
+     {
+      "t": 0,
+      "pos": [
+       0.805,
+       1.48,
+       -0.07
+      ],
+      "mira": [
+       -0.293,
+       1.39,
+       -0.105
+      ],
+      "foco": [
+       -0.293,
+       1.5,
+       -0.105
+      ]
+     },
+     {
+      "t": 2.6,
+      "pos": [
+       0.721,
+       1.473,
+       -0.073
+      ],
+      "mira": [
+       -0.293,
+       1.39,
+       -0.105
+      ],
+      "foco": [
+       -0.293,
+       1.5,
+       -0.105
+      ]
+     }
+    ]
+   },
+   "luces": [
+    {
+     "color": "#fff1d8",
+     "fuerza": 2.9,
+     "desde": [
+      -1,
+      5,
+      5.5
+     ],
+     "hacia": [
+      -0.34,
+      1.498,
+      -0.05
+     ],
+     "sombra": true,
+     "alcance": 1.5,
+     "con": "dia"
+    },
+    {
+     "color": "#cfe2ff",
+     "fuerza": 1.2,
+     "desde": [
+      1.244,
+      2.173,
+      -0.978
+     ],
+     "hacia": [
+      -0.34,
+      1.498,
+      -0.05
+     ],
+     "con": "dia"
+    },
+    {
+     "color": "#ffffff",
+     "fuerza": 0.9,
+     "desde": [
+      -1.726,
+      2.42,
+      0.774
+     ],
+     "hacia": [
+      -0.34,
+      1.498,
+      -0.05
+     ],
+     "con": "dia"
+    }
+   ],
+   "actores": [
+    {
+     "personaje": "nora",
+     "pos": [
+      -0.34,
+      -0.05
+     ],
+     "giro": 48,
+     "emociones": [
+      {
+       "t": 0,
+       "emocion": "sospecha",
+       "fuerza": 0.5,
+       "dura": 0.05
+      },
+      {
+       "t": 0.5,
+       "emocion": "calma",
+       "fuerza": 1,
+       "dura": 0.45
+      }
+     ],
+     "cabeza": [
+      {
+       "t": 0,
+       "dura": 0.05,
+       "giro": [
+        -21.371,
+        -29.36,
+        0
+       ]
+      },
+      {
+       "t": 0.5,
+       "dura": 0.45,
+       "giro": [
+        -4.949,
+        51.656,
+        0
+       ]
+      }
+     ],
+     "tronco": [
+      {
+       "t": 0,
+       "dura": 0.25,
+       "giro": [
+        0,
+        -8.971,
+        0
+       ]
+      },
+      {
+       "t": 0.5,
+       "dura": 0.65,
+       "giro": [
+        0,
+        15.784,
+        0
+       ]
+      }
+     ],
+     "mira": [
+      {
+       "t": 0,
+       "a": [
+        0.3,
+        4.5,
+        5
+       ]
+      },
+      {
+       "t": 0.5,
+       "a": [
+        0.36,
+        1.598,
+        -0.45
+       ]
+      }
+     ],
+     "manos": [
+      {
+       "t": 0,
+       "dura": 0.05,
+       "lado": "izq"
+      },
+      {
+       "t": 0,
+       "dura": 0.05,
+       "lado": "der"
+      }
+     ]
+    },
+    {
+     "personaje": "tomas",
+     "pos": [
+      0.36,
+      -0.45
+     ],
+     "giro": -40,
+     "emociones": [
+      {
+       "t": 0,
+       "emocion": "alegria",
+       "fuerza": 1,
+       "dura": 0.05
+      }
+     ],
+     "cabeza": [
+      {
+       "t": 0,
+       "dura": 0.05,
+       "giro": [
+        4.949,
+        -14.584,
+        0
+       ]
+      }
+     ],
+     "tronco": [
+      {
+       "t": 0,
+       "dura": 0.25,
+       "giro": [
+        0,
+        -4.456,
+        0
+       ]
+      }
+     ],
+     "mira": [
+      {
+       "t": 0,
+       "a": [
+        -0.34,
+        1.498,
+        -0.05
+       ]
+      }
+     ],
+     "manos": [
+      {
+       "t": 0,
+       "dura": 0.05,
+       "lado": "izq"
+      },
+      {
+       "t": 0,
+       "dura": 0.05,
+       "lado": "der"
+      }
+     ]
+    }
+   ],
+   "ambiente": {
+    "dia": 1,
+    "tarde": 0
+   },
+   "dialogos": [
+    {
+     "personaje": "nora",
+     "texto": "[thoughtful, testing him, slightly playful] ¿Y al atardecer?",
+     "inicio": 0.35
+    }
+   ]
+  },
+  {
+   "id": "p06",
+   "escenario": "azotea",
+   "duracion": 7.6,
+   "sala": "azotea",
+   "sonido": "azotea",
+   "acabado": {
+    "saturacion": 1.24,
+    "contraste": 1.14,
+    "vineta": 0.12
+   },
+   "altura_subtitulos": 0.79,
+   "camara": {
+    "fov": 46,
+    "pulso": 0.0008,
+    "desenfoque": 0.00468,
+    "claves": [
+     {
+      "t": 0,
+      "pos": [
+       -0.2,
+       1.7,
+       0.6
+      ],
+      "mira": [
+       -1.1,
+       2.45,
+       -8
+      ],
+      "foco": [
+       -1.1,
+       2.45,
+       -8
+      ]
+     },
+     {
+      "t": 7.6,
+      "pos": [
+       -0.276,
+       1.763,
+       -0.122
+      ],
+      "mira": [
+       -1.1,
+       2.45,
+       -8
+      ],
+      "foco": [
+       -1.1,
+       2.45,
+       -8
+      ]
+     }
+    ]
+   },
+   "luces": [
+    {
+     "color": "#fff1d8",
+     "fuerza": 2.9,
+     "desde": [
+      -1,
+      5,
+      5.5
+     ],
+     "hacia": [
+      -1.1,
+      2.45,
+      -8
+     ],
+     "sombra": true,
+     "alcance": 0.35,
+     "con": "dia"
+    },
+    {
+     "color": "#cfe2ff",
+     "fuerza": 1.2,
+     "desde": [
+      -0.042,
+      3.012,
+      -6.508
+     ],
+     "hacia": [
+      -1.1,
+      2.45,
+      -8
+     ],
+     "con": "dia"
+    },
+    {
+     "color": "#ffffff",
+     "fuerza": 0.9,
+     "desde": [
+      -2.038,
+      3.471,
+      -9.304
+     ],
+     "hacia": [
+      -1.1,
+      2.45,
+      -8
+     ],
+     "con": "dia"
+    },
+    {
+     "color": "#ff9a4d",
+     "fuerza": 3,
+     "desde": [
+      -2.4,
+      3,
+      -9
+     ],
+     "hacia": [
+      -1.1,
+      2.45,
+      -8
+     ],
+     "sombra": true,
+     "alcance": 0.35,
+     "con": "tarde"
+    },
+    {
+     "color": "#ffb48a",
+     "fuerza": 1.38,
+     "desde": [
+      -0.042,
+      3.012,
+      -6.508
+     ],
+     "hacia": [
+      -1.1,
+      2.45,
+      -8
+     ],
+     "con": "tarde"
+    },
+    {
+     "color": "#ff9a5a",
+     "fuerza": 1.26,
+     "desde": [
+      -2.038,
+      3.471,
+      -9.304
+     ],
+     "hacia": [
+      -1.1,
+      2.45,
+      -8
+     ],
+     "con": "tarde"
+    }
+   ],
+   "efectos": [
+    {
+     "tipo": "luz",
+     "capa": "dia",
+     "a": 0,
+     "inicio": 0.3,
+     "fin": 2.8
+    },
+    {
+     "tipo": "luz",
+     "capa": "tarde",
+     "a": 1,
+     "inicio": 0.3,
+     "fin": 2.8
+    }
+   ],
+   "ambiente": {
+    "dia": 1,
+    "tarde": 0
+   },
+   "fotones": {
+    "modo": "tarde",
+    "inicio": 1.2
+   },
+   "dialogos": [
+    {
+     "personaje": "tomas",
+     "texto": "[calm, poetic, slowing down] La luz cruza más aire. El azul se pierde por el camino y queda el naranja.",
+     "inicio": 0.35
+    }
+   ]
+  },
+  {
+   "id": "p07",
+   "escenario": "azotea",
+   "duracion": 5.766666666666667,
+   "sala": "azotea",
+   "sonido": "azotea",
+   "acabado": {
+    "saturacion": 1.24,
+    "contraste": 1.14,
+    "vineta": 0.12
+   },
+   "altura_subtitulos": 0.79,
+   "camara": {
+    "fov": 40,
+    "pulso": 0.0008,
+    "desenfoque": 0.0072,
+    "claves": [
+     {
+      "t": 0,
+      "pos": [
+       0.75,
+       1.4,
+       2.7
+      ],
+      "mira": [
+       0,
+       1.45,
+       -1.2
+      ],
+      "foco": [
+       0.36,
+       1.598,
+       -0.85
+      ]
+     },
+     {
+      "t": 5.766666666666667,
+      "pos": [
+       0.718,
+       1.402,
+       2.535
+      ],
+      "mira": [
+       0,
+       1.45,
+       -1.2
+      ],
+      "foco": [
+       0.36,
+       1.598,
+       -0.85
+      ]
+     }
+    ]
+   },
+   "luces": [
+    {
+     "color": "#ff9a4d",
+     "fuerza": 3,
+     "desde": [
+      -2.4,
+      3,
+      -9
+     ],
+     "hacia": [
+      0.01,
+      1.548,
+      -0.85
+     ],
+     "sombra": true,
+     "alcance": 1.5,
+     "con": "tarde"
+    },
+    {
+     "color": "#ffb48a",
+     "fuerza": 1.38,
+     "desde": [
+      1.217,
+      2.183,
+      0.532
+     ],
+     "hacia": [
+      0.01,
+      1.548,
+      -0.85
+     ],
+     "con": "tarde"
+    },
+    {
+     "color": "#ff9a5a",
+     "fuerza": 1.26,
+     "desde": [
+      -1.058,
+      2.505,
+      -2.056
+     ],
+     "hacia": [
+      0.01,
+      1.548,
+      -0.85
+     ],
+     "con": "tarde"
+    }
+   ],
+   "actores": [
+    {
+     "personaje": "nora",
+     "pos": [
+      -0.34,
+      -0.85
+     ],
+     "giro": 180,
+     "emociones": [
+      {
+       "t": 0,
+       "emocion": "calma",
+       "fuerza": 1,
+       "dura": 0.05
+      },
+      {
+       "t": 2.6,
+       "emocion": "sospecha",
+       "fuerza": 1,
+       "dura": 0.45
+      }
+     ],
+     "cabeza": [
+      {
+       "t": 0,
+       "dura": 0.05,
+       "giro": [
+        -3.427,
+        4.337,
+        0
+       ]
+      },
+      {
+       "t": 2.6,
+       "dura": 0.45,
+       "giro": [
+        -5.691,
+        -62,
+        0
+       ]
+      }
+     ],
+     "tronco": [
+      {
+       "t": 0,
+       "dura": 0.25,
+       "giro": [
+        0,
+        1.325,
+        0
+       ]
+      },
+      {
+       "t": 2.6,
+       "dura": 0.65,
+       "giro": [
+        0,
+        -19.8,
+        0
+       ]
+      }
+     ],
+     "mira": [
+      {
+       "t": 0,
+       "a": [
+        -1.2,
+        2.2,
+        -9
+       ]
+      },
+      {
+       "t": 2.6,
+       "a": [
+        0.36,
+        1.598,
+        -0.85
+       ]
+      }
+     ],
+     "manos": [
+      {
+       "t": 0,
+       "dura": 0.05,
+       "lado": "izq"
+      },
+      {
+       "t": 0,
+       "dura": 0.05,
+       "lado": "der"
+      }
+     ]
+    },
+    {
+     "personaje": "tomas",
+     "pos": [
+      0.36,
+      -0.85
+     ],
+     "giro": 180,
+     "emociones": [
+      {
+       "t": 0,
+       "emocion": "calma",
+       "fuerza": 1,
+       "dura": 0.05
+      },
+      {
+       "t": 1.5,
+       "emocion": "alegria",
+       "fuerza": 1,
+       "dura": 0.45
+      }
+     ],
+     "cabeza": [
+      {
+       "t": 0,
+       "dura": 0.05,
+       "giro": [
+        -2.905,
+        7.802,
+        0
+       ]
+      },
+      {
+       "t": 1.5,
+       "dura": 0.45,
+       "giro": [
+        5.691,
+        62,
+        0
+       ]
+      }
+     ],
+     "tronco": [
+      {
+       "t": 0,
+       "dura": 0.25,
+       "giro": [
+        0,
+        2.384,
+        0
+       ]
+      },
+      {
+       "t": 1.5,
+       "dura": 0.65,
+       "giro": [
+        0,
+        19.8,
+        0
+       ]
+      }
+     ],
+     "mira": [
+      {
+       "t": 0,
+       "a": [
+        -1.2,
+        2.2,
+        -9
+       ]
+      },
+      {
+       "t": 1.5,
+       "a": [
+        -0.34,
+        1.498,
+        -0.85
+       ]
+      }
+     ],
+     "manos": [
+      {
+       "t": 0,
+       "dura": 0.05,
+       "lado": "izq"
+      },
+      {
+       "t": 0,
+       "dura": 0.05,
+       "lado": "der"
+      }
+     ]
+    }
+   ],
+   "ambiente": {
+    "dia": 0,
+    "tarde": 1
+   },
+   "conjunto": true,
+   "dialogos": [
+    {
+     "personaje": "nora",
+     "texto": "[moved, whispering in awe] Qué bonito.",
+     "inicio": 0.35
+    },
+    {
+     "personaje": "tomas",
+     "texto": "[smug, proud, as if he made the sunset himself] De nada.",
+     "inicio": 2.7
+    }
+   ]
+  }
+ ]
+}

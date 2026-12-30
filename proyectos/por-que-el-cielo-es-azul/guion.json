@@ -1,0 +1,247 @@
+{
+ "titulo": "¿Por qué el cielo es azul?",
+ "categoria": "explicacion",
+ "escenario": "azotea",
+ "sonido": "azotea",
+ "semilla": 21,
+ "personajes": {
+  "nora": {
+   "nombre": "Nora",
+   "color": "#ffd24a",
+   "voz": "GB7fZx4ubHWxbBE05abF",
+   "modelo": "nora",
+   "sitio": "terraza-izquierda"
+  },
+  "tomas": {
+   "nombre": "Tomás",
+   "color": "#8fd0ff",
+   "modelo": "tomas",
+   "sitio": "terraza-derecha"
+  }
+ },
+ "escenas": [
+  {
+   "plano": "general",
+   "general": 0,
+   "a": "nora",
+   "entrada": 0.6,
+   "actuan": {
+    "nora": [
+     {
+      "emocion": "calma",
+      "mira": "arriba",
+      "gesto": "libre"
+     },
+     {
+      "t": 0.5,
+      "mira": "tomas"
+     },
+     {
+      "t": 1.6,
+      "mira": "arriba"
+     }
+    ],
+    "tomas": [
+     {
+      "emocion": "calma",
+      "mira": "arriba"
+     },
+     {
+      "t": 2.2,
+      "emocion": "alegria",
+      "mira": "nora"
+     }
+    ]
+   },
+   "dialogos": [
+    {
+     "personaje": "nora",
+     "texto": "[curious, dreamy, genuine wonder] Tomás, ¿por qué el cielo es azul?"
+    }
+   ]
+  },
+  {
+   "plano": "primer",
+   "a": "tomas",
+   "actuan": {
+    "tomas": [
+     {
+      "emocion": "alegria",
+      "mira": "nora"
+     },
+     {
+      "t": 1.4,
+      "emocion": "calma",
+      "mira": "arriba"
+     },
+     {
+      "t": 2.6,
+      "emocion": "alegria",
+      "mira": "nora",
+      "gesto": "ofrecer"
+     }
+    ],
+    "nora": {
+     "emocion": "calma",
+     "mira": "tomas",
+     "gesto": "libre"
+    }
+   },
+   "dialogos": [
+    {
+     "personaje": "tomas",
+     "texto": "[delighted to be asked, warm teacher, building excitement] La luz del sol parece blanca, pero lleva todos los colores."
+    }
+   ]
+  },
+  {
+   "plano": "detalle",
+   "detalle": "prisma",
+   "rayos": {
+    "inicio": 0.25
+   },
+   "ruidos": [
+    {
+     "tipo": "brillo",
+     "t": 0.8,
+     "volumen": 0.12
+    }
+   ],
+   "dialogos": [
+    {
+     "personaje": "tomas",
+     "texto": "[clear, intrigued, playful emphasis on azul] Al entrar en el aire, choca con él. Y el azul rebota mucho más que el rojo."
+    }
+   ]
+  },
+  {
+   "plano": "detalle",
+   "detalle": "cielo",
+   "fotones": {
+    "modo": "dia"
+   },
+   "cola": 0.9,
+   "dialogos": [
+    {
+     "personaje": "tomas",
+     "texto": "[amazed, soft, revealing a secret] Por eso te llega azul desde todos lados."
+    }
+   ]
+  },
+  {
+   "plano": "primer",
+   "a": "nora",
+   "actuan": {
+    "nora": [
+     {
+      "emocion": "sospecha",
+      "fuerza": 0.5,
+      "mira": "arriba",
+      "gesto": "libre"
+     },
+     {
+      "t": 0.5,
+      "emocion": "calma",
+      "mira": "tomas"
+     }
+    ],
+    "tomas": {
+     "mira": "nora",
+     "gesto": "libre"
+    }
+   },
+   "dialogos": [
+    {
+     "personaje": "nora",
+     "texto": "[thoughtful, testing him, slightly playful] ¿Y al atardecer?"
+    }
+   ]
+  },
+  {
+   "plano": "detalle",
+   "detalle": "horizonte",
+   "fotones": {
+    "modo": "tarde",
+    "inicio": 1.2
+   },
+   "cola": 0.9,
+   "efectos": [
+    {
+     "tipo": "luz",
+     "capa": "dia",
+     "a": 0,
+     "inicio": 0.3,
+     "fin": 2.8
+    },
+    {
+     "tipo": "luz",
+     "capa": "tarde",
+     "a": 1,
+     "inicio": 0.3,
+     "fin": 2.8
+    }
+   ],
+   "dialogos": [
+    {
+     "personaje": "tomas",
+     "texto": "[calm, poetic, slowing down] La luz cruza más aire. El azul se pierde por el camino y queda el naranja."
+    }
+   ]
+  },
+  {
+   "plano": "general",
+   "general": 1,
+   "a": "tomas",
+   "cola": 1.5,
+   "sitios": {
+    "nora": "baranda-izquierda",
+    "tomas": "baranda-derecha"
+   },
+   "actuan": {
+    "nora": [
+     {
+      "emocion": "calma",
+      "mira": [
+       -1.2,
+       2.2,
+       -9
+      ],
+      "gesto": "libre"
+     },
+     {
+      "t": 2.6,
+      "mira": "tomas",
+      "emocion": "sospecha"
+     }
+    ],
+    "tomas": [
+     {
+      "emocion": "calma",
+      "mira": [
+       -1.2,
+       2.2,
+       -9
+      ],
+      "gesto": "libre"
+     },
+     {
+      "t": 1.5,
+      "emocion": "alegria",
+      "mira": "nora"
+     }
+    ]
+   },
+   "dialogos": [
+    {
+     "personaje": "nora",
+     "texto": "[moved, whispering in awe] Qué bonito.",
+     "pausa": 0.7
+    },
+    {
+     "personaje": "tomas",
+     "texto": "[smug, proud, as if he made the sunset himself] De nada."
+    }
+   ]
+  }
+ ]
+}

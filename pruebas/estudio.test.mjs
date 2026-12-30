@@ -153,3 +153,8 @@ test('la música sigue el estilo, se repite igual y calla cuando toca', async ()
   const { musicaDe } = await import('../motor/musica.mjs'), m = JSON.parse(fs.readFileSync(path.join(raiz, 'motor/estilos.json'))).comedia.musica, a = musicaDe(m, 12, 3, [[4, 6]]);
   assert.deepEqual(a, musicaDe(m, 12, 3, [[4, 6]])); assert.ok(a.length > 20); assert.ok(!a.some(n => n.inicio > 4.02 && n.inicio < 5.95)); assert.deepEqual(musicaDe(undefined, 9, 1), []);
 });
+
+test('la luz que deja un plano sigue en el siguiente, y cada capa trae sus luces', async () => {
+  const { dirigir } = await import('../motor/director.mjs'), p = validar(dirigir(guion({ categoria: 'explicacion', escenario: 'azotea', personajes: { nora: { nombre: 'Nora', color: '#ffffff', modelo: 'nora', sitio: 'baranda-izquierda' } }, escenas: [{ plano: 'general', dura: 2 }, { plano: 'detalle', detalle: 'horizonte', dura: 3, fotones: { modo: 'tarde' }, efectos: [{ tipo: 'luz', capa: 'dia', a: 0, inicio: 0, fin: 2 }, { tipo: 'luz', capa: 'tarde', a: 1, inicio: 0, fin: 2 }] }, { plano: 'general', dura: 2 }] }), { duracionVoz: () => 1 }));
+  assert.deepEqual(p.planos.map(q => [q.ambiente.dia, q.ambiente.tarde]), [[1, 0], [1, 0], [0, 1]]); assert.deepEqual(p.planos.map(q => [...new Set(q.luces.map(l => l.con))]), [['dia'], ['dia', 'tarde'], ['tarde']]);
+});

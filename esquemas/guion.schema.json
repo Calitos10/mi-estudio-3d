@@ -204,7 +204,8 @@
             "tristeza",
             "enfado",
             "alegria",
-            "sospecha", "dormido"
+            "sospecha",
+            "dormido"
            ]
           },
           "fuerza": {
@@ -282,7 +283,8 @@
              "tristeza",
              "enfado",
              "alegria",
-             "sospecha", "dormido"
+             "sospecha",
+             "dormido"
             ]
            },
            "fuerza": {
@@ -373,6 +375,12 @@
       "type": "number",
       "exclusiveMinimum": 0,
       "description": "1 es lo normal; más, cámara más lejos"
+     },
+     "rayos": {
+      "type": "object"
+     },
+     "fotones": {
+      "type": "object"
      }
     }
    }

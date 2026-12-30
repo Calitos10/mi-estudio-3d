@@ -158,12 +158,46 @@ def pizarra(q, d):
     w, h = d.get('ancho', .8), d.get('alto', 1.1); q.caja(0, 0, 0, w + .07, h + .07, .03, M('#a8703f', .45, 'maderaZ'), .006); q.caja(0, 0, .013, w, h, .008, M('#26302d', .85, 'suave'), 0); c = M('#f6efe0', .9); q.texto(d['lineas'][0], 0, h * .36, .019, h * .115, M('#f0b95a', .9)); n = len(d['lineas']) - 1
     for i, t in enumerate(d['lineas'][1:]): q.texto(t, 0, h * (.19 - .60 * i / max(1, n - 1)), .019, h * .070, c)
 def rotulo(q, d): q.texto(d['texto'], 0, 0, .012, d.get('alto', .3), M(d.get('color', '#ffd08a'), .4, e=d.get('luz', 0), capa='lampara' if d.get('luz') else None))
+def cajas(q, l, m):
+    """Muchas cajas en una sola malla (rápido). l: (x, y, z, ancho, alto, fondo) con y en la base."""
+    v, c = [], []
+    for x, y, z, w, h, f in l:
+        n = len(v); v += [q.p(x + a * w / 2, y + b * h, z + e * f / 2) for b in (0, 1) for a, e in ((-1, 1), (1, 1), (1, -1), (-1, -1))]; c += [tuple(n + i for i in k) for k in ((0, 1, 5, 4), (1, 2, 6, 5), (2, 3, 7, 6), (3, 0, 4, 7), (4, 5, 6, 7))]
+    me = bpy.data.meshes.new('p'); me.from_pydata(v, [], c); o = bpy.data.objects.new('p', me); S.collection.objects.link(o); bpy.ops.object.select_all(action='DESELECT'); o.select_set(True); bpy.context.view_layer.objects.active = o; return fin(o, 'p', m, q.g, 0)
+def ciudad(q, d):
+    """Tejados y edificios alrededor de una azotea. radio0, radio1: distancia; suelo: altura de la calle; encendidas: capa en la que se encienden ventanas."""
+    P = d.get('colores', ['#f0dcc0', '#e8b99a', '#f5ead6', '#d9a58a', '#c9d3d6', '#e6cf9f']); por, osc, luz_, tej = {}, [], [], []; y0 = d.get('suelo', -9)
+    for i in range(d.get('cuantos', 110)):
+        a = rnd() * 6.283; r = d.get('radio0', 7) + (d.get('radio1', 34) - d.get('radio0', 7)) * rnd() ** .8; x, z = r * math.sin(a), r * math.cos(a); w, f = 2.2 + 2.6 * rnd(), 2.2 + 2.2 * rnd(); alto = -y0 + (-2.6 + 2.2 * rnd() if r < 13 else -1.0 + r * (.03 + .17 * rnd() ** 1.6)); c = random.choice(P); por.setdefault(c, []).append((x, y0, z, w, alto, f)); t = y0 + alto
+        tej += [(x, t, z, w + .16, .12, f + .16)]
+        if rnd() < .6: por[c].append((x + (rnd() - .5) * w * .5, t, z, .9, .8, .9))
+        s = -1 if z > 0 else 1; e = -1 if x > 0 else 1
+        for k in range(4):
+            for j in range(int(w / .8)): (luz_ if rnd() < .38 else osc).append((x - w / 2 + .5 + j * .8, t - 1.15 - k * 1.15, z + s * (f / 2 + .01), .36, .62, .03))
+            for j in range(int(f / .8)): (luz_ if rnd() < .38 else osc).append((x + e * (w / 2 + .01), t - 1.15 - k * 1.15, z - f / 2 + .5 + j * .8, .03, .62, .36))
+    for c, l in por.items(): cajas(q, l, M(c, .9))
+    cajas(q, tej, M('#b8623f', .9)); cajas(q, osc, M('#4a6478', .3)); cajas(q, luz_, M('#ffcf87', .4, e=d.get('fuerza', 5), capa=d['encendidas']) if d.get('encendidas') else M('#4a6478', .3)); q.caja(0, y0 - .1, 0, 90, .1, 90, M('#8a8f8a', .9), 0)
+def guirnalda(q, d):
+    """Cable con bombillas entre dos puntos. a, b: puntos; cae: cuánto cuelga; capa: en la que se enciende."""
+    a, b, n = d['a'], d['b'], d.get('bombillas', 12); f = lambda u: (a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u - d.get('cae', .4) * 4 * u * (1 - u), a[2] + (b[2] - a[2]) * u); q.tubo([f(i / 16) for i in range(17)], .006, M('#2b2b2b', .6))
+    for i in range(n): x, y, z = f((i + .5) / n); q.cil(x, y - .03, z, .014, .045, M('#2b2b2b', .5)); q.bola(x, y - .08, z, .034, M('#ffd9a0', .25, e=16, capa=d['capa']), (1, 1.2, 1))
+def tendedero(q, d):
+    """Cuerda a lo largo de x con ropa tendida que cae con pliegues."""
+    L = d['largo']; h = d.get('alto', 2.0); m = M('#d8d2c4', .5); [q.cil(x, h / 2, 0, .025, h, m) for x in (-L / 2, L / 2)]; q.tubo([(-L / 2, h - .04, 0), (0, h - .09, 0), (L / 2, h - .04, 0)], .004, M('#f4efe4', .7)); x = -L / 2 + .12; k = 0
+    while x < L / 2 - .3:
+        w = min(.55 + .4 * rnd(), L / 2 - .08 - x); H = .7 + .55 * rnd(); fa = rnd() * 6; n, r = 26, 14; v = [q.p(x + w * i / n, h - .085 - H * j / r, (.012 + .05 * j / r) * math.sin(i * .95 + fa + .25 * math.sin(j * .5))) for j in range(r + 1) for i in range(n + 1)]; me = bpy.data.meshes.new('p'); me.from_pydata(v, [], [(j * (n + 1) + i, j * (n + 1) + i + 1, (j + 1) * (n + 1) + i + 1, (j + 1) * (n + 1) + i) for j in range(r) for i in range(n)]); o = bpy.data.objects.new('p', me); S.collection.objects.link(o); bpy.ops.object.select_all(action='DESELECT'); o.select_set(True); bpy.context.view_layer.objects.active = o
+        g = o.modifiers.new('g', 'SOLIDIFY'); g.thickness = .006; bpy.ops.object.modifier_apply(modifier='g'); fin(o, 'p', M(d.get('colores', ['#ffffff', '#f0b95a', '#e0694b', '#8fc7e8'])[k % len(d.get('colores', '1234'))], .9, 'tela'), q.g, 0); [q.caja(x + a, h - .075, 0, .014, .06, .03, M('#c99a62', .6), .002) for a in (.05, w - .05)]; x += w + .09; k += 1
+def jardinera(q, d):
+    L = d['largo']; q.caja(0, .17, 0, L, .34, .34, M(d.get('color', '#b87a45'), .5, 'suave'), .02); q.caja(0, .335, 0, L - .05, .02, .29, M('#4a3322', .95), 0)
+    for i in range(int(L / .055)):
+        x, z, h = (rnd() - .5) * (L - .12), (rnd() - .5) * .2, .12 + .26 * rnd(); q.tubo([(x, .33, z), (x + (rnd() - .5) * .05, .33 + h * .6, z), (x + (rnd() - .5) * .12, .33 + h, z + (rnd() - .5) * .08)], .004, M('#3f8f4f', .7)); [q.bola(x + (rnd() - .5) * .10, .33 + h * (.4 + .6 * rnd()), z + (rnd() - .5) * .10, .035, M(random.choice(['#3f8f4f', '#66a85a', '#4f9a55']), .7), (1, .45, .8)) for _ in range(3)]
+        if rnd() < .55: c = random.choice(d.get('flores', ['#f26d5b', '#ffd23a', '#ffffff', '#f09ab0'])); y = .33 + h; [q.bola(x + .022 * math.cos(k * 1.2566), y, z + .022 * math.sin(k * 1.2566), .016, M(c, .6), (1, .6, 1)) for k in range(5)]; q.bola(x, y + .006, z, .012, M('#f0b23a', .6))
 def caja_simple(q, d): q.caja(0, d['tam'][1] / 2, 0, *d['tam'], M(d.get('color', '#e8dcc4'), d.get('brillo', .6), d.get('tex', 'liso'), e=d.get('luz', 0)), d.get('bisel', .01))
-CATALOGO = {k: v for k, v in globals().items() if k in ('habitacion', 'encimera', 'nevera', 'mesa_redonda', 'silla', 'estante', 'lampara_colgante', 'cuadro', 'reloj', 'planta', 'taza', 'plato', 'cafetera', 'frutero', 'caja_rosa', 'sofa', 'alfombra', 'lampara_pie', 'donut', 'migas', 'paloma', 'exterior', 'caja_simple', 'barra', 'taburete', 'espresso', 'paquete', 'granos', 'azulejos', 'pizarra', 'rotulo')}
+CATALOGO = {k: v for k, v in globals().items() if k in ('habitacion', 'encimera', 'nevera', 'mesa_redonda', 'silla', 'estante', 'lampara_colgante', 'cuadro', 'reloj', 'planta', 'taza', 'plato', 'cafetera', 'frutero', 'caja_rosa', 'sofa', 'alfombra', 'lampara_pie', 'donut', 'migas', 'paloma', 'exterior', 'caja_simple', 'barra', 'taburete', 'espresso', 'paquete', 'granos', 'azulejos', 'pizarra', 'rotulo', 'ciudad', 'guirnalda', 'tendedero', 'jardinera')}
 for d in D['piezas']:
     if d['pieza'] not in CATALOGO: raise SystemExit(f"No existe la pieza {d['pieza']}. Hay: {', '.join(sorted(CATALOGO))}")
     g = d.get('suelta') or d.get('grupo', 'muebles'); q = Pz(d, g); CATALOGO[d['pieza']](q, d)
-    if d['pieza'] == 'exterior':   # el paisaje pintado no tapa el sol
+    if d['pieza'] in ('exterior', 'ciudad'):   # el paisaje pintado no tapa el sol
         for o in GR:
             if GR[o] == g: o.visible_shadow = False
     if d.get('suelta'): PIEZAS[g] = dict(mallas=[g], centro=[0, 0, 0], **({'oculta': True} if d.get('oculta') else {}))

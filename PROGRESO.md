@@ -7,19 +7,17 @@
 - **Fase 4a:** aprobada (`la-escalera-cine`). Es el nivel de referencia para todos los vídeos, con decorados distintos.
 - **Fase 4b:** aprobada (`planta-menos-tres`, 48 s).
 - **Fase 5:** aprobada (`el-ultimo-donut`, comedia de 32 s).
-- **Fase 6:** guiones aprobados. Anuncio `anuncio-cafe-lunes` hecho, pendiente de que el usuario lo apruebe. Después, la explicación «¿Por qué el cielo es azul?».
+- **Fase 6:** anuncio `anuncio-cafe-lunes` aprobado. Explicación `por-que-el-cielo-es-azul` hecha, pendiente de que el usuario la apruebe.
 - **Rama:** `fase-1-cadena-minima`.
 
 ## Siguiente paso
-Esperar la aprobación del anuncio y seguir con la explicación. Guion aprobado, en una azotea con macetas, ciudad y cielo:
-1. Los dos miran arriba. Nora: «Tomás, ¿por qué el cielo es azul?»
-2. Tomás, encantado: «La luz del sol parece blanca, pero lleva todos los colores.»
-3. Detalle, un cristal reparte la luz en un arcoíris. Tomás: «Al entrar en el aire, choca con él. Y el azul rebota mucho más que el rojo.»
-4. Cielo con puntos azules rebotando. Tomás: «Por eso te llega azul desde todos lados.»
-5. Nora, pensando: «¿Y al atardecer?»
-6. La luz cambia a naranja. Tomás: «La luz cruza más aire. El azul se pierde por el camino y queda el naranja.»
-7. Los dos de espaldas ante el atardecer. Nora: «Qué bonito.» Tomás: «De nada.»
- Cómo se hace un vídeo: `GUIA.md`.
+Esperar la aprobación de la explicación. Con ella se cierra la fase 6 y sigue la fase 7 de `PLAN.md`. Cómo se hace un vídeo: `GUIA.md`.
+
+## Resultado de la fase 6: explicación
+- `por-que-el-cielo-es-azul`: 37 s, 7 planos, decorado nuevo `azotea` con dos luces horneadas (día y atardecer). 637 caracteres, todas las frases a la primera.
+- Motor (`motor/luz.js`): cielo que cambia, prisma y granos de luz. La luz que deja un plano sigue en el siguiente.
+- Arreglado para todos: de pie, las rodillas ya no quedan dobladas.
+- Límite: los granos de luz son un dibujo para entender la idea, no una simulación física.
 
 ## Resultado de la fase 6: anuncio
 - `anuncio-cafe-lunes`: 21 s, 6 planos, decorado nuevo `cafeteria`, marca inventada. Mismo motor: guion en datos y categoría `anuncio`.
