@@ -15,4 +15,5 @@
 | scikit-image 0.26.0 | BSD | Fabricar la malla de la mano |
 | Escenario pasillo-noche, objeto mano-movil, pantalla de llamada, sonidos de pasos y pomo | Propios, hechos por código | Vídeo de la fase 2 |
 | Audios de `proyectos/*/audio` | Generados en ElevenLabs con plan Starter y la voz `yv3vt90rgveHul7WsJb3` | Voces de los vídeos |
+| Audios de `proyectos/fase-3-personajes` | Generados en ElevenLabs con plan Starter; voces de la biblioteca: Sofia, Elena y Marina, y la de Tomás (Ricky) | Pruebas de voz para Nora |
 | referencia_1.mp4, referencia_2.mp4 | De terceros (@ultimadecision2) | Solo análisis. No se reutiliza nada |
