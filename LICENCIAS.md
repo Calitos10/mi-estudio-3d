@@ -31,3 +31,6 @@
 | Voces de `proyectos/por-que-el-cielo-es-azul` | ElevenLabs, plan Starter: Marina (Nora) y Ricky (Tomás) | 637 caracteres, más una frase regrabada (unos 130) |
 | `biblioteca/escenarios/cocina-noche`, `biblioteca/objetos/movil` y pantallas de mensajes (`motor/mensajes.js`) | Creados por código | Propio |
 | Voces de `proyectos/a-las-3-07` (y su versión B) | ElevenLabs, plan Starter: Marina (Nora) | 231 caracteres |
+| `biblioteca/personajes/amparo` y `leo` | Creados por código: `fabricas/personajes/` | Propios |
+| `biblioteca/escenarios/comedor` y su foto de Navidad | Creados por código; la foto es una imagen del propio motor | Propio |
+| Muestras de `proyectos/cuatro-platos/muestras-voz` | ElevenLabs, plan Starter, voces de España de su biblioteca: Rosa, Tete, Alegría Sana, Mateo, Álvaro y Diego | 429 caracteres |

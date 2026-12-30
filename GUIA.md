@@ -47,4 +47,4 @@ En la lista van también los `sitios` (dónde se sienta o está cada personaje),
 Los trozos dibujados se guardan en `.cache/planos` (máximo 3 GB; se borra lo más antiguo). Cambiar un guion redibuja solo los planos tocados; cambiar el motor o un decorado, todo lo que lo use. La caché no va al repositorio: en una sesión nueva se dibuja todo otra vez.
 
 ## Lo que todavía no hace solo
-Personajes nuevos, y que el director ponga a andar a alguien (el motor sí sabe: `pasos` en `proyecto.json`).
+Personajes nuevos sin tocar código (hoy: sus medidas van en `fabricas/personajes/personaje.py` y se exportan con `--paso .08`), y que el director ponga a andar a alguien (el motor sí sabe: `pasos` en `proyecto.json`).

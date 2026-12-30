@@ -1,0 +1,321 @@
+{
+ "nombre": "Comedor de noche con pasillo al fondo",
+ "fondo": "#04060d",
+ "sin_sombra": [
+  "fuera"
+ ],
+ "luces": [
+  {
+   "tipo": "cielo",
+   "color": "#5b78c8",
+   "suelo": "#1a1420",
+   "fuerza": 0.2
+  }
+ ],
+ "ambiente": {
+  "luna": 0.6,
+  "lampara": 1,
+  "rayo": 0
+ },
+ "salas": {
+  "comedor": {
+   "min": [
+    -2.1,
+    0,
+    -2.4
+   ],
+   "max": [
+    2.1,
+    2.6,
+    2.5
+   ],
+   "centro": [
+    0,
+    1.35,
+    0.3
+   ]
+  }
+ },
+ "espejos": {
+  "suelo": {
+   "mallas": [
+    "suelo"
+   ],
+   "punto": [
+    0,
+    0,
+    0
+   ],
+   "normal": [
+    0,
+    1,
+    0
+   ]
+  },
+  "cristal": {
+   "mallas": [
+    "cristal"
+   ],
+   "punto": [
+    -2.16,
+    1.6,
+    0
+   ],
+   "normal": [
+    1,
+    0,
+    0
+   ],
+   "limpio": true
+  }
+ },
+ "acabado": {
+  "exposicion": 1.45,
+  "brillo": 0.18,
+  "umbral": 1.4,
+  "saturacion": 1.1,
+  "contraste": 1.08,
+  "vineta": 0.38
+ },
+ "sitios": {
+  "silla-pasillo": {
+   "pos": [
+    0,
+    0.83
+   ],
+   "giro": 180,
+   "sentado": {
+    "asiento": 0.47,
+    "brazos": 0.735,
+    "ancho": 0.215,
+    "alcance": 0.27
+   },
+   "mesa": 0.75
+  },
+  "silla-aparador": {
+   "pos": [
+    0,
+    -0.83
+   ],
+   "giro": 0,
+   "sentado": {
+    "asiento": 0.47,
+    "brazos": 0.735,
+    "ancho": 0.215,
+    "alcance": 0.27
+   },
+   "mesa": 0.75
+  },
+  "silla-ventana": {
+   "pos": [
+    -0.7,
+    0
+   ],
+   "giro": 90,
+   "sentado": {
+    "asiento": 0.47,
+    "brazos": 0.735,
+    "ancho": 0.215,
+    "alcance": 0.27
+   },
+   "mesa": 0.75
+  },
+  "silla-pared": {
+   "pos": [
+    0.73,
+    0
+   ],
+   "giro": -90,
+   "sentado": {
+    "asiento": 0.47,
+    "brazos": 0.735,
+    "ancho": 0.215,
+    "alcance": 0.27,
+    "manta": false
+   },
+   "mesa": 0.75
+  }
+ },
+ "detalles": {
+  "foto": {
+   "en": [
+    0.62,
+    1.07,
+    -2.12
+   ],
+   "desde": [
+    -0.05,
+    0.06,
+    0.62
+   ],
+   "fov": 38
+  },
+  "ventana": {
+   "en": [
+    -2.1,
+    1.55,
+    0
+   ],
+   "desde": [
+    1.9,
+    0,
+    0.25
+   ],
+   "fov": 42
+  },
+  "cenital": {
+   "en": [
+    0,
+    0.8,
+    0
+   ],
+   "desde": [
+    0,
+    3.5,
+    0.001
+   ],
+   "fov": 50
+  }
+ },
+ "generales": [
+  {
+   "pos": [
+    1.7,
+    1.55,
+    2.1
+   ],
+   "mira": [
+    -0.25,
+    0.95,
+    -0.35
+   ],
+   "fov": 50
+  },
+  {
+   "pos": [
+    1.75,
+    1.35,
+    -1.7
+   ],
+   "mira": [
+    -0.2,
+    0.95,
+    0.5
+   ],
+   "fov": 50
+  }
+ ],
+ "luz_actores": {
+  "luna": {
+   "principal": {
+    "desde": [
+     -1.9,
+     1.7,
+     0
+    ],
+    "color": "#9db8ff",
+    "fuerza": 1.0
+   },
+   "relleno": {
+    "color": "#7f9cf0",
+    "fuerza": 0.5
+   },
+   "contra": {
+    "color": "#9db8ff",
+    "fuerza": 1.6
+   }
+  },
+  "lampara": {
+   "principal": {
+    "desde": [
+     0,
+     1.95,
+     0
+    ],
+    "color": "#ffc27a",
+    "fuerza": 2.4
+   },
+   "relleno": {
+    "desde": [
+     0,
+     0.95,
+     0
+    ],
+    "color": "#ffb487",
+    "fuerza": 1.5
+   }
+  },
+  "rayo": {
+   "principal": {
+    "desde": [
+     -1.9,
+     1.8,
+     0
+    ],
+    "color": "#dbe7ff",
+    "fuerza": 5
+   }
+  }
+ },
+ "origen": "Creado por código: fabricas/escenarios/decorado.py comedor.json",
+ "licencia": "Propio",
+ "modelo": "modelo.glb",
+ "capas": [
+  "luna",
+  "lampara",
+  "rayo"
+ ],
+ "pases": {
+  "techo": {
+   "luna": "luna-techo.exr",
+   "lampara": "lampara-techo.exr",
+   "rayo": "rayo-techo.exr"
+  },
+  "suelo": {
+   "luna": "luna-suelo.exr",
+   "lampara": "lampara-suelo.exr",
+   "rayo": "rayo-suelo.exr"
+  },
+  "muros": {
+   "luna": "luna-muros.exr",
+   "lampara": "lampara-muros.exr",
+   "rayo": "rayo-muros.exr"
+  },
+  "muebles": {
+   "luna": "luna-muebles.exr",
+   "lampara": "lampara-muebles.exr",
+   "rayo": "rayo-muebles.exr"
+  },
+  "mesa": {
+   "luna": "luna-mesa.exr",
+   "lampara": "lampara-mesa.exr",
+   "rayo": "rayo-mesa.exr"
+  },
+  "lampara": {
+   "luna": "luna-lampara.exr",
+   "lampara": "lampara-lampara.exr",
+   "rayo": "rayo-lampara.exr"
+  },
+  "foto": {
+   "luna": "luna-foto.exr",
+   "lampara": "lampara-foto.exr",
+   "rayo": "rayo-foto.exr"
+  },
+  "cristal": {
+   "luna": "luna-cristal.exr",
+   "lampara": "lampara-cristal.exr",
+   "rayo": "rayo-cristal.exr"
+  },
+  "fuera": {
+   "luna": "luna-fuera.exr",
+   "lampara": "lampara-fuera.exr",
+   "rayo": "rayo-fuera.exr"
+  },
+  "pasillo": {
+   "luna": "luna-pasillo.exr",
+   "lampara": "lampara-pasillo.exr",
+   "rayo": "rayo-pasillo.exr"
+  }
+ },
+ "piezas": {}
+}

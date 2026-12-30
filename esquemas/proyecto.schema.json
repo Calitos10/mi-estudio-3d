@@ -1193,6 +1193,13 @@
      "corte": {
       "type": "number",
       "description": "Aire tras la última frase; negativo: el corte llega antes de que acabe el audio"
+     },
+     "quita": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "Partes del decorado que no se ven en este plano, por ejemplo el techo en un cenital"
      }
     }
    }

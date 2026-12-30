@@ -156,6 +156,7 @@ async function prepararCapas(m, base, e, p, objetos, actores, semilla) {
   }
   const res = await poblar(p, objetos, actores, semilla); if (e.niebla) s.fog = new T.FogExp2('#000000', e.niebla.densidad);
   const marcador = e.marcador && crearMarcador(e.marcador); if (marcador) s.add(marcador.o);
+  for (const n of p.quita ?? []) { if (!mallas[n]) throw new Error(`El escenario no tiene "${n}" para quitarlo`); mallas[n].visible = false; }
   r.shadowMap.autoUpdate = false; return { capas: com, e, uni: com, espejos, sombras, mallas, marcador, ojo, cubo, nada, pmrem: new T.PMREMGenerator(r), ...res };
 }
 function animarCapas(t) {
