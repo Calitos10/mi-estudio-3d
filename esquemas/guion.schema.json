@@ -77,6 +77,10 @@
      "sin_reflejo": {
       "type": "boolean",
       "description": "No sale en espejos ni cristales"
+     },
+     "bocadillo": {
+      "description": "Color de su bocadillo: granate, azul, verde, naranja o #rrggbb",
+      "type": "string"
      }
     }
    }
@@ -409,6 +413,13 @@
           "type": "string"
          },
          "description": "Cómo se escribe en el subtítulo lo que se dice en letra: {\"cien mil\": \"100.000\"}"
+        },
+        "bocadillo": {
+         "description": "Va en un bocadillo y no en los subtítulos: pos y cola en partes de la pantalla, o cola en metros",
+         "type": "object",
+         "required": [
+          "pos"
+         ]
         }
        }
       }
@@ -684,6 +695,161 @@
      "ciudad": {
       "type": "object",
       "description": "Escenario ciudad (motor/ciudad.js): luz, cambios (olas de ventanas), especiales, siluetas, calcas, farolas, tren, estacion, charcos"
+     },
+     "gente": {
+      "description": "Personajes de un plano libre: puesto del escenario o marco, y lo que hacen",
+      "type": "array",
+      "items": {
+       "type": "object",
+       "required": [
+        "personaje"
+       ],
+       "properties": {
+        "personaje": {
+         "type": "string"
+        },
+        "puesto": {
+         "type": "string"
+        },
+        "actua": {
+         "type": "array",
+         "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+           "t": {
+            "type": "number"
+           },
+           "dura": {
+            "type": "number"
+           },
+           "fuerza": {
+            "type": "number"
+           },
+           "golpe": {
+            "type": "number"
+           },
+           "puntillas": {
+            "type": "number"
+           },
+           "empana": {
+            "type": "number"
+           },
+           "emocion": {
+            "type": "string"
+           },
+           "pose": {
+            "type": "string"
+           },
+           "cabeza": {
+            "type": "array",
+            "minItems": 3,
+            "maxItems": 3,
+            "items": {
+             "type": "number"
+            }
+           },
+           "tronco": {
+            "type": "array",
+            "minItems": 3,
+            "maxItems": 3,
+            "items": {
+             "type": "number"
+            }
+           },
+           "mira": {
+            "type": [
+             "string",
+             "array"
+            ]
+           },
+           "manos": {
+            "type": "object"
+           }
+          }
+         }
+        }
+       }
+      }
+     },
+     "utileria": {
+      "description": "Objetos sueltos o en la mano: motor/utileria.js",
+      "type": "array",
+      "items": {
+       "type": "object",
+       "required": [
+        "objeto"
+       ]
+      }
+     },
+     "partida": {
+      "description": "Pantalla partida en dos tomas",
+      "type": "object",
+      "required": [
+       "mitades"
+      ]
+     },
+     "monitor": {
+      "description": "El monitor del escenario muestra lo que ve su cámara",
+      "type": [
+       "boolean",
+       "object"
+      ]
+     },
+     "vinetas": {
+      "description": "Rótulos, destellos y borde de monitor",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "rotulos": {
+        "type": "array"
+       },
+       "destellos": {
+        "type": "array"
+       },
+       "tubo": {
+        "type": "boolean"
+       }
+      }
+     },
+     "bocadillos": {
+      "description": "Bocadillos sin frase hablada",
+      "type": "array",
+      "items": {
+       "type": "object",
+       "required": [
+        "texto",
+        "pos",
+        "cola",
+        "inicio",
+        "fin",
+        "color"
+       ]
+      }
+     },
+     "marcadores": {
+      "description": "true: a la vista; entran: aparecen uno a uno; cambios: [{t, id, valor}]",
+      "type": [
+       "boolean",
+       "object"
+      ]
+     },
+     "luz": {
+      "description": "De qué salas del escenario se encienden las luces de los personajes",
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "espejos": {
+      "description": "Espejos que se dibujan; [] ninguno",
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "sombra": {
+      "type": "number"
      }
     }
    }
@@ -714,14 +880,16 @@
    "properties": {
     "estilo": {
      "enum": [
-      "palabras"
+      "palabras",
+      "comedia"
      ]
     },
     "destaca": {
-     "type": "array",
-     "items": {
-      "type": "string"
-     }
+     "type": [
+      "array",
+      "object"
+     ],
+     "description": "Palabras destacadas; en \"comedia\", cada una con su color"
     },
     "altura": {
      "type": "number"
@@ -735,7 +903,7 @@
      "description": "Letras por línea. Normal: 19"
     }
    },
-   "description": "\"palabras\": arriba, la palabra que se dice en blanco, las anteriores atenuadas y recuadro en las de \"destaca\""
+   "description": "\"palabras\": arriba, la palabra que se dice en blanco, las anteriores atenuadas y recuadro en las de \"destaca\". \"comedia\": abajo, grandes, con las de \"destaca\" en su color; los personajes hablan en bocadillos"
   },
   "ritmo_voz": {
    "type": "number",
@@ -765,6 +933,36 @@
     "calla": {
      "type": "string",
      "description": "Plano en el que la música se corta en seco y no suena"
+    }
+   }
+  },
+  "marcadores": {
+   "description": "Marcadores de arriba a la izquierda; se conservan de un plano a otro",
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "id",
+     "texto",
+     "valor"
+    ],
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "texto": {
+      "type": "string"
+     },
+     "valor": {
+      "type": "string"
+     },
+     "color": {
+      "type": "string"
+     },
+     "corazon": {
+      "type": "boolean"
+     }
     }
    }
   }

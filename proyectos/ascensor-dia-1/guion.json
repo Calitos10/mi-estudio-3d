@@ -1,0 +1,3176 @@
+{
+ "titulo": "Ascensor, día 1",
+ "categoria": "romcom",
+ "semilla": 12,
+ "subtitulos": {
+  "estilo": "comedia",
+  "destaca": {
+   "enamorado": "#ff6b8f",
+   "ascensor": "#8fb8ff",
+   "inteligencia": "#8fb8ff",
+   "artificial": "#8fb8ff",
+   "tío": "#6dff8f",
+   "rompió": "#ffd34d",
+   "diez": "#ffd34d",
+   "semanas": "#ffd34d",
+   "doce": "#ffd34d",
+   "días": "#ffd34d",
+   "imagina": "#ff9db0",
+   "cables": "#6dff8f",
+   "casco": "#ffb14d",
+   "cactus": "#6dff8f",
+   "Muerto": "#ff5a4d",
+   "verdad": "#ffd34d",
+   "técnico": "#ffd34d",
+   "él": "#6dff8f",
+   "Contesta": "#ff9a3c",
+   "luz": "#8fb8ff",
+   "gana": "#ffd34d"
+  }
+ },
+ "escenario": "ascensor-cuarto",
+ "marcadores": [
+  {
+   "id": "dia",
+   "texto": "DÍA",
+   "valor": "1",
+   "color": "#ffffff"
+  },
+  {
+   "id": "plazo",
+   "texto": "OBRA:",
+   "valor": "12 DÍAS",
+   "color": "#ffd34d"
+  },
+  {
+   "id": "sospecha",
+   "texto": "SOSPECHA",
+   "valor": "0 %",
+   "color": "#ff8a3c"
+  },
+  {
+   "id": "ascensor",
+   "texto": "ASCENSOR",
+   "valor": "100",
+   "color": "#ff4d73",
+   "corazon": true
+  },
+  {
+   "id": "oscar",
+   "texto": "ÓSCAR",
+   "valor": "0",
+   "color": "#6fdc8c",
+   "corazon": true
+  }
+ ],
+ "personajes": {
+  "narrador": {
+   "nombre": "Narrador",
+   "color": "#ffffff"
+  },
+  "ascensor": {
+   "nombre": "Ascensor",
+   "color": "#8fb8ff",
+   "voz": "xDBQcgkcIkVTnR4ef6Cy",
+   "bocadillo": "azul"
+  },
+  "vega": {
+   "nombre": "Vega",
+   "color": "#ff9db5",
+   "voz": "d8aHlmmbQSAUuIGdJwl5",
+   "modelo": "vega",
+   "bocadillo": "granate"
+  },
+  "oscar": {
+   "nombre": "Óscar",
+   "color": "#8fe0a4",
+   "voz": "oxlXwH38Wog7guFTiUVS",
+   "modelo": "oscar",
+   "bocadillo": "verde"
+  }
+ },
+ "escenas": [
+  {
+   "plano": "libre",
+   "dura": 3.2,
+   "fov": 37,
+   "claves": [
+    {
+     "t": 0,
+     "pos": [
+      0.62,
+      1.42,
+      2.5
+     ],
+     "mira": [
+      -0.25,
+      1.12,
+      0
+     ]
+    },
+    {
+     "t": 0.55,
+     "pos": [
+      0.0,
+      1.44,
+      1.66
+     ],
+     "mira": [
+      -0.74,
+      1.35,
+      0.04
+     ]
+    },
+    {
+     "t": 3.2,
+     "pos": [
+      -0.08,
+      1.44,
+      1.5
+     ],
+     "mira": [
+      -0.76,
+      1.37,
+      0.04
+     ]
+    }
+   ],
+   "sala": "cabina",
+   "gente": [
+    {
+     "personaje": "vega",
+     "puesto": "pared",
+     "actua": [
+      {
+       "t": 0,
+       "emocion": "enamorada",
+       "pose": "manos-al-pecho",
+       "cabeza": [
+        -4,
+        2,
+        10
+       ],
+       "tronco": [
+        -5,
+        0,
+        7
+       ],
+       "mira": "altavoz"
+      },
+      {
+       "t": 1.5,
+       "dura": 0.8,
+       "cabeza": [
+        -13,
+        4,
+        15
+       ],
+       "tronco": [
+        -9,
+        0,
+        9
+       ],
+       "emocion": "enamorada",
+       "fuerza": 1.25,
+       "golpe": 0.4
+      }
+     ]
+    }
+   ],
+   "utileria": [
+    {
+     "objeto": "corazones",
+     "sala": "cabina",
+     "en": [
+      -0.6,
+      1.66,
+      0.04
+     ],
+     "inicio": 0.35,
+     "fin": 3.4,
+     "n": 16,
+     "abre": 0.3,
+     "tam": 0.03,
+     "sube": 0.42
+    }
+   ],
+   "dialogos": [
+    {
+     "personaje": "narrador",
+     "texto": "[fast, wry gossip, mock-romantic] Vega se ha enamorado del ascensor de su oficina.",
+     "inicio": 0.1,
+     "sigue": true
+    }
+   ]
+  },
+  {
+   "plano": "libre",
+   "dura": 1.6,
+   "fov": 34,
+   "claves": [
+    {
+     "t": 0,
+     "pos": [
+      -0.05,
+      1.5,
+      0.95
+     ],
+     "mira": [
+      0.9,
+      1.4,
+      0.12
+     ]
+    },
+    {
+     "t": 1.6,
+     "pos": [
+      0.22,
+      1.47,
+      0.66
+     ],
+     "mira": [
+      0.92,
+      1.42,
+      0.12
+     ]
+    }
+   ],
+   "sala": "cabina",
+   "reloj": "12",
+   "utileria": [
+    {
+     "objeto": "ondas",
+     "sala": "cabina",
+     "pos": [
+      0.905,
+      1.44,
+      0.12
+     ],
+     "giro": [
+      0,
+      -90,
+      0
+     ],
+     "inicio": 0.45,
+     "fin": 1.5,
+     "radio": 0.115
+    }
+   ],
+   "dialogos": [
+    {
+     "personaje": "ascensor",
+     "texto": "[deep velvety seductive voice, very slow, smiling] Planta doce... Qué bien te sienta el azul, Vega.",
+     "por": "interfono",
+     "inicio": 0.4,
+     "sigue": true,
+     "bocadillo": {
+      "pos": [
+       0.4,
+       0.22
+      ],
+      "cola": [
+       0.9,
+       1.5,
+       0.12
+      ],
+      "texto": "Planta doce...",
+      "fin": 1.6,
+      "forma": "onda"
+     }
+    }
+   ]
+  },
+  {
+   "plano": "libre",
+   "dura": 2.2,
+   "fov": 33,
+   "claves": [
+    {
+     "t": 0,
+     "pos": [
+      0.42,
+      1.42,
+      1.8
+     ],
+     "mira": [
+      -0.03,
+      1.32,
+      0.05
+     ]
+    },
+    {
+     "t": 2.2,
+     "pos": [
+      0.34,
+      1.42,
+      1.58
+     ],
+     "mira": [
+      -0.03,
+      1.35,
+      0.05
+     ]
+    }
+   ],
+   "sala": "cabina",
+   "gente": [
+    {
+     "personaje": "vega",
+     "puesto": "centro-cabina",
+     "actua": [
+      {
+       "t": 0,
+       "emocion": "coqueta",
+       "pose": "tocarse-solapa",
+       "cabeza": [
+        2,
+        18,
+        -8
+       ],
+       "mira": "altavoz"
+      },
+      {
+       "t": 0.7,
+       "emocion": "enamorada",
+       "fuerza": 1.2,
+       "cabeza": [
+        -6,
+        14,
+        10
+       ],
+       "empana": 0
+      },
+      {
+       "t": 0.95,
+       "dura": 0.7,
+       "empana": 0.62
+      }
+     ]
+    }
+   ],
+   "utileria": [
+    {
+     "objeto": "corazones",
+     "sala": "cabina",
+     "en": [
+      -0.05,
+      1.55,
+      0.05
+     ],
+     "inicio": 0.8,
+     "fin": 2.4,
+     "n": 9,
+     "abre": 0.26,
+     "tam": 0.026,
+     "sube": 0.35
+    }
+   ],
+   "bocadillos": [
+    {
+     "texto": "Qué bien te sienta el azul, Vega.",
+     "color": "azul",
+     "forma": "onda",
+     "pos": [
+      0.5,
+      0.125
+     ],
+     "cola": [
+      1.02,
+      0.3
+     ],
+     "inicio": 0,
+     "fin": 2.2
+    }
+   ]
+  },
+  {
+   "plano": "libre",
+   "dura": 2.0,
+   "fov": 34,
+   "claves": [
+    {
+     "t": 0,
+     "pos": [
+      0.34,
+      1.4,
+      1.75
+     ],
+     "mira": [
+      -0.03,
+      1.22,
+      0.05
+     ],
+     "fov": 32
+    },
+    {
+     "t": 0.55,
+     "pos": [
+      0.25,
+      1.45,
+      2.35
+     ],
+     "mira": [
+      0,
+      1.55,
+      0
+     ],
+     "fov": 34
+    },
+    {
+     "t": 1.15,
+     "pos": [
+      0.12,
+      3.8120000000000003,
+      2.95
+     ],
+     "mira": [
+      -0.62,
+      3.6020000000000003,
+      -0.2
+     ],
+     "fov": 37
+    },
+    {
+     "t": 2.0,
+     "pos": [
+      0.1,
+      3.822,
+      2.78
+     ],
+     "mira": [
+      -0.63,
+      3.622,
+      -0.2
+     ],
+     "fov": 36
+    }
+   ],
+   "sala": "cuarto",
+   "espejos": [
+    "pared"
+   ],
+   "luz": [
+    "cabina",
+    "cuarto"
+   ],
+   "monitor": true,
+   "gente": [
+    {
+     "personaje": "vega",
+     "puesto": "centro-cabina",
+     "actua": [
+      {
+       "t": 0,
+       "emocion": "enamorada",
+       "pose": "manos-al-pecho",
+       "cabeza": [
+        -6,
+        14,
+        10
+       ],
+       "mira": "altavoz",
+       "empana": 0.5
+      }
+     ]
+    },
+    {
+     "personaje": "oscar",
+     "puesto": "vigilando",
+     "actua": [
+      {
+       "t": 0,
+       "emocion": "digno",
+       "pose": "locutor",
+       "cabeza": [
+        -8,
+        -14,
+        0
+       ],
+       "mira": "monitor"
+      }
+     ]
+    }
+   ],
+   "utileria": [
+    {
+     "objeto": "tubo",
+     "sala": "cuarto",
+     "mano": {
+      "actor": "oscar",
+      "lado": "der",
+      "vuelta": true
+     }
+    }
+   ],
+   "dialogos": [
+    {
+     "personaje": "narrador",
+     "texto": "[fast, dry irony] Cree que es inteligencia artificial. [flat, deadpan, unimpressed] Es este tío.",
+     "inicio": 0.2,
+     "sigue": true
+    }
+   ]
+  },
+  {
+   "plano": "libre",
+   "dura": 1.4,
+   "fov": 35,
+   "claves": [
+    {
+     "t": 0,
+     "pos": [
+      0.12,
+      4.122,
+      1.55
+     ],
+     "mira": [
+      -0.36,
+      4.062,
+      -0.1
+     ]
+    },
+    {
+     "t": 1.4,
+     "pos": [
+      0.11,
+      4.122,
+      1.48
+     ],
+     "mira": [
+      -0.36,
+      4.062,
+      -0.1
+     ]
+    }
+   ],
+   "sala": "cuarto",
+   "espejos": [
+    "pared"
+   ],
+   "monitor": true,
+   "gente": [
+    {
+     "personaje": "oscar",
+     "puesto": "vigilando",
+     "actua": [
+      {
+       "t": 0,
+       "emocion": "digno",
+       "pose": "locutor",
+       "cabeza": [
+        -6,
+        -10,
+        0
+       ],
+       "mira": "monitor"
+      },
+      {
+       "t": 0.25,
+       "dura": 0.22,
+       "emocion": "pillado",
+       "cabeza": [
+        3,
+        62,
+        0
+       ],
+       "mira": "camara",
+       "manos": {
+        "izq": {}
+       }
+      }
+     ]
+    }
+   ],
+   "utileria": [
+    {
+     "objeto": "tubo",
+     "sala": "cuarto",
+     "mano": {
+      "actor": "oscar",
+      "lado": "der",
+      "vuelta": true
+     }
+    }
+   ]
+  },
+  {
+   "plano": "libre",
+   "dura": 2.6,
+   "fov": 36,
+   "claves": [
+    {
+     "t": 0,
+     "pos": [
+      -0.35,
+      1.62,
+      1.35
+     ],
+     "mira": [
+      0.9,
+      1.36,
+      0.12
+     ]
+    },
+    {
+     "t": 0.4,
+     "pos": [
+      0.12,
+      1.5,
+      0.8
+     ],
+     "mira": [
+      0.92,
+      1.4,
+      0.12
+     ]
+    },
+    {
+     "t": 2.6,
+     "pos": [
+      0.18,
+      1.49,
+      0.74
+     ],
+     "mira": [
+      0.92,
+      1.41,
+      0.12
+     ]
+    }
+   ],
+   "sala": "cabina",
+   "utileria": [
+    {
+     "objeto": "chispas",
+     "sala": "cabina",
+     "en": [
+      0.9,
+      1.44,
+      0.12
+     ],
+     "hacia": [
+      -1,
+      0.3,
+      0.3
+     ],
+     "ts": [
+      0.55,
+      0.95,
+      1.55
+     ]
+    },
+    {
+     "objeto": "vapor",
+     "en": [
+      0.86,
+      1.47,
+      0.13
+     ],
+     "ancho": 0.1,
+     "alto": 0.42,
+     "fuerza": 0.55,
+     "color": "#8a8078",
+     "inicio": 0.6
+    }
+   ],
+   "vinetas": {
+    "rotulos": [
+     {
+      "texto": "HACE\n2 SEMANAS",
+      "inicio": 0.08,
+      "pos": [
+       0.5,
+       0.2
+      ],
+      "tam": 150,
+      "giro": -4,
+      "efecto": "golpe",
+      "color": "#ffd34d"
+     }
+    ],
+    "destellos": [
+     {
+      "t": 0.55,
+      "fuerza": 0.45
+     },
+     {
+      "t": 0.95,
+      "fuerza": 0.35
+     },
+     {
+      "t": 1.55,
+      "fuerza": 0.3
+     }
+    ]
+   },
+   "efectos": [
+    {
+     "tipo": "luz",
+     "capa": "cabina",
+     "a": 0.55,
+     "inicio": 0.55,
+     "fin": 1.7,
+     "falla": true
+    }
+   ],
+   "dialogos": [
+    {
+     "personaje": "narrador",
+     "texto": "[brisk storytelling] Se rompió la voz del ascensor y él la sustituyó diez minutos. [dry, resigned] De eso hace dos semanas.",
+     "inicio": 0.15,
+     "sigue": true
+    }
+   ]
+  },
+  {
+   "plano": "libre",
+   "dura": 1.5,
+   "fov": 36,
+   "claves": [
+    {
+     "t": 0,
+     "pos": [
+      0.42,
+      3.982,
+      2.15
+     ],
+     "mira": [
+      0.02,
+      3.8020000000000005,
+      -0.25
+     ]
+    },
+    {
+     "t": 1.5,
+     "pos": [
+      0.38,
+      3.982,
+      2.05
+     ],
+     "mira": [
+      0.02,
+      3.8120000000000003,
+      -0.25
+     ]
+    }
+   ],
+   "sala": "cuarto",
+   "espejos": [],
+   "piezas": {
+    "vasos": false
+   },
+   "gente": [
+    {
+     "personaje": "oscar",
+     "puesto": "centro-cuarto",
+     "actua": [
+      {
+       "t": 0,
+       "emocion": "seguridad",
+       "pose": "tubo-abajo",
+       "cabeza": [
+        -5,
+        -8,
+        0
+       ],
+       "mira": "camara"
+      }
+     ],
+     "descansado": true
+    }
+   ],
+   "utileria": [
+    {
+     "objeto": "tubo",
+     "sala": "cuarto",
+     "mano": {
+      "actor": "oscar",
+      "lado": "der",
+      "vuelta": true
+     }
+    }
+   ]
+  },
+  {
+   "plano": "libre",
+   "dura": 1.7,
+   "fov": 36,
+   "claves": [
+    {
+     "t": 0,
+     "pos": [
+      0.42,
+      3.982,
+      2.15
+     ],
+     "mira": [
+      0.02,
+      3.8020000000000005,
+      -0.25
+     ]
+    },
+    {
+     "t": 1.7,
+     "pos": [
+      0.38,
+      3.982,
+      2.05
+     ],
+     "mira": [
+      0.02,
+      3.8120000000000003,
+      -0.25
+     ]
+    }
+   ],
+   "sala": "cuarto",
+   "espejos": [],
+   "piezas": {
+    "vasos": true
+   },
+   "gente": [
+    {
+     "personaje": "oscar",
+     "puesto": "centro-cuarto",
+     "actua": [
+      {
+       "t": 0,
+       "emocion": "agotado",
+       "pose": "tubo-abajo",
+       "cabeza": [
+        7,
+        -6,
+        6
+       ],
+       "tronco": [
+        9,
+        0,
+        2
+       ],
+       "mira": "camara"
+      }
+     ]
+    }
+   ],
+   "utileria": [
+    {
+     "objeto": "tubo",
+     "sala": "cuarto",
+     "mano": {
+      "actor": "oscar",
+      "lado": "der",
+      "vuelta": true
+     },
+     "claves": [
+      {
+       "t": 0,
+       "moja": 0.15
+      }
+     ]
+    },
+    {
+     "objeto": "vapor",
+     "en": [
+      0.98,
+      3.2620000000000005,
+      0.26
+     ],
+     "ancho": 0.12,
+     "alto": 0.4,
+     "fuerza": 0.3
+    },
+    {
+     "objeto": "casco",
+     "sala": "cuarto",
+     "pos": [
+      0.98,
+      3.282,
+      0.26
+     ]
+    }
+   ],
+   "vinetas": {
+    "rotulos": [
+     {
+      "texto": "336 horas\ndespués",
+      "inicio": 0.1,
+      "pos": [
+       0.27,
+       0.17
+      ],
+      "tam": 74,
+      "giro": -5,
+      "color": "#ffffff"
+     }
+    ]
+   }
+  },
+  {
+   "plano": "libre",
+   "dura": 3.9,
+   "fov": 33,
+   "claves": [
+    {
+     "t": 0,
+     "pos": [
+      0.38,
+      1.46,
+      1.85
+     ],
+     "mira": [
+      0.5,
+      1.33,
+      0.05
+     ]
+    },
+    {
+     "t": 3.9,
+     "pos": [
+      0.42,
+      1.46,
+      1.6
+     ],
+     "mira": [
+      0.51,
+      1.36,
+      0.05
+     ]
+    }
+   ],
+   "sala": "cabina",
+   "gente": [
+    {
+     "personaje": "vega",
+     "puesto": "junto-altavoz",
+     "actua": [
+      {
+       "t": 0,
+       "emocion": "coqueta",
+       "cabeza": [
+        3,
+        20,
+        -9
+       ],
+       "tronco": [
+        8,
+        6,
+        0
+       ],
+       "mira": "altavoz",
+       "manos": {
+        "izq": {
+         "en": [
+          0.1,
+          1.1,
+          0.4
+         ],
+         "palma": [
+          0,
+          -0.2,
+          1
+         ],
+         "dedos": [
+          -0.15,
+          1,
+          0.25
+         ],
+         "forma": "abierta"
+        }
+       }
+      },
+      {
+       "t": 2.0,
+       "dura": 0.6,
+       "emocion": "enamorada",
+       "cabeza": [
+        -4,
+        8,
+        9
+       ]
+      }
+     ]
+    }
+   ],
+   "dialogos": [
+    {
+     "personaje": "vega",
+     "texto": "[tender, confident, flirting, dreamy sigh] Cuando acabe la reforma, quiero conocer a quien te programó.",
+     "inicio": 0.2,
+     "sigue": true,
+     "bocadillo": {
+      "pos": [
+       0.46,
+       0.135
+      ],
+      "ancho": 0.74,
+      "cola": "vega"
+     }
+    }
+   ]
+  },
+  {
+   "plano": "libre",
+   "dura": 1.1,
+   "fov": 46,
+   "claves": [
+    {
+     "t": 0,
+     "pos": [
+      -0.98,
+      4.042,
+      0.42
+     ],
+     "mira": [
+      -0.36,
+      4.062,
+      -0.1
+     ]
+    },
+    {
+     "t": 1.1,
+     "pos": [
+      -0.96,
+      4.042,
+      0.4
+     ],
+     "mira": [
+      -0.36,
+      4.062,
+      -0.1
+     ]
+    }
+   ],
+   "desenfoque": 0.0015,
+   "sala": "cuarto",
+   "espejos": [],
+   "gente": [
+    {
+     "personaje": "oscar",
+     "puesto": "vigilando",
+     "actua": [
+      {
+       "t": 0,
+       "emocion": "llena",
+       "cabeza": [
+        2,
+        -4,
+        0
+       ],
+       "mira": "camara",
+       "pose": "sorpresa"
+      },
+      {
+       "t": 0.28,
+       "dura": 0.1,
+       "emocion": "grito",
+       "cabeza": [
+        -4,
+        -4,
+        0
+       ]
+      }
+     ]
+    }
+   ],
+   "utileria": [
+    {
+     "objeto": "escupitajo",
+     "sala": "cuarto",
+     "desde": [
+      -0.5,
+      3.992,
+      0.02
+     ],
+     "hasta": [
+      -0.815,
+      4.047000000000001,
+      0.275
+     ],
+     "normal": [
+      -0.76,
+      0,
+      0.64
+     ],
+     "radio": 0.1,
+     "t": 0.3,
+     "dura": 0.13,
+     "n": 26,
+     "grosor": 0.62,
+     "largo": 0.62
+    }
+   ],
+   "vinetas": {
+    "tubo": true
+   }
+  },
+  {
+   "plano": "libre",
+   "dura": 2.4,
+   "fov": 58,
+   "claves": [
+    {
+     "t": 0,
+     "pos": [
+      -0.85,
+      4.242,
+      1.2
+     ],
+     "mira": [
+      -1.4,
+      4.082000000000001,
+      -1.58
+     ]
+    },
+    {
+     "t": 0.35,
+     "pos": [
+      -1.36,
+      4.142,
+      -0.42
+     ],
+     "mira": [
+      -1.45,
+      4.062,
+      -1.58
+     ]
+    },
+    {
+     "t": 2.4,
+     "pos": [
+      -1.38,
+      4.142,
+      -0.52
+     ],
+     "mira": [
+      -1.45,
+      4.062,
+      -1.58
+     ]
+    }
+   ],
+   "sala": "cuarto",
+   "espejos": [],
+   "marcadores": {
+    "entran": 0.55,
+    "paso": 0.26
+   },
+   "dialogos": [
+    {
+     "personaje": "narrador",
+     "texto": "[urgent, enjoying the disaster] La reforma acaba en doce días.",
+     "inicio": 0.1,
+     "sigue": true
+    }
+   ]
+  },
+  {
+   "plano": "libre",
+   "dura": 1.7,
+   "fov": 36,
+   "claves": [
+    {
+     "t": 0,
+     "pos": [
+      0,
+      18.95,
+      1.75
+     ],
+     "mira": [
+      0,
+      18.95,
+      0
+     ]
+    },
+    {
+     "t": 1.05,
+     "pos": [
+      0,
+      20.08,
+      2.95
+     ],
+     "mira": [
+      0,
+      20.08,
+      0
+     ]
+    },
+    {
+     "t": 1.7,
+     "pos": [
+      0,
+      20.1,
+      2.86
+     ],
+     "mira": [
+      0,
+      20.1,
+      0
+     ]
+    }
+   ],
+   "marcadores": false,
+   "sala": "cuarto",
+   "espejos": [],
+   "luces": [
+    {
+     "color": "#fff0d8",
+     "fuerza": 6,
+     "desde": [
+      0.6,
+      21,
+      2
+     ],
+     "hacia": [
+      0,
+      20,
+      0
+     ],
+     "punto": true
+    }
+   ],
+   "ambiente": {
+    "sala": 1
+   },
+   "utileria": [
+    {
+     "objeto": "pizarra",
+     "pos": [
+      0,
+      20,
+      0
+     ],
+     "ancho": 1.28,
+     "trazos": [
+      {
+       "d": "M405 640 C380 520 400 400 500 390 C610 385 640 480 622 640 C618 700 585 760 515 775 C445 765 410 710 405 640 Z",
+       "t": -1,
+       "dura": 0.35,
+       "relleno": "#fffbea",
+       "alfa": 0.16
+      },
+      {
+       "d": "M398 560 C340 420 420 300 540 305 C650 300 690 400 636 545 C640 480 600 450 560 440 C500 470 440 450 420 480 C405 510 404 535 398 560 Z",
+       "t": -1,
+       "dura": 0.35,
+       "relleno": "#ffe27a",
+       "alfa": 0.55,
+       "color": "#ffe27a"
+      },
+      {
+       "d": "M430 400 C470 340 560 330 610 380 M440 440 C490 370 570 372 625 430",
+       "t": -1,
+       "dura": 0.35,
+       "color": "#ffe27a",
+       "grosor": 7
+      },
+      {
+       "d": "M440 548 C458 528 486 528 502 546 M536 546 C554 526 584 528 598 548",
+       "t": -1,
+       "dura": 0.35,
+       "grosor": 12
+      },
+      {
+       "d": "M446 585 C462 566 488 568 498 586 C486 598 460 598 446 585 Z M540 586 C552 568 578 566 592 585 C578 598 552 598 540 586 Z",
+       "t": -1,
+       "dura": 0.35,
+       "relleno": "#8fc4ff",
+       "alfa": 0.5,
+       "grosor": 6
+      },
+      {
+       "d": "M518 590 C512 625 502 645 520 652",
+       "t": -1,
+       "dura": 0.35,
+       "grosor": 6
+      },
+      {
+       "d": "M470 688 C500 716 548 714 578 680 C560 700 500 706 470 688 Z",
+       "t": -1,
+       "dura": 0.35,
+       "relleno": "#ffffff",
+       "alfa": 0.9,
+       "grosor": 7
+      },
+      {
+       "d": "M412 668 C424 742 470 790 516 792 C566 788 606 742 618 668",
+       "t": -1,
+       "dura": 0.35,
+       "grosor": 11
+      },
+      {
+       "d": "M508 752 L522 752",
+       "t": -1,
+       "dura": 0.35,
+       "grosor": 6
+      },
+      {
+       "d": "M452 770 L446 850 M580 766 L588 850",
+       "t": -1,
+       "dura": 0.35,
+       "grosor": 9
+      },
+      {
+       "d": "M446 838 C360 862 268 880 232 930 C205 990 200 1130 190 1290 L300 1300 L318 1080 M588 838 C680 862 770 880 802 930 C832 990 842 1060 850 1130",
+       "t": -1,
+       "dura": 0.35,
+       "color": "#8fc4ff",
+       "grosor": 11
+      },
+      {
+       "d": "M318 1080 C322 1190 330 1290 326 1400 L700 1400 C706 1280 706 1180 700 1085",
+       "t": -1,
+       "dura": 0.35,
+       "color": "#8fc4ff",
+       "grosor": 11,
+       "relleno": "#8fc4ff",
+       "alfa": 0.16
+      },
+      {
+       "d": "M446 846 L516 1010 L590 846 M446 846 L418 930 L470 940 L516 1090 M590 846 L616 930 L566 940 L516 1090",
+       "t": -1,
+       "dura": 0.35,
+       "grosor": 9,
+       "color": "#8fc4ff"
+      },
+      {
+       "d": "M500 880 L532 880 L526 914 L542 1000 L516 1040 L492 1000 L506 914 Z",
+       "t": -1,
+       "dura": 0.35,
+       "relleno": "#ff9db0",
+       "alfa": 0.7,
+       "color": "#ff9db0",
+       "grosor": 6
+      },
+      {
+       "d": "M850 1130 C850 1170 806 1200 750 1196 L700 1190 M850 1130 C800 1120 750 1130 700 1140",
+       "t": -1,
+       "dura": 0.35,
+       "color": "#8fc4ff",
+       "grosor": 10
+      },
+      {
+       "d": "M516 1120 L516 1400 M560 1180 L560 1182 M560 1270 L560 1272",
+       "t": -1,
+       "dura": 0.35,
+       "grosor": 9,
+       "color": "#8fc4ff"
+      },
+      {
+       "d": "M190 1290 C186 1340 200 1372 240 1374 C286 1374 304 1340 300 1300",
+       "t": -1,
+       "dura": 0.35,
+       "grosor": 9
+      },
+      {
+       "d": "M150 1200 L330 1500 M196 1176 L374 1472 M150 1200 C160 1172 184 1164 196 1176 M330 1500 C346 1506 372 1492 374 1472",
+       "t": -1,
+       "dura": 0.35,
+       "grosor": 9,
+       "color": "#fffbea"
+      },
+      {
+       "d": "M326 1400 L300 1700 M516 1420 L500 1700 M700 1400 L720 1700 M530 1420 L540 1700",
+       "t": -1,
+       "dura": 0.35,
+       "color": "#8fc4ff",
+       "grosor": 11
+      },
+      {
+       "d": "M690 660 L690 720 M660 690 L720 690 M340 470 L340 530 M310 500 L370 500 M735 470 L735 510 M715 490 L755 490",
+       "t": 0.45,
+       "dura": 0.35,
+       "color": "#ffe27a",
+       "grosor": 8
+      },
+      {
+       "d": "M150 560 C110 510 60 545 80 595 C95 635 135 660 150 675 C165 660 205 635 220 595 C240 545 190 510 150 560 Z",
+       "t": 0.55,
+       "dura": 0.35,
+       "color": "#ff9db0",
+       "relleno": "#ff9db0",
+       "alfa": 0.6
+      },
+      {
+       "d": "M860 700 C830 662 790 688 806 726 C817 756 848 775 860 786 C872 775 903 756 914 726 C930 688 890 662 860 700 Z",
+       "t": 0.68,
+       "dura": 0.35,
+       "color": "#ff9db0",
+       "relleno": "#ff9db0",
+       "alfa": 0.6
+      }
+     ],
+     "textos": [
+      {
+       "texto": "EL INGENIERO",
+       "en": [
+        500,
+        190
+       ],
+       "tam": 104,
+       "giro": -3,
+       "color": "#ffe27a"
+      },
+      {
+       "texto": "doctorado x3",
+       "en": [
+        720,
+        1010
+       ],
+       "tam": 44,
+       "giro": -8,
+       "t": 0.6
+      },
+      {
+       "texto": "huele a pino",
+       "en": [
+        245,
+        790
+       ],
+       "tam": 44,
+       "giro": -10,
+       "t": 0.75
+      }
+     ]
+    }
+   ],
+   "dialogos": [
+    {
+     "personaje": "narrador",
+     "texto": "[dreamy, admiring] Ella se lo imagina así. [abruptly flat, deadpan] Es así.",
+     "inicio": 0.1,
+     "sigue": true
+    }
+   ]
+  },
+  {
+   "plano": "libre",
+   "dura": 1.5,
+   "fov": 36,
+   "claves": [
+    {
+     "t": 0,
+     "pos": [
+      0.06,
+      3.5620000000000003,
+      3.05
+     ],
+     "mira": [
+      0.05,
+      3.442,
+      -0.25
+     ]
+    },
+    {
+     "t": 1.5,
+     "pos": [
+      0.06,
+      3.5620000000000003,
+      3.05
+     ],
+     "mira": [
+      0.05,
+      3.442,
+      -0.25
+     ]
+    }
+   ],
+   "sala": "cuarto",
+   "espejos": [],
+   "gente": [
+    {
+     "personaje": "oscar",
+     "puesto": "centro-cuarto",
+     "actua": [
+      {
+       "t": 0,
+       "emocion": "agotado",
+       "pose": "en-jarras",
+       "cabeza": [
+        2,
+        4,
+        4
+       ],
+       "tronco": [
+        6,
+        0,
+        0
+       ],
+       "mira": "camara"
+      },
+      {
+       "t": 0.7,
+       "dura": 0.3,
+       "emocion": "verguenza",
+       "cabeza": [
+        5,
+        0,
+        -6
+       ]
+      }
+     ]
+    }
+   ],
+   "utileria": [
+    {
+     "objeto": "tubo",
+     "sala": "cuarto",
+     "mano": {
+      "actor": "oscar",
+      "lado": "der",
+      "vuelta": true
+     }
+    },
+    {
+     "objeto": "casco",
+     "sala": "cuarto",
+     "pos": [
+      0.98,
+      3.282,
+      0.26
+     ]
+    }
+   ],
+   "marcadores": true
+  },
+  {
+   "plano": "libre",
+   "dura": 1.5,
+   "fov": 40,
+   "claves": [
+    {
+     "t": 0,
+     "pos": [
+      -0.95,
+      4.212,
+      0.9
+     ],
+     "mira": [
+      -0.25,
+      3.912,
+      -1.18
+     ]
+    },
+    {
+     "t": 0.45,
+     "pos": [
+      0.3,
+      4.522,
+      1.0
+     ],
+     "mira": [
+      0.55,
+      3.942,
+      -1.18
+     ]
+    },
+    {
+     "t": 1.5,
+     "pos": [
+      0.36,
+      4.522,
+      0.9
+     ],
+     "mira": [
+      0.58,
+      3.942,
+      -1.18
+     ]
+    }
+   ],
+   "sala": "cuarto",
+   "espejos": [],
+   "gente": [
+    {
+     "personaje": "oscar",
+     "puesto": "hamaca",
+     "actua": [
+      {
+       "t": 0,
+       "emocion": "dormido",
+       "pose": "dormido",
+       "cabeza": [
+        16,
+        -50,
+        0
+       ]
+      }
+     ]
+    }
+   ],
+   "vinetas": {
+    "rotulos": [
+     {
+      "texto": "z",
+      "inicio": 0.2,
+      "pos": [
+       0.42,
+       0.37
+      ],
+      "tam": 90,
+      "giro": -10,
+      "late": true
+     },
+     {
+      "texto": "Z",
+      "inicio": 0.5,
+      "pos": [
+       0.55,
+       0.3
+      ],
+      "tam": 130,
+      "giro": 8,
+      "late": true,
+      "fase": 1
+     },
+     {
+      "texto": "Z",
+      "inicio": 0.8,
+      "pos": [
+       0.72,
+       0.22
+      ],
+      "tam": 180,
+      "giro": -8,
+      "late": true,
+      "fase": 2
+     }
+    ]
+   },
+   "dialogos": [
+    {
+     "personaje": "narrador",
+     "texto": "[fast, amused list] Duerme entre cables, cena en un casco y su único amigo es un cactus. [short, mock-solemn] Muerto.",
+     "inicio": 0.05,
+     "sigue": true
+    }
+   ],
+   "marcadores": true
+  },
+  {
+   "plano": "libre",
+   "dura": 1.5,
+   "fov": 36,
+   "claves": [
+    {
+     "t": 0,
+     "pos": [
+      0.25,
+      3.712,
+      1.75
+     ],
+     "mira": [
+      0.8,
+      3.5120000000000005,
+      0.05
+     ]
+    },
+    {
+     "t": 0.4,
+     "pos": [
+      0.8,
+      3.982,
+      1.62
+     ],
+     "mira": [
+      0.98,
+      3.5620000000000003,
+      0.02
+     ]
+    },
+    {
+     "t": 1.5,
+     "pos": [
+      0.83,
+      3.982,
+      1.52
+     ],
+     "mira": [
+      0.98,
+      3.572,
+      0.02
+     ]
+    }
+   ],
+   "sala": "cuarto",
+   "espejos": [],
+   "gente": [
+    {
+     "personaje": "oscar",
+     "puesto": "tras-carrete",
+     "actua": [
+      {
+       "t": 0,
+       "emocion": "llena",
+       "fuerza": 0.75,
+       "cabeza": [
+        10,
+        -6,
+        0
+       ],
+       "tronco": [
+        12,
+        0,
+        0
+       ],
+       "mira": "camara",
+       "pose": "sujetar-casco"
+      }
+     ]
+    }
+   ],
+   "utileria": [
+    {
+     "objeto": "casco",
+     "sala": "cuarto",
+     "pos": [
+      0.98,
+      3.287,
+      0.2
+     ],
+     "giro": [
+      0,
+      165,
+      0
+     ]
+    },
+    {
+     "objeto": "fideos",
+     "sala": "cuarto",
+     "n": 6,
+     "claves": [
+      {
+       "t": 0,
+       "a": [
+        0.965,
+        3.5170000000000003,
+        0.135
+       ],
+       "b": [
+        0.98,
+        3.2520000000000002,
+        0.22
+       ],
+       "cae": 0.01
+      }
+     ]
+    },
+    {
+     "objeto": "vapor",
+     "en": [
+      1.12,
+      3.322,
+      0.12
+     ],
+     "ancho": 0.1,
+     "alto": 0.5,
+     "fuerza": 0.16
+    }
+   ],
+   "marcadores": true
+  },
+  {
+   "plano": "libre",
+   "dura": 2.8,
+   "fov": 30,
+   "claves": [
+    {
+     "t": 0,
+     "pos": [
+      1.3,
+      3.372,
+      1.56
+     ],
+     "mira": [
+      1.585,
+      3.172,
+      0.34
+     ]
+    },
+    {
+     "t": 2.8,
+     "pos": [
+      1.34,
+      3.362,
+      1.42
+     ],
+     "mira": [
+      1.59,
+      3.172,
+      0.34
+     ]
+    }
+   ],
+   "sala": "cuarto",
+   "espejos": [],
+   "utileria": [
+    {
+     "objeto": "pua",
+     "sala": "cuarto",
+     "escala": 1.6,
+     "claves": [
+      {
+       "t": 0,
+       "pos": [
+        1.6,
+        3.424,
+        0.44
+       ],
+       "giro": [
+        60,
+        20,
+        -40
+       ]
+      },
+      {
+       "t": 1.9,
+       "pos": [
+        1.6,
+        3.424,
+        0.44
+       ],
+       "giro": [
+        60,
+        20,
+        -40
+       ]
+      },
+      {
+       "t": 2.02,
+       "pos": [
+        1.6,
+        3.412,
+        0.45
+       ],
+       "giro": [
+        80,
+        20,
+        -90
+       ]
+      },
+      {
+       "t": 2.3,
+       "pos": [
+        1.6,
+        3.08,
+        0.47
+       ],
+       "giro": [
+        90,
+        40,
+        -90
+       ],
+       "paso": "cae"
+      }
+     ]
+    }
+   ],
+   "marcadores": true
+  },
+  {
+   "plano": "libre",
+   "dura": 2.0,
+   "fov": 36,
+   "claves": [
+    {
+     "t": 0,
+     "pos": [
+      0.5,
+      4.062,
+      1.65
+     ],
+     "mira": [
+      0.03,
+      3.962,
+      -0.15
+     ]
+    },
+    {
+     "t": 2.0,
+     "pos": [
+      0.42,
+      4.082000000000001,
+      1.12
+     ],
+     "mira": [
+      0.03,
+      4.062,
+      -0.15
+     ]
+    }
+   ],
+   "sala": "cuarto",
+   "espejos": [],
+   "gente": [
+    {
+     "personaje": "oscar",
+     "puesto": "centro-cuarto",
+     "actua": [
+      {
+       "t": 0,
+       "emocion": "digno",
+       "pose": "locutor",
+       "cabeza": [
+        -4,
+        6,
+        0
+       ],
+       "mira": [
+        -0.5,
+        4.062,
+        1.5
+       ]
+      },
+      {
+       "t": 0.7,
+       "dura": 0.7,
+       "emocion": "digno",
+       "fuerza": 1.25,
+       "cabeza": [
+        -15,
+        6,
+        0
+       ],
+       "tronco": [
+        -7,
+        0,
+        0
+       ],
+       "golpe": 0.3
+      }
+     ]
+    }
+   ],
+   "utileria": [
+    {
+     "objeto": "tubo",
+     "sala": "cuarto",
+     "mano": {
+      "actor": "oscar",
+      "lado": "der",
+      "vuelta": true
+     }
+    }
+   ],
+   "dialogos": [
+    {
+     "personaje": "narrador",
+     "texto": "[conspiratorial, building up] Y su voz de verdad es esta.",
+     "inicio": 0.1,
+     "sigue": true
+    }
+   ],
+   "marcadores": true
+  },
+  {
+   "plano": "libre",
+   "dura": 1.8,
+   "fov": 36,
+   "claves": [
+    {
+     "t": 0,
+     "pos": [
+      0.1,
+      4.122,
+      1.3
+     ],
+     "mira": [
+      0.05,
+      4.0520000000000005,
+      -0.15
+     ]
+    },
+    {
+     "t": 1.8,
+     "pos": [
+      0.1,
+      4.122,
+      1.3
+     ],
+     "mira": [
+      0.05,
+      4.0520000000000005,
+      -0.15
+     ]
+    }
+   ],
+   "sala": "cuarto",
+   "espejos": [],
+   "gente": [
+    {
+     "personaje": "oscar",
+     "puesto": "centro-cuarto",
+     "actua": [
+      {
+       "t": 0,
+       "emocion": "verguenza",
+       "pose": "tubo-abajo",
+       "cabeza": [
+        7,
+        0,
+        -7
+       ],
+       "mira": "camara"
+      },
+      {
+       "t": 1.1,
+       "dura": 0.2,
+       "emocion": "pillado",
+       "cabeza": [
+        2,
+        0,
+        0
+       ]
+      }
+     ]
+    }
+   ],
+   "utileria": [
+    {
+     "objeto": "tubo",
+     "sala": "cuarto",
+     "mano": {
+      "actor": "oscar",
+      "lado": "der",
+      "vuelta": true
+     }
+    }
+   ],
+   "dialogos": [
+    {
+     "personaje": "oscar",
+     "texto": "[very high thin squeaky voice, terrified, trembling] Hola.",
+     "inicio": 0.35,
+     "sigue": true,
+     "bocadillo": {
+      "pos": [
+       0.7,
+       0.635
+      ],
+      "cola": "oscar",
+      "texto": "H-hola.",
+      "tiembla": true,
+      "tam": 70
+     }
+    }
+   ],
+   "marcadores": true
+  },
+  {
+   "plano": "libre",
+   "dura": 2.4,
+   "fov": 38,
+   "claves": [
+    {
+     "t": 0,
+     "pos": [
+      0.42,
+      3.962,
+      2.3
+     ],
+     "mira": [
+      0.52,
+      3.822,
+      0.18
+     ]
+    },
+    {
+     "t": 1.0,
+     "pos": [
+      0.42,
+      3.962,
+      2.2
+     ],
+     "mira": [
+      0.52,
+      3.8320000000000003,
+      0.18
+     ]
+    },
+    {
+     "t": 1.35,
+     "pos": [
+      0.14,
+      4.082000000000001,
+      2.15
+     ],
+     "mira": [
+      0.23,
+      3.982,
+      0.22
+     ]
+    },
+    {
+     "t": 2.4,
+     "pos": [
+      0.14,
+      4.082000000000001,
+      2.05
+     ],
+     "mira": [
+      0.23,
+      3.982,
+      0.22
+     ]
+    }
+   ],
+   "sala": "cuarto",
+   "espejos": [],
+   "gente": [
+    {
+     "personaje": "oscar",
+     "puesto": "junto-mesa-carrete",
+     "actua": [
+      {
+       "t": 0,
+       "emocion": "digno",
+       "pose": "tubo-abajo",
+       "cabeza": [
+        -6,
+        -10,
+        0
+       ],
+       "mira": [
+        -0.6,
+        4.062,
+        1.2
+       ]
+      },
+      {
+       "t": 0.35,
+       "dura": 0.18,
+       "tronco": [
+        0,
+        14,
+        -9
+       ],
+       "emocion": "digno",
+       "manos": {
+        "izq": {
+         "en": [
+          0.3,
+          1.12,
+          0.05
+         ],
+         "palma": [
+          0,
+          0,
+          -1
+         ],
+         "dedos": [
+          -0.6,
+          0.5,
+          0.6
+         ]
+        }
+       }
+      },
+      {
+       "t": 0.62,
+       "dura": 0.12,
+       "emocion": "grito",
+       "cabeza": [
+        4,
+        16,
+        0
+       ]
+      },
+      {
+       "t": 1.3,
+       "dura": 0.25,
+       "emocion": "digno",
+       "cabeza": [
+        -5,
+        -4,
+        0
+       ],
+       "tronco": [
+        0,
+        0,
+        0
+       ],
+       "mira": "camara",
+       "pose": "locutor"
+      }
+     ]
+    }
+   ],
+   "utileria": [
+    {
+     "objeto": "casco",
+     "sala": "cuarto",
+     "claves": [
+      {
+       "t": 0,
+       "pos": [
+        0.92,
+        3.287,
+        0.28
+       ],
+       "giro": [
+        0,
+        0,
+        0
+       ],
+       "caldo": 1
+      },
+      {
+       "t": 0.42,
+       "pos": [
+        0.92,
+        3.287,
+        0.28
+       ],
+       "giro": [
+        0,
+        0,
+        0
+       ],
+       "caldo": 1
+      },
+      {
+       "t": 0.7,
+       "pos": [
+        0.74,
+        3.5620000000000003,
+        0.36
+       ],
+       "giro": [
+        10,
+        20,
+        95
+       ],
+       "caldo": 0.3,
+       "paso": "golpe"
+      },
+      {
+       "t": 1.15,
+       "pos": [
+        0.7,
+        2.512,
+        0.52
+       ],
+       "giro": [
+        30,
+        60,
+        190
+       ],
+       "caldo": 0,
+       "paso": "cae"
+      }
+     ]
+    },
+    {
+     "objeto": "salpicadura",
+     "sala": "cuarto",
+     "t": 0.55,
+     "en": [
+      0.78,
+      3.622,
+      0.36
+     ],
+     "hacia": [
+      -1.5,
+      1.9,
+      0.35
+     ],
+     "n": 90,
+     "abre": 1.2,
+     "tam": 1.3,
+     "suelo": 2.462
+    },
+    {
+     "objeto": "tubo",
+     "sala": "cuarto",
+     "mano": {
+      "actor": "oscar",
+      "lado": "der",
+      "vuelta": true
+     },
+     "claves": [
+      {
+       "t": 0,
+       "dobla": 0,
+       "moja": 0
+      },
+      {
+       "t": 0.8,
+       "dobla": 0,
+       "moja": 0
+      },
+      {
+       "t": 1.15,
+       "dobla": 0.6,
+       "moja": 1,
+       "paso": "golpe"
+      },
+      {
+       "t": 1.6,
+       "dobla": 1,
+       "moja": 1
+      }
+     ]
+    },
+    {
+     "objeto": "burbujas",
+     "sala": "cuarto",
+     "en": [
+      -0.06,
+      4.082000000000001,
+      0.46
+     ],
+     "inicio": 1.45,
+     "fin": 2.6,
+     "n": 34,
+     "abre": 0.09
+    }
+   ],
+   "bocadillos": [
+    {
+     "texto": "Plblanta dobloce.",
+     "color": "azul",
+     "forma": "onda",
+     "pos": [
+      0.6,
+      0.7
+     ],
+     "cola": [
+      0.1,
+      0.47
+     ],
+     "inicio": 1.4,
+     "fin": 2.4,
+     "tiembla": true
+    }
+   ],
+   "marcadores": true
+  },
+  {
+   "plano": "libre",
+   "dura": 3.0,
+   "fov": 33,
+   "claves": [
+    {
+     "t": 0,
+     "pos": [
+      0.32,
+      1.44,
+      1.66
+     ],
+     "mira": [
+      -0.03,
+      1.38,
+      0.05
+     ]
+    },
+    {
+     "t": 3.0,
+     "pos": [
+      0.26,
+      1.44,
+      1.42
+     ],
+     "mira": [
+      -0.03,
+      1.41,
+      0.05
+     ]
+    }
+   ],
+   "sala": "cabina",
+   "gente": [
+    {
+     "personaje": "vega",
+     "puesto": "centro-cabina",
+     "actua": [
+      {
+       "t": 0,
+       "emocion": "enamorada",
+       "cabeza": [
+        0,
+        14,
+        8
+       ],
+       "mira": "altavoz"
+      },
+      {
+       "t": 0.3,
+       "dura": 0.3,
+       "emocion": "recelo",
+       "cabeza": [
+        2,
+        12,
+        19
+       ]
+      },
+      {
+       "t": 1.9,
+       "dura": 0.3,
+       "fuerza": 1.2,
+       "emocion": "recelo",
+       "cabeza": [
+        6,
+        16,
+        24
+       ]
+      }
+     ]
+    }
+   ],
+   "marcadores": {
+    "cambios": [
+     {
+      "t": 2.2,
+      "id": "sospecha",
+      "valor": "25 %"
+     }
+    ]
+   },
+   "dialogos": [
+    {
+     "personaje": "vega",
+     "texto": "[puzzled, worried] ¿Ascensor? [suspicious, slower] ¿Por qué suenas a sopa?",
+     "inicio": 0.2,
+     "sigue": true,
+     "bocadillo": {
+      "pos": [
+       0.7,
+       0.135
+      ],
+      "ancho": 0.5,
+      "cola": "vega"
+     }
+    }
+   ]
+  },
+  {
+   "plano": "libre",
+   "dura": 1.6,
+   "fov": 38,
+   "claves": [
+    {
+     "t": 0,
+     "pos": [
+      0.1,
+      1.05,
+      0.95
+     ],
+     "mira": [
+      0.8,
+      0.8,
+      0.14
+     ]
+    },
+    {
+     "t": 1.6,
+     "pos": [
+      0.2,
+      1.0,
+      0.82
+     ],
+     "mira": [
+      0.83,
+      0.77,
+      0.13
+     ]
+    }
+   ],
+   "altura_subtitulos": 0.13,
+   "sala": "cabina",
+   "gente": [
+    {
+     "personaje": "vega",
+     "puesto": "junto-botones",
+     "actua": [
+      {
+       "t": 0,
+       "emocion": "recelo",
+       "cabeza": [
+        14,
+        6,
+        0
+       ],
+       "mira": "boton",
+       "manos": {
+        "der": {
+         "en": [
+          0.03,
+          0.8,
+          0.3
+         ],
+         "palma": [
+          0,
+          -1,
+          0
+         ],
+         "dedos": [
+          0,
+          -0.35,
+          1
+         ],
+         "forma": "puntero"
+        }
+       }
+      },
+      {
+       "t": 0.35,
+       "dura": 0.22,
+       "manos": {
+        "der": {
+         "en": [
+          0.03,
+          0.655,
+          0.385
+         ],
+         "palma": [
+          0,
+          -1,
+          0
+         ],
+         "dedos": [
+          0,
+          -0.12,
+          1
+         ],
+         "forma": "puntero"
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "vinetas": {
+    "destellos": [
+     {
+      "t": 0.6,
+      "color": "#ff2a18",
+      "fuerza": 0.4,
+      "dura": 0.35
+     }
+    ]
+   },
+   "efectos": [
+    {
+     "tipo": "luz",
+     "capa": "alarma",
+     "a": 0.75,
+     "inicio": 0.6,
+     "fin": 0.65
+    }
+   ],
+   "dialogos": [
+    {
+     "personaje": "narrador",
+     "texto": "[brisk, matter-of-fact] Vega llama al técnico. [dry, savouring the disaster] El técnico es él.",
+     "inicio": 0.05,
+     "sigue": true
+    }
+   ],
+   "marcadores": true
+  },
+  {
+   "plano": "libre",
+   "dura": 2.0,
+   "fov": 38,
+   "claves": [
+    {
+     "t": 0,
+     "pos": [
+      0.86,
+      3.662,
+      -0.42
+     ],
+     "mira": [
+      0.92,
+      3.302,
+      -1.12
+     ]
+    },
+    {
+     "t": 0.85,
+     "pos": [
+      0.86,
+      3.662,
+      -0.44
+     ],
+     "mira": [
+      0.92,
+      3.302,
+      -1.12
+     ]
+    },
+    {
+     "t": 1.15,
+     "pos": [
+      0.1,
+      4.122,
+      1.45
+     ],
+     "mira": [
+      -0.05,
+      4.022,
+      -0.2
+     ]
+    },
+    {
+     "t": 2.0,
+     "pos": [
+      0.06,
+      4.122,
+      1.05
+     ],
+     "mira": [
+      -0.05,
+      4.062,
+      -0.2
+     ]
+    }
+   ],
+   "sala": "cuarto",
+   "espejos": [],
+   "gente": [
+    {
+     "personaje": "oscar",
+     "puesto": "centro-cuarto",
+     "actua": [
+      {
+       "t": 0,
+       "emocion": "pillado",
+       "cabeza": [
+        4,
+        20,
+        0
+       ],
+       "mira": "movil",
+       "pose": "tubo-abajo"
+      },
+      {
+       "t": 1.2,
+       "dura": 0.15,
+       "emocion": "panico",
+       "fuerza": 1.1,
+       "cabeza": [
+        0,
+        8,
+        0
+       ],
+       "mira": "camara"
+      }
+     ]
+    }
+   ],
+   "utileria": [
+    {
+     "objeto": "tubo",
+     "sala": "cuarto",
+     "mano": {
+      "actor": "oscar",
+      "lado": "der",
+      "vuelta": true
+     },
+     "claves": [
+      {
+       "t": 0,
+       "dobla": 1,
+       "moja": 1
+      }
+     ]
+    },
+    {
+     "objeto": "movil",
+     "sala": "cuarto",
+     "claves": [
+      {
+       "t": 0,
+       "pos": [
+        0.92,
+        3.245,
+        -1.12
+       ],
+       "giro": [
+        -90,
+        0,
+        12
+       ],
+       "vibra": 1,
+       "luz": 1
+      }
+     ]
+    },
+    {
+     "objeto": "sudor",
+     "sala": "cuarto",
+     "ver": [
+      1.3,
+      9
+     ],
+     "claves": [
+      {
+       "t": 1.3,
+       "pos": [
+        0.12,
+        4.242,
+        -0.02
+       ]
+      },
+      {
+       "t": 2.0,
+       "pos": [
+        0.125,
+        4.142,
+        -0.01
+       ]
+      }
+     ]
+    }
+   ],
+   "marcadores": true
+  },
+  {
+   "plano": "libre",
+   "dura": 2.0,
+   "fov": 46,
+   "claves": [
+    {
+     "t": 0,
+     "pos": [
+      0.52,
+      3.0620000000000003,
+      -0.6
+     ],
+     "mira": [
+      0.42,
+      1.42,
+      -0.12
+     ]
+    },
+    {
+     "t": 2.0,
+     "pos": [
+      0.52,
+      2.802,
+      -0.56
+     ],
+     "mira": [
+      0.42,
+      1.42,
+      -0.1
+     ]
+    }
+   ],
+   "desenfoque": 0.003,
+   "sala": "cuarto",
+   "espejos": [
+    "pared"
+   ],
+   "luz": [
+    "cabina"
+   ],
+   "gente": [
+    {
+     "personaje": "vega",
+     "puesto": "bajo-rejilla",
+     "actua": [
+      {
+       "t": 0,
+       "emocion": "recelo",
+       "cabeza": [
+        -4,
+        10,
+        0
+       ],
+       "mira": [
+        0.4,
+        1.4,
+        -0.8
+       ]
+      },
+      {
+       "t": 0.45,
+       "dura": 0.9,
+       "emocion": "recelo",
+       "fuerza": 1.25,
+       "cabeza": [
+        -42,
+        4,
+        8
+       ],
+       "tronco": [
+        -10,
+        0,
+        0
+       ],
+       "mira": "camara"
+      }
+     ]
+    }
+   ],
+   "marcadores": {
+    "cambios": [
+     {
+      "t": 1.3,
+      "id": "sospecha",
+      "valor": "40 %"
+     }
+    ]
+   }
+  },
+  {
+   "plano": "libre",
+   "dura": 6.2,
+   "fov": 34,
+   "claves": [
+    {
+     "t": 0,
+     "pos": [
+      0,
+      3.862,
+      2
+     ],
+     "mira": [
+      0,
+      3.862,
+      0
+     ]
+    }
+   ],
+   "altura_subtitulos": 0.11,
+   "sala": "cuarto",
+   "espejos": [
+    "pared"
+   ],
+   "luz": [
+    "cabina",
+    "cuarto"
+   ],
+   "gente": [
+    {
+     "personaje": "oscar",
+     "puesto": "palanca",
+     "actua": [
+      {
+       "t": 0,
+       "emocion": "panico",
+       "pose": "palanca-y-movil",
+       "cabeza": [
+        4,
+        0,
+        0
+       ],
+       "mira": "camara"
+      },
+      {
+       "t": 2.7,
+       "dura": 0.15,
+       "cabeza": [
+        4,
+        24,
+        5
+       ]
+      },
+      {
+       "t": 3.5,
+       "dura": 0.15,
+       "cabeza": [
+        2,
+        -24,
+        -5
+       ]
+      },
+      {
+       "t": 4.3,
+       "dura": 0.15,
+       "cabeza": [
+        4,
+        24,
+        5
+       ]
+      },
+      {
+       "t": 5.0,
+       "dura": 0.15,
+       "cabeza": [
+        0,
+        0,
+        0
+       ],
+       "emocion": "grito",
+       "fuerza": 0.7
+      }
+     ]
+    },
+    {
+     "personaje": "vega",
+     "puesto": "centro-cabina",
+     "actua": [
+      {
+       "t": 0,
+       "emocion": "recelo",
+       "cabeza": [
+        -20,
+        6,
+        8
+       ],
+       "mira": [
+        0.45,
+        2.0,
+        -0.3
+       ]
+      }
+     ]
+    }
+   ],
+   "utileria": [
+    {
+     "objeto": "movil",
+     "sala": "cuarto",
+     "mano": {
+      "actor": "oscar",
+      "lado": "izq"
+     },
+     "claves": [
+      {
+       "t": 0,
+       "vibra": 0.35,
+       "luz": 1
+      }
+     ]
+    }
+   ],
+   "partida": {
+    "corte": 0.53,
+    "mitades": [
+     {
+      "entra": 0.05,
+      "baja": -0.21,
+      "fov": 34,
+      "claves": [
+       {
+        "t": 0,
+        "pos": [
+         -0.02,
+         4.062,
+         1.45
+        ],
+        "mira": [
+         -0.17,
+         3.982,
+         -1.2
+        ]
+       },
+       {
+        "t": 6.2,
+        "pos": [
+         -0.05,
+         4.062,
+         1.05
+        ],
+        "mira": [
+         -0.17,
+         4.002000000000001,
+         -1.2
+        ]
+       }
+      ]
+     },
+     {
+      "entra": 0.4,
+      "baja": 0.25,
+      "fov": 34,
+      "claves": [
+       {
+        "t": 0,
+        "pos": [
+         0.3,
+         1.34,
+         2.0
+        ],
+        "mira": [
+         -0.03,
+         1.34,
+         0.05
+        ]
+       },
+       {
+        "t": 6.2,
+        "pos": [
+         0.26,
+         1.36,
+         1.62
+        ],
+        "mira": [
+         -0.03,
+         1.38,
+         0.05
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "vinetas": {
+    "rotulos": [
+     {
+      "texto": "CONTESTA",
+      "inicio": 2.7,
+      "pos": [
+       0.775,
+       0.452
+      ],
+      "tam": 70,
+      "giro": -4,
+      "fondo": "#f07a1a",
+      "late": true,
+      "efecto": "golpe"
+     },
+     {
+      "texto": "CORTA LA LUZ",
+      "inicio": 3.05,
+      "pos": [
+       0.275,
+       0.488
+      ],
+      "tam": 66,
+      "giro": -4,
+      "fondo": "#1f56b8",
+      "late": true,
+      "fase": 3,
+      "efecto": "golpe"
+     }
+    ]
+   },
+   "dialogos": [
+    {
+     "personaje": "narrador",
+     "texto": "[breathless, tense] ¿Contesta o corta la luz? [firm, playful challenge] Lo más votado, gana.",
+     "inicio": 0.1,
+     "sigue": true
+    }
+   ],
+   "marcadores": true
+  },
+  {
+   "plano": "libre",
+   "dura": 3.4,
+   "fov": 40,
+   "claves": [
+    {
+     "t": 0,
+     "pos": [
+      0.12,
+      2.42,
+      6.6
+     ],
+     "mira": [
+      0.12,
+      2.42,
+      -0.2
+     ],
+     "fov": 40
+    },
+    {
+     "t": 3.4,
+     "pos": [
+      0.26,
+      2.42,
+      5.2
+     ],
+     "mira": [
+      0.26,
+      2.42,
+      -0.3
+     ],
+     "fov": 40
+    }
+   ],
+   "sala": "cuarto",
+   "espejos": [
+    "pared"
+   ],
+   "luz": [
+    "cabina",
+    "cuarto"
+   ],
+   "gente": [
+    {
+     "personaje": "vega",
+     "puesto": "taburete",
+     "actua": [
+      {
+       "t": 0,
+       "emocion": "recelo",
+       "pose": "oido-al-techo",
+       "cabeza": [
+        -4,
+        -6,
+        30
+       ],
+       "tronco": [
+        0,
+        0,
+        -5
+       ],
+       "puntillas": 0,
+       "mira": "camara"
+      },
+      {
+       "t": 0.3,
+       "dura": 0.8,
+       "puntillas": 1,
+       "emocion": "escucha",
+       "cabeza": [
+        -4,
+        -4,
+        52
+       ]
+      }
+     ]
+    },
+    {
+     "personaje": "oscar",
+     "puesto": "junto-rejilla",
+     "actua": [
+      {
+       "t": 0,
+       "emocion": "panico",
+       "tronco": [
+        14,
+        0,
+        0
+       ],
+       "cabeza": [
+        22,
+        16,
+        0
+       ],
+       "mira": "rejilla-arriba",
+       "pose": "sorpresa"
+      }
+     ]
+    }
+   ],
+   "utileria": [
+    {
+     "objeto": "movil",
+     "sala": "cuarto",
+     "claves": [
+      {
+       "t": 0,
+       "pos": [
+        0.92,
+        3.245,
+        -1.12
+       ],
+       "giro": [
+        -90,
+        0,
+        12
+       ],
+       "vibra": 1
+      }
+     ]
+    }
+   ],
+   "marcadores": true
+  }
+ ]
+}

@@ -157,8 +157,9 @@ def cuatro(w): i = np.argsort(-w, 1)[:, :4]; x = np.take_along_axis(w, i, 1); x 
 VEC = [piel, jersey, pelo] + (([barba] if BARBA else []) + ([camisa2] if CHAQUETA else []))
 binario, partes = [], []
 def mete(a, t): b = np.ascontiguousarray(a).astype(t).tobytes(); b += b'\0' * (-len(b) % 4); i = sum(map(len, binario)); binario.append(b); return i
-def parte(nombre, v, f, n, col, hueso, mat, defs=(), pesos=None):
+def parte(nombre, v, f, n, col, hueso, mat, defs=(), pesos=None, col2=None):
     p = dict(nombre=nombre, n=len(v), i=len(f) * 3, hueso=hueso, **mat, pos=mete(v / 100, '<f4'), nor=mete(np.round(n * 127), 'i1') , col=mete(np.clip(np.sqrt(np.clip(np.broadcast_to(col, v.shape), 0, 1)) * 255, 0, 255), 'u1'), ind=mete(f, '<u4'), defs=[])
+    if col2 is not None: p['col2'] = mete(np.clip(np.sqrt(np.clip(col2, 0, 1)) * 255, 0, 255), 'u1')   # segunda cara: la misma piel descansada
     if pesos is not None: i, x = cuatro(pesos(v)); p['hue'] = mete(i, 'u1'); p['pes'] = mete(x, 'u1')
     b0 = nor_malla(v, f)
     for d in defs:
@@ -175,7 +176,9 @@ def pieza(nombre, f, lo, hi, paso, meta, col, hueso, mat, defs=(), ao=True, tapa
         v, c = malla(f, lo, hi, paso); v, c = quitar(v, c, tapa(v)) if tapa else (v, c); v, c = simplificar(v, c, meta); v = pulir(f, v); n = normales(f, v); k = col(v) if callable(col) else np.broadcast_to(np.array(col), v.shape)
         if ao: k = k * oclusion(v, n)[:, None] ** np.array([.8, 1.05, 1.15])
         os.makedirs('.cache/personajes', exist_ok=True); pickle.dump((v, c, n, np.array(k)), open(g_, 'wb'))
-    parte(nombre, v, c, n, k, hueso, mat, defs, pesos)
+    k2 = None
+    if nombre == 'piel' and 'ojeras' in P: quita_ = {x: P.pop(x) for x in ('ojeras', 'sombra') if x in P}; k2 = color_piel(v); P.update(quita_); k2 = k * k2 / np.maximum(color_piel(v), 1e-4)
+    parte(nombre, v, c, n, k, hueso, mat, defs, pesos, k2)
 T_ = list(DEF); PEL = np.array(P['pelo'])
 pieza('piel', piel, (-10.5, -16, -11), (10.5, 12.5, 12), PASO, 10**9, color_piel, 'cuello', dict(rug=.48, piel=1), T_, tapa=lambda v: (pelo(v) < -.35) | (jersey(v) < -.5) | ((v[:, 2] < 0) & (L(v - V(0, 1, 0)) < 5.5)))
 pieza('pelo', pelo, (-13, -9, -14), (13, 14, 10) if PEINADO in ('rizos', 'calva') else (13, 17.5, 12), (.13 if ELAS else .16), 90000 if PEINADO == 'mopa' else 42000, PEL, 'cabeza', dict(rug=dict(rizos=.40, flequillo=.42, melena=.27, mopa=.55).get(PEINADO, .6)))

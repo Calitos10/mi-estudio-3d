@@ -66,6 +66,16 @@ Ejemplo: Vega y Óscar. Medidas en `fabricas/personajes/personaje.py`; exportar 
 - Gestos solo para ellos: enamorada, coqueta, seguridad, recelo, panico, pillado, grito, digno, llena, verguenza y agotado. `golpe` en cada uno regula el rebote (0, sin rebote).
 - Hoja de caras: `node fabricas/personajes/hoja.mjs <hoja.json> <salida.jpg>`; con salida `.mp4`, prueba en movimiento con voz. Ejemplos en `proyectos/ascensor-dia-1/diseno`.
 
+## Comedia con decorado doble
+Ejemplo: `proyectos/ascensor-dia-1/guion.json`, con el escenario `ascensor-cuarto` (cabina abajo, cuarto de máquinas encima, los dos en el mismo modelo). Siempre `plano: "libre"`; `sala` elige dónde se está y `luz: ["cabina", "cuarto"]` ilumina a los personajes de los dos sitios.
+- `gente`: `personaje`, `puesto` (sitios con nombre del escenario) y `actua`, una lista en el tiempo. La primera es el punto de partida; las demás llevan `t` y `dura`. Cada una admite `emocion`, `fuerza`, `golpe`, `cabeza`, `tronco`, `mira` (un punto del escenario, `"camara"` o metros), `pose`, `manos`, `puntillas` y `empana`. `descansado: true` quita ojeras y barba a Óscar.
+- Poses en `motor/poses.json`: manos-al-pecho, tocarse-solapa, locutor, tubo-abajo, en-jarras, sujetar-casco, dormido, palanca-y-movil, oido-al-techo, sorpresa y otras. Se adaptan a la estatura.
+- `utileria` (catálogo en `motor/utileria.js`): tubo, movil, casco, palillos, fideos, escupitajo, salpicadura, burbujas, corazones, ondas, vapor, chispas, pua, sudor y pizarra. Con `mano: {actor, lado}` va sujeto; con `claves` cambia en el tiempo (`dobla`, `moja`, `caldo`, `vibra`...). El tubo se dobla siempre hacia el suelo y lleva `letrero`.
+- `marcadores` en el guion define la lista; en cada plano, `true` los enseña, `entran` los hace aparecer uno a uno y `cambios: [{t, id, valor}]` los modifica. El valor se recuerda en los planos siguientes.
+- `bocadillo` en una frase la saca en un globo (`pos`, `cola`, `ancho`, `forma: "onda"` para voces por altavoz) y la quita de los subtítulos; sigue en el SRT. `bocadillos` añade globos sin frase nueva.
+- `vinetas`: `rotulos`, `destellos` y `tubo` (vista desde dentro del monitor). `monitor: true` enseña en la pantalla del cuarto lo que ve la cámara de la cabina, en directo. `partida` divide la pantalla en dos tomas.
+- `subtitulos: {estilo: "comedia", destaca: {palabra: "#color"}}`: abajo, grandes. `altura_subtitulos` en un plano los sube o baja para no tapar caras.
+
 ## Caché
 Los trozos dibujados se guardan en `.cache/planos` (máximo 3 GB; se borra lo más antiguo). Cambiar un guion redibuja solo los planos tocados; cambiar el motor o un decorado, todo lo que lo use. La caché no va al repositorio: en una sesión nueva se dibuja todo otra vez.
 

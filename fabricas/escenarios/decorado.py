@@ -263,7 +263,9 @@ def arbol_navidad(q, d):
     q.bola(0, h + .03, 0, .06, M('#ffd76a', .3, e=4, capa=d.get('capa', 'lampara')))
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'piezas_espacio.py')).read())
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'piezas_ciudad.py')).read())
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'piezas_ascensor.py')).read())
 CATALOGO = {k: v for k, v in globals().items() if k in ('habitacion', 'encimera', 'nevera', 'mesa_redonda', 'silla', 'estante', 'lampara_colgante', 'cuadro', 'reloj', 'planta', 'taza', 'plato', 'cafetera', 'frutero', 'caja_rosa', 'sofa', 'alfombra', 'lampara_pie', 'donut', 'migas', 'paloma', 'exterior', 'caja_simple', 'barra', 'taburete', 'espresso', 'paquete', 'granos', 'azulejos', 'pizarra', 'rotulo', 'ciudad', 'guirnalda', 'tendedero', 'jardinera', 'reloj_digital', 'mesa_mantel', 'servicio', 'cazuela', 'pan', 'aparador', 'vela', 'foto', 'cortinas', 'friso', 'alfombra_recta', 'arbol_navidad') + NUEVAS}
+if D.get('muchas_piezas'): aparta_piezas()
 for d in D['piezas']:
     if d['pieza'] not in CATALOGO: raise SystemExit(f"No existe la pieza {d['pieza']}. Hay: {', '.join(sorted(CATALOGO))}")
     g = d.get('suelta') or d.get('grupo', 'muebles'); q = Pz(d, g); CATALOGO[d['pieza']](q, d)
@@ -271,6 +273,7 @@ for d in D['piezas']:
         for o in GR:
             if GR[o] == g: o.visible_shadow = False
     if d.get('suelta'): PIEZAS[g] = dict(mallas=[g], centro=[0, 0, 0], **({'oculta': True} if d.get('oculta') else {}))
+devuelve_piezas()
 C3 = lambda p: (p[0], -p[2], p[1])
 for l in D['luces']:
     k = dict(angle=R(l.get('suave', 1.5))) if l['tipo'] == 'SUN' else dict(shape='RECTANGLE', size=l['ancho'], size_y=l['alto']); o = luz(l['tipo'], 'l', C3(l['pos']), l['fuerza'], col(l['color']), C3(l['hacia']), **k); LUC.setdefault(l['capa'], []).append(o)
@@ -279,12 +282,15 @@ if '--solo' in A:   # vista con unas capas de luz, separadas por comas
         for o in l: o.hide_render = c not in op('--solo', '').split(',')
     for c, l in BR.items():
         for m in l: next(x for x in m.node_tree.nodes if x.type == 'BSDF_PRINCIPLED').inputs['Emission Strength'].default_value *= c in op('--solo', '').split(',')
-if '--vista' in A: v = D['vista']; vista(C3(v['pos']), C3(v['mira']), v['fov'], op('--vista', ''), exposicion=v.get('exposicion', 0), tam=v.get('tam', (540, 960))); sys.exit()
+if '--vista' in A:
+    v = D['vista']
+    for o in GR: o.hide_render = GR[o] in v.get('oculta', [])
+    vista(C3(v['pos']), C3(v['mira']), v['fov'], op('--vista', ''), exposicion=v.get('exposicion', 0), tam=v.get('tam', (540, 960))); sys.exit()
 def aparta(J, capa, g):   # lo que se puede quitar no deja su sombra pintada en el resto
     for n in PIEZAS: J[n].location.z = 0 if capa is None or n == g else 40
     bpy.context.view_layer.update()
 for o in [o for o in GR if GR[o] == 'apoyo']: GR.pop(o)   # piezas que solo dan sombra o rebotan luz
-CAP = D['capas']; T_ = D['mapas']; tam = {g: (T_.get(g, T_.get('*', 900)), CAP if g not in D.get('solo_primera', []) else CAP[:1]) for g in dict.fromkeys(GR.values())}
+CAP = D['capas']; T_ = D['mapas']; tam = {g: (T_.get(g, T_.get('*', 900)), D.get('capas_de', {}).get(g) or (CAP if g not in D.get('solo_primera', []) else CAP[:1])) for g in dict.fromkeys(GR.values())}
 hornear(HOR, {c: dict(luces=LUC.get(c, []), mats=BR.get(c, [])) for c in CAP}, tam, {c: col(v) for c, v in D.get('mundo', {}).items()}, aparta)
 esc = {**D['escenario'], 'origen': f'Creado por código: fabricas/escenarios/decorado.py {os.path.basename(A[1])}', 'licencia': 'Propio', 'modelo': 'modelo.glb', 'capas': CAP + D['escenario'].get('capas_de_objetos', []), 'pases': {g: {c: f'{c}-{g}.exr' for c in cs} for g, (_, cs) in tam.items()}, 'piezas': PIEZAS}
 if D.get('lejos'):   # versión ligera, para cuando se repite muchas veces a lo lejos

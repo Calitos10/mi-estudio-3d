@@ -1,0 +1,1298 @@
+{
+ "muchas_piezas": true,
+ "capas": [
+  "cabina",
+  "sala",
+  "pantalla",
+  "alarma"
+ ],
+ "mapas": {
+  "cabina": 2048,
+  "sueloC": 1024,
+  "espejo": 64,
+  "frente": 700,
+  "forjado": 1500,
+  "hueco": 1100,
+  "cuarto": 2048,
+  "sueloS": 1400,
+  "motor": 1500,
+  "mesa": 1700,
+  "trastos": 1700,
+  "hamaca": 900,
+  "vasos": 1300,
+  "bobina": 900,
+  "cactus": 1000,
+  "papeles": 1200
+ },
+ "capas_de": {
+  "cabina": [
+   "cabina",
+   "alarma"
+  ],
+  "sueloC": [
+   "cabina",
+   "alarma"
+  ],
+  "espejo": [
+   "cabina"
+  ],
+  "frente": [
+   "cabina"
+  ],
+  "hueco": [
+   "cabina"
+  ],
+  "forjado": [
+   "sala"
+  ],
+  "cuarto": [
+   "sala",
+   "pantalla"
+  ],
+  "sueloS": [
+   "sala",
+   "cabina"
+  ],
+  "motor": [
+   "sala"
+  ],
+  "mesa": [
+   "sala",
+   "pantalla"
+  ],
+  "trastos": [
+   "sala"
+  ],
+  "hamaca": [
+   "sala"
+  ],
+  "vasos": [
+   "sala",
+   "pantalla"
+  ],
+  "bobina": [
+   "sala"
+  ],
+  "cactus": [
+   "sala"
+  ],
+  "papeles": [
+   "sala"
+  ]
+ },
+ "mundo": {
+  "sala": "#1a2624"
+ },
+ "vista": {
+  "pos": [
+   0,
+   2.35,
+   7.4
+  ],
+  "mira": [
+   0,
+   2.15,
+   0
+  ],
+  "fov": 44,
+  "exposicion": 0.2
+ },
+ "piezas": [
+  {
+   "pieza": "cabina_laton",
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "giro": 0,
+   "grupo": "cabina",
+   "ancho": 1.9,
+   "fondo": 1.7,
+   "alto": 2.05,
+   "rejilla": [
+    0.45,
+    -0.35,
+    0.46
+   ],
+   "taburete": [
+    0.45,
+    -0.4
+   ],
+   "lampara": [
+    -0.34,
+    0.08
+   ]
+  },
+  {
+   "pieza": "botonera",
+   "pos": [
+    0.93,
+    1.44,
+    0.12
+   ],
+   "giro": -90,
+   "grupo": "cabina"
+  },
+  {
+   "pieza": "seccion_edificio",
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "giro": 0,
+   "grupo": "forjado",
+   "x": 2.05,
+   "y0": 2.09,
+   "y1": 2.45,
+   "z0": -1.65,
+   "z1": 0.93,
+   "hueco": [
+    0.45,
+    -0.35,
+    0.46
+   ],
+   "abajo": -0.75,
+   "ancho_hueco": 1.34,
+   "voz": [
+    [
+     0.99,
+     1.52,
+     0.9
+    ],
+    [
+     1.02,
+     1.75,
+     0.955
+    ],
+    [
+     1.02,
+     2.1,
+     0.965
+    ],
+    [
+     0.8,
+     2.27,
+     0.965
+    ],
+    [
+     0.62,
+     2.36,
+     0.965
+    ],
+    [
+     0.6,
+     2.52,
+     0.955
+    ]
+   ],
+   "conducto": true
+  },
+  {
+   "pieza": "cuarto_maquinas",
+   "pos": [
+    0,
+    2.45,
+    0
+   ],
+   "giro": 0,
+   "grupo": "cuarto",
+   "x": 1.95,
+   "z0": -1.6,
+   "z1": 0.93,
+   "alto": 2.3,
+   "hueco": [
+    0.45,
+    -0.35,
+    0.46
+   ]
+  },
+  {
+   "pieza": "motor_ascensor",
+   "pos": [
+    1.22,
+    2.45,
+    -1.16
+   ],
+   "giro": 0,
+   "grupo": "motor"
+  },
+  {
+   "pieza": "puesto_vigilancia",
+   "pos": [
+    -1.36,
+    2.45,
+    -0.52
+   ],
+   "giro": 52,
+   "grupo": "mesa"
+  },
+  {
+   "pieza": "cuadro_palanca",
+   "pos": [
+    -0.62,
+    2.45,
+    -1.56
+   ],
+   "giro": 0,
+   "grupo": "trastos"
+  },
+  {
+   "pieza": "hamaca",
+   "pos": [
+    0.95,
+    3.6500000000000004,
+    -1.18
+   ],
+   "giro": 0,
+   "grupo": "hamaca",
+   "largo": 1.62,
+   "cae": 0.2
+  },
+  {
+   "pieza": "torres_vasos",
+   "pos": [
+    0,
+    2.45,
+    0
+   ],
+   "giro": 0,
+   "suelta": "vasos",
+   "torres": [
+    [
+     -0.24,
+     -1.36,
+     16
+    ],
+    [
+     -0.1,
+     -1.28,
+     9
+    ],
+    [
+     0.06,
+     -1.38,
+     13
+    ],
+    [
+     -1.78,
+     0.52,
+     17
+    ],
+    [
+     -1.64,
+     0.62,
+     8
+    ],
+    [
+     1.76,
+     -0.36,
+     12
+    ],
+    [
+     1.64,
+     -0.26,
+     7
+    ]
+   ],
+   "caidos": [
+    [
+     -0.4,
+     0.4,
+     1
+    ],
+    [
+     1.42,
+     -0.1,
+     2
+    ]
+   ]
+  },
+  {
+   "pieza": "bobina",
+   "pos": [
+    0.98,
+    2.45,
+    0.26
+   ],
+   "giro": 0,
+   "grupo": "bobina"
+  },
+  {
+   "pieza": "caja_simple",
+   "pos": [
+    1.66,
+    2.45,
+    0.34
+   ],
+   "giro": -12,
+   "grupo": "trastos",
+   "tam": [
+    0.4,
+    0.62,
+    0.36
+   ],
+   "color": "#c08a4e",
+   "tex": "madera",
+   "brillo": 0.7
+  },
+  {
+   "pieza": "cactus_seco",
+   "pos": [
+    1.66,
+    3.0700000000000003,
+    0.34
+   ],
+   "giro": -14,
+   "grupo": "cactus"
+  },
+  {
+   "pieza": "calendario",
+   "pos": [
+    -1.45,
+    4.07,
+    -1.585
+   ],
+   "giro": 0,
+   "grupo": "papeles"
+  },
+  {
+   "pieza": "cartel",
+   "pos": [
+    0.02,
+    3.64,
+    -1.58
+   ],
+   "giro": 0,
+   "grupo": "papeles",
+   "tam": [
+    0.62,
+    0.36
+   ],
+   "color": "#2f7d68",
+   "borde": "#fff6e0",
+   "tinta": "#fff6e0",
+   "lineas": [
+    [
+     "DÍAS SIN QUE",
+     0.115,
+     0.052
+    ],
+    [
+     "ME PILLEN",
+     0.062,
+     0.052
+    ],
+    [
+     "14",
+     -0.065,
+     0.17,
+     "#ffd34d"
+    ]
+   ]
+  },
+  {
+   "pieza": "cartel",
+   "pos": [
+    1.935,
+    4.07,
+    0.1
+   ],
+   "giro": -90,
+   "grupo": "papeles",
+   "tam": [
+    0.34,
+    0.44
+   ],
+   "color": "#ffe07a",
+   "gira": -3,
+   "lineas": [
+    [
+     "RECUERDA:",
+     0.15,
+     0.046,
+     "#d9201f"
+    ],
+    [
+     "ERES UN",
+     0.075,
+     0.052
+    ],
+    [
+     "ASCENSOR",
+     0.015,
+     0.056
+    ],
+    [
+     "Los ascensores",
+     -0.07,
+     0.036
+    ],
+    [
+     "no estornudan",
+     -0.115,
+     0.036
+    ]
+   ]
+  },
+  {
+   "pieza": "cartel",
+   "pos": [
+    -1.935,
+    4.07,
+    0.35
+   ],
+   "giro": 90,
+   "grupo": "papeles",
+   "tam": [
+    0.42,
+    0.54
+   ],
+   "color": "#e0492f",
+   "tinta": "#fff6e0",
+   "borde": "#fff6e0",
+   "lineas": [
+    [
+     "SILENCIO",
+     0.17,
+     0.07
+    ],
+    [
+     "HAY GENTE",
+     0.06,
+     0.058
+    ],
+    [
+     "ENAMORÁNDOSE",
+     -0.02,
+     0.046
+    ],
+    [
+     "AHÍ ABAJO",
+     -0.1,
+     0.058
+    ]
+   ]
+  },
+  {
+   "pieza": "calcetines",
+   "pos": [
+    -1.9,
+    4.58,
+    -0.95
+   ],
+   "giro": 0,
+   "grupo": "trastos",
+   "hasta": [
+    1.75,
+    -0.02,
+    -0.45
+   ],
+   "n": 6
+  },
+  {
+   "pieza": "bombillas",
+   "pos": [
+    -1.92,
+    4.59,
+    0.55
+   ],
+   "giro": 0,
+   "grupo": "trastos",
+   "hasta": [
+    3.84,
+    0,
+    -0.2
+   ],
+   "n": 15,
+   "cae": 0.14
+  },
+  {
+   "pieza": "lampara_taller",
+   "pos": [
+    -0.1,
+    4.3100000000000005,
+    -0.62
+   ],
+   "giro": 0,
+   "grupo": "trastos",
+   "cuelga": 0.44
+  },
+  {
+   "pieza": "caja_simple",
+   "pos": [
+    -1.72,
+    2.45,
+    -1.35
+   ],
+   "giro": 8,
+   "grupo": "trastos",
+   "tam": [
+    0.36,
+    0.3,
+    0.36
+   ],
+   "color": "#b98a56",
+   "tex": "pintura"
+  },
+  {
+   "pieza": "caja_simple",
+   "pos": [
+    -1.7,
+    2.75,
+    -1.36
+   ],
+   "giro": -9,
+   "grupo": "trastos",
+   "tam": [
+    0.3,
+    0.24,
+    0.3
+   ],
+   "color": "#c99a66",
+   "tex": "pintura"
+  }
+ ],
+ "luces": [
+  {
+   "tipo": "AREA",
+   "pos": [
+    -0.2,
+    1.96,
+    0.05
+   ],
+   "hacia": [
+    -0.1,
+    0,
+    0.05
+   ],
+   "fuerza": 40,
+   "color": "#fff0da",
+   "capa": "cabina",
+   "ancho": 0.9,
+   "alto": 0.9
+  },
+  {
+   "tipo": "AREA",
+   "pos": [
+    0,
+    1.3,
+    0.8
+   ],
+   "hacia": [
+    0,
+    1.1,
+    -1
+   ],
+   "fuerza": 7,
+   "color": "#fff0dc",
+   "capa": "cabina",
+   "ancho": 1.4,
+   "alto": 1.2
+  },
+  {
+   "tipo": "AREA",
+   "pos": [
+    -1.15,
+    1.0,
+    0.6
+   ],
+   "hacia": [
+    -1.3,
+    1.0,
+    -1
+   ],
+   "fuerza": 16,
+   "color": "#7fa6e8",
+   "capa": "cabina",
+   "ancho": 0.2,
+   "alto": 1.6
+  },
+  {
+   "tipo": "AREA",
+   "pos": [
+    1.15,
+    1.0,
+    0.6
+   ],
+   "hacia": [
+    1.3,
+    1.0,
+    -1
+   ],
+   "fuerza": 16,
+   "color": "#7fa6e8",
+   "capa": "cabina",
+   "ancho": 0.2,
+   "alto": 1.6
+  },
+  {
+   "tipo": "AREA",
+   "pos": [
+    -0.1,
+    4.25,
+    -0.62
+   ],
+   "hacia": [
+    -0.1,
+    2.45,
+    -0.5
+   ],
+   "fuerza": 46,
+   "color": "#ffb066",
+   "capa": "sala",
+   "ancho": 0.34,
+   "alto": 0.34
+  },
+  {
+   "tipo": "AREA",
+   "pos": [
+    1.75,
+    4.35,
+    0.3
+   ],
+   "hacia": [
+    0.9,
+    3.0500000000000003,
+    -1.0
+   ],
+   "fuerza": 26,
+   "color": "#59ffb0",
+   "capa": "sala",
+   "ancho": 0.5,
+   "alto": 0.5
+  },
+  {
+   "tipo": "AREA",
+   "pos": [
+    -1.8,
+    4.45,
+    0.5
+   ],
+   "hacia": [
+    -0.9,
+    3.0500000000000003,
+    -1.2
+   ],
+   "fuerza": 15,
+   "color": "#8dffc4",
+   "capa": "sala",
+   "ancho": 0.5,
+   "alto": 0.5
+  },
+  {
+   "tipo": "AREA",
+   "pos": [
+    0,
+    3.95,
+    2.4
+   ],
+   "hacia": [
+    0,
+    3.35,
+    -1
+   ],
+   "fuerza": 24,
+   "color": "#ffd0a0",
+   "capa": "sala",
+   "ancho": 2.6,
+   "alto": 1.4
+  },
+  {
+   "tipo": "AREA",
+   "pos": [
+    0,
+    2.2800000000000002,
+    1.6
+   ],
+   "hacia": [
+    0,
+    2.2800000000000002,
+    0
+   ],
+   "fuerza": 22,
+   "color": "#ffe0c0",
+   "capa": "sala",
+   "ancho": 3,
+   "alto": 0.6
+  },
+  {
+   "tipo": "AREA",
+   "pos": [
+    -1.14724,
+    3.47,
+    -0.35368
+   ],
+   "hacia": [
+    0,
+    3.35,
+    0.45
+   ],
+   "fuerza": 6,
+   "color": "#9fe0ff",
+   "capa": "pantalla",
+   "ancho": 0.42,
+   "alto": 0.32
+  },
+  {
+   "tipo": "AREA",
+   "pos": [
+    0.55,
+    0.75,
+    0.12
+   ],
+   "hacia": [
+    -1,
+    1.0,
+    0
+   ],
+   "fuerza": 16,
+   "color": "#ff2a18",
+   "capa": "alarma",
+   "ancho": 0.3,
+   "alto": 0.3
+  },
+  {
+   "tipo": "AREA",
+   "pos": [
+    0,
+    1.98,
+    0
+   ],
+   "hacia": [
+    0,
+    0,
+    0
+   ],
+   "fuerza": 14,
+   "color": "#ff3a20",
+   "capa": "alarma",
+   "ancho": 0.6,
+   "alto": 0.6
+  }
+ ],
+ "escenario": {
+  "nombre": "Ascensor de latón con el cuarto de máquinas encima",
+  "fondo": "#07080d",
+  "lejos": 60,
+  "salas": {
+   "cabina": {
+    "min": [
+     -0.95,
+     0,
+     -0.85
+    ],
+    "max": [
+     0.95,
+     2.05,
+     0.85
+    ],
+    "centro": [
+     0,
+     1.25,
+     0.15
+    ]
+   },
+   "cuarto": {
+    "min": [
+     -1.95,
+     2.462,
+     -1.6
+    ],
+    "max": [
+     1.95,
+     4.7620000000000005,
+     1.2
+    ],
+    "centro": [
+     0,
+     3.8120000000000003,
+     0.2
+    ]
+   }
+  },
+  "salas_de": {
+   "cabina": "cabina",
+   "sueloC": "cabina",
+   "espejo": "cabina",
+   "frente": "cabina",
+   "hueco": "cabina",
+   "forjado": "cuarto",
+   "cuarto": "cuarto",
+   "sueloS": "cuarto",
+   "motor": "cuarto",
+   "mesa": "cuarto",
+   "trastos": "cuarto",
+   "hamaca": "cuarto",
+   "vasos": "cuarto",
+   "bobina": "cuarto",
+   "cactus": "cuarto",
+   "papeles": "cuarto"
+  },
+  "solo_espejo": [
+   "frente"
+  ],
+  "sin_sombra": [
+   "frente",
+   "hueco",
+   "papeles"
+  ],
+  "sombra": 0.42,
+  "espejos": {
+   "pared": {
+    "mallas": [
+     "espejo"
+    ],
+    "punto": [
+     0,
+     1.43,
+     -0.833
+    ],
+    "normal": [
+     0,
+     0,
+     1
+    ],
+    "limpio": true
+   }
+  },
+  "monitor": {
+   "en": [
+    -1.2355,
+    3.47,
+    -0.4235
+   ],
+   "giro": 52,
+   "ancho": 0.482,
+   "alto": 0.385,
+   "camara": [
+    0.8,
+    1.93,
+    0.74
+   ],
+   "mira": [
+    -0.38,
+    1.02,
+    -0.12
+   ],
+   "fov": 60,
+   "brillo": 1.25
+  },
+  "ambiente": {
+   "cabina": 1,
+   "sala": 1,
+   "pantalla": 0.8,
+   "alarma": 0
+  },
+  "puntos": {
+   "altavoz": [
+    0.9,
+    1.44,
+    0.12
+   ],
+   "boton": [
+    0.88,
+    0.695,
+    0.12
+   ],
+   "monitor": [
+    -1.2355,
+    3.47,
+    -0.4235
+   ],
+   "rejilla": [
+    0.45,
+    2.2,
+    -0.35
+   ],
+   "rejilla-arriba": [
+    0.45,
+    2.462,
+    -0.35
+   ],
+   "movil": [
+    0.92,
+    3.322,
+    -1.12
+   ]
+  },
+  "puestos": {
+   "pared": {
+    "sala": "cabina",
+    "marco": [
+     {
+      "t": 0,
+      "pos": [
+       -0.7,
+       0,
+       0.0
+      ],
+      "giro": [
+       0,
+       40,
+       0
+      ]
+     }
+    ]
+   },
+   "centro-cabina": {
+    "sala": "cabina",
+    "marco": [
+     {
+      "t": 0,
+      "pos": [
+       -0.05,
+       0,
+       0.05
+      ],
+      "giro": [
+       0,
+       10,
+       0
+      ]
+     }
+    ]
+   },
+   "junto-altavoz": {
+    "sala": "cabina",
+    "marco": [
+     {
+      "t": 0,
+      "pos": [
+       0.36,
+       0,
+       0.02
+      ],
+      "giro": [
+       0,
+       46,
+       0
+      ]
+     }
+    ]
+   },
+   "junto-botones": {
+    "sala": "cabina",
+    "marco": [
+     {
+      "t": 0,
+      "pos": [
+       0.4,
+       0,
+       0.1
+      ],
+      "giro": [
+       0,
+       62,
+       0
+      ]
+     }
+    ]
+   },
+   "bajo-rejilla": {
+    "sala": "cabina",
+    "marco": [
+     {
+      "t": 0,
+      "pos": [
+       0.42,
+       0,
+       -0.02
+      ],
+      "giro": [
+       0,
+       180,
+       0
+      ]
+     }
+    ]
+   },
+   "taburete": {
+    "sala": "cabina",
+    "marco": [
+     {
+      "t": 0,
+      "pos": [
+       0.45,
+       0.372,
+       -0.4
+      ],
+      "giro": [
+       0,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   "vigilando": {
+    "sala": "cuarto",
+    "marco": [
+     {
+      "t": 0,
+      "pos": [
+       -0.34,
+       2.462,
+       -0.1
+      ],
+      "giro": [
+       0,
+       -48,
+       0
+      ]
+     }
+    ]
+   },
+   "centro-cuarto": {
+    "sala": "cuarto",
+    "marco": [
+     {
+      "t": 0,
+      "pos": [
+       0.05,
+       2.462,
+       -0.25
+      ],
+      "giro": [
+       0,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   "junto-rejilla": {
+    "sala": "cuarto",
+    "marco": [
+     {
+      "t": 0,
+      "pos": [
+       0.1,
+       2.462,
+       -0.45
+      ],
+      "giro": [
+       0,
+       28,
+       0
+      ]
+     }
+    ]
+   },
+   "junto-mesa-carrete": {
+    "sala": "cuarto",
+    "marco": [
+     {
+      "t": 0,
+      "pos": [
+       0.4,
+       2.462,
+       0.22
+      ],
+      "giro": [
+       0,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   "tras-carrete": {
+    "sala": "cuarto",
+    "marco": [
+     {
+      "t": 0,
+      "pos": [
+       0.98,
+       2.0620000000000003,
+       -0.2
+      ],
+      "giro": [
+       0,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   "palanca": {
+    "sala": "cuarto",
+    "marco": [
+     {
+      "t": 0,
+      "pos": [
+       -0.19,
+       2.462,
+       -1.2
+      ],
+      "giro": [
+       0,
+       6,
+       0
+      ]
+     }
+    ]
+   },
+   "hamaca": {
+    "sala": "cuarto",
+    "marco": [
+     {
+      "t": 0,
+      "pos": [
+       1.98,
+       3.992,
+       -1.18
+      ],
+      "giro": [
+       -90,
+       90,
+       0
+      ]
+     }
+    ]
+   }
+  },
+  "luces_sala": {
+   "cabina": [
+    {
+     "color": "#fff0da",
+     "fuerza": 5.2,
+     "desde": [
+      0.45,
+      1.85,
+      1.35
+     ],
+     "sombra": true,
+     "distancia": 3.4,
+     "con": "cabina"
+    },
+    {
+     "color": "#ffdcc0",
+     "fuerza": 1.7,
+     "desde": [
+      -0.9,
+      1.15,
+      1.5
+     ],
+     "distancia": 3.2,
+     "con": "cabina"
+    },
+    {
+     "color": "#ffc27a",
+     "fuerza": 2.6,
+     "desde": [
+      -0.25,
+      1.95,
+      -0.72
+     ],
+     "distancia": 2.6,
+     "con": "cabina"
+    },
+    {
+     "color": "#ff2a18",
+     "fuerza": 3,
+     "desde": [
+      0.8,
+      1.2,
+      0.5
+     ],
+     "distancia": 2.4,
+     "con": "alarma"
+    }
+   ],
+   "cuarto": [
+    {
+     "color": "#ffd2a0",
+     "fuerza": 6.6,
+     "desde": [
+      0.75,
+      4.412,
+      1.35
+     ],
+     "sombra": true,
+     "distancia": 4.4,
+     "con": "sala"
+    },
+    {
+     "color": "#bfeedd",
+     "fuerza": 2.0,
+     "desde": [
+      -1.1,
+      3.5620000000000003,
+      1.6
+     ],
+     "distancia": 4,
+     "con": "sala"
+    },
+    {
+     "color": "#4dffb0",
+     "fuerza": 6,
+     "desde": [
+      1.6,
+      4.2620000000000005,
+      -1.0
+     ],
+     "distancia": 4,
+     "con": "sala"
+    },
+    {
+     "color": "#ff9a40",
+     "fuerza": 4,
+     "desde": [
+      -0.9,
+      4.462,
+      -1.3
+     ],
+     "distancia": 3.6,
+     "con": "sala"
+    },
+    {
+     "color": "#a5e4ff",
+     "fuerza": 0.8,
+     "desde": [
+      -1.05,
+      3.5120000000000005,
+      -0.28
+     ],
+     "distancia": 1.8,
+     "con": "pantalla"
+    }
+   ]
+  },
+  "marcador": {
+   "centro": [
+    0.8995,
+    1.2555,
+    0.12
+   ],
+   "ancho": 0.15,
+   "alto": 0.056,
+   "giro": -90,
+   "brillo": 2.4
+  },
+  "generales": [
+   {
+    "pos": [
+     0,
+     2.2,
+     8.4
+    ],
+    "mira": [
+     0,
+     2.1,
+     0
+    ],
+    "fov": 36
+   }
+  ],
+  "acabado": {
+   "exposicion": 1.0,
+   "brillo": 0.1,
+   "umbral": 1.6,
+   "saturacion": 1.18,
+   "contraste": 1.13,
+   "vineta": 0.16
+  }
+ }
+}

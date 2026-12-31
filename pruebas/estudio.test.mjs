@@ -10,7 +10,7 @@ import { ajustarLetras, habla } from '../motor/habla.mjs';
 import { medir, mezclar } from '../motor/montaje.mjs';
 import { duracionDe, ejecutar } from '../motor/util.mjs';
 import { musicaEspacial } from '../motor/musica.mjs';
-import { agrupar, assPalabras, medirTexto, palabrasDe } from '../motor/palabras.mjs';
+import { agrupar, assComedia, assPalabras, medirTexto, palabrasDe } from '../motor/palabras.mjs';
 import { aRitmo, enLetra } from '../motor/voz.mjs';
 const raiz = path.resolve(import.meta.dirname, '..'), ej = () => JSON.parse(fs.readFileSync(path.join(raiz, 'proyectos/prueba-minima/proyecto.json')));
 
@@ -261,4 +261,21 @@ test('cara elástica: cada gesto usa deformaciones que Vega y Óscar tienen, y l
 });
 test('música de comedia: el saxo suena, no satura y la trastada también', async () => {
   const m = await import('../motor/comedia.mjs'); for (const f of [m.balada, m.trastada]) { const x = new Float32Array(3 * m.FM); f(x, .1); const y = m.sala(x), pico = y.reduce((a, b) => Math.max(a, Math.abs(b)), 0); assert.ok(pico > .1 && pico < 1, `pico ${pico}`); assert.ok(y.every(Number.isFinite)); }
+});
+
+test('comedia: el guion llega al motor con puestos, poses, objetos, bocadillos y marcadores que recuerdan su valor', async () => {
+  const { dirigir } = await import('../motor/director.mjs'), { UTILES } = await import('../motor/utileria.js'), lee = f => JSON.parse(fs.readFileSync(path.join(raiz, f))), g = () => lee('proyectos/ascensor-dia-1/guion.json'), va = q => validar(dirigir(q, { duracionVoz: () => 1 })), p = va(g()), poses = lee('motor/poses.json');
+  assert.equal(p.planos.length, 25); const s = p.planos.reduce((n, q) => n + q.duracion, 0); assert.ok(s >= 55 && s <= 60, `${s} s`);
+  for (const q of p.planos) {
+    for (const u of q.utileria ?? []) { assert.ok(UTILES.includes(u.objeto), `${q.id}: ${u.objeto}`); if (u.mano) assert.ok(q.actores.some(a => a.personaje === u.mano.actor), `${q.id}: nadie sujeta ${u.objeto}`); }
+    for (const b of q.vinetas?.bocadillos ?? []) if (typeof b.cola === 'string') assert.ok(q.actores.some(a => a.personaje === b.cola), `${q.id}: bocadillo sin dueño`);
+  }
+  const val = (q, id) => q.vinetas.marcadores.lista.find(m => m.id === id).valor, con = p.planos.filter(q => q.vinetas?.marcadores); assert.equal(val(con[0], 'sospecha'), '0 %'); assert.equal(val(con.at(-1), 'sospecha'), '40 %'); assert.equal(val(con.at(-1), 'oscar'), '0');
+  for (const [n, q] of Object.entries(poses)) if (n[0] !== '_') for (const l of ['izq', 'der']) if (q[l]) assert.ok([q[l].en, q[l].palma, q[l].dedos].every(v => v.length === 3 && v.every(Number.isFinite)), n);
+  const mal = g(); mal.escenas[0].gente[0].puesto = 'luna'; assert.throws(() => va(mal), /luna/); const mal2 = g(); mal2.escenas[0].gente[0].actua[0].pose = 'volar'; assert.throws(() => va(mal2), /volar/);
+});
+test('subtítulos de comedia: las palabras destacadas van en su color, nada se sale de la pantalla y cada plano manda en su altura', () => {
+  const w = (texto, inicio, altura) => ({ texto, inicio, fin: inicio + .3, altura }), gr = agrupar([w('Vega', 0, .25), w('llama', .4, .25), w('al', .7, .25), w('técnico.', 1, .25), w('Electroencefalografista', 3, .11), w('extraordinariamente.', 3.4, .11)], 17), t = assComedia(gr, [1080, 1920], { destaca: { 'técnico': '#ffd34d' } }), l = t.split('\n').filter(x => x.startsWith('Dialogue'));
+  assert.equal(l.length, 6); assert.ok(l[3].includes('&H4dd3ff&') && !l[0].includes('&H4dd3ff&')); const ys = l.map(x => Number(x.match(/pos\((\d+),(\d+)\)/)[2])); assert.ok(ys[5] > ys[3]);
+  for (const x of l) { const c = Number(x.match(/pos\((\d+)/)[1]), px = Number(x.match(/\\fs(\d+)/)[1]) / 1.2, a = medirTexto(x.split('}').at(-1), px); assert.ok(c - a / 2 > 20 && c + a / 2 < 1060, x); }
 });

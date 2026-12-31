@@ -47,7 +47,15 @@ def cepillado(nt, b, c): une(nt, mezcla(nt, ruido(nt, 30., 4., (40, 40, .5)), [x
 def fin(o, n, M, g, bis, seg=3):
     o.name = n; bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)
     if bis: b = o.modifiers.new('b', 'BEVEL'); b.width = bis; b.segments = seg; b.limit_method = 'ANGLE'; bpy.ops.object.modifier_apply(modifier='b')
-    bpy.ops.object.shade_smooth_by_angle(angle=.7); o.data.materials.append(M); GR[o] = g; return o
+    bpy.ops.object.shade_smooth_by_angle(angle=.7); o.data.materials.append(M); GR[o] = g
+    if BANCO: [c.objects.unlink(o) for c in list(o.users_collection)]; BANCO.objects.link(o)
+    return o
+BANCO = None   # con miles de piezas, cada una terminada se aparta: así la siguiente no tarda más que la primera
+def aparta_piezas():
+    global BANCO; BANCO = bpy.data.collections.new('banco')
+def devuelve_piezas():
+    global BANCO
+    if BANCO: S.collection.children.link(BANCO); BANCO = None; bpy.context.view_layer.update()
 def caja(n, c, s, M, g='resto', bis=.006, rot=(0, 0, 0)):
     bpy.ops.mesh.primitive_cube_add(size=1, location=c, rotation=rot); o = bpy.context.object; o.scale = s; return fin(o, n, M, g, bis)
 def cil(n, c, r, d, M, g='resto', rot=(0, 0, 0), bis=None, r2=None, v=32):

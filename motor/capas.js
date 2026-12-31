@@ -4,7 +4,7 @@ import * as T from 'three';
 // maps: { capa: textura }. c.niveles: { capa: { value } }. espejo: { textura, matriz, limpio }
 // celdas: objeto repetido muchas veces; cada copia trae sus niveles (iNivel) y, si quiere, el color de su luz interior (iDentro).
 export function crearCapas(mapas, c, espejo, celdas, tono = {}) { // tono: { color, viveza } para apagar una parte del decorado
-  const n = Object.keys(mapas), u = { cubo: c.cubo, cajaA: c.cajaA, cajaB: c.cajaB, centro: c.centro, huella: c.huella, espejando: c.espejando, niebla: c.niebla, densidad: c.densidad, tiempo: c.tiempo ?? { value: 0 }, tono: { value: new T.Color(tono.color ?? '#ffffff') }, viveza: { value: tono.viveza ?? 1 }, vidrio: { value: espejo?.vidrio ?? 0 }, espejo: { value: espejo?.textura ?? null }, aEspejo: { value: espejo?.matriz ?? null } };
+  const n = Object.keys(mapas), u = { cubo: c.cubo, cajaA: c.cajaA, cajaB: c.cajaB, centro: c.centro, huella: c.huella, piso: c.piso ?? { value: [0, 0, 0, 0] }, espejando: c.espejando, niebla: c.niebla, densidad: c.densidad, tiempo: c.tiempo ?? { value: 0 }, tono: { value: new T.Color(tono.color ?? '#ffffff') }, viveza: { value: tono.viveza ?? 1 }, vidrio: { value: espejo?.vidrio ?? 0 }, espejo: { value: espejo?.textura ?? null }, aEspejo: { value: espejo?.matriz ?? null } };
   const orden = ['frio', 'ambar', 'rojo'];
   for (const k of n) { u['m_' + k] = { value: mapas[k] }; u['n_' + k] = c.niveles[k]; u['t_' + k] = c.tintes?.[k] ?? { value: new T.Color(1, 1, 1) }; }
   return new T.ShaderMaterial({ side: celdas ? T.DoubleSide : T.FrontSide, ...(espejo?.vidrio && { transparent: true, blending: T.AdditiveBlending }),
@@ -18,7 +18,7 @@ export function crearCapas(mapas, c, espejo, celdas, tono = {}) { // tono: { col
       M = M * instanceMatrix; vI = iNivel; vD = iDentro;
       #endif
       vec4 p = M * vec4(position, 1.); vP = p.xyz; vN = mat3(M) * normal; gl_Position = projectionMatrix * viewMatrix * p; }`,
-    fragmentShader: `${celdas ? 'varying vec4 vI, vD;' : ''} uniform sampler2D espejo; ${n.map(k => `uniform sampler2D m_${k}; uniform float n_${k}; uniform vec3 t_${k};`).join(' ')} uniform samplerCube cubo; uniform vec3 cajaA, cajaB, centro, niebla, huella[4]; uniform float densidad, espejando, tiempo, vidrio, viveza; uniform vec3 tono; uniform mat4 aEspejo; varying vec4 vB; varying vec2 vUv; varying vec3 vP, vN;
+    fragmentShader: `${celdas ? 'varying vec4 vI, vD;' : ''} uniform sampler2D espejo; ${n.map(k => `uniform sampler2D m_${k}; uniform float n_${k}; uniform vec3 t_${k};`).join(' ')} uniform samplerCube cubo; uniform vec3 cajaA, cajaB, centro, niebla, huella[4]; uniform float piso[4], densidad, espejando, tiempo, vidrio, viveza; uniform vec3 tono; uniform mat4 aEspejo; varying vec4 vB; varying vec2 vUv; varying vec3 vP, vN;
       vec3 tope(vec3 c){ return c * min(1., 9. / max(max(c.r, max(c.g, c.b)), .001)); }
       float az(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5); }
       float nube(vec2 p){ float s = 0., a = .5; for (int i = 0; i < 4; i++) { vec2 e = floor(p), f = fract(p); f = f * f * (3. - 2. * f); s += a * mix(mix(az(e), az(e + vec2(1, 0)), f.x), mix(az(e + vec2(0, 1)), az(e + vec2(1, 1)), f.x), f.y); p = p * 2.1 + 7.3; a *= .5; } return s; }
@@ -26,7 +26,7 @@ export function crearCapas(mapas, c, espejo, celdas, tono = {}) { // tono: { col
         c = mix(vec3(dot(c, vec3(.3, .59, .11))), c, viveza) * tono;
         vec3 V = cameraPosition - vP; float D = length(V); V /= D; vec3 N = normalize(vN); if (dot(N, V) < 0.) N = -N; float NV = clamp(dot(N, V), 0., 1.), rug = vB.a;
         #ifndef LIMPIO
-        for (int i = 0; i < 4; i++) { vec2 q = vP.xz - huella[i].xy; c *= 1. - huella[i].z * exp(-max(vP.y, 0.) * 14.) * (.62 * exp(-dot(q, q) / .012) + .25 * exp(-dot(q, q) / .07)); }
+        for (int i = 0; i < 4; i++) { vec2 q = vP.xz - huella[i].xy; float al = vP.y - piso[i]; if ((piso[i] > .1 && al < -.06) || (piso[i] < .1 && vP.y > 2.)) continue; c *= 1. - huella[i].z * exp(-max(al, 0.) * 14.) * (.62 * exp(-dot(q, q) / .012) + .25 * exp(-dot(q, q) / .07)); }
         #endif
         vec3 F = vB.rgb + (max(vec3(1. - rug), vB.rgb) - vB.rgb) * pow(1. - NV, 5.);
         #ifdef ESPEJO

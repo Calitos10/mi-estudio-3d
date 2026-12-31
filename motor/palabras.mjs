@@ -56,4 +56,20 @@ export function assPalabras(grupos, [W, H], { destaca = [], altura = .165, tam =
   });
   return `[Script Info]\nScriptType: v4.00+\nPlayResX: ${W}\nPlayResY: ${H}\nWrapStyle: 2\nScaledBorderAndShadow: yes\nYCbCr Matrix: TV.709\n\n[V4+ Styles]\nFormat: Name, Fontname, Fontsize, PrimaryColour, OutlineColour, BackColour, Bold, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV\nStyle: P,${LETRA},${fs},&H00FFFFFF,&H00140A04,&H80000000,0,1,0,0,5,0,0,0\n\n[Events]\nFormat: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\n${ev.join('\n')}\n`;
 }
+// Estilo de comedia: abajo, letra grande con borde grueso y cada palabra entra con un salto. "destaca": { palabra: "#color" }, más grandes.
+export function assComedia(grupos, [W, H], { destaca = {}, altura = .25, tam = .036, max = 17 } = {}) {
+  const on = new Map(Object.entries(destaca).map(([k, v]) => [limpia(k), v])), bgr = c => `&H${c.slice(5, 7)}${c.slice(3, 5)}${c.slice(1, 3)}&`, ev = [], base = H * tam;
+  grupos.forEach((g, n) => {
+    const fin = Math.min(g.at(-1).fin + .35, grupos[n + 1]?.[0].inicio ?? Infinity), L = partir(g, max), abajo = H * (1 - (g[0].altura ?? altura));
+    L.forEach((l, j) => {
+      let px = l.map(w => on.has(limpia(w.texto)) ? base * 1.24 : base); const mide = () => l.reduce((s, w, i) => s + medirTexto(w.texto, px[i]), 0) + base * .30 * (l.length - 1), sobra = W * .88 / mide(); if (sobra < 1) px = px.map(x => x * sobra);
+      const y = Math.round(abajo - (L.length - 1 - j) * base * 1.32); let x = (W - mide()) / 2;
+      l.forEach((w, i) => {
+        const a = medirTexto(w.texto, px[i]), c = Math.round(x + a / 2), color = on.get(limpia(w.texto)), T = w.texto.replace(/[{}\\]/g, ''), fs = Math.round(px[i] * letras().alto); x += a + base * .30; if (fin - w.inicio < .02) return;
+        ev.push(`Dialogue: ${color ? 2 : 1},${hora(w.inicio)},${hora(fin)},P,,0,0,0,,{\\an5\\pos(${c},${y})\\fs${fs}\\bord${Math.round(base * .15)}\\shad${Math.round(base * .05)}\\1c${bgr(color ?? '#ffffff')}\\fscx70\\fscy70\\t(0,70,\\fscx112\\fscy112)\\t(70,140,\\fscx100\\fscy100)}${T}`);
+      });
+    });
+  });
+  return `[Script Info]\nScriptType: v4.00+\nPlayResX: ${W}\nPlayResY: ${H}\nWrapStyle: 2\nScaledBorderAndShadow: yes\nYCbCr Matrix: TV.709\n\n[V4+ Styles]\nFormat: Name, Fontname, Fontsize, PrimaryColour, OutlineColour, BackColour, Bold, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV\nStyle: P,${LETRA},${Math.round(base)},&H00FFFFFF,&H001A0F14,&H60000000,0,1,0,0,5,0,0,0\n\n[Events]\nFormat: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\n${ev.join('\n')}\n`;
+}
 export const subsDe = grupos => grupos.map(g => ({ texto: g.map(w => w.texto).join(' '), inicio: g[0].inicio, fin: g.at(-1).fin }));

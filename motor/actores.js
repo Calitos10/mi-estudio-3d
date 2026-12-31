@@ -11,14 +11,16 @@ export const EMOCIONES = {
   panico: { ojazo: 1.15, pupila: -1, parpado: -.2, cejas: 1.5, pena: 1.1, ancho: .8, ondas: 1, abre: .28, estira: .10 }, pillado: { ojazo: .75, pupila: -.75, parpado: -.12, cejas: 1.1, pena: .9, sonrisa: -.5, ancho: .75, ondas: .55, estira: -.05 },
   grito: { ojazo: 1.3, pupila: -1, parpado: -.2, cejas: 1.9, pena: .7, abre: 1, bocaza: 1.1, estira: .17 }, recelo: { parpado: .22, achina: .75, cejaI: 1.35, cejas: -.35, pena: -.35, sonrisa: -.25, mueca: -.8, pupila: -.25 },
   digno: { parpado: .48, cejas: .95, sonrisa: .2, mueca: .15, ancho: -.25, estira: .08 }, llena: { mofletes: 1.35, redondo: .9, ojazo: .5, cejas: 1, pupila: -.4, parpado: -.05, estira: -.06 }, verguenza: { parpado: .12, cejas: .5, pena: 1.2, sonrisa: .55, ancho: .8, ondas: .45, achina: .4, pupila: -.35, estira: -.09 },
+  escucha: { parpado: .1, achina: .35, cejas: 1.1, cejaI: .9, sonrisa: -.2, mueca: -.6, pupila: -.2, estira: .30 },
   seguridad: { parpado: .20, cejas: .15, cejaI: .5, sonrisa: .75, mueca: .3, achina: .15 }, agotado: { parpado: .42, cejas: -.1, pena: .75, sonrisa: -.55, estira: .05, pupila: -.15 }
 };
 const ACCESORIOS = { // x, y, z, radio, color, estirado
   glaseado: [[.030, -.052, .088, .0085, '#f26d9b', 1.5, .8], [.041, -.057, .083, .0055, '#f26d9b', 1.2, .9], [-.026, -.082, .089, .008, '#f26d9b', 1.4, .7], [-.034, -.078, .087, .005, '#f26d9b'], [.012, -.094, .092, .006, '#f26d9b', .8, 1.4], [.022, -.088, .093, .002, '#ffd23a', 1.8, .7], [-.022, -.060, .093, .002, '#4db6e8', .7, 1.8], [.046, -.076, .078, .002, '#ffffff', 1.6, .8]]
 };
+// datos.marco: [{ t, pos, giro }] coloca al personaje entero en cualquier sitio (otra planta, tumbado). Las manos y el resto del guion se dan entonces en sus propias medidas.
 export async function crearActor(d, datos, semilla) {
   const bin = await (await fetch(`/biblioteca/personajes/${datos.modelo}/${d.modelo}`)).arrayBuffer();
-  const raiz = new T.Group(), H = d.huesos, B = Object.fromEntries(H.orden.map(n => [n, new T.Bone()])), cabeza = new T.Group(), mallas = [], ojos = [], cristales = [], manos = { I: [], D: [] }, mantas = [];
+  const raiz = new T.Group(), marco = datos.marco && new T.Group(), H = d.huesos, B = Object.fromEntries(H.orden.map(n => [n, new T.Bone()])), cabeza = new T.Group(), mallas = [], ojos = [], cristales = [], manos = { I: [], D: [] }, mantas = [];
   const V3 = a => new T.Vector3(...a), pon = (n, padre, p) => { padre.add(B[n]); B[n].position.copy(p); }, resta = (a, b) => V3(a).sub(V3(b));
   pon('cadera', raiz, V3(H.cadera)); pon('columna', B.cadera, resta(H.columna, H.cadera)); pon('cuello', B.columna, resta(H.cuello, H.columna)); B.cuello.add(cabeza); cabeza.position.fromArray(H.cuello).negate();
   for (const [L, x] of [['I', 1], ['D', -1]]) {
@@ -29,7 +31,7 @@ export async function crearActor(d, datos, semilla) {
   const esqueleto = new T.Skeleton(H.orden.map(n => B[n])), cuello = B.cuello;
   for (const p of d.partes) {
     const g = new T.BufferGeometry(), n = p.n; g.setAttribute('position', new T.BufferAttribute(new Float32Array(bin, p.pos, n * 3), 3)); g.setAttribute('normal', new T.BufferAttribute(Float32Array.from(new Int8Array(bin, p.nor, n * 3), x => x / 127), 3));
-    g.setAttribute('color', new T.BufferAttribute(Float32Array.from(new Uint8Array(bin, p.col, n * 3), x => (x / 255) ** 2), 3)); g.setIndex(new T.BufferAttribute(new Uint32Array(bin, p.ind, p.i), 1));
+    g.setAttribute('color', new T.BufferAttribute(Float32Array.from(new Uint8Array(bin, datos.descansado && p.col2 != null ? p.col2 : p.col, n * 3), x => (x / 255) ** 2), 3)); g.setIndex(new T.BufferAttribute(new Uint32Array(bin, p.ind, p.i), 1));
     const m = new T.MeshPhysicalMaterial({ vertexColors: true, roughness: p.rug, sheen: p.velo ? p.velo * .35 : (p.piel ? .15 : 0), sheenRoughness: .5, sheenColor: p.piel ? '#ff8a60' : '#ffffff', clearcoat: p.barniz ?? 0, clearcoatRoughness: .05 });
     if (datos.oscuro) { const k = 1 - datos.oscuro; m.color.setScalar(k); m.sheen *= k; m.envMapIntensity = k; m.clearcoat *= k; m.specularIntensity = k; } if (p.vidrio) { Object.assign(m, { transparent: true, opacity: .10, depthWrite: false, side: T.DoubleSide }); m.color.set('#ffffff'); cristales.push(m); } if (p.piel) piel(m); if (p.punto) punto(m, p.punto);
     if (p.nombre === 'dientes' || p.nombre === 'lengua') { m.color.multiply(d.elastico && p.nombre === 'dientes' ? new T.Color(.95, .84, .74) : new T.Color(.30, .15, .10)); m.envMapIntensity = .25; m.specularIntensity = .35; } // dentro de la boca hay sombra: ninguna luz la atraviesa
@@ -87,8 +89,12 @@ export async function crearActor(d, datos, semilla) {
   const clave = (lista, t, dur, valor, mezcla, paso = suave) => { // pasa de un valor a otro en "dur" segundos, desde el instante t de cada clave
     if (!lista?.length) return null; let v = valor(lista[0]); for (const k of lista.slice(1)) if (t >= k.t) v = mezcla(v, valor(k), paso((t - k.t) / (k.dura ?? dur))); return v; };
   const mz = (a, b, u) => Object.fromEntries([...new Set([...Object.keys(a), ...Object.keys(b)])].map(k => [k, (a[k] ?? 0) * (1 - u) + (b[k] ?? 0) * u])), mv = (a, b, u) => a.map((x, i) => x + (b[i] - x) * u);
-  const pisadas = [new T.Vector3(), new T.Vector3()];
+  const pisadas = [new T.Vector3(), new T.Vector3()]; if (marco) { marco.rotation.order = 'YXZ'; marco.add(raiz); } const ajuste = new T.Matrix4();
   const animar = (t, camara) => {
+    if (marco) { const m = q => clave(datos.marco, t, .5, k => k[q] ?? [0, 0, 0], mv), a = m('pos'), b = m('giro'); marco.position.set(...a); marco.rotation.set(...b.map(x => x * G)); marco.updateMatrix(); ajuste.copy(marco.matrix).invert(); camara = camara.clone().applyMatrix4(ajuste); marco.position.set(0, 0, 0); marco.rotation.set(0, 0, 0); marco.updateMatrixWorld(true); marco.userData = [a, b]; }
+    mover(t, camara); if (marco) { const [a, b] = marco.userData; marco.position.set(...a); marco.rotation.set(...b.map(x => x * G)); marco.updateMatrixWorld(true); const de_pie = Math.abs(b[0]) + Math.abs(b[2]) < 20; pisadas.forEach(p => { if (!de_pie) return p.set(0, 0, 0); const q = new T.Vector3(p.x, 0, p.y).applyMatrix4(marco.matrix); p.x = q.x; p.y = q.z; }); }
+  };
+  const mover = (t, camara) => {
     raiz.visible = !(t >= datos.hasta) && (!datos.ver || datos.ver.some(([a, b]) => t >= a && t < b)); if (!raiz.visible) { pisadas.forEach(p => p.set(0, 0, 0)); return; }
     const e = clave(datos.emociones, t, .35, k => Object.fromEntries(Object.entries(EMOCIONES[k.emocion]).map(([n, x]) => [n, x * (k.fuerza ?? 1)])), mz, d.elastico ? rebote : suave) ?? {};
     if (d.elastico) { let g = e.estira ?? 0; for (const k of (datos.emociones ?? []).slice(1)) { const q = t - k.t; if (q > 0 && q < 1.2) g += .075 * (k.golpe ?? 1) * Math.sin(q * 17) * Math.exp(-q * 5.5); } const C = d.cabezon ?? 1, a = C / Math.sqrt(1 + g); cuello.scale.set(a, C * (1 + g), a); }
@@ -99,12 +105,12 @@ export async function crearActor(d, datos, semilla) {
     const [cx, cy, cz] = clave(datos.cabeza, t, .6, k => k.giro, mv) ?? [0, 0, 0], ola = (a, b, i) => Math.sin(t * a + f[i]) * .6 + Math.sin(t * b + f[i + 1]) * .4, nervio = datos.temblor ?? 0;
     cuello.rotation.set((cx + ola(.9, 2.1, 0) * .9 - voz * 1.8 + Math.sin(t * 31 + f[6]) * nervio * .25) * G, (cy + ola(.7, 1.7, 2) * 1.3 + Math.sin(t * 27 + f[7]) * nervio * .3) * G, (cz + ola(.6, 1.3, 4) * .9 + voz * .6) * G, 'YXZ');
     const res = Math.sin(t * (1.7 + nervio) + f[5]), an = andar(t), [ix, iy, iz] = clave(datos.tronco, t, .8, k => k.giro, mv) ?? [0, 0, 0], giroR = new T.Quaternion().setFromAxisAngle(new T.Vector3(0, 1, 0), an.y);
-    raiz.position.set(an.x, altura + an.bote + res * .0012, an.z); raiz.rotation.y = an.y; B.columna.rotation.set((ix + (sit ? -7 : 0) + res * .35) * G, iy * G, (iz + ola(.45, .8, 3) * .35) * G); if (sit) cuello.rotation.x += 6 * G;
+    const pun = clave(datos.puntillas, t, .5, k => [k.a], mv)?.[0] ?? 0; raiz.position.set(an.x, altura + an.bote + res * .0012 + .062 * pun, an.z); raiz.rotation.y = an.y; B.columna.rotation.set((ix + (sit ? -7 : 0) + res * .35) * G, iy * G, (iz + ola(.45, .8, 3) * .35) * G); if (sit) cuello.rotation.x += 6 * G;
     raiz.updateMatrixWorld(true); const deCuerpo = (x, y, z) => new T.Vector3(x, y, z).applyQuaternion(giroR).add(new T.Vector3(an.x, 0, an.z)), dir = (x, y, z) => new T.Vector3(x, y, z).applyQuaternion(giroR);
     ['I', 'D'].forEach((L, i) => {
       const x = i ? -1 : 1, p = an.pies[i], gp = new T.Quaternion().setFromAxisAngle(new T.Vector3(0, 1, 0), p.y + x * 6 * G);
-      const pie = sit ? deCuerpo(x * .13, d.tobillo + (sit.pie ?? 0), sit.avance ?? .46) : new T.Vector3(x * (H.muslo[0] + .022), d.tobillo + p.alto, H.cadera[2] - .01).applyQuaternion(new T.Quaternion().setFromAxisAngle(new T.Vector3(0, 1, 0), p.y)).add(new T.Vector3(p.x, 0, p.z));
-      alcanza(B['muslo' + L], B['rodilla' + L], B['pie' + L], H.pierna[0], H.pierna[1], pie, dir(x * .12, 0, 1), true); fija(B['pie' + L], gp.multiply(new T.Quaternion().setFromAxisAngle(new T.Vector3(1, 0, 0), p.cab * .28))); pisadas[i].set(pie.x, pie.z, sit ? 0 : Math.max(0, 1 - p.alto * 9));
+      const pie = sit ? deCuerpo(x * .13, d.tobillo + (sit.pie ?? 0), sit.avance ?? .46) : new T.Vector3(x * (H.muslo[0] + .022), d.tobillo + p.alto + .062 * pun, H.cadera[2] - .01).applyQuaternion(new T.Quaternion().setFromAxisAngle(new T.Vector3(0, 1, 0), p.y)).add(new T.Vector3(p.x, 0, p.z));
+      alcanza(B['muslo' + L], B['rodilla' + L], B['pie' + L], H.pierna[0], H.pierna[1], pie, dir(x * .12, 0, 1), true); fija(B['pie' + L], gp.multiply(new T.Quaternion().setFromAxisAngle(new T.Vector3(1, 0, 0), p.cab * .28 + .62 * pun))); pisadas[i].set(pie.x, pie.z, sit ? 0 : Math.max(0, 1 - p.alto * 9));
       // Brazos: en reposo cuelgan junto al cuerpo (o descansan en el sillón); el guion puede llevar cada mano a un punto.
       const h = B['brazo' + L], tr = q => orienta(null, new T.Vector3(...q.palma).multiplyScalar(-x).normalize(), new T.Vector3(...q.dedos).normalize().negate()), vai = Math.sin(t * .8 + f[i + 1]) * .006, balanceo = (an.pies[1 - i].cab - p.cab) * .05;
       const reposo = sit ? deCuerpo(x * sit.ancho, sit.brazos + .035, sit.alcance ?? .20) : mundo(h).add(dir(x * .045, -(H.brazo[0] + H.brazo[1]) * .955, .075 + vai + balanceo)); let meta = reposo, w = 0, q = null, forma = 'relajada';
@@ -114,7 +120,7 @@ export async function crearActor(d, datos, semilla) {
       for (const o of manos[L]) o.visible = o.name === forma;
     }); raiz.updateMatrixWorld(true);
     // Mirada: a la cámara, a un punto o a un ángulo. Los ojos llegan antes que la cabeza y dan saltitos.
-    const mira = clave(datos.mira, t, .09, k => { const p = k.a === 'camara' ? camara.clone() : Array.isArray(k.a) && k.a.length === 3 ? new T.Vector3(...k.a) : null; if (!p) return k.a; cabeza.worldToLocal(p).sub(new T.Vector3(0, d.ojos[0][1], d.ojos[0][2])); return [Math.atan2(p.x, p.z) / G, Math.atan2(p.y, Math.hypot(p.x, p.z)) / G]; }, mv) ?? [0, 0];
+    const mira = clave(datos.mira, t, .09, k => { const p = k.a === 'camara' ? camara.clone() : Array.isArray(k.a) && k.a.length === 3 ? new T.Vector3(...k.a).applyMatrix4(marco ? ajuste : new T.Matrix4()) : null; if (!p) return k.a; cabeza.worldToLocal(p).sub(new T.Vector3(0, d.ojos[0][1], d.ojos[0][2])); return [Math.atan2(p.x, p.z) / G, Math.atan2(p.y, Math.hypot(p.x, p.z)) / G]; }, mv) ?? [0, 0];
     let s = saltos[0]; for (const q of saltos) if (q[0] <= t) s = q; else break;
     if (d.elastico) ojos.forEach(o => o.scale.setScalar(1 + .30 * (e.ojazo ?? 0))); for (const m of cristales) { const n = clave(datos.empana, t, .8, k => [k.a], mv)?.[0] ?? 0; m.opacity = .07 + .80 * n; m.color.setScalar(n); m.envMapIntensity = .5 * (1 - n); m.roughness = .04 + .8 * n; }
     ojos.forEach((o, i) => o.rotation.set(-lim(mira[1] + s[2], -16, 16) * G, (lim(mira[0] + s[1], -27, 27) + (i ? -1 : 1) * 1.2) * G, 0, 'YXZ'));
@@ -125,7 +131,7 @@ export async function crearActor(d, datos, semilla) {
     if (masca) { w.mandibula = Math.max(w.mandibula, .20 * masca); w.cerrar = Math.max(w.cerrar, .9); w.redondo = Math.max(w.redondo, .35 * masca); }
     for (const { o, i } of mallas) for (const [k, j] of Object.entries(i)) o.morphTargetInfluences[j] = w[k];
   };
-  return { raiz, animar, pisadas, cabeza, huesos: B };
+  return { raiz: marco ?? raiz, animar, pisadas, cabeza, huesos: B, piso: datos.marco?.[0].pos?.[1] ?? 0 };
 }
 // Tejido de punto: columnas de puntadas en V dibujadas en relieve. De lejos se desvanece para que no parpadee.
 function punto(m, paso) {
