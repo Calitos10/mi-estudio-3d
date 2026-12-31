@@ -12,14 +12,13 @@
 - **Rama:** `claude/happy-franklin-7pi6on` reúne `claude/zealous-hypatia-ah49a5`, `claude/admiring-cray-vhfi7i` y `fase-1-cadena-minima`. `main` sigue en «3:07»; no tocarla sin permiso.
 
 ## Siguiente paso
-Vídeo `ventana-404` (ciudad de noche, 54 s): paso 1 aprobado, con sus cuatro propuestas. Paso 2 entregado, a la espera de aprobación: ciudad hecha y un fotograma por plano en `proyectos/ventana-404/diseno/planos.jpg`. Voz gastada: 0. Encargo en `prompt.md`; frases en `voz.json` (1.223 caracteres).
-- Hecho: `motor/ciudad.js`, escenario `ciudad` y 16 piezas en la biblioteca, `guion.json` de 11 planos, botones con iconos nuevos, subtítulos con tamaño ajustable (`tam`, `max`).
-- Paso 3: grabar la voz, ajustar los tiempos de luces y cámara a la voz real, sonidos nuevos (viento, clic, oleada, tren, zumbido, corte), música que se corta en p07, dibujar y revisar.
-- Tiempo medido con el decorado final, 1080 x 1920 y tres procesos: 3 a 3,4 s por fotograma; unos 30 min el vídeo entero.
-- Por mirar en movimiento: parpadeo de fachadas lejanas, paso de ventana cercana a lejana, vuelo de p01 y p06 entre torres, tren al cruzar. Solo se han visto fotogramas sueltos.
+Vídeo `ventana-404` (ciudad de noche, 53,6 s, 11 planos): los tres pasos hechos y entregado; a la espera de la opinión del usuario. Encargo en `prompt.md`; frases en `voz.json`; se rehace con `node estudio.mjs crear ventana-404` (unos 32 min, sin gastar voz).
+- Voz gastada: unos 1.975 caracteres. El guion son 1.233; el resto, tomas descartadas: «Tú.», que `eleven_v4` repetía (se recortó la toma buena, como en `capsula-666`), unos 340 por llamar dos veces al control con esa frase sin arreglar, y una toma en la que decía «mea» por «vea».
+- Hecho: `motor/ciudad.js`, escenario `ciudad` y 16 piezas en la biblioteca, botones con iconos nuevos, subtítulos con tamaño ajustable (`tam`, `max`), torres escalonadas, siluetas anónimas (`oculta` quita partes, `ojos` brillan, `corta` las corta en la repisa), estilo `ciudad` con música que se corta en seco (`musica.calla`) y siete sonidos nuevos (medidos, sin escuchar).
+- Revisado en movimiento: vuelos entre torres, tren, oleada, amanecer, giro de cabeza y unión del final con el principio, sin atravesar paredes ni parpadeos. 39 pruebas bien.
+- Mejorable: las casetas de las azoteas lejanas son cajas lisas; se notan poco. Cambiarlo obliga a redibujar todo.
 - La silueta de la 404 y la de la última ventana usan el modelo de Tomás a oscuras; la de «TÚ», el de Leo.
-- Unión de ramas: 9 archivos con choques, resueltos conservando lo de las dos partes. 36 pruebas bien y 7 fotogramas de `capsula-666`, `nave-estadio` y `cuatro-platos` idénticos a los de sus ramas.
-- `comprobar` ya no da por incompletos los decorados hechos solo con objetos repetidos.
+- Unión de ramas: 9 archivos con choques, resueltos conservando lo de las dos partes. 7 fotogramas de `capsula-666`, `nave-estadio` y `cuatro-platos` idénticos a los de sus ramas.
 
 Vídeo `capsula-666`: terminado; al usuario le encanta y es la referencia de `ventana-404`. 53,5 s, 10 planos, sin ninguna marca. Decorados y voz aprobados.
 - Gastado en voz: 1.863 caracteres. El guion son 1.308; el resto son tomas descartadas: 369 por un fallo del control (corregido) y 186 de «¿Y quién duerme ahí dentro? Tú.», que `eleven_v4` repetía. De la última toma se recortó la parte buena.

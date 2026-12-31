@@ -7,7 +7,7 @@
  "publicacion": "100.000 ventanas. Todas apagadas. Bueno... todas no.\n\nSígueme y enciende la tuya antes de que te vea.\n\n#historiasdemiedo #misterio #animacion3d #ciudad\n\nComentario para fijar:\n¿Ático, estación o frente a la 404?",
  "portada": {
   "plano": "p08",
-  "t": 7.6
+  "t": 4.85
  },
  "bucle": true,
  "subtitulos": {
@@ -627,7 +627,7 @@
      {
       "inicio": 0.7,
       "reparto": 0.25,
-      "vel": 120,
+      "vel": 280,
       "centro": "tu",
       "parte": 1,
       "a": 0,

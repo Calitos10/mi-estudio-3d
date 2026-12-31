@@ -26,7 +26,7 @@
  },
  "portada": {
   "plano": "p08",
-  "t": 7.6
+  "t": 4.85
  },
  "subtitulos": {
   "estilo": "palabras",
@@ -572,7 +572,7 @@
      {
       "inicio": 0.7,
       "reparto": 0.25,
-      "vel": 120,
+      "vel": 280,
       "centro": "tu",
       "parte": 1,
       "a": 0,
