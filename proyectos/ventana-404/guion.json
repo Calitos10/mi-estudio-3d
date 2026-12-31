@@ -1,14 +1,32 @@
 {
  "titulo": "Ventana 404",
- "categoria": "misterio",
+ "categoria": "ciudad",
+ "bucle": true,
  "semilla": 404,
  "ritmo_voz": 1.08,
  "musica": {
-  "inquieta": "p07"
+  "inquieta": "p08",
+  "calla": "p07",
+  "golpe": {
+   "plano": "p10",
+   "t": 2.05
+  },
+  "fuerza": {
+   "p01": 0.85,
+   "p02": 0.7,
+   "p03": 0.75,
+   "p04": 1.0,
+   "p05": 0.7,
+   "p06": 1.5,
+   "p08": 1.15,
+   "p09": 0.95,
+   "p10": 1.3,
+   "p11": 0.8
+  }
  },
  "portada": {
   "plano": "p08",
-  "t": 7.2
+  "t": 7.6
  },
  "subtitulos": {
   "estilo": "palabras",
@@ -37,10 +55,11 @@
   {
    "plano": "libre",
    "escenario": "ciudad",
-   "dura": 5,
+   "dura": 4.5,
    "fov": 54,
    "pulso": 0.25,
    "desenfoque": 0,
+   "sonido": "viento",
    "claves": [
     {
      "t": 0,
@@ -57,7 +76,7 @@
      "fov": 54
     },
     {
-     "t": 1.0,
+     "t": 0.9,
      "pos": [
       -6,
       38,
@@ -70,7 +89,7 @@
      ]
     },
     {
-     "t": 2.8,
+     "t": 2.5,
      "pos": [
       2,
       170,
@@ -83,7 +102,7 @@
      ]
     },
     {
-     "t": 5,
+     "t": 4.5,
      "pos": [
       4,
       330,
@@ -106,12 +125,12 @@
       "luna": 1
      },
      {
-      "t": 1.2,
+      "t": 1.1,
       "baja": 1.5,
       "alto": 30
      },
      {
-      "t": 4,
+      "t": 3.6,
       "niebla": 0.0028,
       "baja": 3.4,
       "alto": 85,
@@ -134,10 +153,11 @@
   {
    "plano": "libre",
    "escenario": "ciudad",
-   "dura": 5,
+   "dura": 4.6,
    "fov": 56,
    "pulso": 0.25,
    "desenfoque": 0,
+   "sonido": "viento",
    "claves": [
     {
      "t": 0,
@@ -153,7 +173,7 @@
      ]
     },
     {
-     "t": 5,
+     "t": 4.6,
      "pos": [
       0.2,
       2.3,
@@ -196,10 +216,11 @@
   {
    "plano": "libre",
    "escenario": "ciudad",
-   "dura": 3,
+   "dura": 3.1,
    "fov": 42,
    "pulso": 0.25,
    "desenfoque": 0,
+   "sonido": "viento",
    "claves": [
     {
      "t": 0,
@@ -215,7 +236,7 @@
      ]
     },
     {
-     "t": 3,
+     "t": 3.1,
      "pos": [
       -11.2,
       39.4,
@@ -239,18 +260,18 @@
         "n": 0
        },
        {
-        "t": 1.75,
+        "t": 2.42,
         "n": 0
        },
        {
-        "t": 1.83,
+        "t": 2.5,
         "n": 1.25
        }
       ],
       "falla": [
        [
-        1.8,
-        2.15
+        2.46,
+        2.72
        ]
       ]
      }
@@ -268,10 +289,17 @@
      }
     ]
    },
+   "ruidos": [
+    {
+     "tipo": "clic",
+     "t": 2.4,
+     "volumen": 0.5
+    }
+   ],
    "dialogos": [
     {
      "personaje": "narrador",
-     "texto": "[playful curiosity, leaning in, ending with a soft, certain answer] ¿Y quién enciende la primera?... Tú.",
+     "texto": "[playful curiosity, leaning in] ¿Y quién enciende la primera?... [deep, calm, certain statement, falling tone] Tú.",
      "inicio": 0,
      "sigue": true
     }
@@ -280,10 +308,11 @@
   {
    "plano": "libre",
    "escenario": "ciudad",
-   "dura": 5,
+   "dura": 4.6,
    "fov": 42,
    "pulso": 0.25,
    "desenfoque": 0,
+   "sonido": "viento",
    "claves": [
     {
      "t": 0,
@@ -299,7 +328,7 @@
      ]
     },
     {
-     "t": 1.7,
+     "t": 1.5,
      "pos": [
       -12.35,
       38.35,
@@ -312,7 +341,7 @@
      ]
     },
     {
-     "t": 3.0,
+     "t": 2.75,
      "pos": [
       -12.5,
       38.3,
@@ -325,7 +354,7 @@
      ]
     },
     {
-     "t": 5,
+     "t": 4.6,
      "pos": [
       -7.5,
       42,
@@ -353,11 +382,11 @@
     ],
     "cambios": [
      {
-      "inicio": 2.9,
-      "reparto": 1.5,
-      "vel": 9,
+      "inicio": 2.75,
+      "reparto": 1.3,
+      "vel": 10,
       "centro": "tu",
-      "parte": 0.55,
+      "parte": 0.6,
       "a": 1,
       "falla": true
      }
@@ -391,11 +420,74 @@
       "color": "#fff1d8",
       "brillo": 1.1,
       "graba": true,
-      "inicio": 0.9,
+      "inicio": 0.8,
       "dura": 1.0
      }
     ]
    },
+   "ruidos": [
+    {
+     "tipo": "grabado",
+     "t": 0.8,
+     "volumen": 0.14,
+     "dura": 1.0
+    },
+    {
+     "tipo": "clic",
+     "t": 3.02,
+     "volumen": 0.3
+    },
+    {
+     "tipo": "clic",
+     "t": 3.17,
+     "volumen": 0.22
+    },
+    {
+     "tipo": "clic",
+     "t": 3.31,
+     "volumen": 0.32
+    },
+    {
+     "tipo": "clic",
+     "t": 3.42,
+     "volumen": 0.2
+    },
+    {
+     "tipo": "clic",
+     "t": 3.58,
+     "volumen": 0.3
+    },
+    {
+     "tipo": "clic",
+     "t": 3.7,
+     "volumen": 0.2
+    },
+    {
+     "tipo": "clic",
+     "t": 3.79,
+     "volumen": 0.26
+    },
+    {
+     "tipo": "clic",
+     "t": 3.95,
+     "volumen": 0.22
+    },
+    {
+     "tipo": "clic",
+     "t": 4.04,
+     "volumen": 0.28
+    },
+    {
+     "tipo": "clic",
+     "t": 4.21,
+     "volumen": 0.2
+    },
+    {
+     "tipo": "clic",
+     "t": 4.33,
+     "volumen": 0.24
+    }
+   ],
    "dialogos": [
     {
      "personaje": "narrador",
@@ -408,10 +500,11 @@
   {
    "plano": "libre",
    "escenario": "ciudad",
-   "dura": 3,
+   "dura": 3.2,
    "fov": 48,
    "pulso": 0.25,
    "desenfoque": 0,
+   "sonido": "viento",
    "claves": [
     {
      "t": 0,
@@ -440,7 +533,7 @@
      ]
     },
     {
-     "t": 3,
+     "t": 3.2,
      "pos": [
       6,
       180,
@@ -477,9 +570,9 @@
     ],
     "cambios": [
      {
-      "inicio": 0.55,
+      "inicio": 0.7,
       "reparto": 0.25,
-      "vel": 150,
+      "vel": 120,
       "centro": "tu",
       "parte": 1,
       "a": 0,
@@ -503,6 +596,19 @@
      }
     ]
    },
+   "ruidos": [
+    {
+     "tipo": "oleada",
+     "t": 0.55,
+     "volumen": 0.34,
+     "dura": 2.0
+    },
+    {
+     "tipo": "clic",
+     "t": 2.5,
+     "volumen": 0.34
+    }
+   ],
    "dialogos": [
     {
      "personaje": "narrador",
@@ -515,10 +621,11 @@
   {
    "plano": "libre",
    "escenario": "ciudad",
-   "dura": 8,
+   "dura": 8.1,
    "fov": 54,
    "pulso": 0.25,
    "desenfoque": 0,
+   "sonido": "viento",
    "claves": [
     {
      "t": 0,
@@ -534,7 +641,7 @@
      ]
     },
     {
-     "t": 1.7,
+     "t": 1.6,
      "pos": [
       2,
       62,
@@ -560,7 +667,7 @@
      ]
     },
     {
-     "t": 4.7,
+     "t": 4.8,
      "pos": [
       -2.4,
       10.9,
@@ -573,7 +680,7 @@
      ]
     },
     {
-     "t": 6.4,
+     "t": 6.3,
      "pos": [
       -4,
       130,
@@ -586,7 +693,7 @@
      ]
     },
     {
-     "t": 8,
+     "t": 8.1,
      "pos": [
       6,
       310,
@@ -602,8 +709,8 @@
    "ciudad": {
     "farolas": {
      "base": 0,
-     "inicio": 0.25,
-     "vel": 130,
+     "inicio": 0.75,
+     "vel": 125,
      "centro": [
       0,
       130
@@ -613,7 +720,7 @@
     "encendidas": 0,
     "cambios": [
      {
-      "inicio": 0.6,
+      "inicio": 1.0,
       "reparto": 2,
       "vel": 120,
       "centro": [
@@ -625,7 +732,7 @@
       "a": 1
      },
      {
-      "inicio": 2.6,
+      "inicio": 2.8,
       "reparto": 2.4,
       "vel": 120,
       "centro": [
@@ -658,17 +765,17 @@
        "luz": 0
       },
       {
-       "t": 2.5,
+       "t": 3.05,
        "z": -10,
        "luz": 0
       },
       {
-       "t": 2.62,
+       "t": 3.15,
        "luz": 1.15
       },
       {
-       "t": 2.9,
-       "z": -8
+       "t": 3.3,
+       "z": -9.5
       },
       {
        "t": 6.4,
@@ -677,8 +784,8 @@
       }
      ],
      "falla": [
-      2.5,
-      2.95
+      3.05,
+      3.45
      ]
     },
     "luz": [
@@ -689,16 +796,17 @@
       "niebla": 0.0021,
       "baja": 2,
       "alto": 45,
-      "luna": 0.8
+      "luna": 0.8,
+      "ambar": 1
      },
      {
       "t": 5.1,
       "dia": 0,
-      "ambar": 1,
       "alt": 260,
       "luna": 0.8,
       "baja": 1.4,
-      "alto": 40
+      "alto": 40,
+      "ambar": 1
      },
      {
       "t": 7.2,
@@ -711,7 +819,7 @@
       "ambar": 0.9
      },
      {
-      "t": 8,
+      "t": 8.1,
       "dia": 1,
       "alt": 30,
       "luna": 0.1,
@@ -719,6 +827,62 @@
      }
     ]
    },
+   "ruidos": [
+    {
+     "tipo": "farola",
+     "t": 0.76,
+     "volumen": 0.34
+    },
+    {
+     "tipo": "farola",
+     "t": 0.98,
+     "volumen": 0.26
+    },
+    {
+     "tipo": "farola",
+     "t": 1.2,
+     "volumen": 0.34
+    },
+    {
+     "tipo": "farola",
+     "t": 1.42,
+     "volumen": 0.28
+    },
+    {
+     "tipo": "farola",
+     "t": 1.65,
+     "volumen": 0.3
+    },
+    {
+     "tipo": "farola",
+     "t": 1.88,
+     "volumen": 0.22
+    },
+    {
+     "tipo": "farola",
+     "t": 2.1,
+     "volumen": 0.24
+    },
+    {
+     "tipo": "tren",
+     "t": 3.05,
+     "volumen": 0.34,
+     "dura": 3.4
+    },
+    {
+     "tipo": "oleada",
+     "t": 5.0,
+     "volumen": 0.16,
+     "dura": 1.6,
+     "cae": false
+    },
+    {
+     "tipo": "amanecer",
+     "t": 5.0,
+     "volumen": 0.2,
+     "dura": 3.1
+    }
+   ],
    "dialogos": [
     {
      "personaje": "narrador",
@@ -729,7 +893,7 @@
     {
      "personaje": "narrador",
      "texto": "[bold, moved, building up] Con diez mil, arranca el último tren.",
-     "inicio": 2.5,
+     "inicio": 2.35,
      "sigue": true,
      "cifras": {
       "diez mil": "10.000"
@@ -738,7 +902,7 @@
     {
      "personaje": "narrador",
      "texto": "[awed, soaring, softening at the end] Y con cien mil, amanece.",
-     "inicio": 5.5,
+     "inicio": 5.0,
      "sigue": true,
      "cifras": {
       "cien mil": "100.000"
@@ -749,7 +913,7 @@
   {
    "plano": "libre",
    "escenario": "ciudad",
-   "dura": 2,
+   "dura": 2.6,
    "fov": 46,
    "pulso": 0.25,
    "desenfoque": 0,
@@ -768,15 +932,15 @@
      ]
     },
     {
-     "t": 2,
+     "t": 2.6,
      "pos": [
-      8,
-      80,
-      176
+      7,
+      76,
+      170
      ],
      "mira": [
       0,
-      26,
+      25,
       -10
      ]
     }
@@ -791,8 +955,22 @@
       "claves": [
        {
         "t": 0,
+        "n": 0
+       },
+       {
+        "t": 1.1,
+        "n": 0
+       },
+       {
+        "t": 1.18,
         "n": 3
        }
+      ],
+      "falla": [
+       [
+        1.18,
+        1.5
+       ]
       ]
      }
     ],
@@ -806,11 +984,20 @@
      }
     ]
    },
+   "ruidos": [
+    {
+     "tipo": "zumbido",
+     "t": 1.18,
+     "volumen": 0.05,
+     "dura": 1.42
+    }
+   ],
+   "silencio": true,
    "dialogos": [
     {
      "personaje": "narrador",
      "texto": "[suddenly low, confidential, ominous] Bueno... todo apagado no.",
-     "inicio": 0,
+     "inicio": 0.15,
      "sigue": true
     }
    ]
@@ -818,10 +1005,11 @@
   {
    "plano": "libre",
    "escenario": "ciudad",
-   "dura": 8,
+   "dura": 8.2,
    "fov": 50,
    "pulso": 0.25,
    "desenfoque": 0,
+   "sonido": "viento",
    "claves": [
     {
      "t": 0,
@@ -837,7 +1025,7 @@
      ]
     },
     {
-     "t": 3.0,
+     "t": 3.1,
      "pos": [
       0.35,
       14.3,
@@ -850,7 +1038,7 @@
      ]
     },
     {
-     "t": 4.2,
+     "t": 4.5,
      "pos": [
       1.9,
       11.2,
@@ -863,7 +1051,7 @@
      ]
     },
     {
-     "t": 5.6,
+     "t": 5.9,
      "pos": [
       3.4,
       6.8,
@@ -876,15 +1064,28 @@
      ]
     },
     {
-     "t": 8,
+     "t": 7.4,
      "pos": [
       3.8,
-      1.7,
-      23.5
+      1.8,
+      23
      ],
      "mira": [
       0,
-      10.2,
+      9.7,
+      -6
+     ]
+    },
+    {
+     "t": 8.2,
+     "pos": [
+      3.8,
+      1.7,
+      24.4
+     ],
+     "mira": [
+      0,
+      9.6,
       -6
      ]
     }
@@ -927,7 +1128,7 @@
      {
       "modelo": "tomas",
       "ventana": "cuatro",
-      "corta": 0.88,
+      "corta": 0.8,
       "color": "#ff1608",
       "en": [
        0.05,
@@ -954,6 +1155,9 @@
         "fuerza": 3
        }
       ],
+      "oculta": [
+       "barba"
+      ],
       "giro": 0
      }
     ],
@@ -978,11 +1182,25 @@
      }
     ]
    },
+   "ruidos": [
+    {
+     "tipo": "zumbido",
+     "t": 0,
+     "volumen": 0.1,
+     "dura": 5.0
+    },
+    {
+     "tipo": "zumbido",
+     "t": 4.6,
+     "volumen": 0.05,
+     "dura": 3.6
+    }
+   ],
    "dialogos": [
     {
      "personaje": "narrador",
      "texto": "[grave, slow, unsettling storytelling] La cuatrocientos cuatro ya estaba encendida.",
-     "inicio": 0,
+     "inicio": 0.1,
      "sigue": true,
      "cifras": {
       "cuatrocientos cuatro": "404"
@@ -991,7 +1209,7 @@
     {
      "personaje": "narrador",
      "texto": "[chilling, hushed, slow, a pause before the last line] Está en la cuarta planta. Y ese edificio solo tiene tres.",
-     "inicio": 3.2,
+     "inicio": 3.65,
      "sigue": true
     }
    ]
@@ -999,10 +1217,11 @@
   {
    "plano": "libre",
    "escenario": "ciudad",
-   "dura": 7,
+   "dura": 7.0,
    "fov": 54,
    "pulso": 0.25,
    "desenfoque": 0,
+   "sonido": "viento",
    "claves": [
     {
      "t": 0,
@@ -1018,7 +1237,7 @@
      ]
     },
     {
-     "t": 1.5,
+     "t": 2.3,
      "pos": [
       0,
       89,
@@ -1033,9 +1252,9 @@
     {
      "t": 3.6,
      "pos": [
-      -1.5,
+      -1.3,
       24,
-      72
+      70
      ],
      "mira": [
       1.5,
@@ -1044,7 +1263,7 @@
      ]
     },
     {
-     "t": 4.6,
+     "t": 4.7,
      "pos": [
       -1.2,
       18,
@@ -1095,11 +1314,11 @@
         "n": 0
        },
        {
-        "t": 0.9,
+        "t": 2.3,
         "n": 0
        },
        {
-        "t": 0.98,
+        "t": 2.38,
         "n": 2.6
        }
       ]
@@ -1109,7 +1328,7 @@
      {
       "modelo": "tomas",
       "ventana": "cuatro",
-      "corta": 0.88,
+      "corta": 0.8,
       "color": "#ff1608",
       "en": [
        0.05,
@@ -1136,6 +1355,9 @@
         "fuerza": 3
        }
       ],
+      "oculta": [
+       "barba"
+      ],
       "giro": 0,
       "tronco": [
        {
@@ -1147,12 +1369,12 @@
         ]
        },
        {
-        "t": 4.6,
+        "t": 5.3,
         "dura": 0.5,
         "giro": [
          4,
          24,
-         7
+         9
         ]
        }
       ],
@@ -1166,12 +1388,12 @@
         ]
        },
        {
-        "t": 4.7,
+        "t": 5.4,
         "dura": 0.6,
         "giro": [
          0,
          18,
-         12
+         14
         ]
        }
       ]
@@ -1185,11 +1407,11 @@
        "n": 0
       },
       {
-       "t": 3.0,
+       "t": 3.4,
        "n": 0
       },
       {
-       "t": 3.1,
+       "t": 3.5,
        "n": 3
       }
      ]
@@ -1203,11 +1425,49 @@
      }
     ]
    },
+   "ruidos": [
+    {
+     "tipo": "encendido",
+     "t": 2.3,
+     "volumen": 0.16
+    },
+    {
+     "tipo": "clic",
+     "t": 2.3,
+     "volumen": 0.3
+    },
+    {
+     "tipo": "encendido",
+     "t": 3.4,
+     "volumen": 0.16
+    },
+    {
+     "tipo": "clic",
+     "t": 3.4,
+     "volumen": 0.3
+    },
+    {
+     "tipo": "encendido",
+     "t": 4.95,
+     "volumen": 0.16
+    },
+    {
+     "tipo": "clic",
+     "t": 4.95,
+     "volumen": 0.3
+    },
+    {
+     "tipo": "zumbido",
+     "t": 4.8,
+     "volumen": 0.05,
+     "dura": 2.2
+    }
+   ],
    "espacio": {
     "botones": {
      "titulo": "Elige en comentarios",
      "altura": 0.545,
-     "inicio": 0.3,
+     "inicio": 0.4,
      "lista": [
       {
        "texto": "EL ÁTICO",
@@ -1216,7 +1476,7 @@
         "#3f8dff",
         "#1747b8"
        ],
-       "t": 1.0
+       "t": 2.3
       },
       {
        "texto": "LA ESTACIÓN",
@@ -1225,7 +1485,7 @@
         "#ff9a3c",
         "#d95a08"
        ],
-       "t": 3.0
+       "t": 3.4
       },
       {
        "texto": "FRENTE A LA 404",
@@ -1234,7 +1494,7 @@
         "#ff4a3a",
         "#a80d0d"
        ],
-       "t": 4.7
+       "t": 4.95
       }
      ]
     }
@@ -1254,10 +1514,11 @@
   {
    "plano": "libre",
    "escenario": "ciudad",
-   "dura": 3.5,
+   "dura": 3.3,
    "fov": 44,
    "pulso": 0.25,
    "desenfoque": 0,
+   "sonido": "viento",
    "claves": [
     {
      "t": 0,
@@ -1273,7 +1534,7 @@
      ]
     },
     {
-     "t": 2.0,
+     "t": 1.8,
      "pos": [
       0.55,
       14.4,
@@ -1286,21 +1547,21 @@
      ]
     },
     {
-     "t": 2.5,
+     "t": 2.4,
      "pos": [
-      0.42,
+      0.4,
       14.45,
-      -2.6
+      -2.65
      ],
      "mira": [
-      0.05,
-      14.45,
+      0.06,
+      14.47,
       -5.2
      ],
-     "fov": 38
+     "fov": 36
     },
     {
-     "t": 3.5,
+     "t": 3.3,
      "pos": [
       0.26,
       14.5,
@@ -1311,7 +1572,7 @@
       14.52,
       -5.2
      ],
-     "fov": 29
+     "fov": 27
     }
    ],
    "ciudad": {
@@ -1352,7 +1613,7 @@
      {
       "modelo": "tomas",
       "ventana": "cuatro",
-      "corta": 0.88,
+      "corta": 0.8,
       "color": "#ff1608",
       "en": [
        0.05,
@@ -1377,16 +1638,10 @@
         ],
         "color": "#ff3a20",
         "fuerza": 3
-       },
-       {
-        "en": [
-         0.25,
-         1.75,
-         0.25
-        ],
-        "color": "#ff5a3a",
-        "fuerza": 0.45
        }
+      ],
+      "oculta": [
+       "barba"
       ],
       "giro": 98,
       "cabeza": [
@@ -1399,8 +1654,8 @@
         ]
        },
        {
-        "t": 1.75,
-        "dura": 0.35,
+        "t": 1.95,
+        "dura": 0.28,
         "giro": [
          2,
          -66,
@@ -1417,12 +1672,12 @@
         ]
        },
        {
-        "t": 1.8,
+        "t": 2.0,
         "a": "camara"
        }
       ],
-      "oscuro": 0.9,
-      "ojos": 2.6,
+      "oscuro": 0.98,
+      "ojos": 1.1,
       "tronco": [
        {
         "t": 0,
@@ -1433,7 +1688,7 @@
         ]
        },
        {
-        "t": 1.8,
+        "t": 2.0,
         "dura": 0.5,
         "giro": [
          0,
@@ -1452,6 +1707,19 @@
      }
     ]
    },
+   "ruidos": [
+    {
+     "tipo": "zumbido",
+     "t": 0,
+     "volumen": 0.11,
+     "dura": 3.3
+    },
+    {
+     "tipo": "golpe",
+     "t": 2.05,
+     "volumen": 0.5
+    }
+   ],
    "dialogos": [
     {
      "personaje": "narrador",
@@ -1464,10 +1732,11 @@
   {
    "plano": "libre",
    "escenario": "ciudad",
-   "dura": 4.5,
+   "dura": 4.4,
    "fov": 50,
    "pulso": 0.25,
    "desenfoque": 0,
+   "sonido": "viento",
    "claves": [
     {
      "t": 0,
@@ -1484,7 +1753,7 @@
      "fov": 44
     },
     {
-     "t": 0.9,
+     "t": 0.8,
      "pos": [
       0.5,
       15.2,
@@ -1497,7 +1766,7 @@
      ]
     },
     {
-     "t": 1.7,
+     "t": 1.5,
      "pos": [
       -6.5,
       22,
@@ -1510,7 +1779,7 @@
      ]
     },
     {
-     "t": 2.5,
+     "t": 2.3,
      "pos": [
       -10.8,
       24.6,
@@ -1523,7 +1792,7 @@
      ]
     },
     {
-     "t": 3.4,
+     "t": 3.3,
      "pos": [
       -12.2,
       25.2,
@@ -1536,7 +1805,7 @@
      ]
     },
     {
-     "t": 4.5,
+     "t": 4.4,
      "pos": [
       -12.5,
       25.4,
@@ -1563,18 +1832,18 @@
         "n": 1.05
        },
        {
-        "t": 0.62,
+        "t": 0.55,
         "n": 1.05
        },
        {
-        "t": 0.68,
+        "t": 0.61,
         "n": 0
        }
       ],
       "falla": [
        [
-        0.3,
-        0.62
+        0.22,
+        0.55
        ]
       ]
      },
@@ -1587,26 +1856,26 @@
         "n": 0
        },
        {
-        "t": 1.95,
+        "t": 1.85,
         "n": 0
        },
        {
-        "t": 2.01,
+        "t": 1.9100000000000001,
         "n": 1.6
        },
        {
-        "t": 3.95,
+        "t": 3.8,
         "n": 1.6
        },
        {
-        "t": 4.0,
+        "t": 3.85,
         "n": 0
        }
       ],
       "falla": [
        [
-        2.0,
-        2.25
+        1.9,
+        2.15
        ]
       ],
       "foco": 1.6
@@ -1635,7 +1904,7 @@
      {
       "modelo": "tomas",
       "ventana": "cuatro",
-      "corta": 0.88,
+      "corta": 0.8,
       "color": "#ff1608",
       "en": [
        0.05,
@@ -1662,6 +1931,9 @@
         "fuerza": 3
        }
       ],
+      "oculta": [
+       "barba"
+      ],
       "giro": 0
      },
      {
@@ -1685,6 +1957,9 @@
         "fuerza": 7
        }
       ],
+      "oculta": [
+       "barba"
+      ],
       "giro": -40
      }
     ],
@@ -1695,23 +1970,51 @@
       "luna": 0.62
      },
      {
-      "t": 0.62,
+      "t": 0.55,
       "rojo": 1,
       "luna": 0.62
      },
      {
-      "t": 0.72,
+      "t": 0.65,
       "rojo": 0,
       "luna": 1,
       "ritmo": "recta"
      }
     ]
    },
+   "ruidos": [
+    {
+     "tipo": "zumbido",
+     "t": 0,
+     "volumen": 0.1,
+     "dura": 0.6
+    },
+    {
+     "tipo": "clic",
+     "t": 0.57,
+     "volumen": 0.5
+    },
+    {
+     "tipo": "chispazo",
+     "t": 0.3,
+     "volumen": 0.1
+    },
+    {
+     "tipo": "clic",
+     "t": 1.85,
+     "volumen": 0.55
+    },
+    {
+     "tipo": "clic",
+     "t": 3.8,
+     "volumen": 0.5
+    }
+   ],
    "dialogos": [
     {
      "personaje": "narrador",
      "texto": "[warm but sly, almost smiling] Y mándaselo a quien quieras tener de vecino.",
-     "inicio": 0.0,
+     "inicio": 0.95,
      "sigue": true
     }
    ]

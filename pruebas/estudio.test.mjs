@@ -237,3 +237,15 @@ test('ciudad: el plano llega al motor con sus ventanas, sus piezas existen y el 
   for (const x of p.planos) { const c = x.ciudad; assert.ok(c, x.id); for (const n of [...(c.especiales ?? []), ...(c.siluetas ?? []), ...(c.calcas ?? [])].map(q => q.ventana)) assert.ok(e.ciudad.ventanas[n], `${x.id}: ventana ${n}`); assert.ok((c.cambios ?? []).length <= 6 && (c.especiales ?? []).length <= 6); }
   const a = p.planos[0].camara.claves[0], b = p.planos.at(-1).camara.claves.at(-1); assert.deepEqual([a.pos, a.mira, a.fov], [b.pos, b.mira, b.fov]);
 });
+
+test('la música se corta en seco en el plano que calla y vuelve después', async () => {
+  const { musicaEspacial } = await import('../motor/musica.mjs'), { escribirSonidos } = await import('../motor/sonidos.mjs'), m = JSON.parse(fs.readFileSync('motor/estilos.json')).ciudad.musica, f = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'mus-')), 'm.wav');
+  escribirSonidos(musicaEspacial(m, [{ de: 0, a: 4, fuerza: 1 }, { de: 4, a: 6, fuerza: 1, calla: true }, { de: 6, a: 10, fuerza: 1, inquieta: true }], 7), 10, 7, f);
+  const b = fs.readFileSync(f), x = new Float32Array(b.buffer.slice(b.byteOffset + 44, b.byteOffset + b.length)), hz = b.readUInt32LE(24), pico = (a, z) => { let p = 0; for (let i = Math.round(a * hz); i < z * hz; i++) p = Math.max(p, Math.abs(x[i])); return p; };
+  assert.ok(pico(3.5, 3.98) > .01); assert.equal(pico(4.001, 5.99), 0); assert.ok(pico(6.1, 7) > .01);
+});
+
+test('viento, interruptor, farola, oleada, tren, zumbido y amanecer suenan sin saturar', async () => {
+  const { escribirSonidos } = await import('../motor/sonidos.mjs'), dir = fs.mkdtempSync(path.join(os.tmpdir(), 'ciu-'));
+  for (const tipo of ['viento', 'clic', 'farola', 'oleada', 'tren', 'zumbido', 'amanecer']) { const f = path.join(dir, tipo + '.wav'); escribirSonidos([{ tipo, inicio: 0, dur: 3, vol: 1 }], 3.5, 5, f); const b = fs.readFileSync(f), x = new Float32Array(b.buffer.slice(b.byteOffset + 44, b.byteOffset + b.length)); let p = 0; for (const v of x) { assert.ok(Number.isFinite(v), tipo); p = Math.max(p, Math.abs(v)); } assert.ok(p > .05 && p < 2.5, `${tipo}: ${p}`); }
+});

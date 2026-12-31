@@ -761,6 +761,10 @@
       "type": "number"
      },
      "description": "Volumen de la música por plano; 1 es lo normal"
+    },
+    "calla": {
+     "type": "string",
+     "description": "Plano en el que la música se corta en seco y no suena"
     }
    }
   }

@@ -53,7 +53,8 @@
     "drama",
     "anuncio",
     "explicacion",
-    "espacial"
+    "espacial",
+    "ciudad"
    ],
    "description": "Estilo de motor/estilos.json: luz, ritmo, cámara y música"
   },
@@ -325,7 +326,14 @@
           "cubierto",
           "reloj",
           "grave",
-          "lampara"
+          "lampara",
+          "clic",
+          "farola",
+          "oleada",
+          "tren",
+          "zumbido",
+          "amanecer",
+          "viento"
          ]
         },
         "t": {
@@ -340,6 +348,10 @@
         "dura": {
          "type": "number",
          "minimum": 0
+        },
+        "cae": {
+         "type": "boolean",
+         "description": "Solo oleada: false si sube en vez de caer"
         }
        }
       }
@@ -371,7 +383,8 @@
        "nevera",
        "nave",
        "desierto",
-       "lluvia"
+       "lluvia",
+       "viento"
       ],
       "description": "Ambiente propio del lugar"
      },

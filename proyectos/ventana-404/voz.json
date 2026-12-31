@@ -1,7 +1,7 @@
 [
  {"planos": "1", "de": 0, "a": 5, "texto": "[hushed wonder, intriguing, steady pace] Esta ciudad tiene cien mil ventanas y no hay ni una encendida.", "cifras": {"cien mil": "100.000"}},
  {"planos": "2", "de": 5, "a": 10, "texto": "[quiet, melancholic, then firm on the condition] Lleva años a oscuras, y no amanecerá hasta que se enciendan todas."},
- {"planos": "3", "de": 10, "a": 13, "texto": "[playful curiosity, leaning in, ending with a soft, certain answer] ¿Y quién enciende la primera?... Tú."},
+ {"planos": "3", "de": 10, "a": 13, "texto": "[playful curiosity, leaning in] ¿Y quién enciende la primera?... [deep, calm, certain statement, falling tone] Tú."},
  {"planos": "4", "de": 13, "a": 18, "texto": "[inviting, sincere, growing excitement] Cada persona que me sigue enciende una ventana, con su nombre en el cristal."},
  {"planos": "5", "de": 18, "a": 21, "texto": "[quiet, wistful, slower] Y ahora mismo está todo apagado."},
  {"planos": "6", "de": 21, "a": 23.5, "texto": "[hopeful, energy rising] Con mil, vuelven las farolas."},
