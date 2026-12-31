@@ -10,7 +10,7 @@ const ANCHO = 3, ALTO = 3.3, ESQ = 1.2, TIPOS = ['ladrillo', 'metal', 'balcon'],
 
 // ---- Luz común a todo: cielo, bruma, luna, sol, farolas y qué ventanas están encendidas ----
 const COMUN = `
-uniform float baja, t, dia, luna, altSol, den, altNiebla, base, ambar, solF; uniform vec3 dL, dS, cenitN, horizN, lunaC, solC, focoC, focoP; uniform vec4 ev[${EV}], evC[${EV}], evD[${EV}], es[${ES}], esC[${ES}], fa; uniform float faB, faF;
+uniform float baja, t, dia, luna, altSol, den, altNiebla, base, ambar, solF; uniform vec3 dL, dS, cenitN, horizN, lunaC, solC, focoC, focoP; uniform vec4 ev[${EV}], evC[${EV}], evD[${EV}], es[${ES}], esC[${ES}], fa; uniform float faB, faF, esT[${ES}];
 float hz(vec2 p){ vec3 q = fract(vec3(p.xyx) * .1031); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y) * q.z); }
 float nz(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f); return mix(mix(hz(i), hz(i + vec2(1, 0)), f.x), mix(hz(i + vec2(0, 1)), hz(i + vec2(1, 1)), f.x), f.y); }
 float fb(vec2 p){ float s = 0., a = .5; for (int i = 0; i < 5; i++) { s += a * nz(p); p = p * 2.03 + 7.1; a *= .5; } return s; }
@@ -22,7 +22,9 @@ vec3 bruma(vec3 c, vec3 P){ vec3 v = P - cameraPosition; float R = length(v); v 
 vec2 encendida(float h, float h2, vec3 C){ vec2 on = vec2(step(1. - base, h), base); 
   for (int i = 0; i < ${EV}; i++) { if (evD[i].x <= 0.) continue; float D = distance(C, evC[i].xyz); if (D > evD[i].y) continue; float k = t - ev[i].x - ev[i].y * h2 - (ev[i].z > 0. ? D / ev[i].z : 0.), u = smoothstep(0., evD[i].x, k); if (k <= 0.) continue; float f = evD[i].z > 0. && u < 1. ? step(.0, sin(k * 90. + h * 40.)) * .8 + .2 : 1.; on.x = mix(on.x, evC[i].w, u * step(1. - ev[i].w, fract(h * 7.31 + evD[i].w))  * f); on.y = mix(on.y, evC[i].w, u * ev[i].w); }
   return on; }
-vec4 especial(vec3 C){ for (int i = 0; i < ${ES}; i++) if (es[i].w >= 0. && abs(C.y - es[i].y) < 1.2 && distance(C, es[i].xyz) < esC[i].w) return vec4(esC[i].rgb * es[i].w, 1.); return vec4(0.); }
+vec4 especial(vec3 C){ for (int i = 0; i < ${ES}; i++) if (es[i].w >= 0. && abs(C.y - es[i].y) < 1.2 && distance(C, es[i].xyz) < esC[i].w) return vec4(esC[i].rgb * es[i].w, 1. + esT[i]); return vec4(0.); }
+// "tinte": cuánto cede el color del papel, las cortinas y los muebles ante el de la luz (0 nada, 1 del todo).
+vec3 tenir(vec3 a, float k){ return mix(a, vec3(dot(a, vec3(.36, .50, .14))) * 1.15, clamp(k, 0., 1.)); }
 vec3 tonoAmbar(float h){ return mix(vec3(1.12, .72, .40), vec3(1.05, .98, .86), h) * (.55 + .75 * fract(h * 13.7)); }
 float farolaOn(vec2 p){ float D = floor(distance(p, fa.zw) / 24.) * 24., k = t - fa.x - D / max(fa.y, .01); return max(faB, step(0., k) * (k < .35 ? step(0., sin(k * 80.)) * .7 + .15 : 1.)); }
 vec2 farolaCerca(vec3 P){ float sx = abs(P.x), sg = P.x < 0. ? -1. : 1., x; if (sx < 48.) x = 16.55; else { float c = 78. + 68. * floor((sx - 78.) / 68. + .5); x = c + (sx < c ? -6.15 : 6.15); } float a = P.z > 0. ? P.z - 18. : -P.z, m = mod(a, 76.), q = a - m + 10. + 20. * clamp(floor((m - 10.) / 20. + .5), 0., 2.); return vec2(sg * x, P.z > 0. ? q + 18. : -q); }
@@ -40,20 +42,20 @@ const NIEBLA_FIN = `c = bruma(c, vP); gl_FragColor = vec4(c, 1.);`;
 // Material de una pieza horneada. ventana: el ámbar lo decide la propia ventana; si no, lo trae cada copia.
 function materialPieza(mapas, u, ventana, hueco) {
   return new T.ShaderMaterial({ side: T.FrontSide, uniforms: { ...u, mL: val(mapas.luna), mA: val(mapas.ambar), mS: val(mapas.sol), hueco: val(new T.Vector4(...(hueco || [0, 0, 0, 0]))) }, defines: { ...(ventana && { VENTANA: 1 }), ...(hueco && { HUECO: 1 }) },
-    vertexShader: `attribute vec4 color, iC, iD; varying vec4 vB; varying vec2 vUv; varying vec3 vP, vN; varying vec3 vA, vL; varying float vT; varying vec3 vO; ${COMUN}
-      void main(){ vL = position; { mat4 I = modelMatrix * instanceMatrix; vO = transpose(mat3(I)) * (cameraPosition - I[3].xyz); } vB = color; vUv = vec2(uv.x, 1. - uv.y); mat4 M = modelMatrix * instanceMatrix; vec4 p = M * vec4(position, 1.); vP = p.xyz; vN = mat3(M) * normal; vT = iD.a;
+    vertexShader: `attribute vec4 color, iC, iD; varying vec4 vB; varying vec2 vUv; varying vec3 vP, vN; varying vec3 vA, vL; varying float vT, vK; varying vec3 vO; ${COMUN}
+      void main(){ vK = 0.; vL = position; { mat4 I = modelMatrix * instanceMatrix; vO = transpose(mat3(I)) * (cameraPosition - I[3].xyz); } vB = color; vUv = vec2(uv.x, 1. - uv.y); mat4 M = modelMatrix * instanceMatrix; vec4 p = M * vec4(position, 1.); vP = p.xyz; vN = mat3(M) * normal; vT = iD.a;
         #ifdef VENTANA
-        vec4 e = especial(iC.xyz); float h = hz(iD.xy), h2 = hz(iD.yx + 5.); vA = e.a > .5 ? e.rgb : tonoAmbar(h2) * encendida(h, h2, iC.xyz).x * ambar;
+        vec4 e = especial(iC.xyz); float h = hz(iD.xy), h2 = hz(iD.yx + 5.); vA = e.a > .5 ? e.rgb : tonoAmbar(h2) * encendida(h, h2, iC.xyz).x * ambar; vK = max(0., e.a - 1.);
         #else
         vA = iD.rgb * (iC.w > .5 ? farolaOn(iC.xz) * faF : 1.);
         #endif
         gl_Position = projectionMatrix * viewMatrix * p; }`,
-    fragmentShader: `uniform sampler2D mL, mA, mS; varying vec4 vB; varying vec2 vUv; varying vec3 vP, vN; varying vec3 vA, vL; varying float vT; varying vec3 vO; uniform vec4 hueco; ${COMUN}
+    fragmentShader: `uniform sampler2D mL, mA, mS; varying vec4 vB; varying vec2 vUv; varying vec3 vP, vN; varying vec3 vA, vL; varying float vT, vK; varying vec3 vO; uniform vec4 hueco; ${COMUN}
       void main(){
         #ifdef HUECO
         if (vL.z < -.32) { vec3 d = vL - vO; vec3 q = vO + d * ((hueco.w - vO.z) / d.z); if (abs(q.x) > hueco.x * .5 + .04 || abs(q.y - hueco.z) > hueco.y * .5 + .05) discard; } // el cuarto solo existe a través del cristal
         #endif
-        vec3 n = normalize(vN), V = normalize(cameraPosition - vP); vec3 a = tope(texture2D(mA, vUv).rgb);
+        vec3 n = normalize(vN), V = normalize(cameraPosition - vP); vec3 a = tenir(tope(texture2D(mA, vUv).rgb), vK);
         #ifdef VENTANA
         a *= 1. - smoothstep(-.32, -.22, vL.z) * smoothstep(.95, 1.2, abs(vL.x)); // que la luz del cuarto no asome por las juntas
         #endif
@@ -73,6 +75,10 @@ const materialCristal = u => new T.ShaderMaterial({ transparent: true, depthWrit
 async function cargarPieza(n, d) {
   const b = `/biblioteca/objetos/${n}/`, gl = new GLTFLoader(), ex = new EXRLoader(), malla = async f => { const m = (await gl.loadAsync(b + f)).scene; m.updateMatrixWorld(true); let q; m.traverse(o => { if (o.isMesh) q = o; }); return q.geometry.clone().applyMatrix4(q.matrixWorld); };
   const [geo, lejos, ...ts] = await Promise.all([malla(d.modelo), d.lejos ? malla(d.lejos) : null, ...CAPAS.map(async k => { const t = await ex.loadAsync(b + d.pases.cuerpo[k]); t.colorSpace = T.NoColorSpace; t.minFilter = T.LinearMipmapLinearFilter; t.magFilter = T.LinearFilter; t.generateMipmaps = true; t.anisotropy = 4; t.needsUpdate = true; return t; })]);
+  for (const g of d.tapa ? [geo, lejos] : []) if (g) { // cuadro añadido: tapa dos caras que coinciden en el modelo y se pisan
+    const n = g.attributes.position.count, mas = (k, v) => { const a = g.attributes[k], z = a.itemSize, q = new a.array.constructor((n + 4) * z); q.set(a.array.subarray(0, n * z)); for (let i = 0; i < 4; i++) for (let j = 0; j < z; j++) q[(n + i) * z + j] = v ? v[i][j] : a.array[d.tapa.como * z + j]; g.setAttribute(k, new T.BufferAttribute(q, z, a.normalized)); };
+    for (const k of Object.keys(g.attributes)) mas(k, { position: d.tapa.pos, uv: d.tapa.uv, normal: Array(4).fill([0, 1, 0]) }[k]); const i = Array.from(g.index.array); i.push(n, n + 1, n + 2, n, n + 2, n + 3); g.setIndex(i);
+  }
   return { d, geo, lejos, mapas: Object.fromEntries(CAPAS.map((k, i) => [k, ts[i]])) };
 }
 class Copias { // un objeto repetido muchas veces, con su versión ligera
@@ -115,11 +121,11 @@ function casilla(b, cara, i, j) {
 export async function crearCiudad(r, s, e, p, azar, { objetos, actores = {}, semilla = 1 }) {
   const d = { ...e.ciudad, ...p.ciudad }, P = Object.fromEntries(await Promise.all(Object.keys(objetos).map(async n => [n, await cargarPieza(n, objetos[n])]))), torres = planoCiudad(d, azar), por = Object.fromEntries(torres.filter(b => b.nombre).map(b => [b.nombre, b]));
   const u = { t: val(0), dia: val(0), luna: val(1), altSol: val(200), den: val(.002), baja: val(1), altNiebla: val(d.alto_niebla ?? 30), base: val(d.encendidas ?? 0), ambar: val(1), solF: val(0), dL: val(V(d.dir_luna ?? [-.78, .52, .36]).normalize()), dS: val(V(d.dir_sol ?? [.23, .10, -.96]).normalize()), cenitN: val(col('#04091c')), horizN: val(col('#1b3468')), lunaC: val(col('#7fa6f2')), solC: val(col('#ff9c52')), focoC: val(new T.Color(0, 0, 0)), focoP: val(new T.Vector3(0, -999, 0)),
-    ev: val([]), evC: val([]), evD: val([]), es: val([]), esC: val([]), fa: val(new T.Vector4(1e6, 100, 0, 0)), faB: val(0), faF: val(0) };
+    ev: val([]), evC: val([]), evD: val([]), es: val([]), esC: val([]), esT: val([]), fa: val(new T.Vector4(1e6, 100, 0, 0)), faB: val(0), faF: val(0) };
   // Ventanas con nombre: la de TÚ, la 404, la última y el ático.
   const sitio = n => { const q = e.ciudad.ventanas[n]; if (!q) throw new Error(`No existe la ventana "${n}"`); if (q.pos) { const m = new T.Matrix4().makeRotationY((q.giro ?? 0) * G).setPosition(...q.pos); return { m, C: [q.pos[0], q.pos[1] + ALTO / 2, q.pos[2]] }; } return casilla(por[q.torre], q.cara, ...q.celda); };
   for (let i = 0; i < EV; i++) { const q = d.cambios?.[i], C = q?.centro ? (typeof q.centro === 'string' ? sitio(q.centro).C : q.centro) : [0, 0, 0]; u.ev.value.push(new T.Vector4(q?.inicio ?? 0, q?.reparto ?? 0, q?.vel ?? 0, q?.parte ?? 1)); u.evC.value.push(new T.Vector4(...C, q?.a ?? 1)); u.evD.value.push(new T.Vector4(q ? q.dura ?? .12 : 0, q?.radio ?? 1e6, q?.falla ? 1 : 0, (q?.semilla ?? 0) * .173)); }
-  const esp = (d.especiales ?? []).map(q => ({ ...q, C: sitio(q.ventana).C, c: col(q.color ?? '#ffffff') })); for (let i = 0; i < ES; i++) { u.es.value.push(new T.Vector4(...(esp[i]?.C ?? [0, -9e3, 0]), esp[i] ? 0 : -1)); u.esC.value.push(new T.Vector4(...(esp[i] ? esp[i].c.toArray() : [0, 0, 0]), esp[i]?.radio ?? 1.2)); }
+  const esp = (d.especiales ?? []).map(q => ({ ...q, C: sitio(q.ventana).C, c: col(q.color ?? '#ffffff') })); for (let i = 0; i < ES; i++) { u.es.value.push(new T.Vector4(...(esp[i]?.C ?? [0, -9e3, 0]), esp[i] ? 0 : -1)); u.esC.value.push(new T.Vector4(...(esp[i] ? esp[i].c.toArray() : [0, 0, 0]), esp[i]?.radio ?? 1.2)); u.esT.value.push(esp[i]?.tinte ?? 0); }
   if (d.farolas) { u.faB.value = d.farolas.base ?? 0; u.faF.value = d.farolas.fuerza ?? 1; if (d.farolas.inicio != null) u.fa.value.set(d.farolas.inicio, d.farolas.vel ?? 300, ...(d.farolas.centro ?? [0, 0])); }
 
   // Copias de cerca
@@ -140,15 +146,16 @@ export async function crearCiudad(r, s, e, p, azar, { objetos, actores = {}, sem
       void main(){ vec3 n = vN, V = normalize(cameraPosition - vP), c; float tipo = vB.w;
         if (abs(n.y) > .5 || tipo > 7.5) { vec3 al = tipo > 8.5 ? vec3(.10, .055, .045) : tipo > 7.5 ? vec3(.20, .195, .18) : vec3(.05, .053, .06); if (n.y > .5) al = mix(vec3(.030, .033, .038), vec3(.062, .064, .068), fb(vP.xz * .45)) * (1. - .35 * step(.93, max(fract(vP.x / 3.), fract(vP.z / 4.)))); else if (n.y < -.5) al *= .35;
           if (tipo > 7.5 && tipo < 8.5 && abs(n.y) < .5) { if (distance(ojo, vec3(clamp(ojo.x, vA.x - vB.x * .5, vA.x + vB.x * .5), vA.y, clamp(ojo.z, vA.z - vB.z * .5, vA.z + vB.z * .5))) < lodC) discard; float uu = abs(n.x) > .5 ? O.z : O.x; al *= .7 + .3 * step(.3, fract(uu / .6)); } else if (tipo > 7.5 && tipo < 8.5 && distance(ojo, vec3(clamp(ojo.x, vA.x - vB.x * .5, vA.x + vB.x * .5), vA.y, clamp(ojo.z, vA.z - vB.z * .5, vA.z + vB.z * .5))) < lodC) discard;
+          if (tipo > 8.5 && abs(n.y) < .5 && min(vB.x, vB.z) > 1.4) { float uu = abs(n.x) > .5 ? O.z : O.x, an = abs(n.x) > .5 ? vB.z : vB.x, y = O.y / vB.y, px = max(fwidth(uu), fwidth(O.y)), on = mix(.72 + .28 * smoothstep(.0, .12, abs(fract(uu / .42) - .5) - .12), .86, smoothstep(.12, .35, px)); al *= on * (.80 + .35 * fb(vP.xz * .7 + vP.y * .4)); float re = step(abs(uu + an * .16), an * .17) * step(abs(y - .54), .20); al = mix(al, vec3(.020) + .05 * mix(step(.5, fract(O.y / .26)), .5, smoothstep(.10, .25, px)), re); al *= mix(1., .55, step(y, .07)) * mix(1., 1.5, step(.93, y)); }
           c = alumbra(al * 1.6, al * 2., vP, n); }
         else {
-          bool lat = abs(n.x) > .5; float fw = lat ? vB.z : vB.x, uu = (lat ? -O.z * n.x : O.x * n.z) + fw * .5, cara = n.z > .5 ? 0. : n.x > .5 ? 1. : n.z < -.5 ? 2. : 3.; vec2 q = vec2(uu, O.y); float j = floor(q.y / ${ALTO}), capa, on = 0.; vec2 w; vec3 am = vec3(0.); float vid = 0.;
+          bool lat = abs(n.x) > .5; float fw = lat ? vB.z : vB.x, uu = (lat ? -O.z * n.x : O.x * n.z) + fw * .5, cara = n.z > .5 ? 0. : n.x > .5 ? 1. : n.z < -.5 ? 2. : 3.; vec2 q = vec2(uu, O.y); float j = floor(q.y / ${ALTO}), capa, on = 0.; vec2 w; vec3 am = vec3(0.); float vid = 0., ti = 0.;
           vec2 dx = dFdx(q), dy = dFdy(q); float ancho = ${ANCHO.toFixed(1)};
           if (uu < ${ESQ} || uu > fw - ${ESQ}) { ancho = ${ESQ}; capa = 4. + tipo; w = vec2((uu < ${ESQ} ? uu : uu - fw + ${ESQ}) / ${ESQ}, fract(q.y / ${ALTO})); }
           else { float i = floor((uu - ${ESQ}) / ${ANCHO.toFixed(1)}); float pu = -fw * .5 + ${ESQ} + ${ANCHO.toFixed(1)} * (i + .5); vec3 C = vec3(vA.x, vA.y + (j + .5) * ${ALTO}, vA.z) + (lat ? vec3(vB.x * .5 * n.x, 0., -pu * n.x) : vec3(pu * n.z, 0., vB.z * .5 * n.z)); if (distance(C, ojo) < lod) discard;
             bool bajo = j < .5 && vA.y < .1; capa = bajo ? 3. : tipo; w = vec2((uu - ${ESQ}) / ${ANCHO.toFixed(1)} - i, fract(q.y / ${ALTO}));
-            if (!bajo) { vec2 k = vec2(i + cara * 17. + vA.w, j + floor(vA.y / ${ALTO} + .5) + vA.w * 3.); float h = hz(k), h2 = hz(k.yx + 5.); vec4 e = especial(C); vec2 en = encendida(h, h2, C); float px = max(length(dx), length(dy)) / 3.; on = mix(en.x, en.y, smoothstep(.45, 1.4, px)); am = e.a > .5 ? e.rgb : tonoAmbar(mix(h2, .5, smoothstep(.45, 1.4, px))) * on * ambar; vid = step(abs(w.x - .5), tipo > .5 && tipo < 1.5 ? .43 : .22) * step(abs(w.y - .54), .29); } }
-          vec2 gx = vec2(dx.x / ancho, dx.y / ${ALTO}), gy = vec2(dy.x / ancho, dy.y / ${ALTO}); w = clamp(w, .002, .998); vec3 a = textureGrad(fA, vec3(w, capa), gx, gy).rgb, tin = vec3(.92 + .16 * fract(vT * 3.7), .97 + .06 * fract(vT * 5.3), .92 + .16 * fract(vT * 9.1)) * (.55 + .8 * fract(vT * 17.3));
+            if (!bajo) { vec2 k = vec2(i + cara * 17. + vA.w, j + floor(vA.y / ${ALTO} + .5) + vA.w * 3.); float h = hz(k), h2 = hz(k.yx + 5.); vec4 e = especial(C); vec2 en = encendida(h, h2, C); float px = max(length(dx), length(dy)) / 3.; on = mix(en.x, en.y, smoothstep(.45, 1.4, px)); am = e.a > .5 ? e.rgb : tonoAmbar(mix(h2, .5, smoothstep(.45, 1.4, px))) * on * ambar; ti = max(0., e.a - 1.); vid = step(abs(w.x - .5), tipo > .5 && tipo < 1.5 ? .43 : .22) * step(abs(w.y - .54), .29); } }
+          vec2 gx = vec2(dx.x / ancho, dx.y / ${ALTO}), gy = vec2(dy.x / ancho, dy.y / ${ALTO}); w = clamp(w, .002, .998); vec3 a = tenir(textureGrad(fA, vec3(w, capa), gx, gy).rgb, ti), tin = vec3(.92 + .16 * fract(vT * 3.7), .97 + .06 * fract(vT * 5.3), .92 + .16 * fract(vT * 9.1)) * (.55 + .8 * fract(vT * 17.3));
           c = alumbra(textureGrad(fL, vec3(w, capa), gx, gy).rgb * tin, textureGrad(fS, vec3(w, capa), gx, gy).rgb * tin, vP, n); float mono = step(am.r * .35, am.g) * step(am.b, am.r * 1.05); c += mix(vec3(dot(a, vec3(.42))), a, mono) * am * (1. + min(1.2, distance(ojo, vP) / 500.));
           c += enfrente(reflect(-V, n)) * vid * (.05 + .95 * pow(1. - clamp(dot(n, V), 0., 1.), 5.)) * .8 + solC * solF * vid * pow(max(dot(reflect(-V, normalize(n + .06 * vec3(hz(vA.xz), 0., 0.))), dS), 0.), 60.) * 3.; }
         ${NIEBLA_FIN} }` })); lejos.frustumCulled = false; s.add(lejos);

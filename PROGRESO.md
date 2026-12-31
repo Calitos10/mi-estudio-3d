@@ -16,8 +16,8 @@ Vídeo `ventana-404` (ciudad de noche, 53,6 s, 11 planos): los tres pasos hechos
 - Voz gastada: unos 1.975 caracteres. El guion son 1.233; el resto, tomas descartadas: «Tú.», que `eleven_v4` repetía (se recortó la toma buena, como en `capsula-666`), unos 340 por llamar dos veces al control con esa frase sin arreglar, y una toma en la que decía «mea» por «vea».
 - Hecho: `motor/ciudad.js`, escenario `ciudad` y 16 piezas en la biblioteca, botones con iconos nuevos, subtítulos con tamaño ajustable (`tam`, `max`), torres escalonadas, siluetas anónimas (`oculta` quita partes, `ojos` brillan, `corta` las corta en la repisa), estilo `ciudad` con música que se corta en seco (`musica.calla`) y siete sonidos nuevos (medidos, sin escuchar).
 - Revisado en movimiento: vuelos entre torres, tren, oleada, amanecer, giro de cabeza y unión del final con el principio, sin atravesar paredes ni parpadeos. 39 pruebas bien.
-- Mejorable: las casetas de las azoteas lejanas son cajas lisas; se notan poco. Cambiarlo obliga a redibujar todo.
-- La silueta de la 404 y la de la última ventana usan el modelo de Tomás a oscuras; la de «TÚ», el de Leo.
+- Cambio pedido por el usuario tras verlo: en la ventana «TÚ» se ve a la persona a color (Leo, que sonríe y saluda) y la habitación es más amarilla (`tinte`). De paso: sin franja negra sobre la repisa de ladrillo (`tapa` en `objeto.json`) y casetas de azotea con chapa y rejilla.
+- La silueta de la 404 y la de la última ventana siguen a oscuras (modelo de Tomás), porque son la figura de miedo.
 - Unión de ramas: 9 archivos con choques, resueltos conservando lo de las dos partes. 7 fotogramas de `capsula-666`, `nave-estadio` y `cuatro-platos` idénticos a los de sus ramas.
 
 Vídeo `capsula-666`: terminado; al usuario le encanta y es la referencia de `ventana-404`. 53,5 s, 10 planos, sin ninguna marca. Decorados y voz aprobados.
