@@ -1,0 +1,165 @@
+{
+ "nombre": "Calle de fiesta de noche, empedrada y con guirnaldas",
+ "fondo": "#070a1c",
+ "sin_sombra": [
+  "casas",
+  "casas2"
+ ],
+ "luces": [
+  {
+   "tipo": "cielo",
+   "color": "#6f86e0",
+   "suelo": "#3a2820",
+   "fuerza": 0.45
+  }
+ ],
+ "ambiente": {
+  "noche": 1,
+  "farolas": 1
+ },
+ "niebla": {
+  "densidad": 0.02,
+  "capas": [
+   "noche"
+  ],
+  "color": "#1c2350",
+  "fuerza": 0.18
+ },
+ "salas": {
+  "calle": {
+   "min": [
+    -4,
+    0,
+    -20
+   ],
+   "max": [
+    4,
+    12,
+    6
+   ],
+   "centro": [
+    0,
+    1.6,
+    0.5
+   ]
+  }
+ },
+ "espejos": {
+  "suelo": {
+   "mallas": [
+    "suelo"
+   ],
+   "punto": [
+    0,
+    0,
+    0
+   ],
+   "normal": [
+    0,
+    1,
+    0
+   ],
+   "charcos": true
+  }
+ },
+ "acabado": {
+  "exposicion": 0.98,
+  "brillo": 0.16,
+  "umbral": 1.4,
+  "saturacion": 1.24,
+  "contraste": 1.24,
+  "vineta": 0.38
+ },
+ "sitios": {
+  "centro": {
+   "pos": [
+    0,
+    0
+   ],
+   "giro": 0
+  }
+ },
+ "detalles": {
+  "cielo": {
+   "en": [
+    0,
+    6,
+    -12
+   ],
+   "desde": [
+    0,
+    -4.6,
+    12
+   ],
+   "fov": 50
+  }
+ },
+ "generales": [
+  {
+   "pos": [
+    0,
+    0.6,
+    3.2
+   ],
+   "mira": [
+    0,
+    1.2,
+    -2
+   ],
+   "fov": 50
+  }
+ ],
+ "luz_actores": {
+  "farolas": {
+   "principal": {
+    "desde": [
+     1.8,
+     3.2,
+     4.0
+    ],
+    "color": "#ffc890",
+    "fuerza": 2.6
+   },
+   "relleno": {
+    "color": "#ffb08a",
+    "fuerza": 0.8
+   },
+   "contra": {
+    "color": "#ffa04d",
+    "fuerza": 1.7
+   }
+  },
+  "noche": {
+   "contra": {
+    "color": "#7fa0ff",
+    "fuerza": 1.6
+   }
+  }
+ },
+ "origen": "Creado por código: fabricas/escenarios/decorado.py calle-nochevieja.json",
+ "licencia": "Propio",
+ "modelo": "modelo.glb",
+ "capas": [
+  "noche",
+  "farolas"
+ ],
+ "pases": {
+  "suelo": {
+   "noche": "noche-suelo.exr",
+   "farolas": "farolas-suelo.exr"
+  },
+  "aceras": {
+   "noche": "noche-aceras.exr",
+   "farolas": "farolas-aceras.exr"
+  },
+  "casas": {
+   "noche": "noche-casas.exr",
+   "farolas": "farolas-casas.exr"
+  },
+  "casas2": {
+   "noche": "noche-casas2.exr",
+   "farolas": "farolas-casas2.exr"
+  }
+ },
+ "piezas": {}
+}

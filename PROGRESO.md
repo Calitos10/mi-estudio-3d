@@ -16,11 +16,12 @@ Vídeos nuevos a partir de la idea del usuario, según `GUIA.md`. Primero el gui
 
 ## Vídeo «nochevieja-2027» (en marcha)
 - Idea completa en `proyectos/nochevieja-2027/prompt.md`. El usuario pide que Leo, Rubio y Rizos se parezcan a tres fotos suyas, en dibujo.
-- Paso 1, hecho: las tres cabezas y su ropa, con medidas tomadas de las fotos (`fabricas/personajes/retratos.py`; el modelador es `retrato.py`). **Pendiente de que el usuario apruebe el parecido.** Sin voces grabadas: 0 caracteres.
-- El repositorio es público: no subir las fotos ni láminas con ellas. Los modelos `galan`, `rubio` y `rizos` no están en el repositorio hasta que se aprueben. Se rehacen en unos 2 min: `python fabricas/personajes/personaje.py galan exportar --paso .10 biblioteca/personajes/galan`.
+- Paso 1, aprobado: parecido de Leo, Rubio y Rizos (`fabricas/personajes/retratos.py`; el modelador es `retrato.py`).
+- Paso 2, **pendiente de que el usuario lo apruebe**: vídeo completo, 19 planos y 51 s (pidió 45; las pausas de las voces no dan para menos sin cortar frases). 1019 caracteres de voz en total: 496 en uso y 523 de la primera tanda; se regrabaron tres frases más ágiles.
+- Voces: Leo con Diego; Rizos, Rubio y el duende con Ricky, cambiando la altura con `tono` (duende -5, Rubio +1,2).
+- El repositorio es público: no subir las fotos, ni láminas con ellas, ni los modelos `galan`, `rubio` y `rizos` mientras el usuario no lo decida. Sin esos modelos el vídeo no se puede dibujar. Se rehacen en unos 2 min: `python fabricas/personajes/personaje.py galan exportar --paso .10 biblioteca/personajes/galan`.
 - `leo` es el de «cuatro-platos»; el Leo de este vídeo es `galan`.
-- Después: gatos, chicas, duende, cachimba, humo, confeti, fuegos, salón, calle, voces y música.
-- Comprobado: `npm test` 31 de 31; `leo` sale idéntico con la fábrica nueva y la antigua.
+- Nuevo y reutilizable: duende, Vera, Alma y dos gatos (`gato.py`, `motor/gato.js`); decorados `salon-nochevieja` y `calle-nochevieja`; plano `libre`, posturas, efectos de `motor/fiesta.js`, música por tramos. Explicado en `GUIA.md`.
 
 ## Vídeo «cuatro-platos» (aprobado)
 - Paso 1, guion de 18 planos y 51 s: aprobado (en `proyectos/cuatro-platos/guion-aprobado.md`). «Amparo, no empieces» en lugar de «Abuela».

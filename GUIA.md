@@ -21,6 +21,17 @@ Para el usuario: escribe la idea en el chat («una comedia de 25 s en una cocina
 - `piezas` y `cambios`: objetos que aparecen o desaparecen. `ruidos`: sonidos sueltos. `silencio`: sin música en ese plano, para que respire un chiste o un susto.
 - `distancia`: más de 1 aleja la cámara.
 
+## Plano libre, posturas y fiesta
+Para escenas de cuerpo entero. Ejemplo completo: `proyectos/nochevieja-2027/guion.json`.
+
+- `"plano": "libre"` con `camara: { fov, claves: [{ t, pos, mira, foco }] }`. `mira` y `foco` admiten el nombre de un personaje.
+- `posturas`: `sofa`, `pie`, `gatas`, `rodillas` o `tumbado`, con `en: [x, z]`, `giro` y cambios en el tiempo. `cae: true` llega acelerando. `cambia` retoca la postura.
+- `puestos`: sitio suelto en ese plano. Los gatos admiten `ruta`, `pose`, `tapa` (patas en los ojos) y `sobre` (en brazos).
+- `extra`: `marco` (figura diminuta), `vaho`, `lagrima`, `viento`, `accesorios: ["gafas-sol"]`, `calcetines`, `ojos_rojos`, `manos`, `pasos`.
+- `fiesta`: `cachimba`, `humo`, `confeti`, `destellos`, `fuegos`, `cielo` y `titulo`. `congela`: segundo en el que se para la imagen.
+- `musica` (en el guion, no en la escena): `[{ tema, desde: "p01", hasta: "p03" }]` con `epica`, `celestial`, `galan`, `heroica` o `fiesta`.
+- `tono` en un personaje: voz más grave (negativo) o más aguda, en semitonos.
+
 ## Decorados nuevos
 Primero `bash fabricas/preparar.sh` (menos de un minuto): instala Blender para Python en `.cache/blender` y dice qué `python` usar abajo.
 

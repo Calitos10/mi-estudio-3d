@@ -206,3 +206,20 @@ test('lluvia, trueno, cubiertos, reloj y música grave suenan sin saturar', asyn
   for (const tipo of ['lluvia', 'trueno', 'cubierto', 'reloj', 'grave']) { const b = fs.readFileSync(escribirSonidos([{ tipo, inicio: 0, dur: 2, vol: 1 }], 2, 3, f)); let p = 0; for (let i = 44; i < b.length; i += 4) p = Math.max(p, Math.abs(b.readFloatLE(i))); assert.ok(p > .05 && p < 2.5, `${tipo}: pico ${p}`); }
   fs.rmSync(f);
 });
+test('plano libre: posturas, gatos, figura diminuta y efectos llegan al proyecto; lo que no existe se explica', async () => {
+  const { dirigir } = await import('../motor/director.mjs'), op = { duracionVoz: () => 1 }, g = { titulo: 'x', categoria: 'comedia', escenario: 'salon-nochevieja', personajes: { Tomás: { nombre: 'Tomás', color: '#ffffff', modelo: 'tomas' }, Duende: { nombre: 'Duende', color: '#ffd23a', modelo: 'duende', tono: -5 }, Gato: { nombre: 'Gato', color: '#ffffff', modelo: 'gato-negro' } }, musica: [{ tema: 'epica', desde: 'p01' }], escenas: [{ plano: 'libre', a: 'Tomás', dura: 3, posturas: { Tomás: [{ postura: 'sofa', en: [0, -1.1] }, { t: 1, dura: 1, postura: 'pie', en: [0, -.6] }] }, puestos: { Duende: { pos: [0, 0], giro: 0 }, Gato: { pos: [1, 1], pose: 'sentado', tapa: [{ t: 0, cuanto: 1 }] } }, extra: { Duende: { marco: { pos: [0, .36, 0], escala: .5 } } }, camara: { fov: 40, claves: [{ t: 0, pos: [0, 1, 2], mira: 'Tomás' }] }, fiesta: [{ tipo: 'confeti', en: [0, 1, 0] }], congela: 2 }] };
+  const p = validar(dirigir(structuredClone(g), op)), [q] = p.planos, [t] = q.actores, ultimo = t.cuerpo[1]; assert.equal(q.actores.length, 3); assert.equal(q.congela, 2); assert.equal(q.fiesta.length, 1);
+  assert.ok(t.cuerpo[0].cadera[1] < .55 && ultimo.cadera[1] > .65); assert.ok(Math.abs(q.camara.claves[0].mira[0]) < .01 && q.camara.claves[0].mira[1] > .9, 'la cámara mira a la cabeza sentada');
+  const mal = structuredClone(g); mal.escenas[0].posturas.Tomás[0].postura = 'volando'; assert.throws(() => dirigir(mal, op), /volando.*Hay: sofa/);
+});
+test('música por tramos: suena solo en sus planos y cada tema existe', async () => {
+  const { porTramos, TEMAS } = await import('../motor/musica.mjs'), planos = [{ id: 'p01', duracion: 3 }, { id: 'p02', duracion: 3 }, { id: 'p03', duracion: 3 }];
+  for (const tema of Object.keys(TEMAS)) { const l = porTramos([{ tema, desde: 'p02' }], planos, 1); assert.ok(l.length > 3, tema); assert.ok(l.every(n => n.inicio >= 3 && n.inicio + n.dur <= 6.001), tema); }
+  assert.throws(() => porTramos([{ tema: 'epica', desde: 'p09' }], planos, 1), /p09/);
+});
+test('el tono cambia la altura de la voz, no lo que dura, y los sonidos de fiesta no saturan', async () => {
+  const { escribirSonidos } = await import('../motor/sonidos.mjs'), dir = fs.mkdtempSync(path.join(os.tmpdir(), 'tono-')), cruces = f => { const p = ejecutar('ffmpeg', ['-hide_banner', '-nostats', '-i', f, '-af', 'highpass=f=100,atrim=start=0.3:end=0.9,astats=metadata=0', '-f', 'null', '-']).stderr; return Number(p.match(/Zero crossings rate: ([\d.]+)/)[1]); };
+  const voz = path.join(dir, 'v.mp3'); ejecutar('ffmpeg', ['-v', 'error', '-y', '-f', 'lavfi', '-i', 'sine=f=400:d=1.2', voz]); const r = [0, -5].map(tono => { const d = path.join(dir, String(tono)); fs.mkdirSync(d); return cruces(mezclar({ voces: [{ mp3: voz, inicio: 0, dur: 1.2, tono }], dur: 1.5, semilla: 1, vol: { objetivo_lufs: -15, pico_max_dbtp: -1 }, dir: d, fondo: 'claro' })); });
+  assert.ok(Math.abs(r[1] / r[0] - 2 ** (-5 / 12)) < .06, `${r}`);
+  for (const tipo of ['burbujeo', 'maullido', 'ronroneo', 'explosion', 'cohete', 'resbalon', 'caida', 'campanada', 'matasuegras', 'frenazo']) assert.ok(medir(escribirSonidos([{ tipo, inicio: 0, dur: 1, vol: .3 }], 3, 1, path.join(dir, 's.wav'))).pico < -1, tipo); fs.rmSync(dir, { recursive: true });
+});

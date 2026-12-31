@@ -21,7 +21,7 @@ export function mezclar({ voces, efectos, dur, semilla, vol, dir, fondo = 'tenso
   let f = `[0]lowpass=f=320,volume=${fondo === 'claro' ? .07 : .35}[r];[1]tremolo=f=0.2:d=0.6,volume=${fondo === 'claro' ? 0 : .5}[z];[r][z]amix=2:normalize=0${bucle ? '' : `,afade=t=in:d=0.4,afade=t=out:st=${Math.max(0, dur - .5)}:d=0.5`}${calla.map(([a, b]) => `,volume=0:enable='between(t,${a.toFixed(3)},${b.toFixed(3)})'`).join('')},aformat=channel_layouts=stereo[amb]`;
   if (efectos) f += `;[${voces.length + 2}]aformat=channel_layouts=stereo[ef]`;
   if (voces.length) {
-    f += ';' + voces.map((v, i) => `[${i + 2}]aresample=48000,${POR[v.por] ?? ''}aformat=channel_layouts=stereo,adelay=${Math.round(v.inicio * 1000)}:all=1[v${i}]`).join(';');
+    f += ';' + voces.map((v, i) => `[${i + 2}]aresample=48000,${POR[v.por] ?? ''}${v.tono ? `asetrate=${Math.round(48000 * 2 ** (v.tono / 12))},atempo=${(2 ** (-v.tono / 12)).toFixed(5)},aresample=48000,${v.tono < -3 ? 'bass=g=5:f=110,' : ''}` : ''}aformat=channel_layouts=stereo,adelay=${Math.round(v.inicio * 1000)}:all=1[v${i}]`).join(';');
     f += `;${voces.map((_, i) => `[v${i}]`).join('')}amix=${voces.length}:normalize=0,apad=whole_dur=${dur},asplit[va][vb];[amb][va]sidechaincompress=threshold=0.02:ratio=8:attack=40:release=400[ab];[ab][vb]${efectos ? '[ef]amix=3' : 'amix=2'}:normalize=0[m]`;
   } else f += efectos ? ';[amb][ef]amix=2:normalize=0[m]' : ';[amb]anull[m]';
   ejecutar('ffmpeg', ['-v', 'error', '-y', ...ent, '-filter_complex', f, '-map', '[m]', '-t', String(dur), '-ar', '48000', '-c:a', 'pcm_f32le', bruto]);

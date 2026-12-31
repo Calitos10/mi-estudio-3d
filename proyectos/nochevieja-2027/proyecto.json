@@ -1,0 +1,11076 @@
+{
+ "titulo": "Nochevieja 2027",
+ "formato": "9:16",
+ "semilla": 27,
+ "uso": "personal",
+ "categoria": "comedia",
+ "portada": {
+  "plano": "p19",
+  "t": 3.4
+ },
+ "musica": [
+  {
+   "tema": "epica",
+   "desde": "p01",
+   "volumen": 0.075
+  },
+  {
+   "tema": "celestial",
+   "desde": "p04",
+   "hasta": "p06",
+   "volumen": 0.085
+  },
+  {
+   "tema": "galan",
+   "desde": "p07",
+   "hasta": "p08",
+   "volumen": 0.075
+  },
+  {
+   "tema": "galan",
+   "desde": "p09",
+   "corta": 1.15,
+   "volumen": 0.075
+  },
+  {
+   "tema": "heroica",
+   "desde": "p14",
+   "hasta": "p15",
+   "volumen": 0.055
+  },
+  {
+   "tema": "heroica",
+   "desde": "p16",
+   "corta": 2.2,
+   "volumen": 0.06
+  },
+  {
+   "tema": "fiesta",
+   "desde": "p17",
+   "hasta": "p18",
+   "volumen": 0.1
+  },
+  {
+   "tema": "fiesta",
+   "desde": "p19",
+   "volumen": 0.1
+  }
+ ],
+ "personajes": {
+  "Leo": {
+   "nombre": "Leo",
+   "modelo": "galan",
+   "voz": "QsTDFJEiyr4lxTvPVk8E",
+   "color": "#ffd9a0"
+  },
+  "Rubio": {
+   "nombre": "Rubio",
+   "modelo": "rubio",
+   "color": "#a9d4ff",
+   "tono": 1.2
+  },
+  "Rizos": {
+   "nombre": "Rizos",
+   "modelo": "rizos",
+   "color": "#ffffff"
+  },
+  "Duende": {
+   "nombre": "Duende",
+   "modelo": "duende",
+   "color": "#ffd23a",
+   "tono": -5
+  },
+  "Vera": {
+   "nombre": "Vera",
+   "modelo": "vera",
+   "color": "#9be8c0"
+  },
+  "Alma": {
+   "nombre": "Alma",
+   "modelo": "alma",
+   "color": "#ffb0c0"
+  },
+  "Negro": {
+   "nombre": "Gato negro",
+   "modelo": "gato-negro",
+   "color": "#ffffff"
+  },
+  "Naranja": {
+   "nombre": "Gato naranja",
+   "modelo": "gato-naranja",
+   "color": "#ffffff"
+  }
+ },
+ "planos": [
+  {
+   "id": "p01",
+   "escenario": "salon-nochevieja",
+   "duracion": 4.4,
+   "sala": "salon",
+   "acabado": {
+    "saturacion": 1.16,
+    "contraste": 1.05,
+    "vineta": 0.18
+   },
+   "altura_subtitulos": 0.79,
+   "corte": 0.15,
+   "sujeto": "Rizos",
+   "camara": {
+    "fov": 48,
+    "pulso": 0.0015,
+    "desenfoque": 0.016,
+    "claves": [
+     {
+      "t": 0,
+      "pos": [
+       0,
+       1.28,
+       2.45
+      ],
+      "mira": [
+       0,
+       1.18,
+       -1.4
+      ],
+      "foco": [
+       0,
+       1.115,
+       -1.363
+      ]
+     },
+     {
+      "t": 4.6,
+      "pos": [
+       0,
+       1.24,
+       1.55
+      ],
+      "mira": [
+       0,
+       1.2,
+       -1.4
+      ],
+      "foco": [
+       0,
+       1.115,
+       -1.363
+      ]
+     }
+    ]
+   },
+   "luces": [
+    {
+     "color": "#ffcb94",
+     "fuerza": 2.5,
+     "desde": [
+      1.5,
+      2.3,
+      1.6
+     ],
+     "hacia": [
+      0,
+      1.115,
+      -1.363
+     ],
+     "sombra": true,
+     "alcance": 1.5,
+     "con": "lampara"
+    },
+    {
+     "color": "#ffb98c",
+     "fuerza": 0.86,
+     "desde": [
+      0.899,
+      1.884,
+      0.236
+     ],
+     "hacia": [
+      0,
+      1.115,
+      -1.363
+     ],
+     "con": "lampara"
+    },
+    {
+     "color": "#ffb36b",
+     "fuerza": 1.5,
+     "desde": [
+      -0.799,
+      1.954,
+      -2.762
+     ],
+     "hacia": [
+      0,
+      1.115,
+      -1.363
+     ],
+     "con": "lampara"
+    },
+    {
+     "color": "#6f93ff",
+     "fuerza": 1.3,
+     "desde": [
+      -0.799,
+      1.954,
+      -2.762
+     ],
+     "hacia": [
+      0,
+      1.115,
+      -1.363
+     ],
+     "con": "noche"
+    }
+   ],
+   "actores": [
+    {
+     "personaje": "Leo",
+     "pos": [
+      0.66,
+      -1.1
+     ],
+     "giro": 0,
+     "emociones": [
+      {
+       "t": 0,
+       "emocion": "ido",
+       "fuerza": 1,
+       "dura": 0.05
+      }
+     ],
+     "cabeza": [
+      {
+       "t": 0,
+       "dura": 0.05,
+       "giro": [
+        4.974,
+        1.22,
+        7
+       ]
+      }
+     ],
+     "tronco": [
+      {
+       "t": 0,
+       "dura": 0.25,
+       "giro": [
+        0,
+        0.203,
+        0
+       ]
+      }
+     ],
+     "mira": [
+      {
+       "t": 0,
+       "a": [
+        0.7,
+        1,
+        2
+       ]
+      }
+     ],
+     "manos": [
+      {
+       "t": -1,
+       "dura": 0.05,
+       "lado": "izq"
+      },
+      {
+       "t": -1,
+       "dura": 0.05,
+       "lado": "der"
+      }
+     ],
+     "cuerpo": [
+      {
+       "t": 0,
+       "cadera": [
+        0.66,
+        0.46,
+        -1.1
+       ],
+       "giro": [
+        -29,
+        0,
+        5
+       ],
+       "tronco": [
+        4,
+        0,
+        0
+       ],
+       "izq": [
+        0.12,
+        0.085,
+        0.45
+       ],
+       "der": [
+        -0.12,
+        0.085,
+        0.47
+       ],
+       "rodilla": [
+        0.3,
+        0.8,
+        1
+       ],
+       "punta": 0,
+       "brazos": [
+        0.17,
+        0.6,
+        0.22
+       ],
+       "dedos": [
+        0.25,
+        -0.1,
+        1
+       ],
+       "palma": [
+        0,
+        -1,
+        0
+       ],
+       "firme": 0.85,
+       "gatea": 0
+      }
+     ],
+     "ojos_rojos": 0.9
+    },
+    {
+     "personaje": "Rubio",
+     "pos": [
+      -0.66,
+      -1.1
+     ],
+     "giro": 0,
+     "emociones": [
+      {
+       "t": 0,
+       "emocion": "ido",
+       "fuerza": 1,
+       "dura": 0.05
+      }
+     ],
+     "cabeza": [
+      {
+       "t": 0,
+       "dura": 0.05,
+       "giro": [
+        10.426,
+        1.189,
+        -6
+       ]
+      }
+     ],
+     "tronco": [
+      {
+       "t": 0,
+       "dura": 0.25,
+       "giro": [
+        0,
+        0.198,
+        0
+       ]
+      }
+     ],
+     "mira": [
+      {
+       "t": 0,
+       "a": [
+        -0.5,
+        0.9,
+        2
+       ]
+      }
+     ],
+     "manos": [
+      {
+       "t": -1,
+       "dura": 0.05,
+       "lado": "izq"
+      },
+      {
+       "t": -1,
+       "dura": 0.05,
+       "lado": "der"
+      }
+     ],
+     "cuerpo": [
+      {
+       "t": 0,
+       "cadera": [
+        -0.66,
+        0.46,
+        -1.1
+       ],
+       "giro": [
+        -27,
+        0,
+        -5
+       ],
+       "tronco": [
+        4,
+        0,
+        0
+       ],
+       "izq": [
+        0.12,
+        0.085,
+        0.45
+       ],
+       "der": [
+        -0.12,
+        0.085,
+        0.47
+       ],
+       "rodilla": [
+        0.3,
+        0.8,
+        1
+       ],
+       "punta": 0,
+       "brazos": [
+        0.17,
+        0.6,
+        0.22
+       ],
+       "dedos": [
+        0.25,
+        -0.1,
+        1
+       ],
+       "palma": [
+        0,
+        -1,
+        0
+       ],
+       "firme": 0.85,
+       "gatea": 0
+      }
+     ],
+     "ojos_rojos": 0.8
+    },
+    {
+     "personaje": "Rizos",
+     "pos": [
+      0,
+      -1.1
+     ],
+     "giro": 0,
+     "emociones": [
+      {
+       "t": 0,
+       "emocion": "ido",
+       "fuerza": 1,
+       "dura": 0.05
+      },
+      {
+       "t": 2.9,
+       "emocion": "ido",
+       "fuerza": 1,
+       "dura": 0.45
+      }
+     ],
+     "cabeza": [
+      {
+       "t": 0,
+       "dura": 0.05,
+       "giro": [
+        -6.905,
+        1.226,
+        0
+       ]
+      },
+      {
+       "t": 2.9,
+       "dura": 0.45,
+       "giro": [
+        -7.472,
+        -2.45,
+        0
+       ]
+      }
+     ],
+     "tronco": [
+      {
+       "t": 0,
+       "dura": 0.25,
+       "giro": [
+        0,
+        0.204,
+        0
+       ]
+      },
+      {
+       "t": 2.9,
+       "dura": 0.65,
+       "giro": [
+        0,
+        -0.408,
+        0
+       ]
+      }
+     ],
+     "mira": [
+      {
+       "t": 0,
+       "a": [
+        0.1,
+        1.7,
+        2
+       ]
+      },
+      {
+       "t": 2.9,
+       "a": [
+        -0.2,
+        1.75,
+        2
+       ]
+      }
+     ],
+     "manos": [
+      {
+       "t": -1,
+       "dura": 0.05,
+       "lado": "izq"
+      },
+      {
+       "t": -1,
+       "dura": 0.05,
+       "lado": "der"
+      }
+     ],
+     "cuerpo": [
+      {
+       "t": 0,
+       "cadera": [
+        0,
+        0.46,
+        -1.1
+       ],
+       "giro": [
+        -24,
+        0,
+        0
+       ],
+       "tronco": [
+        4,
+        0,
+        0
+       ],
+       "izq": [
+        0.12,
+        0.085,
+        0.45
+       ],
+       "der": [
+        -0.12,
+        0.085,
+        0.47
+       ],
+       "rodilla": [
+        0.3,
+        0.8,
+        1
+       ],
+       "punta": 0,
+       "brazos": [
+        0.17,
+        0.6,
+        0.22
+       ],
+       "dedos": [
+        0.25,
+        -0.1,
+        1
+       ],
+       "palma": [
+        0,
+        -1,
+        0
+       ],
+       "firme": 0.85,
+       "gatea": 0
+      }
+     ],
+     "ojos_rojos": 0.9
+    }
+   ],
+   "ambiente": {
+    "noche": 1,
+    "lampara": 1,
+    "puerta": 0
+   },
+   "ruidos": [
+    {
+     "tipo": "reloj",
+     "t": 0,
+     "dura": 4.4,
+     "volumen": 0.1
+    }
+   ],
+   "fiesta": [
+    {
+     "tipo": "cachimba",
+     "en": [
+      0.94,
+      0,
+      -0.34
+     ],
+     "giro": 200,
+     "manguera": {
+      "personaje": "Leo",
+      "lado": "izq",
+      "hacia": [
+       -0.3,
+       0.8,
+       0.5
+      ]
+     }
+    },
+    {
+     "tipo": "humo",
+     "en": [
+      0.3,
+      1.62,
+      -1.7
+     ],
+     "tam": [
+      2.8,
+      0.55,
+      0.2
+     ],
+     "cuantos": 8,
+     "fuerza": 0.13,
+     "bola": 0.9,
+     "color": "#5f5048",
+     "luz": "#ffcf9a"
+    }
+   ],
+   "dialogos": [
+    {
+     "personaje": "Rizos",
+     "texto": "[low voice, dreamy philosopher, spaced out] ¿Salimos... [short pause] o no salimos?",
+     "inicio": 1
+    }
+   ]
+  },
+  {
+   "id": "p02",
+   "escenario": "salon-nochevieja",
+   "duracion": 1.8,
+   "sala": "salon",
+   "acabado": {
+    "saturacion": 1.16,
+    "contraste": 1.05,
+    "vineta": 0.18
+   },
+   "altura_subtitulos": 0.79,
+   "silencio": true,
+   "camara": {
+    "fov": 34,
+    "pulso": 0.0015,
+    "desenfoque": 0.016,
+    "claves": [
+     {
+      "t": 0,
+      "pos": [
+       1.42,
+       0.42,
+       0.62
+      ],
+      "mira": [
+       0.8,
+       0.4,
+       -0.45
+      ],
+      "foco": [
+       0.94,
+       0.12,
+       -0.34
+      ]
+     },
+     {
+      "t": 2.1,
+      "pos": [
+       1.36,
+       0.42,
+       0.52
+      ],
+      "mira": [
+       0.8,
+       0.4,
+       -0.45
+      ],
+      "foco": [
+       0.94,
+       0.12,
+       -0.34
+      ]
+     }
+    ]
+   },
+   "luces": [
+    {
+     "color": "#ffcb94",
+     "fuerza": 2.5,
+     "desde": [
+      1.5,
+      2.3,
+      1.6
+     ],
+     "hacia": [
+      0,
+      1.101,
+      -1.393
+     ],
+     "sombra": true,
+     "alcance": 1.5,
+     "con": "lampara"
+    },
+    {
+     "color": "#ffb98c",
+     "fuerza": 0.86,
+     "desde": [
+      1.598,
+      1.375,
+      -0.633
+     ],
+     "hacia": [
+      0,
+      1.101,
+      -1.393
+     ],
+     "con": "lampara"
+    },
+    {
+     "color": "#ffb36b",
+     "fuerza": 1.5,
+     "desde": [
+      -1.407,
+      2.375,
+      -2.051
+     ],
+     "hacia": [
+      0,
+      1.101,
+      -1.393
+     ],
+     "con": "lampara"
+    },
+    {
+     "color": "#6f93ff",
+     "fuerza": 1.3,
+     "desde": [
+      -1.407,
+      2.375,
+      -2.051
+     ],
+     "hacia": [
+      0,
+      1.101,
+      -1.393
+     ],
+     "con": "noche"
+    }
+   ],
+   "actores": [
+    {
+     "personaje": "Leo",
+     "pos": [
+      0.66,
+      -1.1
+     ],
+     "giro": 0,
+     "emociones": [
+      {
+       "t": 0,
+       "emocion": "ido",
+       "fuerza": 1,
+       "dura": 0.05
+      }
+     ],
+     "cabeza": [
+      {
+       "t": 0,
+       "dura": 0.05,
+       "giro": [
+        -0.2,
+        1.22,
+        0
+       ]
+      }
+     ],
+     "tronco": [
+      {
+       "t": 0,
+       "dura": 0.25,
+       "giro": [
+        0,
+        0.203,
+        0
+       ]
+      }
+     ],
+     "mira": [
+      {
+       "t": 0,
+       "a": [
+        0.7,
+        1.1,
+        2
+       ]
+      }
+     ],
+     "manos": [
+      {
+       "t": -1,
+       "dura": 0.05,
+       "lado": "izq"
+      },
+      {
+       "t": -1,
+       "dura": 0.05,
+       "lado": "der"
+      }
+     ],
+     "cuerpo": [
+      {
+       "t": 0,
+       "cadera": [
+        0.66,
+        0.46,
+        -1.1
+       ],
+       "giro": [
+        -29,
+        0,
+        5
+       ],
+       "tronco": [
+        4,
+        0,
+        0
+       ],
+       "izq": [
+        0.12,
+        0.085,
+        0.45
+       ],
+       "der": [
+        -0.12,
+        0.085,
+        0.47
+       ],
+       "rodilla": [
+        0.3,
+        0.8,
+        1
+       ],
+       "punta": 0,
+       "brazos": [
+        0.17,
+        0.6,
+        0.22
+       ],
+       "dedos": [
+        0.25,
+        -0.1,
+        1
+       ],
+       "palma": [
+        0,
+        -1,
+        0
+       ],
+       "firme": 0.85,
+       "gatea": 0
+      }
+     ],
+     "ojos_rojos": 0.9
+    },
+    {
+     "personaje": "Rubio",
+     "pos": [
+      -0.66,
+      -1.1
+     ],
+     "giro": 0,
+     "emociones": [
+      {
+       "t": 0,
+       "emocion": "ido",
+       "fuerza": 1,
+       "dura": 0.05
+      }
+     ],
+     "cabeza": [
+      {
+       "t": 0,
+       "dura": 0.05,
+       "giro": [
+        1.249,
+        1.189,
+        0
+       ]
+      }
+     ],
+     "tronco": [
+      {
+       "t": 0,
+       "dura": 0.25,
+       "giro": [
+        0,
+        0.198,
+        0
+       ]
+      }
+     ],
+     "mira": [
+      {
+       "t": 0,
+       "a": [
+        -0.5,
+        1,
+        2
+       ]
+      }
+     ],
+     "manos": [
+      {
+       "t": -1,
+       "dura": 0.05,
+       "lado": "izq"
+      },
+      {
+       "t": -1,
+       "dura": 0.05,
+       "lado": "der"
+      }
+     ],
+     "cuerpo": [
+      {
+       "t": 0,
+       "cadera": [
+        -0.66,
+        0.46,
+        -1.1
+       ],
+       "giro": [
+        -27,
+        0,
+        -5
+       ],
+       "tronco": [
+        4,
+        0,
+        0
+       ],
+       "izq": [
+        0.12,
+        0.085,
+        0.45
+       ],
+       "der": [
+        -0.12,
+        0.085,
+        0.47
+       ],
+       "rodilla": [
+        0.3,
+        0.8,
+        1
+       ],
+       "punta": 0,
+       "brazos": [
+        0.17,
+        0.6,
+        0.22
+       ],
+       "dedos": [
+        0.25,
+        -0.1,
+        1
+       ],
+       "palma": [
+        0,
+        -1,
+        0
+       ],
+       "firme": 0.85,
+       "gatea": 0
+      }
+     ],
+     "ojos_rojos": 0.8
+    },
+    {
+     "personaje": "Rizos",
+     "pos": [
+      0,
+      -1.1
+     ],
+     "giro": 0,
+     "emociones": [
+      {
+       "t": 0,
+       "emocion": "ido",
+       "fuerza": 1,
+       "dura": 0.05
+      }
+     ],
+     "cabeza": [
+      {
+       "t": 0,
+       "dura": 0.05,
+       "giro": [
+        -1.013,
+        0,
+        0
+       ]
+      }
+     ],
+     "tronco": [
+      {
+       "t": 0,
+       "dura": 0.25,
+       "giro": [
+        0,
+        0,
+        0
+       ]
+      }
+     ],
+     "mira": [
+      {
+       "t": 0,
+       "a": [
+        0,
+        1.2,
+        2
+       ]
+      }
+     ],
+     "manos": [
+      {
+       "t": -1,
+       "dura": 0.05,
+       "lado": "izq"
+      },
+      {
+       "t": -1,
+       "dura": 0.05,
+       "lado": "der"
+      }
+     ],
+     "cuerpo": [
+      {
+       "t": 0,
+       "cadera": [
+        0,
+        0.46,
+        -1.1
+       ],
+       "giro": [
+        -24,
+        0,
+        0
+       ],
+       "tronco": [
+        4,
+        0,
+        0
+       ],
+       "izq": [
+        0.12,
+        0.085,
+        0.45
+       ],
+       "der": [
+        -0.12,
+        0.085,
+        0.47
+       ],
+       "rodilla": [
+        0.3,
+        0.8,
+        1
+       ],
+       "punta": 0,
+       "brazos": [
+        0.17,
+        0.6,
+        0.22
+       ],
+       "dedos": [
+        0.25,
+        -0.1,
+        1
+       ],
+       "palma": [
+        0,
+        -1,
+        0
+       ],
+       "firme": 0.85,
+       "gatea": 0
+      }
+     ],
+     "ojos_rojos": 0.9
+    }
+   ],
+   "ambiente": {
+    "noche": 1,
+    "lampara": 1,
+    "puerta": 0
+   },
+   "ruidos": [
+    {
+     "tipo": "reloj",
+     "t": 0,
+     "dura": 2.1,
+     "volumen": 0.22
+    },
+    {
+     "tipo": "burbujeo",
+     "t": 0.3,
+     "dura": 1.4,
+     "volumen": 0.3
+    }
+   ],
+   "fiesta": [
+    {
+     "tipo": "cachimba",
+     "en": [
+      0.94,
+      0,
+      -0.34
+     ],
+     "giro": 200,
+     "manguera": {
+      "personaje": "Leo",
+      "lado": "izq",
+      "hacia": [
+       -0.3,
+       0.8,
+       0.5
+      ]
+     },
+     "burbujas": [
+      [
+       0.3,
+       1.7
+      ]
+     ]
+    },
+    {
+     "tipo": "humo",
+     "en": [
+      0.3,
+      1.62,
+      -1.7
+     ],
+     "tam": [
+      2.8,
+      0.55,
+      0.2
+     ],
+     "cuantos": 8,
+     "fuerza": 0.13,
+     "bola": 0.9,
+     "color": "#5f5048",
+     "luz": "#ffcf9a"
+    }
+   ]
+  },
+  {
+   "id": "p03",
+   "escenario": "salon-nochevieja",
+   "duracion": 2.433333333333333,
+   "sala": "salon",
+   "acabado": {
+    "saturacion": 1.16,
+    "contraste": 1.05,
+    "vineta": 0.18
+   },
+   "altura_subtitulos": 0.79,
+   "corte": 0.1,
+   "sujeto": "Leo",
+   "camara": {
+    "fov": 30,
+    "pulso": 0.0015,
+    "desenfoque": 0.016,
+    "claves": [
+     {
+      "t": 0,
+      "pos": [
+       1.02,
+       1.12,
+       0.1
+      ],
+      "mira": [
+       0.6,
+       1.02,
+       -1.44
+      ],
+      "foco": [
+       0.599,
+       1.083,
+       -1.415
+      ]
+     },
+     {
+      "t": 2.2,
+      "pos": [
+       0.99,
+       1.11,
+       0
+      ],
+      "mira": [
+       0.6,
+       1.02,
+       -1.44
+      ],
+      "foco": [
+       0.599,
+       1.083,
+       -1.415
+      ]
+     }
+    ]
+   },
+   "luces": [
+    {
+     "color": "#ffcb94",
+     "fuerza": 2.5,
+     "desde": [
+      1.5,
+      2.3,
+      1.6
+     ],
+     "hacia": [
+      0.599,
+      1.083,
+      -1.415
+     ],
+     "sombra": true,
+     "alcance": 1.5,
+     "con": "lampara"
+    },
+    {
+     "color": "#ffb98c",
+     "fuerza": 0.86,
+     "desde": [
+      1.894,
+      1.821,
+      -0.115
+     ],
+     "hacia": [
+      0.599,
+      1.083,
+      -1.415
+     ],
+     "con": "lampara"
+    },
+    {
+     "color": "#ffb36b",
+     "fuerza": 1.5,
+     "desde": [
+      -0.546,
+      1.95,
+      -2.549
+     ],
+     "hacia": [
+      0.599,
+      1.083,
+      -1.415
+     ],
+     "con": "lampara"
+    },
+    {
+     "color": "#6f93ff",
+     "fuerza": 1.3,
+     "desde": [
+      -0.546,
+      1.95,
+      -2.549
+     ],
+     "hacia": [
+      0.599,
+      1.083,
+      -1.415
+     ],
+     "con": "noche"
+    }
+   ],
+   "actores": [
+    {
+     "personaje": "Leo",
+     "pos": [
+      0.66,
+      -1.1
+     ],
+     "giro": 0,
+     "emociones": [
+      {
+       "t": 0,
+       "emocion": "ido",
+       "fuerza": 1,
+       "dura": 0.05
+      },
+      {
+       "t": 0.35,
+       "emocion": "ido",
+       "fuerza": 1,
+       "dura": 0.45
+      }
+     ],
+     "cabeza": [
+      {
+       "t": 0,
+       "dura": 0.05,
+       "giro": [
+        -2.978,
+        1.429,
+        0
+       ]
+      },
+      {
+       "t": 0.35,
+       "dura": 0.45,
+       "giro": [
+        -0.535,
+        -23.96,
+        8
+       ]
+      }
+     ],
+     "tronco": [
+      {
+       "t": 0,
+       "dura": 0.25,
+       "giro": [
+        0,
+        0.238,
+        0
+       ]
+      },
+      {
+       "t": 0.35,
+       "dura": 0.65,
+       "giro": [
+        0,
+        -3.993,
+        0
+       ]
+      }
+     ],
+     "mira": [
+      {
+       "t": 0,
+       "a": [
+        0.7,
+        1.3,
+        1.5
+       ]
+      },
+      {
+       "t": 0.35,
+       "a": [
+        -0.1,
+        1.1,
+        -0.35
+       ]
+      }
+     ],
+     "manos": [
+      {
+       "t": -1,
+       "dura": 0.05,
+       "lado": "izq"
+      },
+      {
+       "t": -1,
+       "dura": 0.05,
+       "lado": "der"
+      }
+     ],
+     "cuerpo": [
+      {
+       "t": 0,
+       "cadera": [
+        0.66,
+        0.46,
+        -1.1
+       ],
+       "giro": [
+        -29,
+        0,
+        5
+       ],
+       "tronco": [
+        4,
+        0,
+        0
+       ],
+       "izq": [
+        0.12,
+        0.085,
+        0.45
+       ],
+       "der": [
+        -0.12,
+        0.085,
+        0.47
+       ],
+       "rodilla": [
+        0.3,
+        0.8,
+        1
+       ],
+       "punta": 0,
+       "brazos": [
+        0.17,
+        0.6,
+        0.22
+       ],
+       "dedos": [
+        0.25,
+        -0.1,
+        1
+       ],
+       "palma": [
+        0,
+        -1,
+        0
+       ],
+       "firme": 0.85,
+       "gatea": 0
+      }
+     ],
+     "ojos_rojos": 0.9
+    },
+    {
+     "personaje": "Rubio",
+     "pos": [
+      -0.66,
+      -1.1
+     ],
+     "giro": 0,
+     "emociones": [
+      {
+       "t": 0,
+       "emocion": "ido",
+       "fuerza": 1,
+       "dura": 0.05
+      }
+     ],
+     "cabeza": [
+      {
+       "t": 0,
+       "dura": 0.05,
+       "giro": [
+        1.249,
+        1.189,
+        0
+       ]
+      }
+     ],
+     "tronco": [
+      {
+       "t": 0,
+       "dura": 0.25,
+       "giro": [
+        0,
+        0.198,
+        0
+       ]
+      }
+     ],
+     "mira": [
+      {
+       "t": 0,
+       "a": [
+        -0.5,
+        1,
+        2
+       ]
+      }
+     ],
+     "manos": [
+      {
+       "t": -1,
+       "dura": 0.05,
+       "lado": "izq"
+      },
+      {
+       "t": -1,
+       "dura": 0.05,
+       "lado": "der"
+      }
+     ],
+     "cuerpo": [
+      {
+       "t": 0,
+       "cadera": [
+        -0.66,
+        0.46,
+        -1.1
+       ],
+       "giro": [
+        -27,
+        0,
+        -5
+       ],
+       "tronco": [
+        4,
+        0,
+        0
+       ],
+       "izq": [
+        0.12,
+        0.085,
+        0.45
+       ],
+       "der": [
+        -0.12,
+        0.085,
+        0.47
+       ],
+       "rodilla": [
+        0.3,
+        0.8,
+        1
+       ],
+       "punta": 0,
+       "brazos": [
+        0.17,
+        0.6,
+        0.22
+       ],
+       "dedos": [
+        0.25,
+        -0.1,
+        1
+       ],
+       "palma": [
+        0,
+        -1,
+        0
+       ],
+       "firme": 0.85,
+       "gatea": 0
+      }
+     ],
+     "ojos_rojos": 0.8
+    },
+    {
+     "personaje": "Rizos",
+     "pos": [
+      0,
+      -1.1
+     ],
+     "giro": 0,
+     "emociones": [
+      {
+       "t": 0,
+       "emocion": "ido",
+       "fuerza": 1,
+       "dura": 0.05
+      }
+     ],
+     "cabeza": [
+      {
+       "t": 0,
+       "dura": 0.05,
+       "giro": [
+        -2.204,
+        0,
+        0
+       ]
+      }
+     ],
+     "tronco": [
+      {
+       "t": 0,
+       "dura": 0.25,
+       "giro": [
+        0,
+        0,
+        0
+       ]
+      }
+     ],
+     "mira": [
+      {
+       "t": 0,
+       "a": [
+        0,
+        1.3,
+        2
+       ]
+      }
+     ],
+     "manos": [
+      {
+       "t": -1,
+       "dura": 0.05,
+       "lado": "izq"
+      },
+      {
+       "t": -1,
+       "dura": 0.05,
+       "lado": "der"
+      }
+     ],
+     "cuerpo": [
+      {
+       "t": 0,
+       "cadera": [
+        0,
+        0.46,
+        -1.1
+       ],
+       "giro": [
+        -24,
+        0,
+        0
+       ],
+       "tronco": [
+        4,
+        0,
+        0
+       ],
+       "izq": [
+        0.12,
+        0.085,
+        0.45
+       ],
+       "der": [
+        -0.12,
+        0.085,
+        0.47
+       ],
+       "rodilla": [
+        0.3,
+        0.8,
+        1
+       ],
+       "punta": 0,
+       "brazos": [
+        0.17,
+        0.6,
+        0.22
+       ],
+       "dedos": [
+        0.25,
+        -0.1,
+        1
+       ],
+       "palma": [
+        0,
+        -1,
+        0
+       ],
+       "firme": 0.85,
+       "gatea": 0
+      }
+     ],
+     "ojos_rojos": 0.9
+    }
+   ],
+   "ambiente": {
+    "noche": 1,
+    "lampara": 1,
+    "puerta": 0
+   },
+   "ruidos": [
+    {
+     "tipo": "reloj",
+     "t": 0,
+     "dura": 2.2,
+     "volumen": 0.1
+    }
+   ],
+   "fiesta": [
+    {
+     "tipo": "cachimba",
+     "en": [
+      0.94,
+      0,
+      -0.34
+     ],
+     "giro": 200,
+     "manguera": {
+      "personaje": "Leo",
+      "lado": "izq",
+      "hacia": [
+       -0.3,
+       0.8,
+       0.5
+      ]
+     }
+    },
+    {
+     "tipo": "humo",
+     "en": [
+      0.3,
+      1.62,
+      -1.7
+     ],
+     "tam": [
+      2.8,
+      0.55,
+      0.2
+     ],
+     "cuantos": 8,
+     "fuerza": 0.13,
+     "bola": 0.9,
+     "color": "#5f5048",
+     "luz": "#ffcf9a"
+    },
+    {
+     "tipo": "humo",
+     "en": [
+      0.8,
+      0.86,
+      -0.95
+     ],
+     "tam": [
+      0.25,
+      0.12,
+      0.2
+     ],
+     "cuantos": 4,
+     "fuerza": 0.09,
+     "bola": 0.22,
+     "sube": 0.1,
+     "inicio": -0.3,
+     "fin": 2.4
+    }
+   ],
+   "dialogos": [
+    {
+     "personaje": "Leo",
+     "texto": "[confused, sleepy, slow, blank] ¿Cuál era la pregunta?",
+     "inicio": 0.45
+    }
+   ]
+  },
+  {
+   "id": "p04",
+   "escenario": "salon-nochevieja",
+   "duracion": 2.2,
+   "sala": "salon",
+   "acabado": {
+    "saturacion": 1.16,
+    "contraste": 1.05,
+    "vineta": 0.18
+   },
+   "altura_subtitulos": 0.79,
+   "camara": {
+    "fov": 42,
+    "pulso": 0.0015,
+    "desenfoque": 0.016,
+    "claves": [
+     {
+      "t": 0,
+      "pos": [
+       0.42,
+       0.17,
+       1.62
+      ],
+      "mira": [
+       -1.05,
+       0.24,
+       0.96
+      ],
+      "foco": [
+       -1,
+       0.25,
+       0.8
+      ]
+     },
+     {
+      "t": 2.2,
+      "pos": [
+       0.52,
+       0.18,
+       1.7
+      ],
+      "mira": [
+       -0.62,
+       0.22,
+       1
+      ],
+      "foco": [
+       -0.55,
+       0.25,
+       0.9
+      ]
+     }
+    ]
+   },
+   "luces": [
+    {
+     "color": "#ffcb94",
+     "fuerza": 2.5,
+     "desde": [
+      1.5,
+      2.3,
+      1.6
+     ],
+     "hacia": [
+      -1.475,
+      0.281,
+      0.75
+     ],
+     "sombra": true,
+     "alcance": 1.5,
+     "con": "lampara"
+    },
+    {
+     "color": "#ffb98c",
+     "fuerza": 0.86,
+     "desde": [
+      0.352,
+      0.896,
+      0.6
+     ],
+     "hacia": [
+      -1.475,
+      0.281,
+      0.75
+     ],
+     "con": "lampara"
+    },
+    {
+     "color": "#ffb36b",
+     "fuerza": 1.5,
+     "desde": [
+      -3.079,
+      1.255,
+      0.893
+     ],
+     "hacia": [
+      -1.475,
+      0.281,
+      0.75
+     ],
+     "con": "lampara"
+    },
+    {
+     "color": "#6f93ff",
+     "fuerza": 1.3,
+     "desde": [
+      -3.079,
+      1.255,
+      0.893
+     ],
+     "hacia": [
+      -1.475,
+      0.281,
+      0.75
+     ],
+     "con": "noche"
+    },
+    {
+     "color": "#ffe0b0",
+     "hacia": [
+      -1.475,
+      0.281,
+      0.75
+     ],
+     "punto": true,
+     "desde": [
+      -2.1,
+      1,
+      0.2
+     ],
+     "fuerza": 2.6
+    }
+   ],
+   "actores": [
+    {
+     "personaje": "Negro",
+     "pos": [
+      -1.35,
+      0.55
+     ],
+     "giro": 0,
+     "ruta": [
+      {
+       "t": -1,
+       "pos": [
+        -1.55,
+        0,
+        0.6
+       ],
+       "giro": 78
+      },
+      {
+       "t": 4,
+       "pos": [
+        0.05,
+        0,
+        0.98
+       ],
+       "giro": 78
+      }
+     ],
+     "mira": [
+      {
+       "t": 0,
+       "a": "camara"
+      }
+     ]
+    },
+    {
+     "personaje": "Naranja",
+     "pos": [
+      -1.6,
+      0.95
+     ],
+     "giro": 0,
+     "ruta": [
+      {
+       "t": -1,
+       "pos": [
+        -1.7,
+        0,
+        0.98
+       ],
+       "giro": 76
+      },
+      {
+       "t": 4,
+       "pos": [
+        -0.22,
+        0,
+        1.26
+       ],
+       "giro": 76
+      }
+     ],
+     "mira": [
+      {
+       "t": 0,
+       "a": [
+        1.2,
+        0.5,
+        1.6
+       ]
+      }
+     ]
+    }
+   ],
+   "ambiente": {
+    "noche": 1,
+    "lampara": 1,
+    "puerta": 0
+   },
+   "ruidos": [
+    {
+     "tipo": "destello",
+     "t": 0.1,
+     "volumen": 0.12
+    },
+    {
+     "tipo": "maullido",
+     "t": 1.5,
+     "volumen": 0.12
+    }
+   ],
+   "fiesta": [
+    {
+     "tipo": "humo",
+     "en": [
+      -1.55,
+      0.2,
+      0.35
+     ],
+     "tam": [
+      1.2,
+      0.4,
+      0.7
+     ],
+     "cuantos": 10,
+     "fuerza": 0.34,
+     "bola": 0.55,
+     "ritmo": 1.2,
+     "color": "#6a6a88",
+     "luz": "#ffd9a4",
+     "viento": [
+      0.1,
+      0,
+      0.03
+     ]
+    },
+    {
+     "tipo": "humo",
+     "en": [
+      -0.5,
+      0.05,
+      1.25
+     ],
+     "tam": [
+      2,
+      0.12,
+      1
+     ],
+     "cuantos": 8,
+     "fuerza": 0.2,
+     "bola": 0.45,
+     "color": "#8a93b8",
+     "luz": "#ffe2b8"
+    },
+    {
+     "tipo": "destellos",
+     "en": [
+      -0.75,
+      0.45,
+      0.8
+     ],
+     "tam": [
+      1.6,
+      0.7,
+      0.8
+     ],
+     "cuantos": 18,
+     "bola": 0.6
+    }
+   ]
+  },
+  {
+   "id": "p05",
+   "escenario": "salon-nochevieja",
+   "duracion": 2.1,
+   "sala": "salon",
+   "acabado": {
+    "saturacion": 1.16,
+    "contraste": 1.05,
+    "vineta": 0.18
+   },
+   "altura_subtitulos": 0.79,
+   "sujeto": "Rubio",
+   "camara": {
+    "fov": 27,
+    "pulso": 0.0015,
+    "desenfoque": 0.016,
+    "claves": [
+     {
+      "t": 0,
+      "pos": [
+       -0.44,
+       1.1,
+       -0.02
+      ],
+      "mira": [
+       -0.68,
+       1.115,
+       -1.15
+      ],
+      "foco": [
+       -0.66,
+       1.182,
+       -1.124
+      ]
+     },
+     {
+      "t": 2.3,
+      "pos": [
+       -0.47,
+       1.1,
+       -0.22
+      ],
+      "mira": [
+       -0.69,
+       1.125,
+       -1.15
+      ],
+      "foco": [
+       -0.66,
+       1.182,
+       -1.124
+      ]
+     }
+    ]
+   },
+   "luces": [
+    {
+     "color": "#ffcb94",
+     "fuerza": 2.5,
+     "desde": [
+      1.5,
+      2.3,
+      1.6
+     ],
+     "hacia": [
+      -0.66,
+      1.182,
+      -1.124
+     ],
+     "sombra": true,
+     "alcance": 1.5,
+     "con": "lampara"
+    },
+    {
+     "color": "#ffb98c",
+     "fuerza": 0.86,
+     "desde": [
+      0.532,
+      1.766,
+      0.266
+     ],
+     "hacia": [
+      -0.66,
+      1.182,
+      -1.124
+     ],
+     "con": "lampara"
+    },
+    {
+     "color": "#ffb36b",
+     "fuerza": 1.5,
+     "desde": [
+      -1.715,
+      2.184,
+      -2.337
+     ],
+     "hacia": [
+      -0.66,
+      1.182,
+      -1.124
+     ],
+     "con": "lampara"
+    },
+    {
+     "color": "#6f93ff",
+     "fuerza": 1.3,
+     "desde": [
+      -1.715,
+      2.184,
+      -2.337
+     ],
+     "hacia": [
+      -0.66,
+      1.182,
+      -1.124
+     ],
+     "con": "noche"
+    }
+   ],
+   "actores": [
+    {
+     "personaje": "Rubio",
+     "pos": [
+      -0.66,
+      -1.05
+     ],
+     "giro": 0,
+     "emociones": [
+      {
+       "t": 0,
+       "emocion": "sorpresa",
+       "fuerza": 0.6,
+       "dura": 0.05
+      },
+      {
+       "t": 1,
+       "emocion": "embobado",
+       "fuerza": 1,
+       "dura": 0.5
+      }
+     ],
+     "cabeza": [
+      {
+       "t": 0,
+       "dura": 0.05,
+       "giro": [
+        13.709,
+        4.596,
+        0
+       ]
+      },
+      {
+       "t": 1,
+       "dura": 0.5,
+       "giro": [
+        13.709,
+        4.596,
+        6
+       ]
+      }
+     ],
+     "tronco": [
+      {
+       "t": 0,
+       "dura": 0.25,
+       "giro": [
+        0,
+        0.766,
+        0
+       ]
+      },
+      {
+       "t": 1,
+       "dura": 0.7,
+       "giro": [
+        0,
+        0.766,
+        0
+       ]
+      }
+     ],
+     "mira": [
+      {
+       "t": 0,
+       "a": [
+        -0.4,
+        0.35,
+        1.2
+       ]
+      },
+      {
+       "t": 1,
+       "a": [
+        -0.4,
+        0.35,
+        1.2
+       ]
+      }
+     ],
+     "manos": [
+      {
+       "t": -1,
+       "dura": 0.05,
+       "lado": "izq"
+      },
+      {
+       "t": -1,
+       "dura": 0.05,
+       "lado": "der"
+      }
+     ],
+     "cuerpo": [
+      {
+       "t": 0,
+       "cadera": [
+        -0.66,
+        0.47,
+        -1.05
+       ],
+       "giro": [
+        -8,
+        0,
+        0
+       ],
+       "tronco": [
+        4,
+        0,
+        0
+       ],
+       "izq": [
+        0.12,
+        0.085,
+        0.45
+       ],
+       "der": [
+        -0.12,
+        0.085,
+        0.47
+       ],
+       "rodilla": [
+        0.3,
+        0.8,
+        1
+       ],
+       "punta": 0,
+       "brazos": [
+        0.17,
+        0.6,
+        0.22
+       ],
+       "dedos": [
+        0.25,
+        -0.1,
+        1
+       ],
+       "palma": [
+        0,
+        -1,
+        0
+       ],
+       "firme": 0.85,
+       "gatea": 0
+      }
+     ],
+     "ojos_rojos": 0.8,
+     "vaho": [
+      {
+       "t": 0,
+       "cuanto": 0
+      },
+      {
+       "t": 0.15,
+       "cuanto": 1,
+       "dura": 0.7
+      },
+      {
+       "t": 1.15,
+       "cuanto": 0,
+       "dura": 0.8
+      }
+     ],
+     "brillo_ojos": [
+      {
+       "t": 0,
+       "cuanto": 1
+      },
+      {
+       "t": 1.2,
+       "cuanto": 2.1,
+       "dura": 0.7
+      }
+     ]
+    },
+    {
+     "personaje": "Rizos",
+     "pos": [
+      0,
+      -1.1
+     ],
+     "giro": 0,
+     "emociones": [
+      {
+       "t": 0,
+       "emocion": "ido",
+       "fuerza": 1,
+       "dura": 0.05
+      }
+     ],
+     "cabeza": [
+      {
+       "t": 0,
+       "dura": 0.05,
+       "giro": [
+        -2.204,
+        0,
+        0
+       ]
+      }
+     ],
+     "tronco": [
+      {
+       "t": 0,
+       "dura": 0.25,
+       "giro": [
+        0,
+        0,
+        0
+       ]
+      }
+     ],
+     "mira": [
+      {
+       "t": 0,
+       "a": [
+        0,
+        1.3,
+        2
+       ]
+      }
+     ],
+     "manos": [
+      {
+       "t": -1,
+       "dura": 0.05,
+       "lado": "izq"
+      },
+      {
+       "t": -1,
+       "dura": 0.05,
+       "lado": "der"
+      }
+     ],
+     "cuerpo": [
+      {
+       "t": 0,
+       "cadera": [
+        0,
+        0.46,
+        -1.1
+       ],
+       "giro": [
+        -24,
+        0,
+        0
+       ],
+       "tronco": [
+        4,
+        0,
+        0
+       ],
+       "izq": [
+        0.12,
+        0.085,
+        0.45
+       ],
+       "der": [
+        -0.12,
+        0.085,
+        0.47
+       ],
+       "rodilla": [
+        0.3,
+        0.8,
+        1
+       ],
+       "punta": 0,
+       "brazos": [
+        0.17,
+        0.6,
+        0.22
+       ],
+       "dedos": [
+        0.25,
+        -0.1,
+        1
+       ],
+       "palma": [
+        0,
+        -1,
+        0
+       ],
+       "firme": 0.85,
+       "gatea": 0
+      }
+     ],
+     "ojos_rojos": 0.9
+    }
+   ],
+   "ambiente": {
+    "noche": 1,
+    "lampara": 1,
+    "puerta": 0
+   },
+   "ruidos": [
+    {
+     "tipo": "destello",
+     "t": 1.25,
+     "volumen": 0.14
+    }
+   ],
+   "fiesta": [
+    {
+     "tipo": "humo",
+     "en": [
+      0.3,
+      1.62,
+      -1.7
+     ],
+     "tam": [
+      2.8,
+      0.55,
+      0.2
+     ],
+     "cuantos": 8,
+     "fuerza": 0.13,
+     "bola": 0.9,
+     "color": "#5f5048",
+     "luz": "#ffcf9a"
+    },
+    {
+     "tipo": "destellos",
+     "en": [
+      -0.64,
+      1.13,
+      -0.95
+     ],
+     "tam": [
+      0.5,
+      0.45,
+      0.1
+     ],
+     "cuantos": 14,
+     "inicio": 1.2,
+     "bola": 0.45
+    }
+   ]
+  },
+  {
+   "id": "p06",
+   "escenario": "salon-nochevieja",
+   "duracion": 3.8333333333333335,
+   "sala": "salon",
+   "acabado": {
+    "saturacion": 1.16,
+    "contraste": 1.05,
+    "vineta": 0.18
+   },
+   "altura_subtitulos": 0.79,
+   "corte": 0.2,
+   "sujeto": "Rubio",
+   "camara": {
+    "fov": 43,
+    "pulso": 0.0015,
+    "desenfoque": 0.016,
+    "claves": [
+     {
+      "t": 0,
+      "pos": [
+       -0.35,
+       0.62,
+       1.95
+      ],
+      "mira": [
+       -1.03,
+       0.54,
+       0.2
+      ],
+      "foco": [
+       -1.05,
+       0.6,
+       0.3
+      ]
+     },
+     {
+      "t": 3.6,
+      "pos": [
+       -0.5,
+       0.66,
+       1.75
+      ],
+      "mira": [
+       -1.06,
+       0.7,
+       0.25
+      ],
+      "foco": [
+       -1.05,
+       0.85,
+       0.35
+      ]
+     }
+    ]
+   },
+   "luces": [
+    {
+     "color": "#ffcb94",
+     "fuerza": 2.5,
+     "desde": [
+      1.5,
+      2.3,
+      1.6
+     ],
+     "hacia": [
+      -1.05,
+      0.566,
+      0.068
+     ],
+     "sombra": true,
+     "alcance": 1.5,
+     "con": "lampara"
+    },
+    {
+     "color": "#ffb98c",
+     "fuerza": 0.86,
+     "desde": [
+      0.351,
+      1.309,
+      1.253
+     ],
+     "hacia": [
+      -1.05,
+      0.566,
+      0.068
+     ],
+     "con": "lampara"
+    },
+    {
+     "color": "#ffb36b",
+     "fuerza": 1.5,
+     "desde": [
+      -2.287,
+      1.428,
+      -0.965
+     ],
+     "hacia": [
+      -1.05,
+      0.566,
+      0.068
+     ],
+     "con": "lampara"
+    },
+    {
+     "color": "#6f93ff",
+     "fuerza": 1.3,
+     "desde": [
+      -2.287,
+      1.428,
+      -0.965
+     ],
+     "hacia": [
+      -1.05,
+      0.566,
+      0.068
+     ],
+     "con": "noche"
+    }
+   ],
+   "actores": [
+    {
+     "personaje": "Rubio",
+     "pos": [
+      -1.05,
+      -0.62
+     ],
+     "giro": 0,
+     "emociones": [
+      {
+       "t": 0,
+       "emocion": "embobado",
+       "fuerza": 1,
+       "dura": 0.05
+      },
+      {
+       "t": 2,
+       "emocion": "risa",
+       "fuerza": 0.8,
+       "dura": 0.45
+      }
+     ],
+     "cabeza": [
+      {
+       "t": 0,
+       "dura": 0.05,
+       "giro": [
+        12.39,
+        2.476,
+        0
+       ]
+      },
+      {
+       "t": 2,
+       "dura": 0.45,
+       "giro": [
+        -4.075,
+        15.65,
+        7
+       ]
+      }
+     ],
+     "tronco": [
+      {
+       "t": 0,
+       "dura": 0.25,
+       "giro": [
+        0,
+        0.413,
+        0
+       ]
+      },
+      {
+       "t": 2,
+       "dura": 0.65,
+       "giro": [
+        0,
+        2.608,
+        0
+       ]
+      }
+     ],
+     "mira": [
+      {
+       "t": 0,
+       "a": [
+        -1,
+        0.3,
+        0.9
+       ]
+      },
+      {
+       "t": 2,
+       "a": [
+        -0.2,
+        0.8,
+        2.2
+       ]
+      }
+     ],
+     "manos": [
+      {
+       "t": -1,
+       "dura": 0.05,
+       "lado": "izq"
+      },
+      {
+       "t": -1,
+       "dura": 0.05,
+       "lado": "der"
+      },
+      {
+       "t": 1.4,
+       "dura": 0.55,
+       "lado": "izq",
+       "en": [
+        -0.82,
+        0.4,
+        0.5
+       ],
+       "dedos": [
+        0.1,
+        -0.35,
+        1
+       ],
+       "palma": [
+        0,
+        -1,
+        -0.2
+       ]
+      },
+      {
+       "t": 1.4,
+       "dura": 0.55,
+       "lado": "der",
+       "en": [
+        -1.27,
+        0.4,
+        0.5
+       ],
+       "dedos": [
+        -0.1,
+        -0.35,
+        1
+       ],
+       "palma": [
+        0,
+        -1,
+        -0.2
+       ]
+      },
+      {
+       "t": 2,
+       "dura": 0.36,
+       "lado": "izq",
+       "en": [
+        -0.82,
+        0.395,
+        0.5
+       ],
+       "dedos": [
+        0.1,
+        -0.35,
+        1
+       ],
+       "palma": [
+        0,
+        -1,
+        -0.2
+       ]
+      },
+      {
+       "t": 2,
+       "dura": 0.36,
+       "lado": "der",
+       "en": [
+        -1.27,
+        0.395,
+        0.5
+       ],
+       "dedos": [
+        0.1,
+        -0.35,
+        1
+       ],
+       "palma": [
+        0,
+        -1,
+        -0.2
+       ]
+      },
+      {
+       "t": 2.4,
+       "dura": 0.36,
+       "lado": "izq",
+       "en": [
+        -0.82,
+        0.395,
+        0.55
+       ],
+       "dedos": [
+        0.1,
+        -0.35,
+        1
+       ],
+       "palma": [
+        0,
+        -1,
+        -0.2
+       ]
+      },
+      {
+       "t": 2.4,
+       "dura": 0.36,
+       "lado": "der",
+       "en": [
+        -1.27,
+        0.395,
+        0.55
+       ],
+       "dedos": [
+        0.1,
+        -0.35,
+        1
+       ],
+       "palma": [
+        0,
+        -1,
+        -0.2
+       ]
+      },
+      {
+       "t": 2.8,
+       "dura": 0.36,
+       "lado": "izq",
+       "en": [
+        -0.82,
+        0.395,
+        0.5
+       ],
+       "dedos": [
+        0.1,
+        -0.35,
+        1
+       ],
+       "palma": [
+        0,
+        -1,
+        -0.2
+       ]
+      },
+      {
+       "t": 2.8,
+       "dura": 0.36,
+       "lado": "der",
+       "en": [
+        -1.27,
+        0.395,
+        0.5
+       ],
+       "dedos": [
+        0.1,
+        -0.35,
+        1
+       ],
+       "palma": [
+        0,
+        -1,
+        -0.2
+       ]
+      },
+      {
+       "t": 3.2,
+       "dura": 0.36,
+       "lado": "izq",
+       "en": [
+        -0.82,
+        0.395,
+        0.55
+       ],
+       "dedos": [
+        0.1,
+        -0.35,
+        1
+       ],
+       "palma": [
+        0,
+        -1,
+        -0.2
+       ]
+      },
+      {
+       "t": 3.2,
+       "dura": 0.36,
+       "lado": "der",
+       "en": [
+        -1.27,
+        0.395,
+        0.55
+       ],
+       "dedos": [
+        0.1,
+        -0.35,
+        1
+       ],
+       "palma": [
+        0,
+        -1,
+        -0.2
+       ]
+      },
+      {
+       "t": 3.6,
+       "dura": 0.36,
+       "lado": "izq",
+       "en": [
+        -0.82,
+        0.395,
+        0.5
+       ],
+       "dedos": [
+        0.1,
+        -0.35,
+        1
+       ],
+       "palma": [
+        0,
+        -1,
+        -0.2
+       ]
+      },
+      {
+       "t": 3.6,
+       "dura": 0.36,
+       "lado": "der",
+       "en": [
+        -1.27,
+        0.395,
+        0.5
+       ],
+       "dedos": [
+        0.1,
+        -0.35,
+        1
+       ],
+       "palma": [
+        0,
+        -1,
+        -0.2
+       ]
+      }
+     ],
+     "cuerpo": [
+      {
+       "t": 0,
+       "cadera": [
+        -1.05,
+        0.37,
+        -0.62
+       ],
+       "giro": [
+        72,
+        0,
+        0
+       ],
+       "tronco": [
+        0,
+        0,
+        0
+       ],
+       "izq": [
+        0.1,
+        0.06,
+        -0.27
+       ],
+       "der": [
+        -0.1,
+        0.06,
+        -0.27
+       ],
+       "rodilla": [
+        0.1,
+        -1,
+        0.5
+       ],
+       "punta": 125,
+       "brazos": [
+        0.14,
+        0.05,
+        0.47
+       ],
+       "dedos": [
+        0,
+        -0.05,
+        1
+       ],
+       "palma": [
+        0,
+        -1,
+        0
+       ],
+       "firme": 0.8,
+       "gatea": 1
+      },
+      {
+       "t": 0.01,
+       "dura": 1.35,
+       "cadera": [
+        -1.05,
+        0.37,
+        0.02
+       ],
+       "giro": [
+        72,
+        0,
+        0
+       ],
+       "tronco": [
+        0,
+        0,
+        0
+       ],
+       "izq": [
+        0.1,
+        0.06,
+        -0.27
+       ],
+       "der": [
+        -0.1,
+        0.06,
+        -0.27
+       ],
+       "rodilla": [
+        0.1,
+        -1,
+        0.5
+       ],
+       "punta": 125,
+       "brazos": [
+        0.14,
+        0.05,
+        0.47
+       ],
+       "dedos": [
+        0,
+        -0.05,
+        1
+       ],
+       "palma": [
+        0,
+        -1,
+        0
+       ],
+       "firme": 0.8,
+       "gatea": 1
+      },
+      {
+       "t": 1.35,
+       "dura": 0.55,
+       "cadera": [
+        -1.05,
+        0.37,
+        0.05
+       ],
+       "giro": [
+        26,
+        0,
+        0
+       ],
+       "tronco": [
+        0,
+        0,
+        0
+       ],
+       "izq": [
+        0.1,
+        0.06,
+        -0.27
+       ],
+       "der": [
+        -0.1,
+        0.06,
+        -0.27
+       ],
+       "rodilla": [
+        0.1,
+        -1,
+        0.5
+       ],
+       "punta": 125,
+       "brazos": [
+        0.16,
+        0.42,
+        0.16
+       ],
+       "dedos": [
+        0.25,
+        -0.35,
+        1
+       ],
+       "palma": [
+        0,
+        -1,
+        0
+       ],
+       "firme": 0.6,
+       "gatea": 0
+      }
+     ],
+     "ojos_rojos": 0.8,
+     "brillo_ojos": 1.7
+    },
+    {
+     "personaje": "Negro",
+     "pos": [
+      -1.28,
+      0.58
+     ],
+     "giro": 150,
+     "pose": "sentado",
+     "mira": [
+      {
+       "t": 0,
+       "a": [
+        -1,
+        0.5,
+        -0.4
+       ]
+      },
+      {
+       "t": 2.1,
+       "a": "camara",
+       "dura": 0.5
+      }
+     ],
+     "ojos_cerrados": false,
+     "parpado": 0.35
+    },
+    {
+     "personaje": "Naranja",
+     "pos": [
+      -0.8,
+      0.58
+     ],
+     "giro": 200,
+     "pose": "sentado",
+     "mira": [
+      {
+       "t": 0,
+       "a": [
+        -1,
+        0.5,
+        -0.4
+       ]
+      }
+     ],
+     "parpado": 0.55,
+     "cabeza": [
+      {
+       "t": 0,
+       "giro": [
+        0,
+        0,
+        0
+       ]
+      },
+      {
+       "t": 1.7,
+       "giro": [
+        -8,
+        0,
+        10
+       ]
+      }
+     ]
+    }
+   ],
+   "ambiente": {
+    "noche": 1,
+    "lampara": 1,
+    "puerta": 0
+   },
+   "ruidos": [
+    {
+     "tipo": "ronroneo",
+     "t": 1.6,
+     "dura": 2.2,
+     "volumen": 0.3
+    }
+   ],
+   "fiesta": [
+    {
+     "tipo": "humo",
+     "en": [
+      -1,
+      0.05,
+      0.6
+     ],
+     "tam": [
+      2.2,
+      0.12,
+      1.4
+     ],
+     "cuantos": 9,
+     "fuerza": 0.28,
+     "bola": 0.55,
+     "color": "#8a93b8",
+     "luz": "#ffe2b8"
+    }
+   ],
+   "dialogos": [
+    {
+     "personaje": "Rubio",
+     "texto": "[tender, moved, happy sigh, soft] Yo ya tengo plan.",
+     "inicio": 1.75
+    }
+   ]
+  },
+  {
+   "id": "p07",
+   "escenario": "salon-nochevieja",
+   "duracion": 2.2,
+   "sala": "salon",
+   "acabado": {
+    "saturacion": 1.16,
+    "contraste": 1.05,
+    "vineta": 0.18
+   },
+   "altura_subtitulos": 0.79,
+   "camara": {
+    "fov": 38,
+    "pulso": 0.0015,
+    "desenfoque": 0.016,
+    "claves": [
+     {
+      "t": 0,
+      "pos": [
+       0.15,
+       0.85,
+       0.8
+      ],
+      "mira": [
+       2.3,
+       1.02,
+       0.54
+      ],
+      "foco": [
+       2.05,
+       1.3,
+       0.55
+      ]
+     },
+     {
+      "t": 2.5,
+      "pos": [
+       0.42,
+       0.95,
+       0.74
+      ],
+      "mira": [
+       2.3,
+       1.08,
+       0.54
+      ],
+      "foco": [
+       2.05,
+       1.3,
+       0.55
+      ]
+     }
+    ]
+   },
+   "luces": [
+    {
+     "color": "#ffcb94",
+     "fuerza": 2.5,
+     "desde": [
+      1.5,
+      2.3,
+      1.6
+     ],
+     "hacia": [
+      2.07,
+      1.423,
+      0.54
+     ],
+     "sombra": true,
+     "alcance": 1.5,
+     "con": "lampara"
+    },
+    {
+     "color": "#ffb98c",
+     "fuerza": 0.86,
+     "desde": [
+      0.665,
+      1.669,
+      1.601
+     ],
+     "hacia": [
+      2.07,
+      1.423,
+      0.54
+     ],
+     "con": "lampara"
+    },
+    {
+     "color": "#ffb36b",
+     "fuerza": 1.5,
+     "desde": [
+      3.297,
+      2.72,
+      -0.4
+     ],
+     "hacia": [
+      2.07,
+      1.423,
+      0.54
+     ],
+     "con": "lampara"
+    },
+    {
+     "color": "#6f93ff",
+     "fuerza": 1.3,
+     "desde": [
+      3.297,
+      2.72,
+      -0.4
+     ],
+     "hacia": [
+      2.07,
+      1.423,
+      0.54
+     ],
+     "con": "noche"
+    },
+    {
+     "color": "#fff0d0",
+     "fuerza": 2.2,
+     "desde": [
+      3.6,
+      1.9,
+      0.55
+     ],
+     "hacia": [
+      2.07,
+      1.423,
+      0.54
+     ],
+     "sombra": true,
+     "alcance": 1.5,
+     "con": "puerta"
+    }
+   ],
+   "actores": [
+    {
+     "personaje": "Vera",
+     "pos": [
+      2.02,
+      0.72
+     ],
+     "giro": -90,
+     "emociones": [
+      {
+       "t": 0,
+       "emocion": "risa",
+       "fuerza": 0.6,
+       "dura": 0.05
+      },
+      {
+       "t": 1.4,
+       "emocion": "risa",
+       "fuerza": 0.6,
+       "dura": 0.45
+      }
+     ],
+     "cabeza": [
+      {
+       "t": 0,
+       "dura": 0.05,
+       "giro": [
+        3.044,
+        -0.581,
+        0
+       ]
+      },
+      {
+       "t": 1.4,
+       "dura": 0.45,
+       "giro": [
+        11.62,
+        1.96,
+        5
+       ]
+      }
+     ],
+     "tronco": [
+      {
+       "t": 0,
+       "dura": 0.25,
+       "giro": [
+        0,
+        -0.178,
+        0
+       ]
+      },
+      {
+       "t": 1.4,
+       "dura": 0.65,
+       "giro": [
+        0,
+        0,
+        0
+       ]
+      }
+     ],
+     "mira": [
+      {
+       "t": 0,
+       "a": [
+        0.6,
+        1.3,
+        0.7
+       ]
+      },
+      {
+       "t": 1.4,
+       "a": "camara"
+      }
+     ],
+     "manos": [
+      {
+       "t": -1,
+       "dura": 0.05,
+       "lado": "izq"
+      },
+      {
+       "t": -1,
+       "dura": 0.05,
+       "lado": "der"
+      }
+     ],
+     "viento": 1
+    },
+    {
+     "personaje": "Alma",
+     "pos": [
+      2.12,
+      0.36
+     ],
+     "giro": -90,
+     "emociones": [
+      {
+       "t": 0,
+       "emocion": "risa",
+       "fuerza": 0.75,
+       "dura": 0.05
+      }
+     ],
+     "cabeza": [
+      {
+       "t": 0,
+       "dura": 0.05,
+       "giro": [
+        6.227,
+        1.085,
+        0
+       ]
+      }
+     ],
+     "tronco": [
+      {
+       "t": 0,
+       "dura": 0.25,
+       "giro": [
+        0,
+        0.332,
+        0
+       ]
+      }
+     ],
+     "mira": [
+      {
+       "t": 0,
+       "a": [
+        0.6,
+        1.2,
+        0.4
+       ]
+      }
+     ],
+     "manos": [
+      {
+       "t": -1,
+       "dura": 0.05,
+       "lado": "izq"
+      },
+      {
+       "t": -1,
+       "dura": 0.05,
+       "lado": "der"
+      }
+     ],
+     "viento": 0.8
+    }
+   ],
+   "acciones": [
+    {
+     "pieza": "puerta",
+     "tipo": "girar",
+     "grados": 96,
+     "inicio": 0.05,
+     "fin": 0.75,
+     "sonido": "pomo"
+    }
+   ],
+   "ambiente": {
+    "noche": 1,
+    "lampara": 1,
+    "puerta": 1
+   },
+   "ruidos": [
+    {
+     "tipo": "brisa",
+     "t": 0.2,
+     "dura": 2,
+     "volumen": 0.2
+    },
+    {
+     "tipo": "destello",
+     "t": 0.7,
+     "volumen": 0.16
+    }
+   ],
+   "fiesta": [
+    {
+     "tipo": "destellos",
+     "en": [
+      2,
+      1.05,
+      0.54
+     ],
+     "tam": [
+      0.4,
+      1.5,
+      1.1
+     ],
+     "cuantos": 30,
+     "inicio": 0.5,
+     "bola": 0.9
+    },
+    {
+     "tipo": "humo",
+     "en": [
+      2.3,
+      0.15,
+      0.54
+     ],
+     "tam": [
+      0.8,
+      0.3,
+      1.2
+     ],
+     "cuantos": 7,
+     "fuerza": 0.2,
+     "bola": 0.4,
+     "color": "#c8a880",
+     "luz": "#fff0d0",
+     "viento": [
+      -0.15,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p08",
+   "escenario": "salon-nochevieja",
+   "duracion": 2,
+   "sala": "salon",
+   "acabado": {
+    "saturacion": 1.16,
+    "contraste": 1.05,
+    "vineta": 0.18
+   },
+   "altura_subtitulos": 0.79,
+   "sujeto": "Leo",
+   "camara": {
+    "fov": 30,
+    "pulso": 0.0015,
+    "desenfoque": 0.016,
+    "claves": [
+     {
+      "t": 0,
+      "pos": [
+       2.05,
+       1.33,
+       0.52
+      ],
+      "mira": [
+       0.95,
+       1.35,
+       0.13
+      ],
+      "foco": [
+       0.976,
+       1.394,
+       0.12
+      ]
+     },
+     {
+      "t": 2.2,
+      "pos": [
+       1.92,
+       1.33,
+       0.48
+      ],
+      "mira": [
+       0.95,
+       1.35,
+       0.13
+      ],
+      "foco": [
+       0.976,
+       1.394,
+       0.12
+      ]
+     }
+    ]
+   },
+   "luces": [
+    {
+     "color": "#ffcb94",
+     "fuerza": 2.5,
+     "desde": [
+      1.5,
+      2.3,
+      1.6
+     ],
+     "hacia": [
+      0.976,
+      1.394,
+      0.12
+     ],
+     "sombra": true,
+     "alcance": 1.5,
+     "con": "lampara"
+    },
+    {
+     "color": "#ffb98c",
+     "fuerza": 0.86,
+     "desde": [
+      2.787,
+      2.005,
+      -0.165
+     ],
+     "hacia": [
+      0.976,
+      1.394,
+      0.12
+     ],
+     "con": "lampara"
+    },
+    {
+     "color": "#ffb36b",
+     "fuerza": 1.5,
+     "desde": [
+      -0.613,
+      2.372,
+      0.381
+     ],
+     "hacia": [
+      0.976,
+      1.394,
+      0.12
+     ],
+     "con": "lampara"
+    },
+    {
+     "color": "#6f93ff",
+     "fuerza": 1.3,
+     "desde": [
+      -0.613,
+      2.372,
+      0.381
+     ],
+     "hacia": [
+      0.976,
+      1.394,
+      0.12
+     ],
+     "con": "noche"
+    },
+    {
+     "color": "#fff0d0",
+     "fuerza": 2.2,
+     "desde": [
+      3.6,
+      1.9,
+      0.55
+     ],
+     "hacia": [
+      0.976,
+      1.394,
+      0.12
+     ],
+     "sombra": true,
+     "alcance": 1.5,
+     "con": "puerta"
+    }
+   ],
+   "actores": [
+    {
+     "personaje": "Leo",
+     "pos": [
+      0.95,
+      0.12
+     ],
+     "giro": 90,
+     "emociones": [
+      {
+       "t": 0,
+       "emocion": "boquiabierto",
+       "fuerza": 1,
+       "dura": 0.05
+      },
+      {
+       "t": 0.95,
+       "emocion": "galan",
+       "fuerza": 1,
+       "dura": 0.35
+      }
+     ],
+     "cabeza": [
+      {
+       "t": 0,
+       "dura": 0.05,
+       "giro": [
+        1.499,
+        -17.338,
+        0
+       ]
+      },
+      {
+       "t": 0.95,
+       "dura": 0.35,
+       "giro": [
+        1.499,
+        -17.338,
+        -6
+       ]
+      }
+     ],
+     "tronco": [
+      {
+       "t": 0,
+       "dura": 0.25,
+       "giro": [
+        0,
+        -2.89,
+        0
+       ]
+      },
+      {
+       "t": 0.95,
+       "dura": 0.55,
+       "giro": [
+        0,
+        -2.89,
+        0
+       ]
+      }
+     ],
+     "mira": [
+      {
+       "t": 0,
+       "a": [
+        2.05,
+        1.35,
+        0.6
+       ]
+      },
+      {
+       "t": 0.95,
+       "a": [
+        2.05,
+        1.35,
+        0.6
+       ]
+      }
+     ],
+     "manos": [
+      {
+       "t": -1,
+       "dura": 0.05,
+       "lado": "izq"
+      },
+      {
+       "t": -1,
+       "dura": 0.05,
+       "lado": "der"
+      },
+      {
+       "t": 0.75,
+       "dura": 0.35,
+       "lado": "der",
+       "local": true,
+       "en": [
+        -0.085,
+        1.475,
+        0.085
+       ],
+       "dedos": [
+        0.55,
+        0.45,
+        -0.6
+       ],
+       "palma": [
+        0.55,
+        -0.75,
+        -0.2
+       ],
+       "forma": "abierta"
+      },
+      {
+       "t": 1.12,
+       "dura": 0.5,
+       "lado": "der",
+       "local": true,
+       "en": [
+        -0.095,
+        1.5,
+        -0.045
+       ],
+       "dedos": [
+        0.45,
+        0.1,
+        -0.9
+       ],
+       "palma": [
+        0.6,
+        -0.75,
+        0
+       ],
+       "forma": "abierta"
+      }
+     ],
+     "cuerpo": [
+      {
+       "t": 0,
+       "cadera": [
+        0.95,
+        0.694,
+        0.12
+       ],
+       "giro": [
+        0,
+        90,
+        0
+       ],
+       "tronco": [
+        0,
+        0,
+        0
+       ],
+       "izq": [
+        0.078,
+        0.085,
+        -0.02
+       ],
+       "der": [
+        -0.078,
+        0.085,
+        0.02
+       ],
+       "rodilla": [
+        0.12,
+        0,
+        1
+       ],
+       "punta": 0,
+       "brazos": [
+        0.235,
+        0.776,
+        0.06
+       ],
+       "dedos": [
+        0.05,
+        -1,
+        0.15
+       ],
+       "palma": [
+        1,
+        0,
+        0
+       ],
+       "firme": 0.5,
+       "gatea": 0
+      }
+     ],
+     "ojos_rojos": 0.9,
+     "viento": 0.5,
+     "brillo_ojos": 1.5
+    },
+    {
+     "personaje": "Rizos",
+     "pos": [
+      0,
+      -1.1
+     ],
+     "giro": 0,
+     "emociones": [
+      {
+       "t": 0,
+       "emocion": "ido",
+       "fuerza": 1,
+       "dura": 0.05
+      }
+     ],
+     "cabeza": [
+      {
+       "t": 0,
+       "dura": 0.05,
+       "giro": [
+        -2.71,
+        33.862,
+        0
+       ]
+      }
+     ],
+     "tronco": [
+      {
+       "t": 0,
+       "dura": 0.25,
+       "giro": [
+        0,
+        5.644,
+        0
+       ]
+      }
+     ],
+     "mira": [
+      {
+       "t": 0,
+       "a": [
+        2,
+        1.3,
+        0.5
+       ]
+      }
+     ],
+     "manos": [
+      {
+       "t": -1,
+       "dura": 0.05,
+       "lado": "izq"
+      },
+      {
+       "t": -1,
+       "dura": 0.05,
+       "lado": "der"
+      }
+     ],
+     "cuerpo": [
+      {
+       "t": 0,
+       "cadera": [
+        0,
+        0.46,
+        -1.1
+       ],
+       "giro": [
+        -24,
+        0,
+        0
+       ],
+       "tronco": [
+        4,
+        0,
+        0
+       ],
+       "izq": [
+        0.12,
+        0.085,
+        0.45
+       ],
+       "der": [
+        -0.12,
+        0.085,
+        0.47
+       ],
+       "rodilla": [
+        0.3,
+        0.8,
+        1
+       ],
+       "punta": 0,
+       "brazos": [
+        0.17,
+        0.6,
+        0.22
+       ],
+       "dedos": [
+        0.25,
+        -0.1,
+        1
+       ],
+       "palma": [
+        0,
+        -1,
+        0
+       ],
+       "firme": 0.85,
+       "gatea": 0
+      }
+     ],
+     "ojos_rojos": 0.9
+    }
+   ],
+   "acciones": [
+    {
+     "pieza": "puerta",
+     "tipo": "girar",
+     "grados": 96,
+     "inicio": -2,
+     "fin": -1
+    }
+   ],
+   "ambiente": {
+    "noche": 1,
+    "lampara": 1,
+    "puerta": 1
+   },
+   "ruidos": [
+    {
+     "tipo": "peine",
+     "t": 1.1,
+     "volumen": 0.22
+    }
+   ],
+   "fiesta": [
+    {
+     "tipo": "cachimba",
+     "en": [
+      0.94,
+      0,
+      -0.34
+     ],
+     "giro": 200,
+     "manguera": {
+      "en": [
+       0.6,
+       0.38,
+       -0.1
+      ]
+     }
+    },
+    {
+     "tipo": "humo",
+     "en": [
+      0.3,
+      1.62,
+      -1.7
+     ],
+     "tam": [
+      2.8,
+      0.55,
+      0.2
+     ],
+     "cuantos": 8,
+     "fuerza": 0.13,
+     "bola": 0.9,
+     "color": "#5f5048",
+     "luz": "#ffcf9a"
+    }
+   ]
+  },
+  {
+   "id": "p09",
+   "escenario": "salon-nochevieja",
+   "duracion": 2.4,
+   "sala": "salon",
+   "acabado": {
+    "saturacion": 1.16,
+    "contraste": 1.05,
+    "vineta": 0.18
+   },
+   "altura_subtitulos": 0.79,
+   "sujeto": "Leo",
+   "camara": {
+    "fov": 44,
+    "pulso": 0.0015,
+    "desenfoque": 0.016,
+    "claves": [
+     {
+      "t": 0,
+      "pos": [
+       2.12,
+       0.8,
+       1.62
+      ],
+      "mira": [
+       1.02,
+       0.78,
+       -0.1
+      ],
+      "foco": [
+       0.976,
+       1.394,
+       0.1
+      ]
+     },
+     {
+      "t": 1.2,
+      "pos": [
+       2.08,
+       0.78,
+       1.56
+      ],
+      "mira": [
+       1.02,
+       0.76,
+       -0.1
+      ],
+      "foco": [
+       0.976,
+       1.394,
+       0.1
+      ]
+     },
+     {
+      "t": 1.7,
+      "pos": [
+       2.05,
+       0.62,
+       1.52
+      ],
+      "mira": [
+       1.05,
+       0.42,
+       -0.05
+      ],
+      "foco": [
+       1.1,
+       0.4,
+       0.1
+      ]
+     },
+     {
+      "t": 2.9,
+      "pos": [
+       2.02,
+       0.6,
+       1.48
+      ],
+      "mira": [
+       1.05,
+       0.42,
+       -0.05
+      ],
+      "foco": [
+       1.1,
+       0.4,
+       0.1
+      ]
+     }
+    ]
+   },
+   "luces": [
+    {
+     "color": "#ffcb94",
+     "fuerza": 2.5,
+     "desde": [
+      1.5,
+      2.3,
+      1.6
+     ],
+     "hacia": [
+      0.976,
+      1.394,
+      0.1
+     ],
+     "sombra": true,
+     "alcance": 1.5,
+     "con": "lampara"
+    },
+    {
+     "color": "#ffb98c",
+     "fuerza": 0.86,
+     "desde": [
+      2.581,
+      1.617,
+      0.804
+     ],
+     "hacia": [
+      0.976,
+      1.394,
+      0.1
+     ],
+     "con": "lampara"
+    },
+    {
+     "color": "#ffb36b",
+     "fuerza": 1.5,
+     "desde": [
+      -0.438,
+      2.711,
+      -0.509
+     ],
+     "hacia": [
+      0.976,
+      1.394,
+      0.1
+     ],
+     "con": "lampara"
+    },
+    {
+     "color": "#6f93ff",
+     "fuerza": 1.3,
+     "desde": [
+      -0.438,
+      2.711,
+      -0.509
+     ],
+     "hacia": [
+      0.976,
+      1.394,
+      0.1
+     ],
+     "con": "noche"
+    },
+    {
+     "color": "#fff0d0",
+     "fuerza": 2.2,
+     "desde": [
+      3.6,
+      1.9,
+      0.55
+     ],
+     "hacia": [
+      0.976,
+      1.394,
+      0.1
+     ],
+     "sombra": true,
+     "alcance": 1.5,
+     "con": "puerta"
+    }
+   ],
+   "actores": [
+    {
+     "personaje": "Leo",
+     "pos": [
+      0.95,
+      0.1
+     ],
+     "giro": 90,
+     "emociones": [
+      {
+       "t": 0,
+       "emocion": "galan",
+       "fuerza": 1,
+       "dura": 0.05
+      },
+      {
+       "t": 1.2,
+       "emocion": "sorpresa",
+       "fuerza": 1,
+       "dura": 0.15
+      },
+      {
+       "t": 1.5,
+       "emocion": "enfado",
+       "fuerza": 0.4,
+       "dura": 0.2
+      }
+     ],
+     "cabeza": [
+      {
+       "t": 0,
+       "dura": 0.05,
+       "giro": [
+        1.489,
+        -17.974,
+        0
+       ]
+      },
+      {
+       "t": 1.2,
+       "dura": 0.15,
+       "giro": [
+        1.489,
+        -17.974,
+        0
+       ]
+      },
+      {
+       "t": 1.5,
+       "dura": 0.2,
+       "giro": [
+        13.489,
+        -17.974,
+        0
+       ]
+      }
+     ],
+     "tronco": [
+      {
+       "t": 0,
+       "dura": 0.25,
+       "giro": [
+        0,
+        -2.996,
+        0
+       ]
+      },
+      {
+       "t": 1.2,
+       "dura": 0.35,
+       "giro": [
+        0,
+        -2.996,
+        0
+       ]
+      },
+      {
+       "t": 1.5,
+       "dura": 0.4,
+       "giro": [
+        0,
+        -2.996,
+        0
+       ]
+      }
+     ],
+     "mira": [
+      {
+       "t": 0,
+       "a": [
+        2.05,
+        1.35,
+        0.6
+       ]
+      },
+      {
+       "t": 1.2,
+       "a": [
+        2.05,
+        1.35,
+        0.6
+       ]
+      },
+      {
+       "t": 1.5,
+       "a": [
+        2.05,
+        1.35,
+        0.6
+       ]
+      }
+     ],
+     "manos": [
+      {
+       "t": -1,
+       "dura": 0.05,
+       "lado": "izq"
+      },
+      {
+       "t": -1,
+       "dura": 0.05,
+       "lado": "der"
+      },
+      {
+       "t": 0.15,
+       "dura": 0.45,
+       "lado": "izq",
+       "en": [
+        0.94,
+        0.845,
+        -0.32
+       ],
+       "dedos": [
+        1,
+        -0.1,
+        -0.3
+       ],
+       "palma": [
+        0,
+        -1,
+        0
+       ]
+      },
+      {
+       "t": 0.2,
+       "dura": 0.45,
+       "lado": "der",
+       "local": true,
+       "en": [
+        -0.19,
+        0.8,
+        0.02
+       ],
+       "dedos": [
+        0.5,
+        -0.5,
+        0.5
+       ],
+       "palma": [
+        0.8,
+        0,
+        -0.4
+       ]
+      },
+      {
+       "t": 1.2,
+       "dura": 0.2,
+       "lado": "der",
+       "local": true,
+       "en": [
+        -0.45,
+        1.05,
+        0.15
+       ],
+       "dedos": [
+        -1,
+        0.3,
+        0.2
+       ],
+       "palma": [
+        0,
+        -1,
+        0
+       ],
+       "forma": "abierta"
+      },
+      {
+       "t": 1.22,
+       "dura": 0.2,
+       "lado": "izq",
+       "local": true,
+       "en": [
+        0.4,
+        0.7,
+        0.2
+       ],
+       "dedos": [
+        1,
+        0.3,
+        0.2
+       ],
+       "palma": [
+        0,
+        -1,
+        0
+       ],
+       "forma": "abierta"
+      },
+      {
+       "t": 1.5,
+       "dura": 0.2,
+       "lado": "izq"
+      },
+      {
+       "t": 1.5,
+       "dura": 0.2,
+       "lado": "der"
+      }
+     ],
+     "cuerpo": [
+      {
+       "t": 0,
+       "cadera": [
+        0.95,
+        0.694,
+        0.1
+       ],
+       "giro": [
+        0,
+        90,
+        0
+       ],
+       "tronco": [
+        0,
+        0,
+        0
+       ],
+       "izq": [
+        0.078,
+        0.085,
+        -0.02
+       ],
+       "der": [
+        -0.078,
+        0.085,
+        0.02
+       ],
+       "rodilla": [
+        0.12,
+        0,
+        1
+       ],
+       "punta": 0,
+       "brazos": [
+        0.235,
+        0.776,
+        0.06
+       ],
+       "dedos": [
+        0.05,
+        -1,
+        0.15
+       ],
+       "palma": [
+        1,
+        0,
+        0
+       ],
+       "firme": 0.5,
+       "gatea": 0
+      },
+      {
+       "t": 0.15,
+       "dura": 0.5,
+       "cadera": [
+        0.95,
+        0.694,
+        0.02
+       ],
+       "giro": [
+        2,
+        90,
+        -15
+       ],
+       "tronco": [
+        0,
+        0,
+        0
+       ],
+       "izq": [
+        0.02,
+        0.085,
+        -0.02
+       ],
+       "der": [
+        0.1,
+        0.085,
+        0.1
+       ],
+       "rodilla": [
+        0.12,
+        0,
+        1
+       ],
+       "punta": 0,
+       "brazos": [
+        0.235,
+        0.776,
+        0.06
+       ],
+       "dedos": [
+        0.05,
+        -1,
+        0.15
+       ],
+       "palma": [
+        1,
+        0,
+        0
+       ],
+       "firme": 0.5,
+       "gatea": 0
+      },
+      {
+       "t": 1.25,
+       "dura": 0.22,
+       "cae": true,
+       "cadera": [
+        0.98,
+        0.5,
+        -0.06
+       ],
+       "giro": [
+        8,
+        90,
+        -52
+       ],
+       "tronco": [
+        0,
+        0,
+        0
+       ],
+       "izq": [
+        -0.12,
+        0.22,
+        0.1
+       ],
+       "der": [
+        -0.05,
+        0.3,
+        0.22
+       ],
+       "rodilla": [
+        0.12,
+        0,
+        1
+       ],
+       "punta": 0,
+       "brazos": [
+        0.235,
+        0.776,
+        0.06
+       ],
+       "dedos": [
+        0.05,
+        -1,
+        0.15
+       ],
+       "palma": [
+        1,
+        0,
+        0
+       ],
+       "firme": 0.5,
+       "gatea": 0
+      },
+      {
+       "t": 1.47,
+       "dura": 0.22,
+       "cae": true,
+       "cadera": [
+        0.72,
+        0.16,
+        0.06
+       ],
+       "giro": [
+        80,
+        90,
+        -8
+       ],
+       "tronco": [
+        -6,
+        0,
+        0
+       ],
+       "izq": [
+        0.1,
+        0.4,
+        -0.38
+       ],
+       "der": [
+        -0.1,
+        0.46,
+        -0.34
+       ],
+       "rodilla": [
+        0.1,
+        -1,
+        0
+       ],
+       "punta": 140,
+       "brazos": [
+        0.2,
+        0.04,
+        0.66
+       ],
+       "dedos": [
+        0.5,
+        0,
+        1
+       ],
+       "palma": [
+        0,
+        -1,
+        0
+       ],
+       "firme": 0.35,
+       "gatea": 0
+      },
+      {
+       "t": 1.75,
+       "dura": 0.7,
+       "cadera": [
+        0.72,
+        0.13,
+        0.06
+       ],
+       "giro": [
+        78,
+        90,
+        0
+       ],
+       "tronco": [
+        -6,
+        0,
+        0
+       ],
+       "izq": [
+        0.1,
+        0.07,
+        -0.58
+       ],
+       "der": [
+        -0.1,
+        0.07,
+        -0.58
+       ],
+       "rodilla": [
+        0.1,
+        -1,
+        0
+       ],
+       "punta": 140,
+       "brazos": [
+        0.2,
+        0.04,
+        0.66
+       ],
+       "dedos": [
+        0.5,
+        0,
+        1
+       ],
+       "palma": [
+        0,
+        -1,
+        0
+       ],
+       "firme": 0.35,
+       "gatea": 0
+      }
+     ],
+     "ojos_rojos": 0.9
+    },
+    {
+     "personaje": "Rizos",
+     "pos": [
+      0,
+      -1.1
+     ],
+     "giro": 0,
+     "emociones": [
+      {
+       "t": 0,
+       "emocion": "ido",
+       "fuerza": 1,
+       "dura": 0.05
+      },
+      {
+       "t": 1.5,
+       "emocion": "sorpresa",
+       "fuerza": 0.5,
+       "dura": 0.45
+      }
+     ],
+     "cabeza": [
+      {
+       "t": 0,
+       "dura": 0.05,
+       "giro": [
+        -1.247,
+        33.862,
+        0
+       ]
+      },
+      {
+       "t": 1.5,
+       "dura": 0.45,
+       "giro": [
+        -6.31,
+        24.27,
+        0
+       ]
+      }
+     ],
+     "tronco": [
+      {
+       "t": 0,
+       "dura": 0.25,
+       "giro": [
+        0,
+        5.644,
+        0
+       ]
+      },
+      {
+       "t": 1.5,
+       "dura": 0.65,
+       "giro": [
+        0,
+        4.045,
+        0
+       ]
+      }
+     ],
+     "mira": [
+      {
+       "t": 0,
+       "a": [
+        2,
+        1.2,
+        0.5
+       ]
+      },
+      {
+       "t": 1.5,
+       "a": [
+        0.976,
+        1.394,
+        0.1
+       ]
+      }
+     ],
+     "manos": [
+      {
+       "t": -1,
+       "dura": 0.05,
+       "lado": "izq"
+      },
+      {
+       "t": -1,
+       "dura": 0.05,
+       "lado": "der"
+      }
+     ],
+     "cuerpo": [
+      {
+       "t": 0,
+       "cadera": [
+        0,
+        0.46,
+        -1.1
+       ],
+       "giro": [
+        -24,
+        0,
+        0
+       ],
+       "tronco": [
+        4,
+        0,
+        0
+       ],
+       "izq": [
+        0.12,
+        0.085,
+        0.45
+       ],
+       "der": [
+        -0.12,
+        0.085,
+        0.47
+       ],
+       "rodilla": [
+        0.3,
+        0.8,
+        1
+       ],
+       "punta": 0,
+       "brazos": [
+        0.17,
+        0.6,
+        0.22
+       ],
+       "dedos": [
+        0.25,
+        -0.1,
+        1
+       ],
+       "palma": [
+        0,
+        -1,
+        0
+       ],
+       "firme": 0.85,
+       "gatea": 0
+      }
+     ],
+     "ojos_rojos": 0.9
+    }
+   ],
+   "acciones": [
+    {
+     "pieza": "puerta",
+     "tipo": "girar",
+     "grados": 96,
+     "inicio": -2,
+     "fin": -1
+    }
+   ],
+   "ambiente": {
+    "noche": 1,
+    "lampara": 1,
+    "puerta": 1
+   },
+   "ruidos": [
+    {
+     "tipo": "resbalon",
+     "t": 1.12,
+     "volumen": 0.3
+    },
+    {
+     "tipo": "caida",
+     "t": 1.55,
+     "volumen": 0.62
+    }
+   ],
+   "fiesta": [
+    {
+     "tipo": "cachimba",
+     "en": [
+      0.94,
+      0,
+      -0.34
+     ],
+     "giro": 200,
+     "manguera": {
+      "en": [
+       0.6,
+       0.02,
+       0.1
+      ]
+     },
+     "cae": {
+      "t": 1.12,
+      "dura": 0.42,
+      "giro": [
+       -55,
+       -62
+      ]
+     }
+    },
+    {
+     "tipo": "humo",
+     "en": [
+      0.3,
+      1.62,
+      -1.7
+     ],
+     "tam": [
+      2.8,
+      0.55,
+      0.2
+     ],
+     "cuantos": 8,
+     "fuerza": 0.13,
+     "bola": 0.9,
+     "color": "#5f5048",
+     "luz": "#ffcf9a"
+    },
+    {
+     "tipo": "humo",
+     "en": [
+      1.35,
+      0.12,
+      -0.55
+     ],
+     "tam": [
+      0.8,
+      0.3,
+      0.6
+     ],
+     "cuantos": 9,
+     "fuerza": 0.6,
+     "bola": 0.4,
+     "golpe": true,
+     "inicio": 1.5
+    }
+   ]
+  },
+  {
+   "id": "p10",
+   "escenario": "salon-nochevieja",
+   "duracion": 3.6,
+   "sala": "salon",
+   "acabado": {
+    "saturacion": 1.16,
+    "contraste": 1.05,
+    "vineta": 0.18
+   },
+   "altura_subtitulos": 0.79,
+   "corte": 0.05,
+   "sujeto": "Leo",
+   "camara": {
+    "fov": 34,
+    "pulso": 0.0015,
+    "desenfoque": 0.016,
+    "claves": [
+     {
+      "t": 0,
+      "pos": [
+       2.28,
+       0.24,
+       0.42
+      ],
+      "mira": [
+       1.3,
+       0.4,
+       0.05
+      ],
+      "foco": [
+       1.37,
+       0.391,
+       0.06
+      ]
+     },
+     {
+      "t": 2.4,
+      "pos": [
+       2.18,
+       0.25,
+       0.38
+      ],
+      "mira": [
+       1.3,
+       0.41,
+       0.05
+      ],
+      "foco": [
+       1.37,
+       0.391,
+       0.06
+      ]
+     }
+    ]
+   },
+   "luces": [
+    {
+     "color": "#ffcb94",
+     "fuerza": 2.5,
+     "desde": [
+      1.5,
+      2.3,
+      1.6
+     ],
+     "hacia": [
+      1.37,
+      0.391,
+      0.06
+     ],
+     "sombra": true,
+     "alcance": 1.5,
+     "con": "lampara"
+    },
+    {
+     "color": "#ffb98c",
+     "fuerza": 0.86,
+     "desde": [
+      3.168,
+      0.847,
+      -0.185
+     ],
+     "hacia": [
+      1.37,
+      0.391,
+      0.06
+     ],
+     "con": "lampara"
+    },
+    {
+     "color": "#ffb36b",
+     "fuerza": 1.5,
+     "desde": [
+      -0.207,
+      1.504,
+      0.286
+     ],
+     "hacia": [
+      1.37,
+      0.391,
+      0.06
+     ],
+     "con": "lampara"
+    },
+    {
+     "color": "#6f93ff",
+     "fuerza": 1.3,
+     "desde": [
+      -0.207,
+      1.504,
+      0.286
+     ],
+     "hacia": [
+      1.37,
+      0.391,
+      0.06
+     ],
+     "con": "noche"
+    },
+    {
+     "color": "#fff0d0",
+     "fuerza": 2.2,
+     "desde": [
+      3.6,
+      1.9,
+      0.55
+     ],
+     "hacia": [
+      1.37,
+      0.391,
+      0.06
+     ],
+     "sombra": true,
+     "alcance": 1.5,
+     "con": "puerta"
+    }
+   ],
+   "actores": [
+    {
+     "personaje": "Leo",
+     "pos": [
+      0.72,
+      0.06
+     ],
+     "giro": 90,
+     "emociones": [
+      {
+       "t": 0,
+       "emocion": "galan",
+       "fuerza": 1,
+       "dura": 0.05
+      },
+      {
+       "t": 1,
+       "emocion": "galan",
+       "fuerza": 1,
+       "dura": 0.45
+      }
+     ],
+     "cabeza": [
+      {
+       "t": 0,
+       "dura": 0.05,
+       "giro": [
+        -28,
+        -23.692,
+        8
+       ]
+      },
+      {
+       "t": 1,
+       "dura": 0.45,
+       "giro": [
+        -28,
+        -20.242,
+        -4
+       ]
+      }
+     ],
+     "tronco": [
+      {
+       "t": 0,
+       "dura": 0.25,
+       "giro": [
+        0,
+        -3.949,
+        0
+       ]
+      },
+      {
+       "t": 1,
+       "dura": 0.65,
+       "giro": [
+        0,
+        -3.374,
+        0
+       ]
+      }
+     ],
+     "mira": [
+      {
+       "t": 0,
+       "a": [
+        2.05,
+        1.2,
+        0.5
+       ]
+      },
+      {
+       "t": 1,
+       "a": [
+        2.1,
+        1.3,
+        0.45
+       ]
+      }
+     ],
+     "manos": [
+      {
+       "t": -1,
+       "dura": 0.05,
+       "lado": "izq"
+      },
+      {
+       "t": -1,
+       "dura": 0.05,
+       "lado": "der"
+      },
+      {
+       "t": -1,
+       "dura": 0.05,
+       "lado": "der",
+       "local": true,
+       "en": [
+        -0.06,
+        0.3,
+        0.72
+       ],
+       "dedos": [
+        0.25,
+        1,
+        -0.2
+       ],
+       "palma": [
+        0.4,
+        0.1,
+        -1
+       ]
+      }
+     ],
+     "cuerpo": [
+      {
+       "t": 0,
+       "cadera": [
+        0.72,
+        0.13,
+        0.06
+       ],
+       "giro": [
+        66,
+        90,
+        0
+       ],
+       "tronco": [
+        -6,
+        0,
+        0
+       ],
+       "izq": [
+        0.1,
+        0.07,
+        -0.58
+       ],
+       "der": [
+        -0.1,
+        0.07,
+        -0.58
+       ],
+       "rodilla": [
+        0.1,
+        -1,
+        0
+       ],
+       "punta": 140,
+       "brazos": [
+        0.2,
+        0.04,
+        0.66
+       ],
+       "dedos": [
+        0.5,
+        0,
+        1
+       ],
+       "palma": [
+        0,
+        -1,
+        0
+       ],
+       "firme": 0.85,
+       "gatea": 0
+      }
+     ],
+     "ojos_rojos": 0.9
+    },
+    {
+     "personaje": "Rizos",
+     "pos": [
+      0,
+      -1.1
+     ],
+     "giro": 0,
+     "emociones": [
+      {
+       "t": 0,
+       "emocion": "ido",
+       "fuerza": 1,
+       "dura": 0.05
+      }
+     ],
+     "cabeza": [
+      {
+       "t": 0,
+       "dura": 0.05,
+       "giro": [
+        14.551,
+        31.424,
+        0
+       ]
+      }
+     ],
+     "tronco": [
+      {
+       "t": 0,
+       "dura": 0.25,
+       "giro": [
+        0,
+        5.237,
+        0
+       ]
+      }
+     ],
+     "mira": [
+      {
+       "t": 0,
+       "a": [
+        1.3,
+        0.4,
+        0
+       ]
+      }
+     ],
+     "manos": [
+      {
+       "t": -1,
+       "dura": 0.05,
+       "lado": "izq"
+      },
+      {
+       "t": -1,
+       "dura": 0.05,
+       "lado": "der"
+      }
+     ],
+     "cuerpo": [
+      {
+       "t": 0,
+       "cadera": [
+        0,
+        0.46,
+        -1.1
+       ],
+       "giro": [
+        -24,
+        0,
+        0
+       ],
+       "tronco": [
+        4,
+        0,
+        0
+       ],
+       "izq": [
+        0.12,
+        0.085,
+        0.45
+       ],
+       "der": [
+        -0.12,
+        0.085,
+        0.47
+       ],
+       "rodilla": [
+        0.3,
+        0.8,
+        1
+       ],
+       "punta": 0,
+       "brazos": [
+        0.17,
+        0.6,
+        0.22
+       ],
+       "dedos": [
+        0.25,
+        -0.1,
+        1
+       ],
+       "palma": [
+        0,
+        -1,
+        0
+       ],
+       "firme": 0.85,
+       "gatea": 0
+      }
+     ],
+     "ojos_rojos": 0.9
+    }
+   ],
+   "acciones": [
+    {
+     "pieza": "puerta",
+     "tipo": "girar",
+     "grados": 96,
+     "inicio": -2,
+     "fin": -1
+    }
+   ],
+   "ambiente": {
+    "noche": 1,
+    "lampara": 1,
+    "puerta": 1
+   },
+   "fiesta": [
+    {
+     "tipo": "cachimba",
+     "en": [
+      0.94,
+      0,
+      -0.34
+     ],
+     "giro": 200,
+     "manguera": {
+      "en": [
+       0.6,
+       0.02,
+       0.1
+      ]
+     },
+     "cae": {
+      "t": -2,
+      "dura": 0.4,
+      "giro": [
+       -55,
+       -62
+      ]
+     }
+    },
+    {
+     "tipo": "humo",
+     "en": [
+      0.3,
+      1.62,
+      -1.7
+     ],
+     "tam": [
+      2.8,
+      0.55,
+      0.2
+     ],
+     "cuantos": 8,
+     "fuerza": 0.13,
+     "bola": 0.9,
+     "color": "#5f5048",
+     "luz": "#ffcf9a"
+    }
+   ],
+   "dialogos": [
+    {
+     "personaje": "Leo",
+     "texto": "[suave seducer voice, slightly breathless from the fall] ¿Venís mucho... [awkward pause] por mi salón?",
+     "inicio": 0.4
+    }
+   ]
+  },
+  {
+   "id": "p11",
+   "escenario": "salon-nochevieja",
+   "duracion": 1.8,
+   "sala": "salon",
+   "acabado": {
+    "saturacion": 1.16,
+    "contraste": 1.05,
+    "vineta": 0.18
+   },
+   "altura_subtitulos": 0.79,
+   "camara": {
+    "fov": 36,
+    "pulso": 0.0015,
+    "desenfoque": 0.016,
+    "claves": [
+     {
+      "t": 0,
+      "pos": [
+       0.72,
+       1.22,
+       0.62
+      ],
+      "mira": [
+       2.05,
+       1.27,
+       0.55
+      ],
+      "foco": [
+       2.02,
+       1.408,
+       0.73
+      ]
+     },
+     {
+      "t": 2,
+      "pos": [
+       0.82,
+       1.23,
+       0.61
+      ],
+      "mira": [
+       2.05,
+       1.28,
+       0.55
+      ],
+      "foco": [
+       2.02,
+       1.408,
+       0.73
+      ]
+     }
+    ]
+   },
+   "luces": [
+    {
+     "color": "#ffcb94",
+     "fuerza": 2.5,
+     "desde": [
+      1.5,
+      2.3,
+      1.6
+     ],
+     "hacia": [
+      2.04,
+      1.423,
+      0.54
+     ],
+     "sombra": true,
+     "alcance": 1.5,
+     "con": "lampara"
+    },
+    {
+     "color": "#ffb98c",
+     "fuerza": 0.86,
+     "desde": [
+      0.515,
+      1.88,
+      1.524
+     ],
+     "hacia": [
+      2.04,
+      1.423,
+      0.54
+     ],
+     "con": "lampara"
+    },
+    {
+     "color": "#ffb36b",
+     "fuerza": 1.5,
+     "desde": [
+      3.373,
+      2.535,
+      -0.333
+     ],
+     "hacia": [
+      2.04,
+      1.423,
+      0.54
+     ],
+     "con": "lampara"
+    },
+    {
+     "color": "#6f93ff",
+     "fuerza": 1.3,
+     "desde": [
+      3.373,
+      2.535,
+      -0.333
+     ],
+     "hacia": [
+      2.04,
+      1.423,
+      0.54
+     ],
+     "con": "noche"
+    },
+    {
+     "color": "#fff0d0",
+     "fuerza": 2.2,
+     "desde": [
+      3.6,
+      1.9,
+      0.55
+     ],
+     "hacia": [
+      2.04,
+      1.423,
+      0.54
+     ],
+     "sombra": true,
+     "alcance": 1.5,
+     "con": "puerta"
+    }
+   ],
+   "actores": [
+    {
+     "personaje": "Vera",
+     "pos": [
+      2.02,
+      0.73
+     ],
+     "giro": -80,
+     "emociones": [
+      {
+       "t": 0,
+       "emocion": "aguanta",
+       "fuerza": 1,
+       "dura": 0.05
+      },
+      {
+       "t": 0.5,
+       "emocion": "aguanta",
+       "fuerza": 1,
+       "dura": 0.35
+      },
+      {
+       "t": 1.3,
+       "emocion": "aguanta",
+       "fuerza": 1.15,
+       "dura": 0.45
+      }
+     ],
+     "cabeza": [
+      {
+       "t": 0,
+       "dura": 0.05,
+       "giro": [
+        28,
+        -38.422,
+        0
+       ]
+      },
+      {
+       "t": 0.5,
+       "dura": 0.35,
+       "giro": [
+        -3.143,
+        -62,
+        0
+       ]
+      },
+      {
+       "t": 1.3,
+       "dura": 0.45,
+       "giro": [
+        2.857,
+        -62,
+        5
+       ]
+      }
+     ],
+     "tronco": [
+      {
+       "t": 0,
+       "dura": 0.25,
+       "giro": [
+        0,
+        -11.74,
+        0
+       ]
+      },
+      {
+       "t": 0.5,
+       "dura": 0.55,
+       "giro": [
+        0,
+        -22,
+        0
+       ]
+      },
+      {
+       "t": 1.3,
+       "dura": 0.65,
+       "giro": [
+        0,
+        -22,
+        0
+       ]
+      }
+     ],
+     "mira": [
+      {
+       "t": 0,
+       "a": [
+        1.3,
+        0.45,
+        0.05
+       ]
+      },
+      {
+       "t": 0.5,
+       "a": [
+        2.06,
+        1.438,
+        0.35
+       ]
+      },
+      {
+       "t": 1.3,
+       "a": [
+        2.06,
+        1.438,
+        0.35
+       ]
+      }
+     ],
+     "manos": [
+      {
+       "t": -1,
+       "dura": 0.05,
+       "lado": "izq"
+      },
+      {
+       "t": -1,
+       "dura": 0.05,
+       "lado": "der"
+      }
+     ],
+     "viento": 0.35
+    },
+    {
+     "personaje": "Alma",
+     "pos": [
+      2.06,
+      0.35
+     ],
+     "giro": -90,
+     "emociones": [
+      {
+       "t": 0,
+       "emocion": "sorpresa",
+       "fuerza": 0.5,
+       "dura": 0.05
+      },
+      {
+       "t": 0.6,
+       "emocion": "aguanta",
+       "fuerza": 1,
+       "dura": 0.35
+      },
+      {
+       "t": 1.2,
+       "emocion": "aguanta",
+       "fuerza": 1,
+       "dura": 0.45
+      }
+     ],
+     "cabeza": [
+      {
+       "t": 0,
+       "dura": 0.05,
+       "giro": [
+        28,
+        -15.51,
+        0
+       ]
+      },
+      {
+       "t": 0.6,
+       "dura": 0.35,
+       "giro": [
+        3.143,
+        60.474,
+        0
+       ]
+      },
+      {
+       "t": 1.2,
+       "dura": 0.45,
+       "giro": [
+        3.143,
+        60.474,
+        0
+       ]
+      }
+     ],
+     "tronco": [
+      {
+       "t": 0,
+       "dura": 0.25,
+       "giro": [
+        0,
+        -4.739,
+        0
+       ]
+      },
+      {
+       "t": 0.6,
+       "dura": 0.55,
+       "giro": [
+        0,
+        18.478,
+        0
+       ]
+      },
+      {
+       "t": 1.2,
+       "dura": 0.65,
+       "giro": [
+        0,
+        18.478,
+        0
+       ]
+      }
+     ],
+     "mira": [
+      {
+       "t": 0,
+       "a": [
+        1.3,
+        0.45,
+        0.05
+       ]
+      },
+      {
+       "t": 0.6,
+       "a": [
+        2.02,
+        1.408,
+        0.73
+       ]
+      },
+      {
+       "t": 1.2,
+       "a": [
+        2.02,
+        1.408,
+        0.73
+       ]
+      }
+     ],
+     "manos": [
+      {
+       "t": -1,
+       "dura": 0.05,
+       "lado": "izq"
+      },
+      {
+       "t": -1,
+       "dura": 0.05,
+       "lado": "der"
+      },
+      {
+       "t": 1.2,
+       "dura": 0.5,
+       "lado": "der",
+       "en": [
+        1.9,
+        1.288,
+        0.33
+       ],
+       "dedos": [
+        0,
+        0.5,
+        0.8
+       ],
+       "palma": [
+        1,
+        0.1,
+        0
+       ],
+       "forma": "relajada"
+      }
+     ],
+     "viento": 0.3
+    }
+   ],
+   "acciones": [
+    {
+     "pieza": "puerta",
+     "tipo": "girar",
+     "grados": 96,
+     "inicio": -2,
+     "fin": -1
+    }
+   ],
+   "ambiente": {
+    "noche": 1,
+    "lampara": 1,
+    "puerta": 1
+   }
+  },
+  {
+   "id": "p12",
+   "escenario": "salon-nochevieja",
+   "duracion": 1.4,
+   "sala": "salon",
+   "acabado": {
+    "saturacion": 1.16,
+    "contraste": 1.05,
+    "vineta": 0.18
+   },
+   "altura_subtitulos": 0.79,
+   "camara": {
+    "fov": 28,
+    "pulso": 0.0015,
+    "desenfoque": 0.016,
+    "claves": [
+     {
+      "t": 0,
+      "pos": [
+       0.32,
+       0.34,
+       1.92
+      ],
+      "mira": [
+       -0.52,
+       0.21,
+       0.92
+      ],
+      "foco": [
+       -0.4,
+       0.26,
+       1
+      ]
+     },
+     {
+      "t": 1.7,
+      "pos": [
+       0.24,
+       0.33,
+       1.82
+      ],
+      "mira": [
+       -0.52,
+       0.21,
+       0.92
+      ],
+      "foco": [
+       -0.4,
+       0.26,
+       1
+      ]
+     }
+    ]
+   },
+   "luces": [
+    {
+     "color": "#ffcb94",
+     "fuerza": 2.5,
+     "desde": [
+      1.5,
+      2.3,
+      1.6
+     ],
+     "hacia": [
+      -0.64,
+      0.281,
+      0.885
+     ],
+     "sombra": true,
+     "alcance": 1.5,
+     "con": "lampara"
+    },
+    {
+     "color": "#ffb98c",
+     "fuerza": 0.86,
+     "desde": [
+      1.106,
+      1.048,
+      1.446
+     ],
+     "hacia": [
+      -0.64,
+      0.281,
+      0.885
+     ],
+     "con": "lampara"
+    },
+    {
+     "color": "#ffb36b",
+     "fuerza": 1.5,
+     "desde": [
+      -2.177,
+      1.122,
+      0.403
+     ],
+     "hacia": [
+      -0.64,
+      0.281,
+      0.885
+     ],
+     "con": "lampara"
+    },
+    {
+     "color": "#6f93ff",
+     "fuerza": 1.3,
+     "desde": [
+      -2.177,
+      1.122,
+      0.403
+     ],
+     "hacia": [
+      -0.64,
+      0.281,
+      0.885
+     ],
+     "con": "noche"
+    },
+    {
+     "color": "#fff0d0",
+     "fuerza": 2.2,
+     "desde": [
+      3.6,
+      1.9,
+      0.55
+     ],
+     "hacia": [
+      -0.64,
+      0.281,
+      0.885
+     ],
+     "sombra": true,
+     "alcance": 1.5,
+     "con": "puerta"
+    }
+   ],
+   "actores": [
+    {
+     "personaje": "Negro",
+     "pos": [
+      -0.86,
+      0.82
+     ],
+     "giro": 50,
+     "pose": "sentado",
+     "mira": [
+      {
+       "t": 0,
+       "a": [
+        1.3,
+        0.35,
+        0.1
+       ]
+      }
+     ],
+     "parpado": 0.4
+    },
+    {
+     "personaje": "Naranja",
+     "pos": [
+      -0.42,
+      0.95
+     ],
+     "giro": 35,
+     "pose": "sentado",
+     "mira": [
+      {
+       "t": 0,
+       "a": [
+        1.1,
+        0.3,
+        1.1
+       ]
+      },
+      {
+       "t": 0.4,
+       "a": "camara",
+       "dura": 0.35
+      }
+     ],
+     "tapa": [
+      {
+       "t": 0,
+       "cuanto": 0
+      },
+      {
+       "t": 0.4,
+       "cuanto": 1,
+       "dura": 0.3
+      }
+     ]
+    }
+   ],
+   "ambiente": {
+    "noche": 1,
+    "lampara": 1,
+    "puerta": 1
+   },
+   "ruidos": [
+    {
+     "tipo": "maullido",
+     "t": 0.55,
+     "volumen": 0.22
+    }
+   ]
+  },
+  {
+   "id": "p13",
+   "escenario": "salon-nochevieja",
+   "duracion": 1.8,
+   "sala": "salon",
+   "acabado": {
+    "saturacion": 1.16,
+    "contraste": 1.05,
+    "vineta": 0.18
+   },
+   "altura_subtitulos": 0.79,
+   "camara": {
+    "fov": 52,
+    "pulso": 0.0015,
+    "desenfoque": 0.016,
+    "claves": [
+     {
+      "t": 0,
+      "pos": [
+       0.05,
+       1,
+       1.75
+      ],
+      "mira": [
+       0,
+       0.8,
+       -0.5
+      ],
+      "foco": [
+       0,
+       0.65,
+       -0.1
+      ]
+     },
+     {
+      "t": 2,
+      "pos": [
+       0.03,
+       0.9,
+       1.25
+      ],
+      "mira": [
+       0,
+       0.76,
+       -0.5
+      ],
+      "foco": [
+       0,
+       0.65,
+       -0.1
+      ]
+     }
+    ]
+   },
+   "luces": [
+    {
+     "color": "#ffcb94",
+     "fuerza": 2.5,
+     "desde": [
+      1.5,
+      2.3,
+      1.6
+     ],
+     "hacia": [
+      -0.196,
+      0.887,
+      -0.375
+     ],
+     "sombra": true,
+     "alcance": 1.5,
+     "con": "lampara"
+    },
+    {
+     "color": "#ffb98c",
+     "fuerza": 0.86,
+     "desde": [
+      0.881,
+      1.671,
+      1.109
+     ],
+     "hacia": [
+      -0.196,
+      0.887,
+      -0.375
+     ],
+     "con": "lampara"
+    },
+    {
+     "color": "#ffb36b",
+     "fuerza": 1.5,
+     "desde": [
+      -1.15,
+      1.712,
+      -1.671
+     ],
+     "hacia": [
+      -0.196,
+      0.887,
+      -0.375
+     ],
+     "con": "lampara"
+    },
+    {
+     "color": "#6f93ff",
+     "fuerza": 1.3,
+     "desde": [
+      -1.15,
+      1.712,
+      -1.671
+     ],
+     "hacia": [
+      -0.196,
+      0.887,
+      -0.375
+     ],
+     "con": "noche"
+    },
+    {
+     "color": "#fff0d0",
+     "fuerza": 2.2,
+     "desde": [
+      3.6,
+      1.9,
+      0.55
+     ],
+     "hacia": [
+      -0.196,
+      0.887,
+      -0.375
+     ],
+     "sombra": true,
+     "alcance": 1.5,
+     "con": "puerta"
+    },
+    {
+     "color": "#ffe0a0",
+     "hacia": [
+      -0.196,
+      0.887,
+      -0.375
+     ],
+     "punto": true,
+     "desde": [
+      0,
+      1.3,
+      0.4
+     ],
+     "fuerza": 1.4
+    }
+   ],
+   "actores": [
+    {
+     "personaje": "Leo",
+     "pos": [
+      0.36,
+      -0.6
+     ],
+     "giro": -16,
+     "emociones": [
+      {
+       "t": 0,
+       "emocion": "neutro",
+       "fuerza": 1,
+       "dura": 0.05
+      },
+      {
+       "t": 0.15,
+       "emocion": "sorpresa",
+       "fuerza": 1,
+       "dura": 0.2
+      }
+     ],
+     "cabeza": [
+      {
+       "t": 0,
+       "dura": 0.05,
+       "giro": [
+        28,
+        -16.114,
+        0
+       ]
+      },
+      {
+       "t": 0.15,
+       "dura": 0.2,
+       "giro": [
+        28,
+        -16.114,
+        0
+       ]
+      }
+     ],
+     "tronco": [
+      {
+       "t": 0,
+       "dura": 0.25,
+       "giro": [
+        0,
+        -2.686,
+        0
+       ]
+      },
+      {
+       "t": 0.15,
+       "dura": 0.4,
+       "giro": [
+        -6,
+        -2.686,
+        0
+       ]
+      }
+     ],
+     "mira": [
+      {
+       "t": 0,
+       "a": [
+        0,
+        0.6,
+        -0.1
+       ]
+      },
+      {
+       "t": 0.15,
+       "a": [
+        0,
+        0.6,
+        -0.1
+       ]
+      }
+     ],
+     "manos": [
+      {
+       "t": -1,
+       "dura": 0.05,
+       "lado": "izq"
+      },
+      {
+       "t": -1,
+       "dura": 0.05,
+       "lado": "der"
+      }
+     ],
+     "cuerpo": [
+      {
+       "t": 0,
+       "cadera": [
+        0.36,
+        0.37,
+        -0.6
+       ],
+       "giro": [
+        4,
+        -16,
+        0
+       ],
+       "tronco": [
+        0,
+        0,
+        0
+       ],
+       "izq": [
+        0.1,
+        0.06,
+        -0.27
+       ],
+       "der": [
+        -0.1,
+        0.06,
+        -0.27
+       ],
+       "rodilla": [
+        0.1,
+        -1,
+        0.5
+       ],
+       "punta": 125,
+       "brazos": [
+        0.16,
+        0.42,
+        0.16
+       ],
+       "dedos": [
+        0.25,
+        -0.35,
+        1
+       ],
+       "palma": [
+        0,
+        -1,
+        0
+       ],
+       "firme": 0.6,
+       "gatea": 0
+      }
+     ],
+     "ojos_rojos": 0.9
+    },
+    {
+     "personaje": "Rubio",
+     "pos": [
+      -0.36,
+      -0.6
+     ],
+     "giro": 16,
+     "emociones": [
+      {
+       "t": 0,
+       "emocion": "neutro",
+       "fuerza": 1,
+       "dura": 0.05
+      },
+      {
+       "t": 0.15,
+       "emocion": "boquiabierto",
+       "fuerza": 0.8,
+       "dura": 0.2
+      }
+     ],
+     "cabeza": [
+      {
+       "t": 0,
+       "dura": 0.05,
+       "giro": [
+        28,
+        16.161,
+        0
+       ]
+      },
+      {
+       "t": 0.15,
+       "dura": 0.2,
+       "giro": [
+        28,
+        16.161,
+        0
+       ]
+      }
+     ],
+     "tronco": [
+      {
+       "t": 0,
+       "dura": 0.25,
+       "giro": [
+        0,
+        2.694,
+        0
+       ]
+      },
+      {
+       "t": 0.15,
+       "dura": 0.4,
+       "giro": [
+        -6,
+        2.694,
+        0
+       ]
+      }
+     ],
+     "mira": [
+      {
+       "t": 0,
+       "a": [
+        0,
+        0.6,
+        -0.1
+       ]
+      },
+      {
+       "t": 0.15,
+       "a": [
+        0,
+        0.6,
+        -0.1
+       ]
+      }
+     ],
+     "manos": [
+      {
+       "t": -1,
+       "dura": 0.05,
+       "lado": "izq"
+      },
+      {
+       "t": -1,
+       "dura": 0.05,
+       "lado": "der"
+      }
+     ],
+     "cuerpo": [
+      {
+       "t": 0,
+       "cadera": [
+        -0.36,
+        0.37,
+        -0.6
+       ],
+       "giro": [
+        4,
+        16,
+        0
+       ],
+       "tronco": [
+        0,
+        0,
+        0
+       ],
+       "izq": [
+        0.1,
+        0.06,
+        -0.27
+       ],
+       "der": [
+        -0.1,
+        0.06,
+        -0.27
+       ],
+       "rodilla": [
+        0.1,
+        -1,
+        0.5
+       ],
+       "punta": 125,
+       "brazos": [
+        0.16,
+        0.42,
+        0.16
+       ],
+       "dedos": [
+        0.25,
+        -0.35,
+        1
+       ],
+       "palma": [
+        0,
+        -1,
+        0
+       ],
+       "firme": 0.6,
+       "gatea": 0
+      }
+     ],
+     "ojos_rojos": 0.8
+    },
+    {
+     "personaje": "Rizos",
+     "pos": [
+      0,
+      -1.02
+     ],
+     "giro": 0,
+     "emociones": [
+      {
+       "t": 0,
+       "emocion": "ido",
+       "fuerza": 1,
+       "dura": 0.05
+      },
+      {
+       "t": 0.2,
+       "emocion": "sorpresa",
+       "fuerza": 1,
+       "dura": 0.2
+      }
+     ],
+     "cabeza": [
+      {
+       "t": 0,
+       "dura": 0.05,
+       "giro": [
+        21.467,
+        0,
+        0
+       ]
+      },
+      {
+       "t": 0.2,
+       "dura": 0.2,
+       "giro": [
+        21.467,
+        0,
+        0
+       ]
+      }
+     ],
+     "tronco": [
+      {
+       "t": 0,
+       "dura": 0.25,
+       "giro": [
+        0,
+        0,
+        0
+       ]
+      },
+      {
+       "t": 0.2,
+       "dura": 0.4,
+       "giro": [
+        0,
+        0,
+        0
+       ]
+      }
+     ],
+     "mira": [
+      {
+       "t": 0,
+       "a": [
+        0,
+        0.6,
+        -0.1
+       ]
+      },
+      {
+       "t": 0.2,
+       "a": [
+        0,
+        0.6,
+        -0.1
+       ]
+      }
+     ],
+     "manos": [
+      {
+       "t": -1,
+       "dura": 0.05,
+       "lado": "izq"
+      },
+      {
+       "t": -1,
+       "dura": 0.05,
+       "lado": "der"
+      }
+     ],
+     "cuerpo": [
+      {
+       "t": 0,
+       "cadera": [
+        0,
+        0.47,
+        -1.02
+       ],
+       "giro": [
+        -6,
+        0,
+        0
+       ],
+       "tronco": [
+        4,
+        0,
+        0
+       ],
+       "izq": [
+        0.12,
+        0.085,
+        0.45
+       ],
+       "der": [
+        -0.12,
+        0.085,
+        0.47
+       ],
+       "rodilla": [
+        0.3,
+        0.8,
+        1
+       ],
+       "punta": 0,
+       "brazos": [
+        0.17,
+        0.6,
+        0.22
+       ],
+       "dedos": [
+        0.25,
+        -0.1,
+        1
+       ],
+       "palma": [
+        0,
+        -1,
+        0
+       ],
+       "firme": 0.85,
+       "gatea": 0
+      }
+     ],
+     "ojos_rojos": 0.9
+    },
+    {
+     "personaje": "Duende",
+     "pos": [
+      0,
+      0
+     ],
+     "giro": 0,
+     "emociones": [
+      {
+       "t": 0,
+       "emocion": "valiente",
+       "fuerza": 1,
+       "dura": 0.05
+      }
+     ],
+     "cabeza": [
+      {
+       "t": 0,
+       "dura": 0.05,
+       "giro": [
+        -3.652,
+        1.239,
+        0
+       ]
+      }
+     ],
+     "tronco": [
+      {
+       "t": 0,
+       "dura": 0.25,
+       "giro": [
+        0,
+        0,
+        0
+       ]
+      }
+     ],
+     "mira": [
+      {
+       "t": 0,
+       "a": "camara"
+      }
+     ],
+     "manos": [
+      {
+       "t": -1,
+       "dura": 0.05,
+       "lado": "izq"
+      },
+      {
+       "t": -1,
+       "dura": 0.05,
+       "lado": "der"
+      },
+      {
+       "t": -1,
+       "dura": 0.05,
+       "lado": "izq",
+       "local": true,
+       "en": [
+        0.2,
+        0.42,
+        0.02
+       ],
+       "dedos": [
+        -0.5,
+        -0.5,
+        0.5
+       ],
+       "palma": [
+        -0.8,
+        0,
+        -0.4
+       ]
+      },
+      {
+       "t": -1,
+       "dura": 0.05,
+       "lado": "der",
+       "local": true,
+       "en": [
+        -0.2,
+        0.42,
+        0.02
+       ],
+       "dedos": [
+        0.5,
+        -0.5,
+        0.5
+       ],
+       "palma": [
+        0.8,
+        0,
+        -0.4
+       ]
+      }
+     ],
+     "ver": [
+      [
+       0.22,
+       99
+      ]
+     ],
+     "marco": {
+      "pos": [
+       0,
+       0.362,
+       -0.1
+      ],
+      "escala": 0.5
+     }
+    },
+    {
+     "personaje": "Negro",
+     "pos": [
+      -0.98,
+      0.35
+     ],
+     "giro": 60,
+     "pose": "sentado",
+     "mira": [
+      {
+       "t": 0,
+       "a": [
+        0,
+        0.6,
+        -0.1
+       ]
+      }
+     ]
+    }
+   ],
+   "ambiente": {
+    "noche": 1,
+    "lampara": 1,
+    "puerta": 0.35
+   },
+   "ruidos": [
+    {
+     "tipo": "explosion",
+     "t": 0,
+     "volumen": 0.55
+    },
+    {
+     "tipo": "destello",
+     "t": 0.35,
+     "volumen": 0.16
+    }
+   ],
+   "fiesta": [
+    {
+     "tipo": "humo",
+     "en": [
+      0,
+      0.5,
+      -0.08
+     ],
+     "tam": [
+      1.7,
+      1.1,
+      1
+     ],
+     "cuantos": 20,
+     "fuerza": 0.85,
+     "bola": 0.55,
+     "golpe": true,
+     "suelo": 0.37,
+     "inicio": 0.02,
+     "apaga": 2.2,
+     "color": "#8a6a50",
+     "luz": "#fff0d0"
+    },
+    {
+     "tipo": "confeti",
+     "en": [
+      0,
+      0.7,
+      -0.05
+     ],
+     "inicio": 0.16,
+     "cuantos": 420,
+     "fuerza": 0.8
+    },
+    {
+     "tipo": "destellos",
+     "en": [
+      0,
+      0.8,
+      0
+     ],
+     "tam": [
+      1.4,
+      1.2,
+      0.6
+     ],
+     "cuantos": 26,
+     "inicio": 0.2
+    }
+   ]
+  },
+  {
+   "id": "p14",
+   "escenario": "salon-nochevieja",
+   "duracion": 5.066666666666666,
+   "sala": "salon",
+   "acabado": {
+    "saturacion": 1.16,
+    "contraste": 1.05,
+    "vineta": 0.18
+   },
+   "altura_subtitulos": 0.79,
+   "corte": 0.05,
+   "sujeto": "Duende",
+   "camara": {
+    "fov": 34,
+    "pulso": 0.0015,
+    "desenfoque": 0.016,
+    "claves": [
+     {
+      "t": 0,
+      "pos": [
+       1.02,
+       0.6,
+       -0.02
+      ],
+      "mira": [
+       0,
+       0.665,
+       -0.13
+      ],
+      "foco": [
+       0.05,
+       0.831,
+       -0.1
+      ]
+     },
+     {
+      "t": 4.6,
+      "pos": [
+       0.84,
+       0.58,
+       -0.05
+      ],
+      "mira": [
+       0,
+       0.685,
+       -0.13
+      ],
+      "foco": [
+       0.05,
+       0.831,
+       -0.1
+      ]
+     }
+    ]
+   },
+   "luces": [
+    {
+     "color": "#ffcb94",
+     "fuerza": 2.5,
+     "desde": [
+      1.5,
+      2.3,
+      1.6
+     ],
+     "hacia": [
+      0.05,
+      0.831,
+      -0.1
+     ],
+     "sombra": true,
+     "alcance": 1.5,
+     "con": "lampara"
+    },
+    {
+     "color": "#ffb98c",
+     "fuerza": 0.86,
+     "desde": [
+      1.673,
+      1.162,
+      -0.845
+     ],
+     "hacia": [
+      0.05,
+      0.831,
+      -0.1
+     ],
+     "con": "lampara"
+    },
+    {
+     "color": "#ffb36b",
+     "fuerza": 1.5,
+     "desde": [
+      -1.372,
+      2.054,
+      0.564
+     ],
+     "hacia": [
+      0.05,
+      0.831,
+      -0.1
+     ],
+     "con": "lampara"
+    },
+    {
+     "color": "#6f93ff",
+     "fuerza": 1.3,
+     "desde": [
+      -1.372,
+      2.054,
+      0.564
+     ],
+     "hacia": [
+      0.05,
+      0.831,
+      -0.1
+     ],
+     "con": "noche"
+    },
+    {
+     "color": "#fff0d0",
+     "fuerza": 2.2,
+     "desde": [
+      3.6,
+      1.9,
+      0.55
+     ],
+     "hacia": [
+      0.05,
+      0.831,
+      -0.1
+     ],
+     "sombra": true,
+     "alcance": 1.5,
+     "con": "puerta"
+    }
+   ],
+   "actores": [
+    {
+     "personaje": "Rubio",
+     "pos": [
+      -0.36,
+      -0.6
+     ],
+     "giro": 16,
+     "emociones": [
+      {
+       "t": 0,
+       "emocion": "embobado",
+       "fuerza": 0.7,
+       "dura": 0.05
+      }
+     ],
+     "cabeza": [
+      {
+       "t": 0,
+       "dura": 0.05,
+       "giro": [
+        24.463,
+        16.161,
+        0
+       ]
+      }
+     ],
+     "tronco": [
+      {
+       "t": 0,
+       "dura": 0.25,
+       "giro": [
+        0,
+        2.694,
+        0
+       ]
+      }
+     ],
+     "mira": [
+      {
+       "t": 0,
+       "a": [
+        0,
+        0.7,
+        -0.1
+       ]
+      }
+     ],
+     "manos": [
+      {
+       "t": -1,
+       "dura": 0.05,
+       "lado": "izq"
+      },
+      {
+       "t": -1,
+       "dura": 0.05,
+       "lado": "der"
+      }
+     ],
+     "cuerpo": [
+      {
+       "t": 0,
+       "cadera": [
+        -0.36,
+        0.37,
+        -0.6
+       ],
+       "giro": [
+        4,
+        16,
+        0
+       ],
+       "tronco": [
+        0,
+        0,
+        0
+       ],
+       "izq": [
+        0.1,
+        0.06,
+        -0.27
+       ],
+       "der": [
+        -0.1,
+        0.06,
+        -0.27
+       ],
+       "rodilla": [
+        0.1,
+        -1,
+        0.5
+       ],
+       "punta": 125,
+       "brazos": [
+        0.16,
+        0.42,
+        0.16
+       ],
+       "dedos": [
+        0.25,
+        -0.35,
+        1
+       ],
+       "palma": [
+        0,
+        -1,
+        0
+       ],
+       "firme": 0.6,
+       "gatea": 0
+      }
+     ],
+     "ojos_rojos": 0.8
+    },
+    {
+     "personaje": "Duende",
+     "pos": [
+      0.1,
+      0
+     ],
+     "giro": 95,
+     "emociones": [
+      {
+       "t": 0,
+       "emocion": "valiente",
+       "fuerza": 1,
+       "dura": 0.05
+      },
+      {
+       "t": 1.5,
+       "emocion": "valiente",
+       "fuerza": 1,
+       "dura": 0.45
+      },
+      {
+       "t": 2.9,
+       "emocion": "enfado",
+       "fuerza": 0.5,
+       "dura": 0.45
+      }
+     ],
+     "cabeza": [
+      {
+       "t": 0,
+       "dura": 0.05,
+       "giro": [
+        -5.877,
+        17.816,
+        0
+       ]
+      },
+      {
+       "t": 1.5,
+       "dura": 0.45,
+       "giro": [
+        -0.99,
+        14.088,
+        -6
+       ]
+      },
+      {
+       "t": 2.9,
+       "dura": 0.45,
+       "giro": [
+        -2.813,
+        7.015,
+        0
+       ]
+      }
+     ],
+     "tronco": [
+      {
+       "t": 0,
+       "dura": 0.25,
+       "giro": [
+        0,
+        5.444,
+        0
+       ]
+      },
+      {
+       "t": 1.5,
+       "dura": 0.65,
+       "giro": [
+        0,
+        4.305,
+        0
+       ]
+      },
+      {
+       "t": 2.9,
+       "dura": 0.65,
+       "giro": [
+        0,
+        2.144,
+        0
+       ]
+      }
+     ],
+     "mira": [
+      {
+       "t": 0,
+       "a": [
+        0.75,
+        0.95,
+        -0.5
+       ]
+      },
+      {
+       "t": 1.5,
+       "a": [
+        0.75,
+        0.85,
+        -0.42
+       ]
+      },
+      {
+       "t": 2.9,
+       "a": [
+        1,
+        0.9,
+        -0.35
+       ]
+      }
+     ],
+     "manos": [
+      {
+       "t": -1,
+       "dura": 0.05,
+       "lado": "izq"
+      },
+      {
+       "t": -1,
+       "dura": 0.05,
+       "lado": "der"
+      },
+      {
+       "t": -1,
+       "dura": 0.05,
+       "lado": "der",
+       "local": true,
+       "en": [
+        -0.2,
+        0.42,
+        0.02
+       ],
+       "dedos": [
+        0.5,
+        -0.5,
+        0.5
+       ],
+       "palma": [
+        0.8,
+        0,
+        -0.4
+       ]
+      },
+      {
+       "t": -1,
+       "dura": 0.05,
+       "lado": "izq",
+       "local": true,
+       "en": [
+        0.2,
+        0.42,
+        0.02
+       ],
+       "dedos": [
+        -0.5,
+        -0.5,
+        0.5
+       ],
+       "palma": [
+        -0.8,
+        0,
+        -0.4
+       ]
+      },
+      {
+       "t": 0.25,
+       "dura": 0.25,
+       "lado": "izq",
+       "local": true,
+       "en": [
+        0.2,
+        0.98,
+        0.2
+       ],
+       "dedos": [
+        0.1,
+        1,
+        0.1
+       ],
+       "palma": [
+        -0.2,
+        0,
+        1
+       ],
+       "forma": "abierta"
+      },
+      {
+       "t": 1.2,
+       "dura": 0.35,
+       "lado": "izq",
+       "local": true,
+       "en": [
+        0.3,
+        0.62,
+        0.22
+       ],
+       "dedos": [
+        0.8,
+        -0.1,
+        0.6
+       ],
+       "palma": [
+        0,
+        -1,
+        0
+       ]
+      },
+      {
+       "t": 2.9,
+       "dura": 0.25,
+       "lado": "izq",
+       "local": true,
+       "en": [
+        0.14,
+        1.05,
+        0.16
+       ],
+       "dedos": [
+        0.1,
+        1,
+        0.1
+       ],
+       "palma": [
+        -0.4,
+        0,
+        1
+       ]
+      }
+     ],
+     "marco": {
+      "pos": [
+       0,
+       0.362,
+       -0.1
+      ],
+      "escala": 0.5
+     }
+    }
+   ],
+   "ambiente": {
+    "noche": 1,
+    "lampara": 1,
+    "puerta": 0.35
+   },
+   "fiesta": [
+    {
+     "tipo": "confeti",
+     "en": [
+      0,
+      0.9,
+      -0.3
+     ],
+     "lluvia": [
+      2.2,
+      1.6,
+      1.6
+     ],
+     "inicio": -1.2,
+     "cuantos": 130
+    },
+    {
+     "tipo": "humo",
+     "en": [
+      -0.2,
+      0.42,
+      -0.2
+     ],
+     "tam": [
+      1.2,
+      0.15,
+      0.8
+     ],
+     "cuantos": 8,
+     "fuerza": 0.32,
+     "bola": 0.45,
+     "color": "#a88a70",
+     "luz": "#ffe8c8"
+    }
+   ],
+   "dialogos": [
+    {
+     "personaje": "Duende",
+     "texto": "[booming general voice, commanding, energetic, fast] ¡Señores! ¡El sofá estará aquí mañana! [triumphant shout] ¡La fiesta, no!",
+     "inicio": 0.2
+    }
+   ]
+  },
+  {
+   "id": "p15",
+   "escenario": "salon-nochevieja",
+   "duracion": 1.9,
+   "sala": "salon",
+   "acabado": {
+    "saturacion": 1.16,
+    "contraste": 1.05,
+    "vineta": 0.18
+   },
+   "altura_subtitulos": 0.79,
+   "camara": {
+    "fov": 42,
+    "pulso": 0.0015,
+    "desenfoque": 0.016,
+    "claves": [
+     {
+      "t": 0,
+      "pos": [
+       0,
+       1.02,
+       1.62
+      ],
+      "mira": [
+       0,
+       1.05,
+       -0.9
+      ],
+      "foco": [
+       0,
+       1.05,
+       -0.72
+      ]
+     },
+     {
+      "t": 2.4,
+      "pos": [
+       0,
+       1.03,
+       1.38
+      ],
+      "mira": [
+       0,
+       1.06,
+       -0.9
+      ],
+      "foco": [
+       0,
+       1.05,
+       -0.76
+      ]
+     }
+    ]
+   },
+   "luces": [
+    {
+     "color": "#ffcb94",
+     "fuerza": 2.5,
+     "desde": [
+      1.5,
+      2.3,
+      1.6
+     ],
+     "hacia": [
+      0,
+      1.107,
+      -0.708
+     ],
+     "sombra": true,
+     "alcance": 1.5,
+     "con": "lampara"
+    },
+    {
+     "color": "#ffb98c",
+     "fuerza": 0.86,
+     "desde": [
+      0.899,
+      1.747,
+      0.891
+     ],
+     "hacia": [
+      0,
+      1.107,
+      -0.708
+     ],
+     "con": "lampara"
+    },
+    {
+     "color": "#ffb36b",
+     "fuerza": 1.5,
+     "desde": [
+      -0.799,
+      2.059,
+      -2.107
+     ],
+     "hacia": [
+      0,
+      1.107,
+      -0.708
+     ],
+     "con": "lampara"
+    },
+    {
+     "color": "#6f93ff",
+     "fuerza": 1.3,
+     "desde": [
+      -0.799,
+      2.059,
+      -2.107
+     ],
+     "hacia": [
+      0,
+      1.107,
+      -0.708
+     ],
+     "con": "noche"
+    },
+    {
+     "color": "#fff0d0",
+     "fuerza": 2.2,
+     "desde": [
+      3.6,
+      1.9,
+      0.55
+     ],
+     "hacia": [
+      0,
+      1.107,
+      -0.708
+     ],
+     "sombra": true,
+     "alcance": 1.5,
+     "con": "puerta"
+    }
+   ],
+   "actores": [
+    {
+     "personaje": "Leo",
+     "pos": [
+      0.36,
+      -0.6
+     ],
+     "giro": -16,
+     "emociones": [
+      {
+       "t": 0,
+       "emocion": "emocion",
+       "fuerza": 1,
+       "dura": 0.05
+      }
+     ],
+     "cabeza": [
+      {
+       "t": 0,
+       "dura": 0.05,
+       "giro": [
+        19.003,
+        -16.66,
+        0
+       ]
+      }
+     ],
+     "tronco": [
+      {
+       "t": 0,
+       "dura": 0.25,
+       "giro": [
+        0,
+        -2.777,
+        0
+       ]
+      }
+     ],
+     "mira": [
+      {
+       "t": 0,
+       "a": [
+        -0.05,
+        0.75,
+        -0.05
+       ]
+      }
+     ],
+     "manos": [
+      {
+       "t": -1,
+       "dura": 0.05,
+       "lado": "izq"
+      },
+      {
+       "t": -1,
+       "dura": 0.05,
+       "lado": "der"
+      }
+     ],
+     "cuerpo": [
+      {
+       "t": 0,
+       "cadera": [
+        0.36,
+        0.37,
+        -0.6
+       ],
+       "giro": [
+        4,
+        -16,
+        0
+       ],
+       "tronco": [
+        0,
+        0,
+        0
+       ],
+       "izq": [
+        0.1,
+        0.06,
+        -0.27
+       ],
+       "der": [
+        -0.1,
+        0.06,
+        -0.27
+       ],
+       "rodilla": [
+        0.1,
+        -1,
+        0.5
+       ],
+       "punta": 125,
+       "brazos": [
+        0.16,
+        0.42,
+        0.16
+       ],
+       "dedos": [
+        0.25,
+        -0.35,
+        1
+       ],
+       "palma": [
+        0,
+        -1,
+        0
+       ],
+       "firme": 0.6,
+       "gatea": 0
+      }
+     ],
+     "ojos_rojos": 0.9,
+     "lagrima": {
+      "t": 0.4,
+      "dura": 1.8
+     },
+     "brillo_ojos": 1.9
+    },
+    {
+     "personaje": "Rubio",
+     "pos": [
+      -0.36,
+      -0.6
+     ],
+     "giro": 16,
+     "emociones": [
+      {
+       "t": 0,
+       "emocion": "emocion",
+       "fuerza": 1,
+       "dura": 0.05
+      }
+     ],
+     "cabeza": [
+      {
+       "t": 0,
+       "dura": 0.05,
+       "giro": [
+        19.789,
+        16.702,
+        0
+       ]
+      }
+     ],
+     "tronco": [
+      {
+       "t": 0,
+       "dura": 0.25,
+       "giro": [
+        0,
+        2.784,
+        0
+       ]
+      }
+     ],
+     "mira": [
+      {
+       "t": 0,
+       "a": [
+        0.05,
+        0.75,
+        -0.05
+       ]
+      }
+     ],
+     "manos": [
+      {
+       "t": -1,
+       "dura": 0.05,
+       "lado": "izq"
+      },
+      {
+       "t": -1,
+       "dura": 0.05,
+       "lado": "der"
+      }
+     ],
+     "cuerpo": [
+      {
+       "t": 0,
+       "cadera": [
+        -0.36,
+        0.37,
+        -0.6
+       ],
+       "giro": [
+        4,
+        16,
+        0
+       ],
+       "tronco": [
+        0,
+        0,
+        0
+       ],
+       "izq": [
+        0.1,
+        0.06,
+        -0.27
+       ],
+       "der": [
+        -0.1,
+        0.06,
+        -0.27
+       ],
+       "rodilla": [
+        0.1,
+        -1,
+        0.5
+       ],
+       "punta": 125,
+       "brazos": [
+        0.16,
+        0.42,
+        0.16
+       ],
+       "dedos": [
+        0.25,
+        -0.35,
+        1
+       ],
+       "palma": [
+        0,
+        -1,
+        0
+       ],
+       "firme": 0.6,
+       "gatea": 0
+      }
+     ],
+     "ojos_rojos": 0.8,
+     "lagrima": {
+      "t": 0.7,
+      "dura": 1.8
+     },
+     "brillo_ojos": 1.9
+    },
+    {
+     "personaje": "Rizos",
+     "pos": [
+      0,
+      -1.02
+     ],
+     "giro": 0,
+     "emociones": [
+      {
+       "t": 0,
+       "emocion": "emocion",
+       "fuerza": 1,
+       "dura": 0.05
+      },
+      {
+       "t": 1.3,
+       "emocion": "emocion",
+       "fuerza": 1,
+       "dura": 0.45
+      }
+     ],
+     "cabeza": [
+      {
+       "t": 0,
+       "dura": 0.05,
+       "giro": [
+        12.429,
+        0,
+        0
+       ]
+      },
+      {
+       "t": 1.3,
+       "dura": 0.45,
+       "giro": [
+        -3.106,
+        0,
+        0
+       ]
+      }
+     ],
+     "tronco": [
+      {
+       "t": 0,
+       "dura": 0.25,
+       "giro": [
+        0,
+        0,
+        0
+       ]
+      },
+      {
+       "t": 1.3,
+       "dura": 0.65,
+       "giro": [
+        0,
+        0,
+        0
+       ]
+      }
+     ],
+     "mira": [
+      {
+       "t": 0,
+       "a": [
+        0,
+        0.8,
+        0.1
+       ]
+      },
+      {
+       "t": 1.3,
+       "a": [
+        0,
+        1.35,
+        1.2
+       ]
+      }
+     ],
+     "manos": [
+      {
+       "t": -1,
+       "dura": 0.05,
+       "lado": "izq"
+      },
+      {
+       "t": -1,
+       "dura": 0.05,
+       "lado": "der"
+      }
+     ],
+     "cuerpo": [
+      {
+       "t": 0,
+       "cadera": [
+        0,
+        0.47,
+        -1.02
+       ],
+       "giro": [
+        -6,
+        0,
+        0
+       ],
+       "tronco": [
+        4,
+        0,
+        0
+       ],
+       "izq": [
+        0.12,
+        0.085,
+        0.45
+       ],
+       "der": [
+        -0.12,
+        0.085,
+        0.47
+       ],
+       "rodilla": [
+        0.3,
+        0.8,
+        1
+       ],
+       "punta": 0,
+       "brazos": [
+        0.17,
+        0.6,
+        0.22
+       ],
+       "dedos": [
+        0.25,
+        -0.1,
+        1
+       ],
+       "palma": [
+        0,
+        -1,
+        0
+       ],
+       "firme": 0.85,
+       "gatea": 0
+      }
+     ],
+     "ojos_rojos": 0.9,
+     "lagrima": {
+      "t": 0.15,
+      "dura": 1.9
+     },
+     "brillo_ojos": 2
+    }
+   ],
+   "ambiente": {
+    "noche": 1,
+    "lampara": 1,
+    "puerta": 0.35
+   },
+   "fiesta": [
+    {
+     "tipo": "confeti",
+     "en": [
+      0,
+      0.6,
+      -0.6
+     ],
+     "lluvia": [
+      2,
+      2,
+      1
+     ],
+     "inicio": -1.2,
+     "cuantos": 90
+    }
+   ]
+  },
+  {
+   "id": "p16",
+   "escenario": "salon-nochevieja",
+   "duracion": 3.7,
+   "sala": "salon",
+   "acabado": {
+    "saturacion": 1.16,
+    "contraste": 1.05,
+    "vineta": 0.18
+   },
+   "altura_subtitulos": 0.79,
+   "corte": 0.1,
+   "sujeto": "Rizos",
+   "camara": {
+    "fov": 46,
+    "pulso": 0.0015,
+    "desenfoque": 0.016,
+    "claves": [
+     {
+      "t": 0,
+      "pos": [
+       0.5,
+       0.86,
+       1.35
+      ],
+      "mira": [
+       0,
+       0.92,
+       -0.7
+      ],
+      "foco": [
+       0,
+       1.174,
+       -1.068
+      ]
+     },
+     {
+      "t": 1.7,
+      "pos": [
+       0.48,
+       0.78,
+       1.3
+      ],
+      "mira": [
+       -0.01,
+       1.08,
+       -0.7
+      ],
+      "foco": [
+       0,
+       1.38,
+       -0.65
+      ]
+     },
+     {
+      "t": 4.5,
+      "pos": [
+       0.42,
+       0.8,
+       1.1
+      ],
+      "mira": [
+       -0.01,
+       1.08,
+       -0.7
+      ],
+      "foco": [
+       0,
+       1.38,
+       -0.65
+      ]
+     }
+    ]
+   },
+   "luces": [
+    {
+     "color": "#ffcb94",
+     "fuerza": 2.5,
+     "desde": [
+      1.5,
+      2.3,
+      1.6
+     ],
+     "hacia": [
+      0,
+      1.174,
+      -1.068
+     ],
+     "sombra": true,
+     "alcance": 1.5,
+     "con": "lampara"
+    },
+    {
+     "color": "#ffb98c",
+     "fuerza": 0.86,
+     "desde": [
+      1.196,
+      1.672,
+      0.306
+     ],
+     "hacia": [
+      0,
+      1.174,
+      -1.068
+     ],
+     "con": "lampara"
+    },
+    {
+     "color": "#ffb36b",
+     "fuerza": 1.5,
+     "desde": [
+      -1.058,
+      2.251,
+      -2.267
+     ],
+     "hacia": [
+      0,
+      1.174,
+      -1.068
+     ],
+     "con": "lampara"
+    },
+    {
+     "color": "#6f93ff",
+     "fuerza": 1.3,
+     "desde": [
+      -1.058,
+      2.251,
+      -2.267
+     ],
+     "hacia": [
+      0,
+      1.174,
+      -1.068
+     ],
+     "con": "noche"
+    },
+    {
+     "color": "#fff0d0",
+     "fuerza": 2.2,
+     "desde": [
+      3.6,
+      1.9,
+      0.55
+     ],
+     "hacia": [
+      0,
+      1.174,
+      -1.068
+     ],
+     "sombra": true,
+     "alcance": 1.5,
+     "con": "puerta"
+    }
+   ],
+   "actores": [
+    {
+     "personaje": "Leo",
+     "pos": [
+      0.36,
+      -0.6
+     ],
+     "giro": -16,
+     "emociones": [
+      {
+       "t": 0,
+       "emocion": "embobado",
+       "fuerza": 0.5,
+       "dura": 0.05
+      },
+      {
+       "t": 2.6,
+       "emocion": "sospecha",
+       "fuerza": 1,
+       "dura": 0.45
+      }
+     ],
+     "cabeza": [
+      {
+       "t": 0,
+       "dura": 0.05,
+       "giro": [
+        -6.73,
+        -62,
+        0
+       ]
+      },
+      {
+       "t": 2.6,
+       "dura": 0.45,
+       "giro": [
+        14.611,
+        -16.66,
+        0
+       ]
+      }
+     ],
+     "tronco": [
+      {
+       "t": 0,
+       "dura": 0.25,
+       "giro": [
+        0,
+        -15.826,
+        0
+       ]
+      },
+      {
+       "t": 2.6,
+       "dura": 0.65,
+       "giro": [
+        0,
+        -2.777,
+        0
+       ]
+      }
+     ],
+     "mira": [
+      {
+       "t": 0,
+       "a": [
+        0,
+        1.174,
+        -1.068
+       ]
+      },
+      {
+       "t": 2.6,
+       "a": [
+        -0.05,
+        0.831,
+        -0.05
+       ]
+      }
+     ],
+     "manos": [
+      {
+       "t": -1,
+       "dura": 0.05,
+       "lado": "izq"
+      },
+      {
+       "t": -1,
+       "dura": 0.05,
+       "lado": "der"
+      }
+     ],
+     "cuerpo": [
+      {
+       "t": 0,
+       "cadera": [
+        0.36,
+        0.37,
+        -0.6
+       ],
+       "giro": [
+        4,
+        -16,
+        0
+       ],
+       "tronco": [
+        0,
+        0,
+        0
+       ],
+       "izq": [
+        0.1,
+        0.06,
+        -0.27
+       ],
+       "der": [
+        -0.1,
+        0.06,
+        -0.27
+       ],
+       "rodilla": [
+        0.1,
+        -1,
+        0.5
+       ],
+       "punta": 125,
+       "brazos": [
+        0.16,
+        0.42,
+        0.16
+       ],
+       "dedos": [
+        0.25,
+        -0.35,
+        1
+       ],
+       "palma": [
+        0,
+        -1,
+        0
+       ],
+       "firme": 0.6,
+       "gatea": 0
+      }
+     ],
+     "ojos_rojos": 0.9
+    },
+    {
+     "personaje": "Rubio",
+     "pos": [
+      -0.36,
+      -0.6
+     ],
+     "giro": 16,
+     "emociones": [
+      {
+       "t": 0,
+       "emocion": "embobado",
+       "fuerza": 0.6,
+       "dura": 0.05
+      }
+     ],
+     "cabeza": [
+      {
+       "t": 0,
+       "dura": 0.05,
+       "giro": [
+        -5.802,
+        62,
+        0
+       ]
+      }
+     ],
+     "tronco": [
+      {
+       "t": 0,
+       "dura": 0.25,
+       "giro": [
+        0,
+        15.831,
+        0
+       ]
+      }
+     ],
+     "mira": [
+      {
+       "t": 0,
+       "a": [
+        0,
+        1.174,
+        -1.068
+       ]
+      }
+     ],
+     "manos": [
+      {
+       "t": -1,
+       "dura": 0.05,
+       "lado": "izq"
+      },
+      {
+       "t": -1,
+       "dura": 0.05,
+       "lado": "der"
+      }
+     ],
+     "cuerpo": [
+      {
+       "t": 0,
+       "cadera": [
+        -0.36,
+        0.37,
+        -0.6
+       ],
+       "giro": [
+        4,
+        16,
+        0
+       ],
+       "tronco": [
+        0,
+        0,
+        0
+       ],
+       "izq": [
+        0.1,
+        0.06,
+        -0.27
+       ],
+       "der": [
+        -0.1,
+        0.06,
+        -0.27
+       ],
+       "rodilla": [
+        0.1,
+        -1,
+        0.5
+       ],
+       "punta": 125,
+       "brazos": [
+        0.16,
+        0.42,
+        0.16
+       ],
+       "dedos": [
+        0.25,
+        -0.35,
+        1
+       ],
+       "palma": [
+        0,
+        -1,
+        0
+       ],
+       "firme": 0.6,
+       "gatea": 0
+      }
+     ],
+     "ojos_rojos": 0.8
+    },
+    {
+     "personaje": "Rizos",
+     "pos": [
+      0,
+      -1.02
+     ],
+     "giro": 0,
+     "emociones": [
+      {
+       "t": 0,
+       "emocion": "valiente",
+       "fuerza": 1,
+       "dura": 0.05
+      },
+      {
+       "t": 2.2,
+       "emocion": "sospecha",
+       "fuerza": 1,
+       "dura": 0.4
+      }
+     ],
+     "cabeza": [
+      {
+       "t": 0,
+       "dura": 0.05,
+       "giro": [
+        -5.531,
+        1.344,
+        0
+       ]
+      },
+      {
+       "t": 2.2,
+       "dura": 0.4,
+       "giro": [
+        13.02,
+        -2.025,
+        7
+       ]
+      }
+     ],
+     "tronco": [
+      {
+       "t": 0,
+       "dura": 0.25,
+       "giro": [
+        0,
+        0.224,
+        0
+       ]
+      },
+      {
+       "t": 2.2,
+       "dura": 0.6000000000000001,
+       "giro": [
+        0,
+        -0.337,
+        0
+       ]
+      }
+     ],
+     "mira": [
+      {
+       "t": 0,
+       "a": [
+        0.1,
+        1.6,
+        2
+       ]
+      },
+      {
+       "t": 2.2,
+       "a": [
+        -0.05,
+        0.831,
+        -0.05
+       ]
+      }
+     ],
+     "manos": [
+      {
+       "t": -1,
+       "dura": 0.05,
+       "lado": "izq"
+      },
+      {
+       "t": -1,
+       "dura": 0.05,
+       "lado": "der"
+      },
+      {
+       "t": 2.35,
+       "dura": 0.5,
+       "lado": "der",
+       "local": true,
+       "en": [
+        -0.16,
+        0.95,
+        0.4
+       ],
+       "dedos": [
+        0,
+        -0.25,
+        1
+       ],
+       "palma": [
+        0,
+        -1,
+        0
+       ]
+      }
+     ],
+     "cuerpo": [
+      {
+       "t": 0,
+       "cadera": [
+        0,
+        0.47,
+        -1.02
+       ],
+       "giro": [
+        -6,
+        0,
+        0
+       ],
+       "tronco": [
+        4,
+        0,
+        0
+       ],
+       "izq": [
+        0.12,
+        0.085,
+        0.45
+       ],
+       "der": [
+        -0.12,
+        0.085,
+        0.47
+       ],
+       "rodilla": [
+        0.3,
+        0.8,
+        1
+       ],
+       "punta": 0,
+       "brazos": [
+        0.17,
+        0.6,
+        0.22
+       ],
+       "dedos": [
+        0.25,
+        -0.1,
+        1
+       ],
+       "palma": [
+        0,
+        -1,
+        0
+       ],
+       "firme": 0.85,
+       "gatea": 0
+      },
+      {
+       "t": 0.05,
+       "dura": 1.5,
+       "cadera": [
+        0,
+        0.719,
+        -0.68
+       ],
+       "giro": [
+        0,
+        0,
+        0
+       ],
+       "tronco": [
+        0,
+        0,
+        0
+       ],
+       "izq": [
+        0.078,
+        0.085,
+        -0.02
+       ],
+       "der": [
+        -0.078,
+        0.085,
+        0.02
+       ],
+       "rodilla": [
+        0.12,
+        0,
+        1
+       ],
+       "punta": 0,
+       "brazos": [
+        0.235,
+        0.796,
+        0.06
+       ],
+       "dedos": [
+        0.05,
+        -1,
+        0.15
+       ],
+       "palma": [
+        1,
+        0,
+        0
+       ],
+       "firme": 0.5,
+       "gatea": 0
+      }
+     ],
+     "ojos_rojos": 0.9
+    },
+    {
+     "personaje": "Duende",
+     "pos": [
+      -0.1,
+      0.1
+     ],
+     "giro": 170,
+     "emociones": [
+      {
+       "t": 0,
+       "emocion": "neutro",
+       "fuerza": 1,
+       "dura": 0.05
+      }
+     ],
+     "cabeza": [
+      {
+       "t": 0,
+       "dura": 0.05,
+       "giro": [
+        -13.02,
+        5.175,
+        0
+       ]
+      }
+     ],
+     "tronco": [
+      {
+       "t": 0,
+       "dura": 0.25,
+       "giro": [
+        0,
+        1.581,
+        0
+       ]
+      }
+     ],
+     "mira": [
+      {
+       "t": 0,
+       "a": [
+        0,
+        1.174,
+        -1.068
+       ]
+      }
+     ],
+     "manos": [
+      {
+       "t": -1,
+       "dura": 0.05,
+       "lado": "izq"
+      },
+      {
+       "t": -1,
+       "dura": 0.05,
+       "lado": "der"
+      }
+     ],
+     "marco": {
+      "pos": [
+       0,
+       0.362,
+       -0.1
+      ],
+      "escala": 0.5
+     }
+    }
+   ],
+   "ambiente": {
+    "noche": 1,
+    "lampara": 1,
+    "puerta": 0.35
+   },
+   "fiesta": [
+    {
+     "tipo": "confeti",
+     "en": [
+      0,
+      0.6,
+      -0.6
+     ],
+     "lluvia": [
+      2.4,
+      2,
+      1.4
+     ],
+     "inicio": -1.5,
+     "cuantos": 90
+    }
+   ],
+   "dialogos": [
+    {
+     "personaje": "Rizos",
+     "texto": "[solemn, inspired] Tiene razón... [puzzled, quick whisper] ¿Quién es este señor?",
+     "inicio": 0.6
+    }
+   ]
+  },
+  {
+   "id": "p17",
+   "escenario": "calle-nochevieja",
+   "duracion": 3,
+   "sala": "calle",
+   "acabado": {
+    "saturacion": 1.16,
+    "contraste": 1.05,
+    "vineta": 0.18
+   },
+   "altura_subtitulos": 0.79,
+   "sujeto": "Rizos",
+   "camara": {
+    "fov": 50,
+    "pulso": 0.0015,
+    "desenfoque": 0,
+    "claves": [
+     {
+      "t": 0,
+      "pos": [
+       0.1,
+       0.34,
+       1.35
+      ],
+      "mira": [
+       0,
+       1.18,
+       -1.9
+      ],
+      "foco": [
+       0,
+       1.3,
+       -1.8
+      ]
+     },
+     {
+      "t": 3.4,
+      "pos": [
+       0,
+       0.4,
+       2
+      ],
+      "mira": [
+       0,
+       1.24,
+       -1
+      ],
+      "foco": [
+       0,
+       1.3,
+       -0.5
+      ]
+     }
+    ]
+   },
+   "luces": [
+    {
+     "color": "#ffc890",
+     "fuerza": 2.6,
+     "desde": [
+      1.8,
+      3.2,
+      4
+     ],
+     "hacia": [
+      0,
+      1.428,
+      -2.18
+     ],
+     "sombra": true,
+     "alcance": 1.5,
+     "con": "farolas"
+    },
+    {
+     "color": "#ffb08a",
+     "fuerza": 0.92,
+     "desde": [
+      0.903,
+      1.657,
+      -0.676
+     ],
+     "hacia": [
+      0,
+      1.428,
+      -2.18
+     ],
+     "con": "farolas"
+    },
+    {
+     "color": "#ffa04d",
+     "fuerza": 1.7,
+     "desde": [
+      -0.802,
+      2.74,
+      -3.496
+     ],
+     "hacia": [
+      0,
+      1.428,
+      -2.18
+     ],
+     "con": "farolas"
+    },
+    {
+     "color": "#7fa0ff",
+     "fuerza": 1.6,
+     "desde": [
+      -0.802,
+      2.74,
+      -3.496
+     ],
+     "hacia": [
+      0,
+      1.428,
+      -2.18
+     ],
+     "con": "noche"
+    }
+   ],
+   "actores": [
+    {
+     "personaje": "Leo",
+     "pos": [
+      0.52,
+      -2.3
+     ],
+     "giro": 0,
+     "emociones": [
+      {
+       "t": 0,
+       "emocion": "valiente",
+       "fuerza": 1,
+       "dura": 0.05
+      }
+     ],
+     "cabeza": [
+      {
+       "t": 0,
+       "dura": 0.05,
+       "giro": [
+        -0.492,
+        -2.581,
+        0
+       ]
+      }
+     ],
+     "tronco": [
+      {
+       "t": 0,
+       "dura": 0.25,
+       "giro": [
+        0,
+        -0.789,
+        0
+       ]
+      }
+     ],
+     "mira": [
+      {
+       "t": 0,
+       "a": [
+        0,
+        1.5,
+        6
+       ]
+      }
+     ],
+     "manos": [
+      {
+       "t": -1,
+       "dura": 0.05,
+       "lado": "izq"
+      },
+      {
+       "t": -1,
+       "dura": 0.05,
+       "lado": "der"
+      }
+     ],
+     "ojos_rojos": 0,
+     "pasos": [
+      {
+       "t": -1,
+       "dura": 6,
+       "a": [
+        0.52,
+        0.2200000000000002
+       ],
+       "lineal": true
+      }
+     ],
+     "zancada": 0.46,
+     "brio": 1.5,
+     "viento": 0.8,
+     "accesorios": [
+      "gafas-sol"
+     ],
+     "calcetines": "#c8202e"
+    },
+    {
+     "personaje": "Rubio",
+     "pos": [
+      -0.55,
+      -2.3
+     ],
+     "giro": 0,
+     "emociones": [
+      {
+       "t": 0,
+       "emocion": "valiente",
+       "fuerza": 1,
+       "dura": 0.05
+      }
+     ],
+     "cabeza": [
+      {
+       "t": 0,
+       "dura": 0.05,
+       "giro": [
+        -0.251,
+        2.73,
+        0
+       ]
+      }
+     ],
+     "tronco": [
+      {
+       "t": 0,
+       "dura": 0.25,
+       "giro": [
+        0,
+        0.834,
+        0
+       ]
+      }
+     ],
+     "mira": [
+      {
+       "t": 0,
+       "a": [
+        0,
+        1.5,
+        6
+       ]
+      }
+     ],
+     "manos": [
+      {
+       "t": -1,
+       "dura": 0.05,
+       "lado": "izq"
+      },
+      {
+       "t": -1,
+       "dura": 0.05,
+       "lado": "der"
+      },
+      {
+       "t": -1,
+       "dura": 0.05,
+       "lado": "izq",
+       "local": true,
+       "en": [
+        0.12,
+        1,
+        0.23
+       ],
+       "dedos": [
+        -0.9,
+        0.15,
+        0.35
+       ],
+       "palma": [
+        0,
+        0.5,
+        -1
+       ]
+      },
+      {
+       "t": -1,
+       "dura": 0.05,
+       "lado": "der",
+       "local": true,
+       "en": [
+        -0.12,
+        1,
+        0.23
+       ],
+       "dedos": [
+        0.9,
+        0.15,
+        0.35
+       ],
+       "palma": [
+        0,
+        0.5,
+        -1
+       ]
+      }
+     ],
+     "ojos_rojos": 0,
+     "pasos": [
+      {
+       "t": -1,
+       "dura": 6,
+       "a": [
+        -0.55,
+        0.2200000000000002
+       ],
+       "lineal": true
+      }
+     ],
+     "zancada": 0.46,
+     "brio": 1.5,
+     "viento": 0.8,
+     "accesorios": [
+      "gafas-sol"
+     ]
+    },
+    {
+     "personaje": "Rizos",
+     "pos": [
+      0,
+      -2.1799999999999997
+     ],
+     "giro": 0,
+     "emociones": [
+      {
+       "t": 0,
+       "emocion": "valiente",
+       "fuerza": 1,
+       "dura": 0.05
+      }
+     ],
+     "cabeza": [
+      {
+       "t": 0,
+       "dura": 0.05,
+       "giro": [
+        -0.353,
+        0,
+        0
+       ]
+      }
+     ],
+     "tronco": [
+      {
+       "t": 0,
+       "dura": 0.25,
+       "giro": [
+        0,
+        0,
+        0
+       ]
+      }
+     ],
+     "mira": [
+      {
+       "t": 0,
+       "a": [
+        0,
+        1.5,
+        6
+       ]
+      }
+     ],
+     "manos": [
+      {
+       "t": -1,
+       "dura": 0.05,
+       "lado": "izq"
+      },
+      {
+       "t": -1,
+       "dura": 0.05,
+       "lado": "der"
+      }
+     ],
+     "ojos_rojos": 0,
+     "pasos": [
+      {
+       "t": -1,
+       "dura": 6,
+       "a": [
+        0,
+        0.3400000000000003
+       ],
+       "lineal": true
+      }
+     ],
+     "zancada": 0.46,
+     "brio": 1.5,
+     "viento": 0.8,
+     "accesorios": [
+      "gafas-sol"
+     ]
+    },
+    {
+     "personaje": "Duende",
+     "pos": [
+      0,
+      0
+     ],
+     "giro": 0,
+     "emociones": [
+      {
+       "t": 0,
+       "emocion": "valiente",
+       "fuerza": 1,
+       "dura": 0.05
+      }
+     ],
+     "cabeza": [
+      {
+       "t": 0,
+       "dura": 0.05,
+       "giro": [
+        -5.348,
+        1.611,
+        0
+       ]
+      }
+     ],
+     "tronco": [
+      {
+       "t": 0,
+       "dura": 0.25,
+       "giro": [
+        0,
+        0.492,
+        0
+       ]
+      }
+     ],
+     "mira": [
+      {
+       "t": 0,
+       "a": [
+        0,
+        1.5,
+        6
+       ]
+      }
+     ],
+     "manos": [
+      {
+       "t": -1,
+       "dura": 0.05,
+       "lado": "izq"
+      },
+      {
+       "t": -1,
+       "dura": 0.05,
+       "lado": "der"
+      }
+     ],
+     "marco": {
+      "pos": [
+       -0.3,
+       0,
+       -1.6799999999999997
+      ],
+      "escala": 0.5
+     },
+     "pasos": [
+      {
+       "t": -1,
+       "dura": 6,
+       "a": [
+        0,
+        5.04
+       ],
+       "lineal": true
+      }
+     ],
+     "zancada": 0.34,
+     "brio": 1.4,
+     "accesorios": [
+      "gafas-sol"
+     ]
+    },
+    {
+     "personaje": "Vera",
+     "pos": [
+      -0.27,
+      -2.92
+     ],
+     "giro": 0,
+     "emociones": [
+      {
+       "t": 0,
+       "emocion": "galan",
+       "fuerza": 1,
+       "dura": 0.05
+      }
+     ],
+     "cabeza": [
+      {
+       "t": 0,
+       "dura": 0.05,
+       "giro": [
+        -0.413,
+        1.248,
+        0
+       ]
+      }
+     ],
+     "tronco": [
+      {
+       "t": 0,
+       "dura": 0.25,
+       "giro": [
+        0,
+        0.381,
+        0
+       ]
+      }
+     ],
+     "mira": [
+      {
+       "t": 0,
+       "a": [
+        0,
+        1.5,
+        6
+       ]
+      }
+     ],
+     "manos": [
+      {
+       "t": -1,
+       "dura": 0.05,
+       "lado": "izq"
+      },
+      {
+       "t": -1,
+       "dura": 0.05,
+       "lado": "der"
+      }
+     ],
+     "pasos": [
+      {
+       "t": -1,
+       "dura": 6,
+       "a": [
+        -0.27,
+        -0.3999999999999999
+       ],
+       "lineal": true
+      }
+     ],
+     "zancada": 0.46,
+     "brio": 1.5,
+     "viento": 0.8,
+     "accesorios": [
+      "gafas-sol"
+     ],
+     "ojos_rojos": 0
+    },
+    {
+     "personaje": "Alma",
+     "pos": [
+      0.27,
+      -2.96
+     ],
+     "giro": 0,
+     "emociones": [
+      {
+       "t": 0,
+       "emocion": "valiente",
+       "fuerza": 1,
+       "dura": 0.05
+      }
+     ],
+     "cabeza": [
+      {
+       "t": 0,
+       "dura": 0.05,
+       "giro": [
+        -0.277,
+        -1.243,
+        0
+       ]
+      }
+     ],
+     "tronco": [
+      {
+       "t": 0,
+       "dura": 0.25,
+       "giro": [
+        0,
+        -0.38,
+        0
+       ]
+      }
+     ],
+     "mira": [
+      {
+       "t": 0,
+       "a": [
+        0,
+        1.5,
+        6
+       ]
+      }
+     ],
+     "manos": [
+      {
+       "t": -1,
+       "dura": 0.05,
+       "lado": "der",
+       "en": [
+        0.25,
+        1.288,
+        -2.8
+       ],
+       "dedos": [
+        0.8,
+        0.5,
+        0
+       ],
+       "palma": [
+        0,
+        0.1,
+        -1
+       ],
+       "forma": "relajada"
+      }
+     ],
+     "pasos": [
+      {
+       "t": -1,
+       "dura": 6,
+       "a": [
+        0.27,
+        -0.43999999999999995
+       ],
+       "lineal": true
+      }
+     ],
+     "zancada": 0.46,
+     "brio": 1.5,
+     "viento": 0.8,
+     "accesorios": [
+      "gafas-sol"
+     ],
+     "ojos_rojos": 0
+    },
+    {
+     "personaje": "Negro",
+     "pos": [
+      -0.55,
+      -2.3
+     ],
+     "giro": 0,
+     "pose": "sentado",
+     "sobre": {
+      "personaje": "Rubio",
+      "pos": [
+       -0.15,
+       0.115,
+       0.125
+      ],
+      "giro": [
+       0,
+       -10,
+       0
+      ]
+     },
+     "escala": 0.82,
+     "parpado": 0.25
+    },
+    {
+     "personaje": "Naranja",
+     "pos": [
+      -0.55,
+      -2.3
+     ],
+     "giro": 0,
+     "pose": "sentado",
+     "sobre": {
+      "personaje": "Rubio",
+      "pos": [
+       0.15,
+       0.115,
+       0.125
+      ],
+      "giro": [
+       0,
+       10,
+       0
+      ]
+     },
+     "escala": 0.82,
+     "parpado": 0.25
+    }
+   ],
+   "ambiente": {
+    "noche": 1,
+    "farolas": 1,
+    "lampara": 1,
+    "puerta": 0.35
+   },
+   "ruidos": [
+    {
+     "tipo": "cohete",
+     "t": 0,
+     "volumen": 0.3
+    },
+    {
+     "tipo": "cohete",
+     "t": 1.1,
+     "volumen": 0.3
+    },
+    {
+     "tipo": "cohete",
+     "t": 2.2,
+     "volumen": 0.3
+    },
+    {
+     "tipo": "ovacion",
+     "t": 0,
+     "dura": 3.4,
+     "volumen": 0.14
+    }
+   ],
+   "fiesta": [
+    {
+     "tipo": "cielo",
+     "arriba": "#050a22",
+     "abajo": "#2c1f4a"
+    },
+    {
+     "tipo": "fuegos",
+     "en": [
+      0,
+      8.2,
+      -24
+     ],
+     "ancho": 8,
+     "alto": 5,
+     "desde": -1.6,
+     "cada": 0.42,
+     "hasta": 7,
+     "luz": 0.3
+    },
+    {
+     "tipo": "confeti",
+     "en": [
+      0,
+      0.8,
+      0
+     ],
+     "lluvia": [
+      4,
+      3.4,
+      4
+     ],
+     "inicio": -1.6,
+     "cuantos": 170
+    }
+   ]
+  },
+  {
+   "id": "p18",
+   "escenario": "calle-nochevieja",
+   "duracion": 1.4,
+   "sala": "calle",
+   "acabado": {
+    "saturacion": 1.16,
+    "contraste": 1.05,
+    "vineta": 0.18
+   },
+   "altura_subtitulos": 0.79,
+   "camara": {
+    "fov": 40,
+    "pulso": 0.0015,
+    "desenfoque": 0.008,
+    "claves": [
+     {
+      "t": 0,
+      "pos": [
+       -0.05,
+       0.16,
+       0.55
+      ],
+      "mira": [
+       0,
+       0.17,
+       -1.2
+      ],
+      "foco": [
+       0.1,
+       0.1,
+       -1
+      ]
+     },
+     {
+      "t": 0.95,
+      "pos": [
+       0.5,
+       0.17,
+       0.6
+      ],
+      "mira": [
+       0.5,
+       0.16,
+       -0.75
+      ],
+      "foco": [
+       0.52,
+       0.1,
+       -0.75
+      ]
+     },
+     {
+      "t": 1.4,
+      "pos": [
+       0.5,
+       0.17,
+       0.5
+      ],
+      "mira": [
+       0.52,
+       0.13,
+       -0.6
+      ],
+      "foco": [
+       0.52,
+       0.1,
+       -0.6
+      ]
+     }
+    ]
+   },
+   "luces": [
+    {
+     "color": "#ffc890",
+     "fuerza": 2.6,
+     "desde": [
+      1.8,
+      3.2,
+      4
+     ],
+     "hacia": [
+      -0.179,
+      1.006,
+      -1.667
+     ],
+     "sombra": true,
+     "alcance": 1.5,
+     "con": "farolas"
+    },
+    {
+     "color": "#ffb08a",
+     "fuerza": 0.92,
+     "desde": [
+      0.748,
+      1.137,
+      -0.224
+     ],
+     "hacia": [
+      -0.179,
+      1.006,
+      -1.667
+     ],
+     "con": "farolas"
+    },
+    {
+     "color": "#ffa04d",
+     "fuerza": 1.7,
+     "desde": [
+      -1.001,
+      2.404,
+      -2.93
+     ],
+     "hacia": [
+      -0.179,
+      1.006,
+      -1.667
+     ],
+     "con": "farolas"
+    },
+    {
+     "color": "#7fa0ff",
+     "fuerza": 1.6,
+     "desde": [
+      -1.001,
+      2.404,
+      -2.93
+     ],
+     "hacia": [
+      -0.179,
+      1.006,
+      -1.667
+     ],
+     "con": "noche"
+    }
+   ],
+   "actores": [
+    {
+     "personaje": "Leo",
+     "pos": [
+      0.52,
+      -1.6
+     ],
+     "giro": 0,
+     "emociones": [
+      {
+       "t": 0,
+       "emocion": "valiente",
+       "fuerza": 1,
+       "dura": 0.05
+      }
+     ],
+     "cabeza": [
+      {
+       "t": 0,
+       "dura": 0.05,
+       "giro": [
+        -0.537,
+        -2.818,
+        0
+       ]
+      }
+     ],
+     "tronco": [
+      {
+       "t": 0,
+       "dura": 0.25,
+       "giro": [
+        0,
+        -0.861,
+        0
+       ]
+      }
+     ],
+     "mira": [
+      {
+       "t": 0,
+       "a": [
+        0,
+        1.5,
+        6
+       ]
+      }
+     ],
+     "manos": [
+      {
+       "t": -1,
+       "dura": 0.05,
+       "lado": "izq"
+      },
+      {
+       "t": -1,
+       "dura": 0.05,
+       "lado": "der"
+      }
+     ],
+     "ojos_rojos": 0,
+     "pasos": [
+      {
+       "t": -1,
+       "dura": 6,
+       "a": [
+        0.52,
+        0.9199999999999999
+       ],
+       "lineal": true
+      }
+     ],
+     "zancada": 0.46,
+     "brio": 1.5,
+     "viento": 0.8,
+     "accesorios": [
+      "gafas-sol"
+     ],
+     "calcetines": "#c8202e"
+    },
+    {
+     "personaje": "Rubio",
+     "pos": [
+      -0.55,
+      -1.6
+     ],
+     "giro": 0,
+     "emociones": [
+      {
+       "t": 0,
+       "emocion": "valiente",
+       "fuerza": 1,
+       "dura": 0.05
+      }
+     ],
+     "cabeza": [
+      {
+       "t": 0,
+       "dura": 0.05,
+       "giro": [
+        -0.274,
+        2.98,
+        0
+       ]
+      }
+     ],
+     "tronco": [
+      {
+       "t": 0,
+       "dura": 0.25,
+       "giro": [
+        0,
+        0.911,
+        0
+       ]
+      }
+     ],
+     "mira": [
+      {
+       "t": 0,
+       "a": [
+        0,
+        1.5,
+        6
+       ]
+      }
+     ],
+     "manos": [
+      {
+       "t": -1,
+       "dura": 0.05,
+       "lado": "izq"
+      },
+      {
+       "t": -1,
+       "dura": 0.05,
+       "lado": "der"
+      },
+      {
+       "t": -1,
+       "dura": 0.05,
+       "lado": "izq",
+       "local": true,
+       "en": [
+        0.12,
+        1,
+        0.23
+       ],
+       "dedos": [
+        -0.9,
+        0.15,
+        0.35
+       ],
+       "palma": [
+        0,
+        0.5,
+        -1
+       ]
+      },
+      {
+       "t": -1,
+       "dura": 0.05,
+       "lado": "der",
+       "local": true,
+       "en": [
+        -0.12,
+        1,
+        0.23
+       ],
+       "dedos": [
+        0.9,
+        0.15,
+        0.35
+       ],
+       "palma": [
+        0,
+        0.5,
+        -1
+       ]
+      }
+     ],
+     "ojos_rojos": 0,
+     "pasos": [
+      {
+       "t": -1,
+       "dura": 6,
+       "a": [
+        -0.55,
+        0.9199999999999999
+       ],
+       "lineal": true
+      }
+     ],
+     "zancada": 0.46,
+     "brio": 1.5,
+     "viento": 0.8,
+     "accesorios": [
+      "gafas-sol"
+     ]
+    },
+    {
+     "personaje": "Rizos",
+     "pos": [
+      0,
+      -1.48
+     ],
+     "giro": 0,
+     "emociones": [
+      {
+       "t": 0,
+       "emocion": "valiente",
+       "fuerza": 1,
+       "dura": 0.05
+      }
+     ],
+     "cabeza": [
+      {
+       "t": 0,
+       "dura": 0.05,
+       "giro": [
+        -0.386,
+        0,
+        0
+       ]
+      }
+     ],
+     "tronco": [
+      {
+       "t": 0,
+       "dura": 0.25,
+       "giro": [
+        0,
+        0,
+        0
+       ]
+      }
+     ],
+     "mira": [
+      {
+       "t": 0,
+       "a": [
+        0,
+        1.5,
+        6
+       ]
+      }
+     ],
+     "manos": [
+      {
+       "t": -1,
+       "dura": 0.05,
+       "lado": "izq"
+      },
+      {
+       "t": -1,
+       "dura": 0.05,
+       "lado": "der"
+      }
+     ],
+     "ojos_rojos": 0,
+     "pasos": [
+      {
+       "t": -1,
+       "dura": 6,
+       "a": [
+        0,
+        1.04
+       ],
+       "lineal": true
+      }
+     ],
+     "zancada": 0.46,
+     "brio": 1.5,
+     "viento": 0.8,
+     "accesorios": [
+      "gafas-sol"
+     ]
+    },
+    {
+     "personaje": "Duende",
+     "pos": [
+      0,
+      0
+     ],
+     "giro": 0,
+     "emociones": [
+      {
+       "t": 0,
+       "emocion": "valiente",
+       "fuerza": 1,
+       "dura": 0.05
+      }
+     ],
+     "cabeza": [
+      {
+       "t": 0,
+       "dura": 0.05,
+       "giro": [
+        -5.876,
+        1.772,
+        0
+       ]
+      }
+     ],
+     "tronco": [
+      {
+       "t": 0,
+       "dura": 0.25,
+       "giro": [
+        0,
+        0.541,
+        0
+       ]
+      }
+     ],
+     "mira": [
+      {
+       "t": 0,
+       "a": [
+        0,
+        1.5,
+        6
+       ]
+      }
+     ],
+     "manos": [
+      {
+       "t": -1,
+       "dura": 0.05,
+       "lado": "izq"
+      },
+      {
+       "t": -1,
+       "dura": 0.05,
+       "lado": "der"
+      }
+     ],
+     "marco": {
+      "pos": [
+       -0.3,
+       0,
+       -0.9800000000000001
+      ],
+      "escala": 0.5
+     },
+     "pasos": [
+      {
+       "t": -1,
+       "dura": 6,
+       "a": [
+        0,
+        5.04
+       ],
+       "lineal": true
+      }
+     ],
+     "zancada": 0.34,
+     "brio": 1.4,
+     "accesorios": [
+      "gafas-sol"
+     ]
+    },
+    {
+     "personaje": "Vera",
+     "pos": [
+      -0.27,
+      -2.22
+     ],
+     "giro": 0,
+     "emociones": [
+      {
+       "t": 0,
+       "emocion": "galan",
+       "fuerza": 1,
+       "dura": 0.05
+      }
+     ],
+     "cabeza": [
+      {
+       "t": 0,
+       "dura": 0.05,
+       "giro": [
+        -0.449,
+        1.355,
+        0
+       ]
+      }
+     ],
+     "tronco": [
+      {
+       "t": 0,
+       "dura": 0.25,
+       "giro": [
+        0,
+        0.414,
+        0
+       ]
+      }
+     ],
+     "mira": [
+      {
+       "t": 0,
+       "a": [
+        0,
+        1.5,
+        6
+       ]
+      }
+     ],
+     "manos": [
+      {
+       "t": -1,
+       "dura": 0.05,
+       "lado": "izq"
+      },
+      {
+       "t": -1,
+       "dura": 0.05,
+       "lado": "der"
+      }
+     ],
+     "pasos": [
+      {
+       "t": -1,
+       "dura": 6,
+       "a": [
+        -0.27,
+        0.2999999999999998
+       ],
+       "lineal": true
+      }
+     ],
+     "zancada": 0.46,
+     "brio": 1.5,
+     "viento": 0.8,
+     "accesorios": [
+      "gafas-sol"
+     ],
+     "ojos_rojos": 0
+    },
+    {
+     "personaje": "Alma",
+     "pos": [
+      0.27,
+      -2.2600000000000002
+     ],
+     "giro": 0,
+     "emociones": [
+      {
+       "t": 0,
+       "emocion": "valiente",
+       "fuerza": 1,
+       "dura": 0.05
+      }
+     ],
+     "cabeza": [
+      {
+       "t": 0,
+       "dura": 0.05,
+       "giro": [
+        -0.301,
+        -1.348,
+        0
+       ]
+      }
+     ],
+     "tronco": [
+      {
+       "t": 0,
+       "dura": 0.25,
+       "giro": [
+        0,
+        -0.412,
+        0
+       ]
+      }
+     ],
+     "mira": [
+      {
+       "t": 0,
+       "a": [
+        0,
+        1.5,
+        6
+       ]
+      }
+     ],
+     "manos": [
+      {
+       "t": -1,
+       "dura": 0.05,
+       "lado": "der",
+       "en": [
+        0.25,
+        1.288,
+        -2.1
+       ],
+       "dedos": [
+        0.8,
+        0.5,
+        0
+       ],
+       "palma": [
+        0,
+        0.1,
+        -1
+       ],
+       "forma": "relajada"
+      }
+     ],
+     "pasos": [
+      {
+       "t": -1,
+       "dura": 6,
+       "a": [
+        0.27,
+        0.2599999999999998
+       ],
+       "lineal": true
+      }
+     ],
+     "zancada": 0.46,
+     "brio": 1.5,
+     "viento": 0.8,
+     "accesorios": [
+      "gafas-sol"
+     ],
+     "ojos_rojos": 0
+    },
+    {
+     "personaje": "Negro",
+     "pos": [
+      -0.55,
+      -1.6
+     ],
+     "giro": 0,
+     "pose": "sentado",
+     "sobre": {
+      "personaje": "Rubio",
+      "pos": [
+       -0.15,
+       0.115,
+       0.125
+      ],
+      "giro": [
+       0,
+       -10,
+       0
+      ]
+     },
+     "escala": 0.82,
+     "parpado": 0.25
+    },
+    {
+     "personaje": "Naranja",
+     "pos": [
+      -0.55,
+      -1.6
+     ],
+     "giro": 0,
+     "pose": "sentado",
+     "sobre": {
+      "personaje": "Rubio",
+      "pos": [
+       0.15,
+       0.115,
+       0.125
+      ],
+      "giro": [
+       0,
+       10,
+       0
+      ]
+     },
+     "escala": 0.82,
+     "parpado": 0.25
+    }
+   ],
+   "ambiente": {
+    "noche": 1,
+    "farolas": 1,
+    "lampara": 1,
+    "puerta": 0.35
+   },
+   "ruidos": [
+    {
+     "tipo": "frenazo",
+     "t": 1.05,
+     "volumen": 0.35
+    }
+   ],
+   "fiesta": [
+    {
+     "tipo": "cielo",
+     "arriba": "#050a22",
+     "abajo": "#2c1f4a"
+    },
+    {
+     "tipo": "fuegos",
+     "en": [
+      0,
+      8.2,
+      -24
+     ],
+     "ancho": 8,
+     "alto": 5,
+     "desde": -1,
+     "cada": 0.42,
+     "hasta": 7,
+     "luz": 0.3
+    }
+   ]
+  },
+  {
+   "id": "p19",
+   "escenario": "calle-nochevieja",
+   "duracion": 4.1,
+   "sala": "calle",
+   "acabado": {
+    "saturacion": 1.16,
+    "contraste": 1.05,
+    "vineta": 0.18
+   },
+   "altura_subtitulos": 0.79,
+   "sujeto": "Leo",
+   "camara": {
+    "fov": 47,
+    "pulso": 0.0015,
+    "desenfoque": 0,
+    "claves": [
+     {
+      "t": 0,
+      "pos": [
+       0.02,
+       0.72,
+       2.35
+      ],
+      "mira": [
+       0,
+       1.34,
+       -1.2
+      ],
+      "foco": [
+       0.1,
+       1.3,
+       -1
+      ]
+     },
+     {
+      "t": 2.3,
+      "pos": [
+       0.02,
+       0.72,
+       2.35
+      ],
+      "mira": [
+       0,
+       1.44,
+       -1.2
+      ],
+      "foco": [
+       0.2,
+       1.3,
+       -0.6
+      ]
+     }
+    ]
+   },
+   "luces": [
+    {
+     "color": "#ffc890",
+     "fuerza": 2.6,
+     "desde": [
+      1.8,
+      3.2,
+      4
+     ],
+     "hacia": [
+      0.52,
+      1.398,
+      -1
+     ],
+     "sombra": true,
+     "alcance": 1.5,
+     "con": "farolas"
+    },
+    {
+     "color": "#ffb08a",
+     "fuerza": 0.92,
+     "desde": [
+      1.161,
+      1.784,
+      0.682
+     ],
+     "hacia": [
+      0.52,
+      1.398,
+      -1
+     ],
+     "con": "farolas"
+    },
+    {
+     "color": "#ffa04d",
+     "fuerza": 1.7,
+     "desde": [
+      -0.053,
+      2.573,
+      -2.474
+     ],
+     "hacia": [
+      0.52,
+      1.398,
+      -1
+     ],
+     "con": "farolas"
+    },
+    {
+     "color": "#7fa0ff",
+     "fuerza": 1.6,
+     "desde": [
+      -0.053,
+      2.573,
+      -2.474
+     ],
+     "hacia": [
+      0.52,
+      1.398,
+      -1
+     ],
+     "con": "noche"
+    }
+   ],
+   "actores": [
+    {
+     "personaje": "Leo",
+     "pos": [
+      0.52,
+      -1
+     ],
+     "giro": 0,
+     "emociones": [
+      {
+       "t": 0,
+       "emocion": "galan",
+       "fuerza": 1,
+       "dura": 0.05
+      },
+      {
+       "t": 0.35,
+       "emocion": "neutro",
+       "fuerza": 1,
+       "dura": 0.3
+      },
+      {
+       "t": 0.95,
+       "emocion": "boquiabierto",
+       "fuerza": 1,
+       "dura": 0.2
+      }
+     ],
+     "cabeza": [
+      {
+       "t": 0,
+       "dura": 0.05,
+       "giro": [
+        -0.679,
+        -3.566,
+        0
+       ]
+      },
+      {
+       "t": 0.35,
+       "dura": 0.3,
+       "giro": [
+        42,
+        10.751,
+        0
+       ]
+      },
+      {
+       "t": 0.95,
+       "dura": 0.2,
+       "giro": [
+        7.924,
+        -6.791,
+        0
+       ]
+      }
+     ],
+     "tronco": [
+      {
+       "t": 0,
+       "dura": 0.25,
+       "giro": [
+        0,
+        -1.09,
+        0
+       ]
+      },
+      {
+       "t": 0.35,
+       "dura": 0.5,
+       "giro": [
+        0,
+        3.285,
+        0
+       ]
+      },
+      {
+       "t": 0.95,
+       "dura": 0.4,
+       "giro": [
+        0,
+        0,
+        0
+       ]
+      }
+     ],
+     "mira": [
+      {
+       "t": 0,
+       "a": [
+        0,
+        1.5,
+        5
+       ]
+      },
+      {
+       "t": 0.35,
+       "a": [
+        0.6,
+        0,
+        -0.7
+       ]
+      },
+      {
+       "t": 0.95,
+       "a": "camara"
+      }
+     ],
+     "manos": [
+      {
+       "t": -1,
+       "dura": 0.05,
+       "lado": "izq"
+      },
+      {
+       "t": -1,
+       "dura": 0.05,
+       "lado": "der"
+      },
+      {
+       "t": 1.4,
+       "dura": 0.3,
+       "lado": "izq",
+       "local": true,
+       "en": [
+        0.33,
+        1.2,
+        0.2
+       ],
+       "dedos": [
+        0.4,
+        1,
+        0.1
+       ],
+       "palma": [
+        -0.2,
+        0,
+        1
+       ],
+       "forma": "abierta"
+      }
+     ],
+     "ojos_rojos": 0,
+     "zancada": 0.52,
+     "brio": 2.6,
+     "viento": 0.7,
+     "accesorios": [
+      "gafas-sol"
+     ],
+     "calcetines": "#c8202e",
+     "pasos": [
+      {
+       "t": 1.35,
+       "dura": 1.5,
+       "a": [
+        0.42,
+        0.36
+       ],
+       "giro": -14,
+       "lineal": true
+      }
+     ]
+    },
+    {
+     "personaje": "Rubio",
+     "pos": [
+      -0.55,
+      -1
+     ],
+     "giro": 0,
+     "emociones": [
+      {
+       "t": 0,
+       "emocion": "risa",
+       "fuerza": 1,
+       "dura": 0.05
+      }
+     ],
+     "cabeza": [
+      {
+       "t": 0,
+       "dura": 0.05,
+       "giro": [
+        0.985,
+        3.771,
+        0
+       ]
+      }
+     ],
+     "tronco": [
+      {
+       "t": 0,
+       "dura": 0.25,
+       "giro": [
+        0,
+        1.152,
+        0
+       ]
+      }
+     ],
+     "mira": [
+      {
+       "t": 0,
+       "a": [
+        0,
+        1.3,
+        5
+       ]
+      }
+     ],
+     "manos": [
+      {
+       "t": -1,
+       "dura": 0.05,
+       "lado": "izq"
+      },
+      {
+       "t": -1,
+       "dura": 0.05,
+       "lado": "der"
+      },
+      {
+       "t": -1,
+       "dura": 0.05,
+       "lado": "izq",
+       "local": true,
+       "en": [
+        0.12,
+        1,
+        0.23
+       ],
+       "dedos": [
+        -0.9,
+        0.15,
+        0.35
+       ],
+       "palma": [
+        0,
+        0.5,
+        -1
+       ]
+      },
+      {
+       "t": -1,
+       "dura": 0.05,
+       "lado": "der",
+       "local": true,
+       "en": [
+        -0.12,
+        1,
+        0.23
+       ],
+       "dedos": [
+        0.9,
+        0.15,
+        0.35
+       ],
+       "palma": [
+        0,
+        0.5,
+        -1
+       ]
+      }
+     ],
+     "ojos_rojos": 0,
+     "zancada": 0.46,
+     "brio": 1.5,
+     "viento": 0.7,
+     "accesorios": [
+      "gafas-sol"
+     ]
+    },
+    {
+     "personaje": "Rizos",
+     "pos": [
+      0,
+      -0.88
+     ],
+     "giro": 0,
+     "emociones": [
+      {
+       "t": 0,
+       "emocion": "alegria",
+       "fuerza": 1,
+       "dura": 0.05
+      }
+     ],
+     "cabeza": [
+      {
+       "t": 0,
+       "dura": 0.05,
+       "giro": [
+        0.191,
+        0,
+        0
+       ]
+      }
+     ],
+     "tronco": [
+      {
+       "t": 0,
+       "dura": 0.25,
+       "giro": [
+        0,
+        0,
+        0
+       ]
+      }
+     ],
+     "mira": [
+      {
+       "t": 0,
+       "a": [
+        0,
+        1.4,
+        5
+       ]
+      }
+     ],
+     "manos": [
+      {
+       "t": -1,
+       "dura": 0.05,
+       "lado": "izq"
+      },
+      {
+       "t": -1,
+       "dura": 0.05,
+       "lado": "der"
+      },
+      {
+       "t": 0.4,
+       "dura": 0.6,
+       "lado": "der",
+       "local": true,
+       "en": [
+        -0.2,
+        1.62,
+        0.06
+       ],
+       "dedos": [
+        -0.1,
+        1,
+        0
+       ],
+       "palma": [
+        0,
+        0,
+        1
+       ],
+       "forma": "relajada"
+      }
+     ],
+     "ojos_rojos": 0,
+     "zancada": 0.46,
+     "brio": 1.5,
+     "viento": 0.7,
+     "accesorios": [
+      "gafas-sol"
+     ]
+    },
+    {
+     "personaje": "Duende",
+     "pos": [
+      0,
+      0
+     ],
+     "giro": 0,
+     "emociones": [
+      {
+       "t": 0,
+       "emocion": "valiente",
+       "fuerza": 1,
+       "dura": 0.05
+      }
+     ],
+     "cabeza": [
+      {
+       "t": 0,
+       "dura": 0.05,
+       "giro": [
+        -6.52,
+        1.838,
+        0
+       ]
+      }
+     ],
+     "tronco": [
+      {
+       "t": 0,
+       "dura": 0.25,
+       "giro": [
+        0,
+        0.562,
+        0
+       ]
+      }
+     ],
+     "mira": [
+      {
+       "t": 0,
+       "a": [
+        0,
+        1.5,
+        6
+       ]
+      }
+     ],
+     "manos": [
+      {
+       "t": -1,
+       "dura": 0.05,
+       "lado": "izq"
+      },
+      {
+       "t": -1,
+       "dura": 0.05,
+       "lado": "der"
+      }
+     ],
+     "marco": {
+      "pos": [
+       -0.28,
+       0,
+       -0.28
+      ],
+      "escala": 0.5
+     },
+     "zancada": 0.34,
+     "brio": 1.4,
+     "accesorios": [
+      "gafas-sol"
+     ]
+    },
+    {
+     "personaje": "Vera",
+     "pos": [
+      -0.27,
+      -1.62
+     ],
+     "giro": 0,
+     "emociones": [
+      {
+       "t": 0,
+       "emocion": "alegria",
+       "fuerza": 1,
+       "dura": 0.05
+      }
+     ],
+     "cabeza": [
+      {
+       "t": 0,
+       "dura": 0.05,
+       "giro": [
+        0.654,
+        1.682,
+        0
+       ]
+      }
+     ],
+     "tronco": [
+      {
+       "t": 0,
+       "dura": 0.25,
+       "giro": [
+        0,
+        0.514,
+        0
+       ]
+      }
+     ],
+     "mira": [
+      {
+       "t": 0,
+       "a": [
+        0,
+        1.3,
+        5
+       ]
+      }
+     ],
+     "manos": [
+      {
+       "t": -1,
+       "dura": 0.05,
+       "lado": "izq"
+      },
+      {
+       "t": -1,
+       "dura": 0.05,
+       "lado": "der"
+      }
+     ],
+     "zancada": 0.46,
+     "brio": 1.5,
+     "viento": 0.7,
+     "accesorios": [
+      "gafas-sol"
+     ],
+     "ojos_rojos": 0
+    },
+    {
+     "personaje": "Alma",
+     "pos": [
+      0.27,
+      -1.6600000000000001
+     ],
+     "giro": 0,
+     "emociones": [
+      {
+       "t": 0,
+       "emocion": "alegria",
+       "fuerza": 1,
+       "dura": 0.05
+      }
+     ],
+     "cabeza": [
+      {
+       "t": 0,
+       "dura": 0.05,
+       "giro": [
+        0.83,
+        -1.672,
+        0
+       ]
+      }
+     ],
+     "tronco": [
+      {
+       "t": 0,
+       "dura": 0.25,
+       "giro": [
+        0,
+        -0.511,
+        0
+       ]
+      }
+     ],
+     "mira": [
+      {
+       "t": 0,
+       "a": [
+        0,
+        1.3,
+        5
+       ]
+      }
+     ],
+     "manos": [
+      {
+       "t": -1,
+       "dura": 0.05,
+       "lado": "der",
+       "en": [
+        0.25,
+        1.288,
+        -1.5
+       ],
+       "dedos": [
+        0.8,
+        0.5,
+        0
+       ],
+       "palma": [
+        0,
+        0.1,
+        -1
+       ],
+       "forma": "relajada"
+      },
+      {
+       "t": 0.4,
+       "dura": 0.6,
+       "lado": "izq",
+       "local": true,
+       "en": [
+        0.2,
+        1.62,
+        0.06
+       ],
+       "dedos": [
+        0.1,
+        1,
+        0
+       ],
+       "palma": [
+        0,
+        0,
+        1
+       ],
+       "forma": "abierta"
+      }
+     ],
+     "zancada": 0.46,
+     "brio": 1.5,
+     "viento": 0.7,
+     "accesorios": [
+      "gafas-sol"
+     ],
+     "ojos_rojos": 0
+    },
+    {
+     "personaje": "Negro",
+     "pos": [
+      -0.55,
+      -1
+     ],
+     "giro": 0,
+     "pose": "sentado",
+     "sobre": {
+      "personaje": "Rubio",
+      "pos": [
+       -0.15,
+       0.115,
+       0.125
+      ],
+      "giro": [
+       0,
+       -10,
+       0
+      ]
+     },
+     "escala": 0.82,
+     "parpado": 0.25
+    },
+    {
+     "personaje": "Naranja",
+     "pos": [
+      -0.55,
+      -1
+     ],
+     "giro": 0,
+     "pose": "sentado",
+     "sobre": {
+      "personaje": "Rubio",
+      "pos": [
+       0.15,
+       0.115,
+       0.125
+      ],
+      "giro": [
+       0,
+       10,
+       0
+      ]
+     },
+     "escala": 0.82,
+     "parpado": 0.25
+    }
+   ],
+   "ambiente": {
+    "noche": 1,
+    "farolas": 1,
+    "lampara": 1,
+    "puerta": 0.35
+   },
+   "ruidos": [
+    {
+     "tipo": "cohete",
+     "t": 0.2,
+     "volumen": 0.26
+    },
+    {
+     "tipo": "cohete",
+     "t": 1.3,
+     "volumen": 0.32
+    },
+    {
+     "tipo": "campanada",
+     "t": 2.25,
+     "volumen": 0.3
+    },
+    {
+     "tipo": "matasuegras",
+     "t": 2.75,
+     "volumen": 0.22
+    },
+    {
+     "tipo": "ovacion",
+     "t": 2.2,
+     "dura": 2.5,
+     "volumen": 0.22
+    }
+   ],
+   "fiesta": [
+    {
+     "tipo": "cielo",
+     "arriba": "#050a22",
+     "abajo": "#2c1f4a"
+    },
+    {
+     "tipo": "fuegos",
+     "en": [
+      0,
+      8.2,
+      -24
+     ],
+     "ancho": 8,
+     "alto": 5,
+     "desde": -1.5,
+     "cada": 0.34,
+     "hasta": 7,
+     "luz": 0.3
+    },
+    {
+     "tipo": "confeti",
+     "en": [
+      0,
+      0.8,
+      0
+     ],
+     "lluvia": [
+      4,
+      3.4,
+      4
+     ],
+     "inicio": -1.6,
+     "cuantos": 170
+    },
+    {
+     "tipo": "confeti",
+     "en": [
+      0,
+      0.6,
+      -1.7
+     ],
+     "inicio": 1.45,
+     "cuantos": 220,
+     "fuerza": 1.2
+    },
+    {
+     "tipo": "titulo",
+     "inicio": 2.45,
+     "altura": 0.085,
+     "lineas": [
+      [
+       "FELIZ",
+       0.08
+      ],
+      [
+       "2027",
+       0.15
+      ]
+     ]
+    }
+   ],
+   "congela": 2.25
+  }
+ ]
+}

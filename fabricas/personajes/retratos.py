@@ -29,6 +29,17 @@ def peinar_rizos():                                                             
         if fuera(cuero(p, .4) + V(0, -.3, 0)): continue
         arriba = rampa(p[1], 1.5, 7.5); b, c = rnd.random(), rnd.random()
         mechon(p, 2.8 + 2.6 * arriba + 1.6 * b, lambda p0, t, a=arriba, b=b: -.2 + (.7 + .9 * a) * (.3 + 1.0 * b) * math.sin(math.pi * min(1, .15 + .66 * t)), .40 + .26 * c, (6.5 + 4 * c, .26 + .30 * b), 6.28 * c, .06)
+def peinar_ondas():                                                                 # melena larga con raya a un lado, que cae por detrás de los hombros
+    fin_ = H_.get('largo', -22)
+    for i, e in enumerate(direcciones(520)):
+        if e[1] < -.30: continue
+        p = CEN + e * RAD
+        if fuera(cuero(p, .4) + V(0, -.3, 0)): continue
+        a0 = math.atan2(p[0] - 1.6 * rampa(p[1], 5, 10), p[2] + 1.6); s = 1 if a0 >= 0 else -1; b, c = rnd.random(), rnd.random(); a1 = s * max(abs(a0), 1.42 + .35 * b); y1 = fin_ + 4.5 * b + 2.5 * abs(math.cos(a1)); fa = 2.2 * a1 + 1.2 * c; pts = []
+        for y in np.linspace(p[1], y1, max(6, int((p[1] - y1) / 1.5))):
+            k = rampa(y, p[1], min(p[1] - .5, 3.6)); a = a0 + (a1 - a0) * k; baja = rampa(y, 1, -7); r = math.sqrt(max(.02, 1 - ((y - CEN[1]) / 8.9)**2)) if y > 1 else .95; h = .75 + 1.1 * b * rampa(p[1] - y, 0, 6); rx, rz = (7.25 + h) * r * (1 - baja) + (7.4 + 1.3 * b + .10 * -min(y, 0)) * baja, (8.9 + h) * r * (1 - baja) + (7.6 + 1.2 * b) * baja
+            o = 1.05 * math.sin(-y * .50 + fa) * rampa(p[1] - y, 1, 8); pts.append(V(rx * math.sin(a + o * .11), y, -1.6 + rz * math.cos(a + o * .11) + o * .5))
+        if len(pts) > 3: k = len(pts); r = .62 + .36 * c; LOCKS.append((pts, [max(.12, r * math.sin(math.pi * (.14 + .80 * j / (k - 1)))**.6) for j in range(k)]))
 P.update({
  # LEO: cara ancha y suave, cejas rectas y bajas, nariz de punta ancha, labios gruesos.
  'galan': dict(piel=(.58, .305, .190), rubor=(.64, .215, .145), labio=(.36, .070, .062), iris=(.075, .035, .018), pelo=(.012, .0065, .005), tela='chaqueta', ropa=(.016, .016, .019), ropa2=(.085, .095, .045),
@@ -48,4 +59,22 @@ P.update({
    cejas=dict(x=(1.35, 5.45), y=(2.6, 2.82, 3.08, 2.5)), ceja=.52, color_ceja=(.030, .016, .011), labios=.62, ojo=1.86, cuello=3.7, hombro=12.4, parpado=.17, pestana=(.03, .018, .014), lunar=(-.2, -8.75, .22),
    pelos=dict(peinar=peinar_rizos, linea=((-7.5, -5.5, -3.5, -1, 1.5, 4, 6, 7.5), (1.8, 2.9, 3.2, 3.6, 4.4, 4.5, 3.9, 2.4)), patilla=.2, base=1.5, copa=1.9, raiz=1.1, claro=(.024, .012, .009), une=.07),
    escote=True, collar=True, an=.95, alto=143, estira=.94, grueso=1.14, cadera=72.5, rodilla=39.5, brazos=(25.5, 22.5), mano=1.08, dedo=1.05, pantalon=(.022, .024, .030), zapato=(.07, .07, .08)),
+ # DUENDE de Nochevieja: cabezón, barba blanca larga, orejas de punta, esmoquin dorado y chistera.
+ 'duende': dict(piel=(.66, .34, .235), rubor=(.74, .17, .11), labio=(.46, .13, .10), iris=(.05, .16, .30), pelo=(.52, .50, .47), tela='lame', ropa=(.92, .56, .13), ropa2=(.78, .77, .74),
+   cara=dict(sien=7.3, pomulo=7.5, quijada=(4.6, -5.0, .8), barbilla=(1.2, -7.6, 4.1), r_quijada=2.3, r_barbilla=2.4, carne=.5, mejilla=(4.2, -2.2, 4.0), r_mejilla=2.6, boca=-5.5, ancho_boca=2.7, oreja=1.12, punta=3.4), nariz=dict(y=-2.5, z=10.0, raiz=6.9, puente=.78, punta=1.62, ancho=2.3, ala=.92),
+   cejas=dict(x=(1.2, 5.6), y=(2.7, 3.3, 3.7, 3.1)), ceja=.78, color_ceja=(.60, .58, .55), labios=.50, ojo=1.84, cuello=3.9, hombro=12.0, parpado=.12, pestana=(.12, .07, .05), grano=.3, barba=True, chistera=True, pajarita=(.012, .012, .014),
+   pelos=dict(peinar=peinar_galan, linea=((-7.5, -5, -2, 1, 3.5, 6, 7.5), (4.0, 5.2, 6.4, 6.8, 6.6, 5.6, 3.6)), patilla=-2.0, base=.55, copa=.3, raiz=1.0, claro=(.80, .78, .74)),
+   chaqueta=True, an=1.0, alto=94, estira=.78, grueso=1.38, cadera=31, rodilla=19.5, brazos=(17, 15), mano=1.22, dedo=1.2, pantalon=(.012, .012, .014), zapato=(.02, .02, .022)),
+ # VERA: pelirroja, melena larga ondulada, vestido verde de lentejuelas.
+ 'vera': dict(piel=(.72, .44, .34), rubor=(.76, .26, .20), labio=(.50, .035, .045), iris=(.06, .17, .09), pelo=(.115, .026, .010), tela='lentejuelas', ropa=(.010, .150, .085), ropa2=(.1, .1, .1), vestido=dict(largo=44, vuelo=1.25, piernas=(.045, .035, .035)),
+   cara=dict(sien=6.9, pomulo=6.75, quijada=(3.7, -5.0, .8), barbilla=(.5, -8.1, 4.3), r_quijada=1.9, r_barbilla=1.75, mejilla=(4.0, -2.0, 3.8), r_mejilla=2.4, boca=-5.35, ancho_boca=2.35), nariz=dict(y=-2.3, z=8.45, raiz=6.75, puente=.50, punta=.80, ancho=1.32, ala=.50),
+   cejas=dict(x=(1.5, 5.3), y=(3.1, 3.6, 3.8, 3.05)), ceja=.27, color_ceja=(.085, .024, .012), labios=.66, ojo=2.05, cuello=2.95, hombro=9.6, parpado=.06, pestana=(.010, .006, .006), pendientes=1,
+   grano=.25, pelos=dict(peinar=peinar_ondas, largo=-18.5, linea=((-7.5, -5.5, -3, 0, 2, 4, 6, 7.5), (3.0, 5.0, 6.4, 7.3, 7.6, 6.9, 5.0, 3.0)), patilla=-1.0, base=.45, copa=.65, raiz=.6, claro=(.36, .095, .030)),
+   escote=True, an=.84, alto=141, estira=.90, grueso=1.0, cadera=74, rodilla=40, brazos=(24.5, 22), mano=.92, dedo=.95, zapato=(.55, .36, .10)),
+ # ALMA: morena de piel oscura, rizos con mucho volumen, vestido granate con brillo y aros dorados.
+ 'alma': dict(piel=(.235, .098, .052), rubor=(.36, .08, .05), labio=(.34, .030, .040), iris=(.045, .020, .010), pelo=(.010, .006, .005), tela='lentejuelas', ropa=(.270, .012, .050), ropa2=(.1, .1, .1), manga=11, vestido=dict(largo=40, vuelo=1.5, piernas=(.235, .098, .052)),
+   cara=dict(sien=6.9, pomulo=6.85, quijada=(3.9, -5.0, .8), barbilla=(.6, -8.0, 4.2), r_quijada=1.95, r_barbilla=1.85, mejilla=(4.05, -2.1, 3.8), r_mejilla=2.4, boca=-5.35, ancho_boca=2.5), nariz=dict(y=-2.3, z=8.5, raiz=6.6, puente=.60, punta=.92, ancho=1.62, ala=.62),
+   cejas=dict(x=(1.5, 5.3), y=(3.1, 3.55, 3.75, 3.0)), ceja=.30, color_ceja=(.016, .009, .007), labios=.76, ojo=2.03, cuello=2.95, hombro=9.8, parpado=.06, pestana=(.006, .004, .004), pendientes=2,
+   pelos=dict(peinar=peinar_rizos, linea=((-7.5, -5.5, -3.5, -1, 1.5, 4, 6, 7.5), (1.4, 4.6, 5.8, 6.4, 6.4, 5.8, 4.4, 1.4)), patilla=-2.6, base=2.1, copa=2.0, raiz=.6, claro=(.045, .022, .015), une=.07),
+   escote=True, an=.84, alto=144, estira=.91, grueso=1.02, cadera=75.5, rodilla=41, brazos=(25, 22.5), mano=.92, dedo=.95, zapato=(.60, .42, .12)),
 })

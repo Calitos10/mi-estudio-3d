@@ -23,7 +23,9 @@ if FASE == 1:
     def oreja_r(p):
         o = C_.get('oreja', 1.0); q = par(p) - V(C_['sien'] + .25, -.4, -1.4); q[..., 0] -= .10 * np.maximum(q[..., 1], -1); c, s = math.cos(.62), math.sin(.62); q = np.stack([q[..., 0] * c + q[..., 2] * s, q[..., 1], -q[..., 0] * s + q[..., 2] * c], -1) / o
         d = une(elip(q, (0, .55, 0), (.55, 1.95, 1.45)), elip(q, (0, -1.7, .35), (.5, 1.05, .85)), .7); d = quita(d, elip(q, (.62, .35, .15), (.5, 1.35, .88)), .30)
-        d = une(d, elip(q, (.25, .1, -.15), (.22, .85, .42)), .3); return d * o
+        d = une(d, elip(q, (.25, .1, -.15), (.22, .85, .42)), .3)
+        if 'punta' in C_: d = une(d, curva(q, [(0, 1.0, -.2), (.5, 2.6, -.9), (1.1, 1.2 + C_['punta'], -1.9)], [1.0, .72, .12], .5), .7)      # oreja de duende
+        return d * o
     P['ancho'] = C_['sien']
     def hueco_r(p):
         if G['abre'] < .05: return p[..., 0] * 0 + 9
@@ -59,7 +61,7 @@ else:
         y, z = p[..., 1], p[..., 2]; frente_ = np.interp(p[..., 0], H_['linea'][0], H_['linea'][1]) + H_.get('raiz', 1.2)                 # la base nace más arriba que las puntas
         baja = np.interp(z, (-7, -4.2, -2.6, .3, 2.6, 4.2), (-6.5, -5.2, H_['patilla'] + 2.6, H_['patilla'], 3.2, 20)); borde = np.where(z > 2.6, np.minimum(y - np.minimum(baja, frente_), 9), y - baja); borde = np.where(z > 4.2, y - frente_, borde)
         grano = .05 * np.sin(p[..., 0] * 7 + y * 2.3 + 1.4 * np.sin(z * 1.1)) * np.sin(z * 5.5 + y * 1.7) + .035 * np.sin(y * 3 + z * 9)
-        d = craneo(p) - (H_.get('base', .5) + H_.get('copa', .5) * rampa(y, 3, 9)) * rampa(borde, -.1, 1.1) + 1.6 * rampa(-borde, 0, .4) + grano * rampa(borde, 0, .6)
+        d = craneo(p) - (H_.get('base', .5) + H_.get('copa', .5) * rampa(y, 3, 9)) * rampa(borde, -.1, 1.1) + 1.6 * rampa(-borde, 0, .4) + P.get('grano', 1) * grano * rampa(borde, 0, .6)
         forma = d.shape; P_ = p.reshape(-1, 3); orden = np.argsort(P_[:, 1]); Q_ = P_[orden]; Y_ = Q_[:, 1]; D_ = d.reshape(-1)[orden]                                # ordenados por altura: cada mechón solo mira su franja
         for (pts, r), lo, hi in zip(LOCKS, CAJ[0], CAJ[1]):
             i, j = np.searchsorted(Y_, lo[1]), np.searchsorted(Y_, hi[1])
@@ -67,6 +69,8 @@ else:
             t = Q_[i:j]; m = i + np.nonzero((t[:, 0] > lo[0]) & (t[:, 0] < hi[0]) & (t[:, 2] > lo[2]) & (t[:, 2] < hi[2]))[0]
             if len(m): D_[m] = une(D_[m], curva(Q_[m], pts, r, .02), H_.get('une', .08))
         d = np.empty(len(D_)); d[orden] = D_; d = d.reshape(forma)
+        if 'largo' in H_: w_ = np.arctan2(p[..., 0], p[..., 2] + 1.6); d = d + (.13 * np.sin(w_ * 30 + 1.8 * np.sin(y * .45 + 2 * w_)) + .06 * np.sin(w_ * 71 + 2.6 * np.sin(y * .4))) * rampa(borde, 0, 1)      # hebras de la melena
+        if P.get('chistera'): d = np.maximum(d, (p - CH) @ EJ + .5)                                    # el pelo no atraviesa el sombrero
         return np.maximum(d, -(craneo(p) + .8))
     CAJ = [np.array([np.min(x[0], 0) - .95 for x in LOCKS]), np.array([np.max(x[0], 0) + .95 for x in LOCKS])]
     TONO = rnd.random(len(LOCKS))
@@ -108,6 +112,30 @@ else:
         def collar(p): return np.min([L(p - c) - r for c, r in zip(CU, RC)], 0)
         def color_collar(v): i = np.argmin([L(v - c) for c in CU], 0); return np.array(TC)[i % len(TC)]
         COMPL.append(('collar', collar, (-6.5, -17, -9), (6.5, -9, 5), .10, color_collar, 'columna', dict(rug=.16, barniz=1)))
+    if P.get('barba'):                                                                               # barba larga de duende: baja hasta el pecho en mechones
+        BARBA = [1]
+        def barba(p):
+            q = par(p); x, y = q[..., 0], p[..., 1]; o = np.sin(p[..., 0] * 2.1 + 1.6 * np.sin(y * .45 + p[..., 0] * .3)); f = np.sin(p[..., 0] * 5.2 + 2.2 * np.sin(y * .5)) + .5 * np.sin(p[..., 0] * 11 + y)
+            borde = np.minimum(-1.6 - .10 * x - y + 2.6 * rampa(x, 5.6, 7.4), p[..., 2] + 1.2); lados = craneo(p) - (1.15 - .85 * rampa(x, 4.6, 7.0)) * rampa(borde, -.1, 2.2) + 1.6 * rampa(-borde, 0, .5)
+            d = une(lados, elip(p, (0, -9.6, 4.6), (5.6, 4.6, 3.6)), 1.6); d = une(d, curva(p, [(0, -11, 4.6), (0, -14, 5.6), (.3, -17.2, 6.2)], [4.0, 2.7, .4], 1.2), 2.0); d = d + .20 * o + .07 * f
+            d = quita(d, elip(p, (0, BY - .1, 7.5), (ANB + .75, 1.9, 4.5)), .7)
+            for k in (0, 1): d = une(d, curva(q, [sobre(.35, BY + 1.75, .55), sobre(2.0, BY + 1.45, .85), sobre(3.8, BY + .2, .65), sobre(5.0, BY + .9, .7)], [.62, .85, .66, .14], .4) + .05 * f, .22)
+            return np.maximum(d, -(craneo(p) + .9))
+    if P.get('pajarita'):
+        def pajarita(p): q = par(p); d = une(elip(q, (2.9, -18.6, 8.6), (2.6, 1.9, 1.0)), L(p - V(0, -18.6, 9.1)) - 1.0, .35); return d + .10 * np.sin(q[..., 1] * 3.4)
+        COMPL.append(('pajarita', pajarita, (-6, -21.5, 5), (6, -15.5, 12), .12, P['pajarita'], 'columna', dict(rug=.35, velo=.5)))
+    if P.get('chistera'):
+        EJ = V(-.16, .97, -.10); EJ /= L(EJ); CH = V(.2, 8.3, -.9)
+        def chistera(p): q = p - CH; h = q @ EJ; r = np.sqrt(np.maximum(L(q)**2 - h**2, 0)); cop = np.maximum(r - (7.1 - .05 * h + .022 * h**2), np.abs(h - 4.6) - 4.9) - .25; ala = np.maximum(r - 10.4, np.abs(h - .0035 * r**2) - .22) - .20; return une(cop, ala, .5)
+        def color_chistera(v): h = (v - CH) @ EJ; return np.where(((h > .75) & (h < 2.5))[:, None], V(.012, .012, .014), np.array(P['ropa']))
+        COMPL.append(('chistera', chistera, (-12.5, 4, -13.5), (12.5, 21, 12), .20, color_chistera, 'cabeza', dict(rug=.35, brilla=1)))
+    if P.get('pendientes'):
+        PX, PY, PZ = C_['sien'] + .55, -3.0, -.8
+        def pendientes(p):
+            q = par(p) - V(PX, PY, PZ)
+            if P['pendientes'] == 1: return np.minimum(curva(q, [(0, .3, 0), (0, -2.6, 0)], [.10, .10]), L(q - V(0, -3.0, 0)) - .52)
+            return np.sqrt((np.sqrt((q[..., 1] + 1.7)**2 + q[..., 2]**2) - 1.9)**2 + q[..., 0]**2) - .17
+        COMPL.append(('pendientes', pendientes, (-9, -7.5, -4), (9, -2, 2.5), .09, (.85, .55, .16), 'cabeza', dict(rug=.16, barniz=1)))
     if P.get('gafas'):
         GZ, GR_ = P['gafas']['z'], P['gafas']['r']
         def gafas(p):

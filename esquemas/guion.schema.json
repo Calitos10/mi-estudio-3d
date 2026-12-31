@@ -77,6 +77,16 @@
      "sin_reflejo": {
       "type": "boolean",
       "description": "No sale en espejos ni cristales"
+     },
+     "tono": {
+      "type": "number",
+      "minimum": -12,
+      "maximum": 12,
+      "description": "Semitonos: voz más grave (negativo) o más aguda"
+     },
+     "extra": {
+      "type": "object",
+      "description": "Datos fijos del personaje en todos los planos: ojos_rojos, viento..."
      }
     }
    }
@@ -100,7 +110,8 @@
        "detalle",
        "cenital",
        "ojos",
-       "negro"
+       "negro",
+       "libre"
       ]
      },
      "a": {
@@ -227,7 +238,15 @@
             "enfado",
             "alegria",
             "sospecha",
-            "dormido"
+            "dormido",
+            "risa",
+            "ido",
+            "embobado",
+            "boquiabierto",
+            "galan",
+            "aguanta",
+            "emocion",
+            "valiente"
            ]
           },
           "fuerza": {
@@ -310,7 +329,15 @@
              "enfado",
              "alegria",
              "sospecha",
-             "dormido"
+             "dormido",
+             "risa",
+             "ido",
+             "embobado",
+             "boquiabierto",
+             "galan",
+             "aguanta",
+             "emocion",
+             "valiente"
             ]
            },
            "fuerza": {
@@ -623,6 +650,303 @@
        }
       },
       "description": "Luces de más para las caras de este plano"
+     },
+     "posturas": {
+      "type": "object",
+      "description": "Postura de cuerpo entero de cada personaje, con cambios en el tiempo",
+      "additionalProperties": {
+       "oneOf": [
+        {
+         "type": "object",
+         "additionalProperties": false,
+         "properties": {
+          "t": {
+           "type": "number"
+          },
+          "dura": {
+           "type": "number"
+          },
+          "cae": {
+           "type": "boolean",
+           "description": "Llega acelerando, como una caída"
+          },
+          "postura": {
+           "enum": [
+            "sofa",
+            "pie",
+            "gatas",
+            "rodillas",
+            "tumbado"
+           ]
+          },
+          "en": {
+           "type": "array",
+           "items": {
+            "type": "number"
+           },
+           "minItems": 2,
+           "maxItems": 2
+          },
+          "giro": {
+           "type": "number"
+          },
+          "cambia": {
+           "type": "object",
+           "description": "Retoques de la postura: cadera, giro, tronco, izq, der, brazos..."
+          }
+         }
+        },
+        {
+         "type": "array",
+         "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+           "t": {
+            "type": "number"
+           },
+           "dura": {
+            "type": "number"
+           },
+           "cae": {
+            "type": "boolean",
+            "description": "Llega acelerando, como una caída"
+           },
+           "postura": {
+            "enum": [
+             "sofa",
+             "pie",
+             "gatas",
+             "rodillas",
+             "tumbado"
+            ]
+           },
+           "en": {
+            "type": "array",
+            "items": {
+             "type": "number"
+            },
+            "minItems": 2,
+            "maxItems": 2
+           },
+           "giro": {
+            "type": "number"
+           },
+           "cambia": {
+            "type": "object",
+            "description": "Retoques de la postura: cadera, giro, tronco, izq, der, brazos..."
+           }
+          }
+         }
+        }
+       ]
+      }
+     },
+     "puestos": {
+      "type": "object",
+      "description": "Sitio suelto en este plano: { pos: [x, z], giro }. Los gatos admiten también ruta, pose, tapa...",
+      "additionalProperties": {
+       "type": "object",
+       "required": [
+        "pos"
+       ]
+      }
+     },
+     "fuera": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "extra": {
+      "type": "object",
+      "additionalProperties": {
+       "type": "object"
+      },
+      "description": "Datos del personaje solo en este plano"
+     },
+     "camara": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "fov",
+       "claves"
+      ],
+      "description": "Cámara de un plano \"libre\"",
+      "properties": {
+       "fov": {
+        "type": "number"
+       },
+       "claves": {
+        "type": "array",
+        "minItems": 1,
+        "items": {
+         "type": "object",
+         "additionalProperties": false,
+         "required": [
+          "t"
+         ],
+         "properties": {
+          "t": {
+           "type": "number"
+          },
+          "pos": {
+           "type": "array",
+           "items": {
+            "type": "number"
+           },
+           "minItems": 3,
+           "maxItems": 3
+          },
+          "mira": {
+           "oneOf": [
+            {
+             "type": "string"
+            },
+            {
+             "type": "array",
+             "items": {
+              "type": "number"
+             },
+             "minItems": 3,
+             "maxItems": 3
+            }
+           ]
+          },
+          "foco": {
+           "oneOf": [
+            {
+             "type": "string"
+            },
+            {
+             "type": "number"
+            },
+            {
+             "type": "array",
+             "items": {
+              "type": "number"
+             },
+             "minItems": 3,
+             "maxItems": 3
+            }
+           ]
+          },
+          "fov": {
+           "type": "number"
+          },
+          "inclina": {
+           "type": "number"
+          }
+         }
+        }
+       }
+      }
+     },
+     "fiesta": {
+      "type": "array",
+      "description": "Efectos de fiesta: ver motor/fiesta.js",
+      "items": {
+       "type": "object",
+       "required": [
+        "tipo"
+       ],
+       "properties": {
+        "tipo": {
+         "enum": [
+          "cachimba",
+          "humo",
+          "confeti",
+          "destellos",
+          "fuegos",
+          "cielo",
+          "titulo"
+         ]
+        }
+       }
+      }
+     },
+     "congela": {
+      "type": "number",
+      "description": "Segundo en el que la imagen se queda quieta"
+     },
+     "acciones": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "pieza",
+        "tipo",
+        "inicio",
+        "fin"
+       ],
+       "oneOf": [
+        {
+         "properties": {
+          "tipo": {
+           "const": "girar"
+          }
+         },
+         "required": [
+          "grados"
+         ]
+        },
+        {
+         "properties": {
+          "tipo": {
+           "const": "deslizar"
+          }
+         },
+         "required": [
+          "mueve"
+         ]
+        },
+        {
+         "properties": {
+          "tipo": {
+           "enum": [
+            "ocultar",
+            "mostrar"
+           ]
+          }
+         }
+        }
+       ],
+       "properties": {
+        "pieza": {
+         "type": "string"
+        },
+        "tipo": {
+         "enum": [
+          "girar",
+          "deslizar",
+          "ocultar",
+          "mostrar"
+         ]
+        },
+        "mueve": {
+         "type": "array"
+        },
+        "sonido": {
+         "enum": [
+          "pomo",
+          "puertas"
+         ]
+        },
+        "grados": {
+         "type": "number"
+        },
+        "inicio": {
+         "type": "number",
+         "minimum": -5,
+         "description": "Negativo: ya empezó antes del plano"
+        },
+        "fin": {
+         "type": "number",
+         "minimum": -5
+        }
+       }
+      }
      }
     }
    }
@@ -644,6 +968,48 @@
     },
     "t": {
      "type": "number"
+    }
+   }
+  },
+  "musica": {
+   "type": "array",
+   "description": "Música por tramos, en lugar de la del estilo",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "tema",
+     "desde"
+    ],
+    "properties": {
+     "tema": {
+      "enum": [
+       "epica",
+       "celestial",
+       "galan",
+       "heroica",
+       "fiesta"
+      ]
+     },
+     "desde": {
+      "type": "string",
+      "description": "Plano en el que empieza"
+     },
+     "mas": {
+      "type": "number",
+      "description": "Segundos después de empezar ese plano"
+     },
+     "hasta": {
+      "type": "string",
+      "description": "Último plano en el que suena"
+     },
+     "corta": {
+      "type": "number",
+      "description": "Segundos que dura, si se corta antes"
+     },
+     "volumen": {
+      "type": "number"
+     }
     }
    }
   }

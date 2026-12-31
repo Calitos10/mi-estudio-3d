@@ -1,0 +1,784 @@
+{
+ "capas": [
+  "noche",
+  "lampara",
+  "puerta"
+ ],
+ "mapas": {
+  "muros": 1800,
+  "muebles": 1900,
+  "suelo": 1200,
+  "mesa": 1500,
+  "adornos": 1900,
+  "fuera": 800,
+  "rellano": 500,
+  "techo": 600,
+  "puerta": 700
+ },
+ "mundo": {
+  "noche": "#0b1530"
+ },
+ "vista": {
+  "pos": [
+   0.3,
+   1.25,
+   2.75
+  ],
+  "mira": [
+   0,
+   1.05,
+   -1
+  ],
+  "fov": 62,
+  "exposicion": 0.6
+ },
+ "piezas": [
+  {
+   "pieza": "habitacion",
+   "grupo": "muros",
+   "x0": -2.35,
+   "x1": 2.35,
+   "z0": -1.9,
+   "z1": 2.9,
+   "alto": 2.65,
+   "pared": "#2f5560",
+   "zocalo": "#e8dcc4",
+   "carpinteria": "#efe4cc",
+   "color_techo": "#d8ccb6",
+   "grupo_techo": "techo",
+   "suelo": {
+    "tipo": "tablas",
+    "colores": [
+     "#8a5a36",
+     "#96643d",
+     "#7d5030"
+    ],
+    "tex": "maderaZ",
+    "brillo": 0.32
+   },
+   "huecos": [
+    {
+     "pared": "izq",
+     "de": -0.75,
+     "a": 0.55,
+     "y0": 0.92,
+     "y1": 2.15,
+     "tipo": "ventana"
+    },
+    {
+     "pared": "der",
+     "de": 0.05,
+     "a": 1.0,
+     "y1": 2.08,
+     "tipo": "puerta"
+    }
+   ]
+  },
+  {
+   "pieza": "sofa_mullido",
+   "pos": [
+    0,
+    0,
+    -1.36
+   ],
+   "largo": 2.36,
+   "color": "#a35636",
+   "color2": "#b06842",
+   "cojines": [
+    [
+     -0.98,
+     0.6,
+     0.02,
+     10,
+     "#e8c069"
+    ],
+    [
+     0.99,
+     0.6,
+     0.02,
+     -9,
+     "#2f7f86"
+    ]
+   ]
+  },
+  {
+   "pieza": "alfombra_recta",
+   "pos": [
+    0,
+    0,
+    -0.05
+   ],
+   "ancho": 2.7,
+   "largo": 1.8,
+   "color": "#b89d76",
+   "centro": "#8a3f3a"
+  },
+  {
+   "pieza": "mesa_baja",
+   "grupo": "mesa",
+   "pos": [
+    0,
+    0,
+    -0.12
+   ],
+   "ancho": 1.12,
+   "fondo": 0.56,
+   "alto": 0.36
+  },
+  {
+   "pieza": "cuenco",
+   "grupo": "mesa",
+   "pos": [
+    -0.4,
+    0.36,
+    -0.06
+   ],
+   "que": "uvas",
+   "radio": 0.08,
+   "color": "#2f7f86"
+  },
+  {
+   "pieza": "cuenco",
+   "grupo": "mesa",
+   "pos": [
+    0.42,
+    0.36,
+    -0.2
+   ],
+   "que": "palomitas",
+   "radio": 0.1,
+   "color": "#f4efe2"
+  },
+  {
+   "pieza": "botella",
+   "grupo": "mesa",
+   "pos": [
+    -0.43,
+    0.36,
+    -0.27
+   ]
+  },
+  {
+   "pieza": "gorro_fiesta",
+   "grupo": "mesa",
+   "pos": [
+    0.3,
+    0.36,
+    0.04
+   ],
+   "giro": 20
+  },
+  {
+   "pieza": "gorro_fiesta",
+   "grupo": "mesa",
+   "pos": [
+    0.47,
+    0.36,
+    0.02
+   ],
+   "color": "#2f6fb0",
+   "color2": "#ffffff"
+  },
+  {
+   "pieza": "copa",
+   "grupo": "mesa",
+   "pos": [
+    -0.3,
+    0.36,
+    -0.24
+   ]
+  },
+  {
+   "pieza": "copa",
+   "grupo": "mesa",
+   "pos": [
+    0.24,
+    0.36,
+    -0.26
+   ]
+  },
+  {
+   "pieza": "copa",
+   "grupo": "mesa",
+   "pos": [
+    -0.26,
+    0.36,
+    0.06
+   ]
+  },
+  {
+   "pieza": "reloj",
+   "pos": [
+    0,
+    1.93,
+    -1.875
+   ],
+   "hora": [
+    23,
+    20
+   ],
+   "color": "#d9a441",
+   "escala": 1.55
+  },
+  {
+   "pieza": "cuadro",
+   "pos": [
+    -0.92,
+    1.62,
+    -1.88
+   ],
+   "ancho": 0.42,
+   "alto": 0.54,
+   "fondo": "#f6e9cf"
+  },
+  {
+   "pieza": "cuadro",
+   "pos": [
+    0.88,
+    1.66,
+    -1.88
+   ],
+   "ancho": 0.52,
+   "alto": 0.38,
+   "fondo": "#e9d6b8",
+   "colores": [
+    "#2f7f86",
+    "#e8c069",
+    "#b0562f"
+   ]
+  },
+  {
+   "pieza": "guirnalda",
+   "grupo": "muebles",
+   "a": [
+    -2.3,
+    2.52,
+    -1.8
+   ],
+   "b": [
+    0,
+    2.56,
+    -1.8
+   ],
+   "cae": 0.2,
+   "bombillas": 11,
+   "capa": "lampara"
+  },
+  {
+   "pieza": "guirnalda",
+   "a": [
+    0,
+    2.56,
+    -1.8
+   ],
+   "b": [
+    2.3,
+    2.52,
+    -1.8
+   ],
+   "cae": 0.2,
+   "bombillas": 11,
+   "capa": "lampara"
+  },
+  {
+   "pieza": "arbol_navidad",
+   "grupo": "adornos",
+   "pos": [
+    -1.86,
+    0,
+    -1.38
+   ],
+   "alto": 1.75,
+   "capa": "lampara"
+  },
+  {
+   "pieza": "lampara_pie",
+   "grupo": "adornos",
+   "pos": [
+    1.72,
+    0,
+    -1.55
+   ]
+  },
+  {
+   "pieza": "planta",
+   "grupo": "adornos",
+   "pos": [
+    2.05,
+    0,
+    -0.65
+   ],
+   "alto": 0.95,
+   "color": "#d8b483",
+   "hojas": 22
+  },
+  {
+   "pieza": "cortinas",
+   "grupo": "adornos",
+   "pos": [
+    -2.27,
+    0,
+    -0.1
+   ],
+   "giro": 90,
+   "ancho": 1.3,
+   "alto": 2.36,
+   "color": "#c89a4e"
+  },
+  {
+   "pieza": "aparador",
+   "grupo": "adornos",
+   "pos": [
+    -2.1,
+    0,
+    1.55
+   ],
+   "giro": 90,
+   "largo": 1.3,
+   "alto": 0.78,
+   "color": "#6b4027"
+  },
+  {
+   "pieza": "estante",
+   "grupo": "adornos",
+   "pos": [
+    1.45,
+    1.5,
+    -1.77
+   ],
+   "largo": 0.62
+  },
+  {
+   "pieza": "ciudad",
+   "grupo": "fuera",
+   "pos": [
+    -9,
+    0,
+    0
+   ],
+   "cuantos": 46,
+   "radio0": 2,
+   "radio1": 12,
+   "suelo": -9,
+   "encendidas": "noche",
+   "fuerza": 3.2,
+   "colores": [
+    "#4a4f66",
+    "#5a5468",
+    "#3f4a60"
+   ]
+  },
+  {
+   "pieza": "caja_simple",
+   "grupo": "rellano",
+   "pos": [
+    3.25,
+    -0.02,
+    0.52
+   ],
+   "tam": [
+    1.6,
+    0.02,
+    2.6
+   ],
+   "color": "#c9a77a",
+   "brillo": 0.4
+  },
+  {
+   "pieza": "caja_simple",
+   "grupo": "rellano",
+   "pos": [
+    4.05,
+    0,
+    0.52
+   ],
+   "tam": [
+    0.06,
+    2.6,
+    2.6
+   ],
+   "color": "#e9c98f",
+   "brillo": 0.8,
+   "tex": "suave"
+  },
+  {
+   "pieza": "caja_simple",
+   "grupo": "rellano",
+   "pos": [
+    3.25,
+    0,
+    -0.8
+   ],
+   "tam": [
+    1.6,
+    2.6,
+    0.06
+   ],
+   "color": "#dcb87c",
+   "brillo": 0.8,
+   "tex": "suave"
+  },
+  {
+   "pieza": "caja_simple",
+   "grupo": "rellano",
+   "pos": [
+    3.25,
+    0,
+    1.84
+   ],
+   "tam": [
+    1.6,
+    2.6,
+    0.06
+   ],
+   "color": "#dcb87c",
+   "brillo": 0.8,
+   "tex": "suave"
+  },
+  {
+   "pieza": "caja_simple",
+   "grupo": "rellano",
+   "pos": [
+    3.25,
+    2.6,
+    0.52
+   ],
+   "tam": [
+    1.6,
+    0.05,
+    2.6
+   ],
+   "color": "#efe4cc"
+  },
+  {
+   "pieza": "hoja_puerta",
+   "suelta": "puerta",
+   "bisagra": true,
+   "pos": [
+    2.41,
+    0.01,
+    0.09
+   ],
+   "giro": -90,
+   "ancho": 0.87,
+   "alto": 2.0
+  }
+ ],
+ "luces": [
+  {
+   "tipo": "AREA",
+   "pos": [
+    -3.0,
+    2.6,
+    -0.1
+   ],
+   "hacia": [
+    0,
+    0.4,
+    -0.2
+   ],
+   "fuerza": 90,
+   "color": "#6f93ff",
+   "ancho": 1.4,
+   "alto": 1.4,
+   "capa": "noche"
+  },
+  {
+   "tipo": "POINT",
+   "pos": [
+    1.72,
+    1.52,
+    -1.55
+   ],
+   "hacia": [
+    0,
+    0,
+    0
+   ],
+   "fuerza": 26,
+   "color": "#ffb060",
+   "capa": "lampara"
+  },
+  {
+   "tipo": "POINT",
+   "pos": [
+    -1.7,
+    1.2,
+    -1.0
+   ],
+   "hacia": [
+    0,
+    0,
+    0
+   ],
+   "fuerza": 7,
+   "color": "#ff9a50",
+   "capa": "lampara"
+  },
+  {
+   "tipo": "AREA",
+   "pos": [
+    0.4,
+    2.55,
+    1.4
+   ],
+   "hacia": [
+    0,
+    0.6,
+    -0.8
+   ],
+   "fuerza": 46,
+   "color": "#ffc48a",
+   "ancho": 1.6,
+   "alto": 1.2,
+   "capa": "lampara"
+  },
+  {
+   "tipo": "AREA",
+   "pos": [
+    3.85,
+    1.5,
+    0.52
+   ],
+   "hacia": [
+    0,
+    0.6,
+    0.2
+   ],
+   "fuerza": 170,
+   "color": "#fff0d0",
+   "ancho": 1.0,
+   "alto": 1.7,
+   "capa": "puerta"
+  },
+  {
+   "tipo": "POINT",
+   "pos": [
+    3.2,
+    2.3,
+    0.52
+   ],
+   "hacia": [
+    0,
+    0,
+    0
+   ],
+   "fuerza": 20,
+   "color": "#ffe2b0",
+   "capa": "puerta"
+  }
+ ],
+ "escenario": {
+  "nombre": "Salón de Nochevieja con sofá, árbol y puerta",
+  "fondo": "#05070f",
+  "sin_sombra": [
+   "fuera"
+  ],
+  "luces": [
+   {
+    "tipo": "cielo",
+    "color": "#7f8fd0",
+    "suelo": "#3a2418",
+    "fuerza": 0.35
+   }
+  ],
+  "ambiente": {
+   "noche": 1,
+   "lampara": 1,
+   "puerta": 0
+  },
+  "salas": {
+   "salon": {
+    "min": [
+     -2.35,
+     0,
+     -1.9
+    ],
+    "max": [
+     2.35,
+     2.65,
+     2.9
+    ],
+    "centro": [
+     0,
+     1.2,
+     0.4
+    ]
+   }
+  },
+  "espejos": {},
+  "acabado": {
+   "exposicion": 1.18,
+   "brillo": 0.12,
+   "umbral": 1.45,
+   "saturacion": 1.16,
+   "contraste": 1.15,
+   "vineta": 0.34
+  },
+  "sitios": {
+   "sofa-izq": {
+    "pos": [
+     -0.66,
+     -1.18
+    ],
+    "giro": 0,
+    "cabeza": [
+     -0.66,
+     1.02,
+     -1.2
+    ]
+   },
+   "sofa-centro": {
+    "pos": [
+     0,
+     -1.18
+    ],
+    "giro": 0,
+    "cabeza": [
+     0,
+     1.04,
+     -1.2
+    ]
+   },
+   "sofa-der": {
+    "pos": [
+     0.66,
+     -1.18
+    ],
+    "giro": 0,
+    "cabeza": [
+     0.66,
+     1.03,
+     -1.2
+    ]
+   },
+   "puerta-a": {
+    "pos": [
+     2.05,
+     0.72
+    ],
+    "giro": -90
+   },
+   "puerta-b": {
+    "pos": [
+     2.1,
+     0.22
+    ],
+    "giro": -90
+   },
+   "salon": {
+    "pos": [
+     0.9,
+     0.5
+    ],
+    "giro": 90
+   },
+   "mesa": {
+    "pos": [
+     0,
+     -0.12
+    ],
+    "giro": 0,
+    "cabeza": [
+     0,
+     0.62,
+     -0.12
+    ]
+   }
+  },
+  "detalles": {
+   "reloj": {
+    "en": [
+     0,
+     1.93,
+     -1.87
+    ],
+    "desde": [
+     0.1,
+     -0.05,
+     1.3
+    ],
+    "fov": 34
+   },
+   "puerta": {
+    "en": [
+     2.35,
+     1.05,
+     0.55
+    ],
+    "desde": [
+     -1.5,
+     0,
+     0
+    ],
+    "fov": 40
+   },
+   "mesa": {
+    "en": [
+     0,
+     0.42,
+     -0.12
+    ],
+    "desde": [
+     0.2,
+     0.25,
+     1.0
+    ],
+    "fov": 36
+   }
+  },
+  "generales": [
+   {
+    "pos": [
+     0,
+     1.15,
+     2.3
+    ],
+    "mira": [
+     0,
+     1.05,
+     -1.3
+    ],
+    "fov": 46
+   }
+  ],
+  "luz_actores": {
+   "lampara": {
+    "principal": {
+     "desde": [
+      1.5,
+      2.3,
+      1.6
+     ],
+     "color": "#ffcb94",
+     "fuerza": 2.5
+    },
+    "relleno": {
+     "color": "#ffb98c",
+     "fuerza": 0.75
+    },
+    "contra": {
+     "color": "#ffb36b",
+     "fuerza": 1.5
+    }
+   },
+   "noche": {
+    "contra": {
+     "color": "#6f93ff",
+     "fuerza": 1.3
+    }
+   },
+   "puerta": {
+    "principal": {
+     "desde": [
+      3.6,
+      1.9,
+      0.55
+     ],
+     "color": "#fff0d0",
+     "fuerza": 2.2
+    }
+   }
+  }
+ }
+}

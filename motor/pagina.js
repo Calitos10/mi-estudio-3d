@@ -4,6 +4,8 @@ import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { EXRLoader } from 'three/examples/jsm/loaders/EXRLoader.js';
 import { HDRLoader } from 'three/examples/jsm/loaders/HDRLoader.js';
 import { crearActor } from './actores.js';
+import { crearGato } from './gato.js';
+import { crearFiesta } from './fiesta.js';
 import { crearCapas, crearEspejo, crearMarcador } from './capas.js';
 import { crearCielo, crearFotones, crearPrisma } from './luz.js';
 import { crearAcabado, crearFijo, crearHumo, crearPantalla, crearPolvo, crearReflejo, entorno } from './cine.js';
@@ -53,6 +55,7 @@ window.preparar = async ({ plano: p, escenario: e, objetos = {}, actores = {}, t
   s.add(c); cine.lente = p.camara.desenfoque ? { fuerza: p.camara.desenfoque, foco: 1 } : null; cine.acabado = crearAcabado(r, s, c, { ...e.acabado, ...p.acabado }, w, h, cine.lente);
   cine.humos = (e.humos ?? []).map(crearHumo); cine.humos.forEach(h => s.add(h.o));
   cine.extras = [e.cielo && crearCielo(e.cielo, cine.uni.niveles), e.prisma && crearPrisma(e.prisma, p.rayos), p.fotones && crearFotones(p.fotones, azar)].filter(Boolean); cine.extras.forEach(x => s.add(x.o)); cine.sueltos = cine.extras.slice(e.cielo ? 1 : 0).map(x => x.o);
+  if (p.fiesta) { const x = await crearFiesta(p.fiesta, semilla, n => cine.gente[p.actores.findIndex(a => a.personaje === n)], s); cine.fiesta = x; s.add(x.o); cine.sueltos.push(x.o); }
   if (p.polvo) { cine.polvo = crearPolvo(azar, encuadre(p.duracion / 2).mira); s.add(cine.polvo.o); }
   if (e.capas) return; const largo = !!Object.values(e.pases)[0].lampara; if (largo) cine.gente.forEach(a => { a.raiz.visible = false; }); cine.entorno = entorno(r, s, p.camara.reflejos ?? e.reflejos_desde ?? [0, 1.1, 1]); cine.gente.forEach(a => { a.raiz.visible = true; });
 };
@@ -68,6 +71,7 @@ function encuadre(t) {
   return { pos: v(curva(k.claves, 'pos', t)), mira: v(curva(k.claves, 'mira', t)), fov: curva(k.claves, 'fov', t, [k.fov])[0], inclina: curva(k.claves, 'inclina', t, [0])[0], foco: curva(k.claves, 'foco', t, null, true) };
 }
 window.dibujar = t => {
+  cine?.fiesta?.pantalla(t, plano.congela); if (plano.congela != null) t = Math.min(t, plano.congela); // imagen congelada: el título sigue vivo
   if (plano.negro) { r.setRenderTarget(null); r.setClearColor('#000000', 1); return r.clear(); }
   const n = plano.camara.pulso ?? 0, q0 = encuadre(t);
   const tiembla = i => n * (Math.sin(t * 1.7 + fases[i]) + .5 * Math.sin(t * 3.9 + fases[i + 3]));
@@ -112,7 +116,7 @@ async function poblar(p, objetos, actores, semilla) {
   }
   if (puestos.length) await document.fonts.load('40px Oswald').catch(() => { });
   const gente = [], lamparas = [];
-  for (const [i, q] of (p.actores ?? []).entries()) { const a = await crearActor(actores[q.modelo], q, semilla * 31 + i * 977); s.add(a.raiz); gente.push(a); }
+  for (const [i, q] of (p.actores ?? []).entries()) { const a = await (actores[q.modelo].tipo === 'gato' ? crearGato : crearActor)(actores[q.modelo], q, semilla * 31 + i * 977); s.add(a.raiz); gente.push(a); }
   for (const l of p.luces ?? []) { // luces propias del plano, para personajes y objetos
     if (l.punto) { const o = new T.PointLight(l.color, l.fuerza, 0, 2); o.position.copy(v(l.desde)); s.add(o); if (l.con) lamparas.push([o, l]); if (l.sombra) { o.castShadow = true; o.shadow.mapSize.set(1024, 1024); o.shadow.camera.near = .08; o.shadow.camera.far = 6; o.shadow.bias = -.004; o.shadow.normalBias = .012; o.shadow.radius = 6; } continue; } // una lámpara de verdad: ilumina a cada uno desde su sitio
     const o = new T.DirectionalLight(l.color, l.fuerza); o.position.copy(v(l.desde)); o.target.position.copy(v(l.hacia)); s.add(o, o.target); if (l.con) lamparas.push([o, l]);
@@ -191,7 +195,8 @@ function animarCine(t) {
     grupo.rotation.set(...[b.x + Math.sin(t * .9 + fases[3]) * .5, b.y + Math.sin(t * 1.1 + fases[4]) * .7, b.z + Math.sin(t * .8 + fases[5]) * .5].map(x => x * Math.PI / 180));
     pan?.dibujar(t);
   }
-  cine.polvo?.animar(t, c.position); (cine.humos ?? []).forEach(h => h.animar(t, c.position)); (cine.extras ?? []).forEach(x => x.animar(t, c)); cine.gente.forEach((a, i) => { a.animar(t, c.position); if (i < 2) a.pisadas.forEach((q, j) => u.huella.value[i * 2 + j].copy(q)); });
+  cine.polvo?.animar(t, c.position); (cine.humos ?? []).forEach(h => h.animar(t, c.position)); (cine.extras ?? []).forEach(x => x.animar(t, c)); cine.gente.forEach((a, i) => { a.animar(t, c.position, n => cine.gente[plano.actores.findIndex(x => x.personaje === n)]); if (i < 2) a.pisadas.forEach((q, j) => u.huella.value[i * 2 + j].copy(q)); });
+  cine.fiesta?.animar(t, c);
   if (cine.capas) return animarCapas(t);
   const niv = { luna: 1, rendija: 1, lampara: 1, ...plano.ambiente }; let lam = niv.lampara;
   let g = 1; u.pie.value.forEach(p => p.set(9, 0));

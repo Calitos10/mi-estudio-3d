@@ -36,3 +36,7 @@
 | Muestras de `proyectos/cuatro-platos/muestras-voz` | ElevenLabs, plan Starter, voces de España de su biblioteca: Rosa, Tete, Alegría Sana, Mateo, Álvaro y Diego | 429 caracteres |
 | Voces de `proyectos/cuatro-platos/audio` | ElevenLabs, plan Starter: Marina (Nora), Diego (Leo), Tete (Amparo) y Ricky (Tomás) | Unos 665 caracteres, con dos tomas repetidas |
 | Personajes `galan`, `rubio` y `rizos` | Propios, hechos por código. Caricaturas basadas en fotos aportadas por el usuario, que no se guardan aquí. Antes de publicar, conviene el permiso de las personas retratadas | Vídeo «nochevieja-2027» |
+| Personajes `duende`, `vera`, `alma`, `gato-negro` y `gato-naranja` | Creados por código: `fabricas/personajes/`. Diseños propios, no son personas reales | Propios |
+| `biblioteca/escenarios/salon-nochevieja` y `calle-nochevieja` | Creados por código: `fabricas/escenarios/decorado.py` | Propio |
+| Efectos de `motor/fiesta.js`, temas por tramos de `motor/musica.mjs` y sonidos de fiesta | Creados por código | Propio |
+| Voces de `proyectos/nochevieja-2027/audio` | ElevenLabs, plan Starter: Diego (Leo) y Ricky (Rizos, Rubio y duende, con la altura cambiada) | 1019 caracteres, con tres frases regrabadas |

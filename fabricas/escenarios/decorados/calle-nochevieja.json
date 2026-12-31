@@ -1,0 +1,559 @@
+{
+ "capas": [
+  "noche",
+  "farolas"
+ ],
+ "mapas": {
+  "suelo": 1500,
+  "aceras": 1200,
+  "casas": 2000,
+  "casas2": 1600
+ },
+ "mundo": {
+  "noche": "#101a3c"
+ },
+ "vista": {
+  "pos": [
+   0,
+   0.7,
+   3.4
+  ],
+  "mira": [
+   0,
+   1.5,
+   -4
+  ],
+  "fov": 58,
+  "exposicion": 0.8
+ },
+ "piezas": [
+  {
+   "pieza": "adoquines",
+   "grupo": "suelo",
+   "pos": [
+    0,
+    0,
+    -7
+   ],
+   "ancho": 5.2,
+   "largo": 26,
+   "lado": 0.24,
+   "brillo": 0.36
+  },
+  {
+   "pieza": "caja_simple",
+   "grupo": "aceras",
+   "pos": [
+    -3.3,
+    -0.03,
+    -7
+   ],
+   "tam": [
+    1.5,
+    0.12,
+    26
+   ],
+   "color": "#8f8a86",
+   "tex": "pintura",
+   "brillo": 0.7
+  },
+  {
+   "pieza": "caja_simple",
+   "grupo": "aceras",
+   "pos": [
+    3.3,
+    -0.03,
+    -7
+   ],
+   "tam": [
+    1.5,
+    0.12,
+    26
+   ],
+   "color": "#8f8a86",
+   "tex": "pintura",
+   "brillo": 0.7
+  },
+  {
+   "pieza": "fachada",
+   "grupo": "casas",
+   "pos": [
+    -4.05,
+    0,
+    0.6000000000000001
+   ],
+   "giro": 90,
+   "ancho": 4.7,
+   "plantas": 3,
+   "color": "#c98f6a",
+   "madera": "#2f5d50",
+   "capa": "farolas"
+  },
+  {
+   "pieza": "fachada",
+   "grupo": "casas",
+   "pos": [
+    4.05,
+    0,
+    0.6000000000000001
+   ],
+   "giro": -90,
+   "ancho": 4.7,
+   "plantas": 4,
+   "color": "#7f9a92",
+   "madera": "#7a2f2c",
+   "capa": "farolas"
+  },
+  {
+   "pieza": "fachada",
+   "grupo": "casas",
+   "pos": [
+    -4.05,
+    0,
+    -4.199999999999999
+   ],
+   "giro": 90,
+   "ancho": 4.7,
+   "plantas": 4,
+   "color": "#a8665a",
+   "madera": "#7a2f2c",
+   "capa": "farolas"
+  },
+  {
+   "pieza": "fachada",
+   "grupo": "casas",
+   "pos": [
+    4.05,
+    0,
+    -4.199999999999999
+   ],
+   "giro": -90,
+   "ancho": 4.7,
+   "plantas": 3,
+   "color": "#b87a62",
+   "madera": "#2f4a6b",
+   "capa": "farolas"
+  },
+  {
+   "pieza": "fachada",
+   "grupo": "casas2",
+   "pos": [
+    -4.05,
+    0,
+    -9.0
+   ],
+   "giro": 90,
+   "ancho": 4.7,
+   "plantas": 3,
+   "color": "#c9a25e",
+   "madera": "#2f4a6b",
+   "capa": "farolas"
+  },
+  {
+   "pieza": "fachada",
+   "grupo": "casas2",
+   "pos": [
+    4.05,
+    0,
+    -9.0
+   ],
+   "giro": -90,
+   "ancho": 4.7,
+   "plantas": 4,
+   "color": "#d8b483",
+   "madera": "#2f5d50",
+   "capa": "farolas"
+  },
+  {
+   "pieza": "fachada",
+   "grupo": "casas2",
+   "pos": [
+    -4.05,
+    0,
+    -13.799999999999999
+   ],
+   "giro": 90,
+   "ancho": 4.7,
+   "plantas": 4,
+   "color": "#c98f6a",
+   "madera": "#2f5d50",
+   "capa": "farolas"
+  },
+  {
+   "pieza": "fachada",
+   "grupo": "casas2",
+   "pos": [
+    4.05,
+    0,
+    -13.799999999999999
+   ],
+   "giro": -90,
+   "ancho": 4.7,
+   "plantas": 3,
+   "color": "#7f9a92",
+   "madera": "#7a2f2c",
+   "capa": "farolas"
+  },
+  {
+   "pieza": "fachada",
+   "grupo": "casas2",
+   "pos": [
+    -4.05,
+    0,
+    -18.599999999999998
+   ],
+   "giro": 90,
+   "ancho": 4.7,
+   "plantas": 3,
+   "color": "#a8665a",
+   "madera": "#7a2f2c",
+   "capa": "farolas"
+  },
+  {
+   "pieza": "fachada",
+   "grupo": "casas2",
+   "pos": [
+    4.05,
+    0,
+    -18.599999999999998
+   ],
+   "giro": -90,
+   "ancho": 4.7,
+   "plantas": 4,
+   "color": "#b87a62",
+   "madera": "#2f4a6b",
+   "capa": "farolas"
+  },
+  {
+   "pieza": "farola",
+   "grupo": "aceras",
+   "pos": [
+    -2.75,
+    0.05,
+    1.2
+   ],
+   "capa": "farolas",
+   "fuerza": 60
+  },
+  {
+   "pieza": "farola",
+   "grupo": "aceras",
+   "pos": [
+    2.75,
+    0.05,
+    1.2
+   ],
+   "capa": "farolas",
+   "fuerza": 60
+  },
+  {
+   "pieza": "farola",
+   "grupo": "aceras",
+   "pos": [
+    -2.75,
+    0.05,
+    -3.2
+   ],
+   "capa": "farolas",
+   "fuerza": 60
+  },
+  {
+   "pieza": "farola",
+   "grupo": "aceras",
+   "pos": [
+    2.75,
+    0.05,
+    -3.2
+   ],
+   "capa": "farolas",
+   "fuerza": 60
+  },
+  {
+   "pieza": "farola",
+   "grupo": "aceras",
+   "pos": [
+    -2.75,
+    0.05,
+    -7.6
+   ],
+   "capa": "farolas",
+   "fuerza": 60
+  },
+  {
+   "pieza": "farola",
+   "grupo": "aceras",
+   "pos": [
+    2.75,
+    0.05,
+    -7.6
+   ],
+   "capa": "farolas",
+   "fuerza": 60
+  },
+  {
+   "pieza": "farola",
+   "grupo": "aceras",
+   "pos": [
+    -2.75,
+    0.05,
+    -12
+   ],
+   "capa": "farolas",
+   "fuerza": 30
+  },
+  {
+   "pieza": "farola",
+   "grupo": "aceras",
+   "pos": [
+    2.75,
+    0.05,
+    -12
+   ],
+   "capa": "farolas",
+   "fuerza": 30
+  },
+  {
+   "pieza": "guirnalda",
+   "grupo": "aceras",
+   "a": [
+    -4.0,
+    4.1,
+    -0.6
+   ],
+   "b": [
+    4.0,
+    4.1,
+    -0.6
+   ],
+   "cae": 0.55,
+   "bombillas": 22,
+   "capa": "farolas"
+  },
+  {
+   "pieza": "guirnalda",
+   "grupo": "aceras",
+   "a": [
+    -4.0,
+    4.1,
+    -3.4
+   ],
+   "b": [
+    4.0,
+    4.1,
+    -3.4
+   ],
+   "cae": 0.55,
+   "bombillas": 22,
+   "capa": "farolas"
+  },
+  {
+   "pieza": "guirnalda",
+   "grupo": "aceras",
+   "a": [
+    -4.0,
+    4.1,
+    -6.4
+   ],
+   "b": [
+    4.0,
+    4.1,
+    -6.4
+   ],
+   "cae": 0.55,
+   "bombillas": 22,
+   "capa": "farolas"
+  },
+  {
+   "pieza": "guirnalda",
+   "grupo": "aceras",
+   "a": [
+    -4.0,
+    4.1,
+    -9.6
+   ],
+   "b": [
+    4.0,
+    4.1,
+    -9.6
+   ],
+   "cae": 0.55,
+   "bombillas": 22,
+   "capa": "farolas"
+  },
+  {
+   "pieza": "guirnalda",
+   "grupo": "aceras",
+   "a": [
+    -4.0,
+    4.1,
+    -13
+   ],
+   "b": [
+    4.0,
+    4.1,
+    -13
+   ],
+   "cae": 0.55,
+   "bombillas": 22,
+   "capa": "farolas"
+  }
+ ],
+ "luces": [
+  {
+   "tipo": "SUN",
+   "pos": [
+    -3,
+    8,
+    4
+   ],
+   "hacia": [
+    0,
+    0,
+    -4
+   ],
+   "fuerza": 0.18,
+   "color": "#8fa8ff",
+   "capa": "noche",
+   "suave": 6
+  }
+ ],
+ "escenario": {
+  "nombre": "Calle de fiesta de noche, empedrada y con guirnaldas",
+  "fondo": "#070a1c",
+  "sin_sombra": [
+   "casas",
+   "casas2"
+  ],
+  "luces": [
+   {
+    "tipo": "cielo",
+    "color": "#6f86e0",
+    "suelo": "#3a2820",
+    "fuerza": 0.45
+   }
+  ],
+  "ambiente": {
+   "noche": 1,
+   "farolas": 1
+  },
+  "niebla": {
+   "densidad": 0.02,
+   "capas": [
+    "noche"
+   ],
+   "color": "#1c2350",
+   "fuerza": 0.18
+  },
+  "salas": {
+   "calle": {
+    "min": [
+     -4,
+     0,
+     -20
+    ],
+    "max": [
+     4,
+     12,
+     6
+    ],
+    "centro": [
+     0,
+     1.6,
+     0.5
+    ]
+   }
+  },
+  "espejos": {
+   "suelo": {
+    "mallas": [
+     "suelo"
+    ],
+    "punto": [
+     0,
+     0,
+     0
+    ],
+    "normal": [
+     0,
+     1,
+     0
+    ],
+    "charcos": true
+   }
+  },
+  "acabado": {
+   "exposicion": 0.98,
+   "brillo": 0.16,
+   "umbral": 1.4,
+   "saturacion": 1.24,
+   "contraste": 1.24,
+   "vineta": 0.38
+  },
+  "sitios": {
+   "centro": {
+    "pos": [
+     0,
+     0
+    ],
+    "giro": 0
+   }
+  },
+  "detalles": {
+   "cielo": {
+    "en": [
+     0,
+     6,
+     -12
+    ],
+    "desde": [
+     0,
+     -4.6,
+     12
+    ],
+    "fov": 50
+   }
+  },
+  "generales": [
+   {
+    "pos": [
+     0,
+     0.6,
+     3.2
+    ],
+    "mira": [
+     0,
+     1.2,
+     -2
+    ],
+    "fov": 50
+   }
+  ],
+  "luz_actores": {
+   "farolas": {
+    "principal": {
+     "desde": [
+      1.8,
+      3.2,
+      4.0
+     ],
+     "color": "#ffc890",
+     "fuerza": 2.6
+    },
+    "relleno": {
+     "color": "#ffb08a",
+     "fuerza": 0.8
+    },
+    "contra": {
+     "color": "#ffa04d",
+     "fuerza": 1.7
+    }
+   },
+   "noche": {
+    "contra": {
+     "color": "#7fa0ff",
+     "fuerza": 1.6
+    }
+   }
+  }
+ }
+}

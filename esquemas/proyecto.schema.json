@@ -81,6 +81,12 @@
      "color": {
       "type": "string",
       "pattern": "^#[0-9a-fA-F]{6}$"
+     },
+     "tono": {
+      "type": "number",
+      "minimum": -12,
+      "maximum": 12,
+      "description": "Semitonos: voz más grave (negativo) o más aguda"
      }
     }
    }
@@ -312,7 +318,25 @@
           "cubierto",
           "reloj",
           "grave",
-          "lampara"
+          "lampara",
+          "burbujeo",
+          "maullido",
+          "ronroneo",
+          "golpe",
+          "explosion",
+          "cohete",
+          "silbido",
+          "brisa",
+          "resbalon",
+          "caida",
+          "coro",
+          "ovacion",
+          "peine",
+          "destello",
+          "matasuegras",
+          "campanada",
+          "frenazo",
+          "chirrido"
          ]
         },
         "t": {
@@ -697,8 +721,7 @@
           ],
           "properties": {
            "t": {
-            "type": "number",
-            "minimum": 0
+            "type": "number"
            },
            "dura": {
             "type": "number",
@@ -714,6 +737,10 @@
            },
            "giro": {
             "type": "number"
+           },
+           "lineal": {
+            "type": "boolean",
+            "description": "Paso constante, sin arrancar ni frenar"
            }
           }
          }
@@ -785,6 +812,10 @@
              "relajada",
              "abierta"
             ]
+           },
+           "local": {
+            "type": "boolean",
+            "description": "El punto se mide desde el cuerpo: x a su izquierda, y altura, z hacia delante"
            }
           }
          }
@@ -814,7 +845,8 @@
          "type": "array",
          "items": {
           "enum": [
-           "glaseado"
+           "glaseado",
+           "gafas-sol"
           ]
          }
         },
@@ -851,7 +883,15 @@
              "enfado",
              "alegria",
              "sospecha",
-             "dormido"
+             "dormido",
+             "risa",
+             "ido",
+             "embobado",
+             "boquiabierto",
+             "galan",
+             "aguanta",
+             "emocion",
+             "valiente"
             ]
            },
            "fuerza": {
@@ -940,6 +980,261 @@
         "sin_reflejo": {
          "type": "boolean",
          "description": "No sale en espejos ni cristales"
+        },
+        "cuerpo": {
+         "type": "array",
+         "description": "Postura libre: cadera, giro del tronco, pies y manos. La escribe el director a partir de \"posturas\"",
+         "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+           "t",
+           "cadera",
+           "giro",
+           "izq",
+           "der",
+           "rodilla",
+           "brazos",
+           "dedos",
+           "palma"
+          ],
+          "properties": {
+           "t": {
+            "type": "number"
+           },
+           "dura": {
+            "type": "number"
+           },
+           "cae": {
+            "type": "boolean"
+           },
+           "cadera": {
+            "$ref": "#/$defs/v3"
+           },
+           "giro": {
+            "$ref": "#/$defs/v3"
+           },
+           "tronco": {
+            "$ref": "#/$defs/v3"
+           },
+           "izq": {
+            "$ref": "#/$defs/v3"
+           },
+           "der": {
+            "$ref": "#/$defs/v3"
+           },
+           "rodilla": {
+            "$ref": "#/$defs/v3"
+           },
+           "brazos": {
+            "$ref": "#/$defs/v3"
+           },
+           "dedos": {
+            "$ref": "#/$defs/v3"
+           },
+           "palma": {
+            "$ref": "#/$defs/v3"
+           },
+           "punta": {
+            "type": "number"
+           },
+           "firme": {
+            "type": "number"
+           },
+           "gatea": {
+            "type": "number"
+           }
+          }
+         }
+        },
+        "marco": {
+         "type": "object",
+         "description": "Figura diminuta: sitio y tamaño",
+         "additionalProperties": false,
+         "required": [
+          "pos",
+          "escala"
+         ],
+         "properties": {
+          "pos": {
+           "$ref": "#/$defs/v3"
+          },
+          "escala": {
+           "type": "number",
+           "exclusiveMinimum": 0
+          }
+         }
+        },
+        "zancada": {
+         "type": "number"
+        },
+        "brio": {
+         "type": "number"
+        },
+        "ojos_rojos": {
+         "type": "number",
+         "minimum": 0,
+         "maximum": 1
+        },
+        "viento": {
+         "type": "number"
+        },
+        "calcetines": {
+         "type": "string",
+         "pattern": "^#[0-9a-fA-F]{6}$"
+        },
+        "brillo_ojos": {
+         "oneOf": [
+          {
+           "type": "number"
+          },
+          {
+           "type": "array",
+           "description": "Tamaño del punto de luz",
+           "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+             "t",
+             "cuanto"
+            ],
+            "properties": {
+             "t": {
+              "type": "number"
+             },
+             "dura": {
+              "type": "number"
+             },
+             "cuanto": {
+              "type": "number"
+             }
+            }
+           }
+          }
+         ]
+        },
+        "vaho": {
+         "type": "array",
+         "description": "Gafas empañadas, de 0 a 1",
+         "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+           "t",
+           "cuanto"
+          ],
+          "properties": {
+           "t": {
+            "type": "number"
+           },
+           "dura": {
+            "type": "number"
+           },
+           "cuanto": {
+            "type": "number"
+           }
+          }
+         }
+        },
+        "lagrima": {
+         "type": "object",
+         "additionalProperties": false,
+         "required": [
+          "t",
+          "dura"
+         ],
+         "properties": {
+          "t": {
+           "type": "number"
+          },
+          "dura": {
+           "type": "number"
+          }
+         }
+        },
+        "ruta": {
+         "type": "array",
+         "description": "Gatos: sitios por los que pasan",
+         "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+           "t",
+           "pos"
+          ],
+          "properties": {
+           "t": {
+            "type": "number"
+           },
+           "pos": {
+            "$ref": "#/$defs/v3"
+           },
+           "giro": {
+            "type": "number"
+           },
+           "frena": {
+            "type": "boolean"
+           }
+          }
+         }
+        },
+        "pose": {
+         "enum": [
+          "de_pie",
+          "sentado"
+         ]
+        },
+        "tapa": {
+         "type": "array",
+         "description": "Gatos: patas sobre los ojos",
+         "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+           "t",
+           "cuanto"
+          ],
+          "properties": {
+           "t": {
+            "type": "number"
+           },
+           "dura": {
+            "type": "number"
+           },
+           "cuanto": {
+            "type": "number"
+           }
+          }
+         }
+        },
+        "escala": {
+         "type": "number"
+        },
+        "parpado": {
+         "type": "number"
+        },
+        "ojos_cerrados": {
+         "type": "boolean"
+        },
+        "sobre": {
+         "type": "object",
+         "description": "Gatos: en brazos de un personaje",
+         "additionalProperties": false,
+         "required": [
+          "personaje",
+          "pos"
+         ],
+         "properties": {
+          "personaje": {
+           "type": "string"
+          },
+          "pos": {
+           "$ref": "#/$defs/v3"
+          },
+          "giro": {
+           "$ref": "#/$defs/v3"
+          }
+         }
         }
        }
       }
@@ -1230,6 +1525,33 @@
      "negro": {
       "type": "boolean",
       "description": "Pantalla en negro"
+     },
+     "fiesta": {
+      "type": "array",
+      "description": "Efectos de fiesta: ver motor/fiesta.js",
+      "items": {
+       "type": "object",
+       "required": [
+        "tipo"
+       ],
+       "properties": {
+        "tipo": {
+         "enum": [
+          "cachimba",
+          "humo",
+          "confeti",
+          "destellos",
+          "fuegos",
+          "cielo",
+          "titulo"
+         ]
+        }
+       }
+      }
+     },
+     "congela": {
+      "type": "number",
+      "description": "Segundo en el que la imagen se queda quieta"
      }
     }
    }
@@ -1251,6 +1573,48 @@
     "t": {
      "type": "number",
      "minimum": 0
+    }
+   }
+  },
+  "musica": {
+   "type": "array",
+   "description": "Música por tramos, en lugar de la del estilo",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "tema",
+     "desde"
+    ],
+    "properties": {
+     "tema": {
+      "enum": [
+       "epica",
+       "celestial",
+       "galan",
+       "heroica",
+       "fiesta"
+      ]
+     },
+     "desde": {
+      "type": "string",
+      "description": "Plano en el que empieza"
+     },
+     "mas": {
+      "type": "number",
+      "description": "Segundos después de empezar ese plano"
+     },
+     "hasta": {
+      "type": "string",
+      "description": "Último plano en el que suena"
+     },
+     "corta": {
+      "type": "number",
+      "description": "Segundos que dura, si se corta antes"
+     },
+     "volumen": {
+      "type": "number"
+     }
     }
    }
   }

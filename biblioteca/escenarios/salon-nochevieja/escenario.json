@@ -1,0 +1,285 @@
+{
+ "nombre": "Salón de Nochevieja con sofá, árbol y puerta",
+ "fondo": "#05070f",
+ "sin_sombra": [
+  "fuera"
+ ],
+ "luces": [
+  {
+   "tipo": "cielo",
+   "color": "#7f8fd0",
+   "suelo": "#3a2418",
+   "fuerza": 0.35
+  }
+ ],
+ "ambiente": {
+  "noche": 1,
+  "lampara": 1,
+  "puerta": 0
+ },
+ "salas": {
+  "salon": {
+   "min": [
+    -2.35,
+    0,
+    -1.9
+   ],
+   "max": [
+    2.35,
+    2.65,
+    2.9
+   ],
+   "centro": [
+    0,
+    1.2,
+    0.4
+   ]
+  }
+ },
+ "espejos": {},
+ "acabado": {
+  "exposicion": 1.18,
+  "brillo": 0.12,
+  "umbral": 1.45,
+  "saturacion": 1.16,
+  "contraste": 1.15,
+  "vineta": 0.34
+ },
+ "sitios": {
+  "sofa-izq": {
+   "pos": [
+    -0.66,
+    -1.18
+   ],
+   "giro": 0,
+   "cabeza": [
+    -0.66,
+    1.02,
+    -1.2
+   ]
+  },
+  "sofa-centro": {
+   "pos": [
+    0,
+    -1.18
+   ],
+   "giro": 0,
+   "cabeza": [
+    0,
+    1.04,
+    -1.2
+   ]
+  },
+  "sofa-der": {
+   "pos": [
+    0.66,
+    -1.18
+   ],
+   "giro": 0,
+   "cabeza": [
+    0.66,
+    1.03,
+    -1.2
+   ]
+  },
+  "puerta-a": {
+   "pos": [
+    2.05,
+    0.72
+   ],
+   "giro": -90
+  },
+  "puerta-b": {
+   "pos": [
+    2.1,
+    0.22
+   ],
+   "giro": -90
+  },
+  "salon": {
+   "pos": [
+    0.9,
+    0.5
+   ],
+   "giro": 90
+  },
+  "mesa": {
+   "pos": [
+    0,
+    -0.12
+   ],
+   "giro": 0,
+   "cabeza": [
+    0,
+    0.62,
+    -0.12
+   ]
+  }
+ },
+ "detalles": {
+  "reloj": {
+   "en": [
+    0,
+    1.93,
+    -1.87
+   ],
+   "desde": [
+    0.1,
+    -0.05,
+    1.3
+   ],
+   "fov": 34
+  },
+  "puerta": {
+   "en": [
+    2.35,
+    1.05,
+    0.55
+   ],
+   "desde": [
+    -1.5,
+    0,
+    0
+   ],
+   "fov": 40
+  },
+  "mesa": {
+   "en": [
+    0,
+    0.42,
+    -0.12
+   ],
+   "desde": [
+    0.2,
+    0.25,
+    1.0
+   ],
+   "fov": 36
+  }
+ },
+ "generales": [
+  {
+   "pos": [
+    0,
+    1.15,
+    2.3
+   ],
+   "mira": [
+    0,
+    1.05,
+    -1.3
+   ],
+   "fov": 46
+  }
+ ],
+ "luz_actores": {
+  "lampara": {
+   "principal": {
+    "desde": [
+     1.5,
+     2.3,
+     1.6
+    ],
+    "color": "#ffcb94",
+    "fuerza": 2.5
+   },
+   "relleno": {
+    "color": "#ffb98c",
+    "fuerza": 0.75
+   },
+   "contra": {
+    "color": "#ffb36b",
+    "fuerza": 1.5
+   }
+  },
+  "noche": {
+   "contra": {
+    "color": "#6f93ff",
+    "fuerza": 1.3
+   }
+  },
+  "puerta": {
+   "principal": {
+    "desde": [
+     3.6,
+     1.9,
+     0.55
+    ],
+    "color": "#fff0d0",
+    "fuerza": 2.2
+   }
+  }
+ },
+ "origen": "Creado por código: fabricas/escenarios/decorado.py salon-nochevieja.json",
+ "licencia": "Propio",
+ "modelo": "modelo.glb",
+ "capas": [
+  "noche",
+  "lampara",
+  "puerta"
+ ],
+ "pases": {
+  "techo": {
+   "noche": "noche-techo.exr",
+   "lampara": "lampara-techo.exr",
+   "puerta": "puerta-techo.exr"
+  },
+  "suelo": {
+   "noche": "noche-suelo.exr",
+   "lampara": "lampara-suelo.exr",
+   "puerta": "puerta-suelo.exr"
+  },
+  "muros": {
+   "noche": "noche-muros.exr",
+   "lampara": "lampara-muros.exr",
+   "puerta": "puerta-muros.exr"
+  },
+  "muebles": {
+   "noche": "noche-muebles.exr",
+   "lampara": "lampara-muebles.exr",
+   "puerta": "puerta-muebles.exr"
+  },
+  "mesa": {
+   "noche": "noche-mesa.exr",
+   "lampara": "lampara-mesa.exr",
+   "puerta": "puerta-mesa.exr"
+  },
+  "adornos": {
+   "noche": "noche-adornos.exr",
+   "lampara": "lampara-adornos.exr",
+   "puerta": "puerta-adornos.exr"
+  },
+  "fuera": {
+   "noche": "noche-fuera.exr",
+   "lampara": "lampara-fuera.exr",
+   "puerta": "puerta-fuera.exr"
+  },
+  "rellano": {
+   "noche": "noche-rellano.exr",
+   "lampara": "lampara-rellano.exr",
+   "puerta": "puerta-rellano.exr"
+  },
+  "puerta": {
+   "noche": "noche-puerta.exr",
+   "lampara": "lampara-puerta.exr",
+   "puerta": "puerta-puerta.exr"
+  }
+ },
+ "piezas": {
+  "puerta": {
+   "mallas": [
+    "puerta"
+   ],
+   "centro": [
+    2.41,
+    0.01,
+    0.09
+   ],
+   "eje": [
+    0,
+    1,
+    0
+   ]
+  }
+ }
+}

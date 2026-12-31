@@ -7,7 +7,7 @@ import { energia, habla } from './motor/habla.mjs';
 import { completarPalabras, hayVoz, contarCaracteres, generarVoz, quitarEtiquetas, rutaVoz, sinEtiquetas, tiemposEstimados } from './motor/voz.mjs';
 import { afinar, ajustar, ass, srt, trocear } from './motor/subtitulos.mjs';
 import { dirigir, juzgar, VARIANTES } from './motor/director.mjs';
-import { musicaDe } from './motor/musica.mjs';
+import { musicaDe, porTramos } from './motor/musica.mjs';
 import { CHROME, medirPlanos, muestras, renderizar } from './motor/render.mjs';
 import { escribirSonidos, sonidosDe } from './motor/sonidos.mjs';
 import { comprobar, mezclar, montar } from './motor/montaje.mjs';
@@ -70,13 +70,13 @@ export async function crear(nombre, op = {}) {
       const largo = v.mp3 ? duracionDe(v.mp3) : v.tiempos.fin.at(-1);
       dur = Math.max(dur, d.inicio + largo + (q.corte ?? .4));
       if (!d.por && q.actores?.some(a => a.personaje === d.personaje)) (bocas[d.personaje] ??= []).push(boca(v, d.inicio, largo, cfg));
-      if (v.mp3) voces.push({ mp3: v.mp3, inicio: t0 + d.inicio, dur: largo, por: d.por });
+      if (v.mp3) voces.push({ mp3: v.mp3, inicio: t0 + d.inicio, dur: largo, por: d.por, tono: pj.tono });
       for (const s of afinar(trocear(sinEtiquetas(v.tiempos), cfg.subtitulos.max_letras_linea), v.mp3 && completarPalabras(v, cfg.voz))) subs.push({ ...s, inicio: s.inicio + t0 + d.inicio, fin: s.fin + t0 + d.inicio, color: pj.color, altura: q.altura_subtitulos });
     }
     dur = Math.ceil(dur * fps - 1e-6) / fps; rotulos.push(...(q.rotulos ?? []).map(x => ({ ...x, inicio: t0 + x.inicio, fin: t0 + x.fin }))); planos.push({ ...conActores(q, p, bocas), duracion: dur }); sonidos.push(...sonidosDe({ ...q, duracion: dur }, t0, voces.filter(v => v.inicio >= t0))); t0 += dur;
   }
   const est = p.categoria && leerJSON(path.join(RAIZ, 'motor/estilos.json'))[p.categoria]; let tq = 0; const calla = planos.flatMap(q => { const a = tq; tq += q.duracion; return q.silencio ? [[a, tq]] : []; });
-  if (est?.musica) sonidos.push(...musicaDe(est.musica, t0, p.semilla, calla));
+  if (p.musica) sonidos.push(...porTramos(p.musica, planos, p.semilla)); else if (est?.musica) sonidos.push(...musicaDe(est.musica, t0, p.semilla, calla));
   if (p.bucle && subs[0]?.inicio < .5) subs[0].inicio = 0; // al repetirse, el texto está desde el primer fotograma
   const listos = ajustar(subs.sort((a, b) => a.inicio - b.inicio), t0), tmp = path.join(dir, '.temporal'), sal = path.join(dir, 'salida');
   fs.mkdirSync(tmp, { recursive: true }); fs.mkdirSync(sal, { recursive: true });

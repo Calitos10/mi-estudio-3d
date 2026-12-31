@@ -259,7 +259,7 @@ def color_piel(v):
 if GESTO == 'exportar': exec(compile(open(__file__.replace('personaje.py', 'animable.py')).read(), 'animable.py', 'exec')); sys.exit()
 v, c = malla(piel, (-10.5, -16, -11), (10.5, 12.5, 12), PASO); n = normales(piel, v); col = color_piel(v)
 objeto('piel', v, c, n, col, .46, .22)
-for n_, f, lo, hi, co, rug, paso in ([('pelo', pelo, (-13, -9, -14), (13, 18, 13), color_pelo if 'cara' in P else P['pelo'], .55 if 'cara' in P else .42, PASO * 1.1)] + ([('barba', barba, (-9.8, -14.5, -5), (9.8, 5, 11), P['pelo'], .6, PASO)] if BARBA else [])
+for n_, f, lo, hi, co, rug, paso in ([('pelo', pelo, (-13, -9, -14) if 'cara' not in P else (-14.5, P['pelos'].get('largo', -7) - 2, -16), (13, 18, 13) if 'cara' not in P else (14.5, 21, 15), color_pelo if 'cara' in P else P['pelo'], .55 if 'cara' in P else .42, PASO * 1.1)] + ([('barba', barba, (-9.8, -14.5 if 'cara' not in P else -24, -5), (9.8, 5, 13), P['pelo'], .6, PASO)] if BARBA else [])
     + [('cejas', cejas, (-6, 1, 3), (6, 7, 9.5), np.array(P.get('color_ceja', P['pelo'])) * (.75 if QUIEN == 'tomas' else 1), .6, PASO * .7), ('ropa', ropa, (-24, -32, -14), (24, -8, 9), P['ropa'], .9, PASO * 1.8)] + ([('camisa', camisa, (-14, -32, -11), (14, -8, 7), P['ropa2'], .85, PASO * 1.6)] if CHAQUETA else []) + [(n, f, lo, hi, co, m['rug'], pa * 1.15) for n, f, lo, hi, pa, co, _, m in globals().get('COMPL', [])]):
     v, c = malla(f, lo, hi, paso); objeto(n_, v, c, normales(f, v), np.array(co(v) if callable(co) else co), rug, velo=.4 if n_ in ('ropa', 'camisa') else 0)
 for s in (-1, 1):                                                                                   # ojos: esfera con el polo hacia delante, así el iris sale redondo
