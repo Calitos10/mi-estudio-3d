@@ -55,6 +55,9 @@ Espacio y cámara libre (ejemplo: `proyectos/capsula-666`):
 - `subtitulos: {estilo: "palabras", destaca: [...]}`: arriba, palabra a palabra y con recuadro azul. `cifras` en una frase cambia lo dicho por el número escrito.
 - Móvil con `pantalla.tipo: "compartir"`: fotos de `biblioteca/objetos/movil/fotos`.
 
+## Animales
+Se esculpen con `fabricas/animales/escultor.py` (Python con `numpy==2.6.0` y `scikit-image==0.26.0`, sin Blender): `python fabricas/animales/escultor.py <leon|pollito>` tarda unos segundos y escribe `biblioteca/animales/<nombre>`. Cada animal es un archivo con sus formas, colores, pelo y huesos. `motor/animales.js` los dibuja: `cara` (boca, párpados, cejas, enfado, belfos), `galope`, `variante` (color, cicatriz) y manadas. Para verlos: `node fabricas/animales/hoja.mjs <hoja.json> <salida.png|.mp4>`; ejemplos en `proyectos/nugget/diseno`. Todavía no se piden desde `guion.json`.
+
 ## Caché
 Los trozos dibujados se guardan en `.cache/planos` (máximo 3 GB; se borra lo más antiguo). Cambiar un guion redibuja solo los planos tocados; cambiar el motor o un decorado, todo lo que lo use. La caché no va al repositorio: en una sesión nueva se dibuja todo otra vez.
 

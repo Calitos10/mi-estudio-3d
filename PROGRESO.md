@@ -12,7 +12,7 @@
 - **Rama:** `claude/confident-hypatia-a7hn9d` parte de `claude/happy-franklin-7pi6on`, que ya reunía todas las demás. `main` sigue en «3:07»; no tocarla sin permiso.
 
 ## Siguiente paso
-Vídeo `nugget` (pollito contra 10.000 leones, 44 s): paso 1 entregado, a la espera de aprobación. Encargo, planos, propuestas y prueba de tiempo en `proyectos/nugget/prompt.md`; frases en `voz.json` (11 frases, 1.160 caracteres). Voz gastada: 0. Después, paso 2: Nugget y un león, con hoja de caras y poses, y tres muestras de voz.
+Vídeo `nugget` (pollito contra 10.000 leones, 44 s): paso 2 entregado, a la espera de aprobación: Nugget, león, león jefe (`proyectos/nugget/diseno`) y tres muestras de voz. Encargo, propuestas y pendientes en `proyectos/nugget/prompt.md`. Voz gastada: 868 caracteres (438 por un fallo del control, que no entendía «10 000» con espacio; corregido y con prueba). 38 pruebas bien. Después, paso 3: el resto y un fotograma por plano.
 
 En pausa, también a la espera de aprobación:
 Vídeo `ventana-404` (ciudad de noche, 54 s): paso 1 entregado, a la espera de aprobación. Encargo, propuestas y prueba de tiempo en `proyectos/ventana-404/prompt.md`; frases en `voz.json` (14 frases, 1.223 caracteres). Voz gastada: 0. Después, paso 2: `motor/ciudad.js` y un fotograma por plano.

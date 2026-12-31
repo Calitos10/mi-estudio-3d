@@ -31,7 +31,7 @@ export function enLetra(n) {
   const corto = k => k === 100 ? 'cien' : [C[Math.floor(k / 100)], k % 100 < 30 ? U[k % 100] : D[Math.floor(k % 100 / 10)] + (k % 10 ? ' y ' + U[k % 10] : '')].filter(Boolean).join(' '), mil = Math.floor(n / 1000);
   return n === 0 ? 'cero' : n > 999999 ? String(n) : [mil && (mil === 1 ? '' : corto(mil).replace(/uno$/, 'un') + ' ') + 'mil', corto(n % 1000)].filter(Boolean).join(' ');
 }
-const cifras = x => x.replace(/\d{1,3}(?:\.\d{3})+(?!\d)|\d+/g, c => enLetra(Number(c.replace(/\./g, ''))));
+const cifras = x => x.replace(/\d{1,3}(?:[.\s]\d{3})+(?!\d)|\d+/g, c => enLetra(Number(c.replace(/[.\s]/g, ''))));
 export const normalizar = x => cifras(quitarEtiquetas(x)).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9ñ]+/g, ' ').trim();
 
 // Todo entra por la entrada estándar: así la clave no aparece en la lista de procesos.

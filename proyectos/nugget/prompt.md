@@ -2,7 +2,7 @@
 
 Encargo: versión propia de un vídeo del usuario (grabación de pantalla, no guardada en el repositorio). Mismo ritmo, estructura, encuadres y mecánica, con otros personajes: el gato es un pollito y los velociraptores, leones. Vertical 1080 x 1920, 42-45 s, español de España, comedia tierna y épica, un narrador (Ricky) rápido y con gracia. Sin cuentas, logos ni marcas de agua. Sin sangre ni daño.
 
-Estado: **paso 1 entregado, pendiente de aprobación** (guion por planos, caracteres y piezas que faltan). No se ha gastado voz.
+Estado: **paso 2 entregado, pendiente de aprobación** (Nugget, león, león jefe y tres muestras de voz). El usuario confirma que el vídeo de partida es suyo; no debe quedar ninguna marca ni referencia de la otra cuenta ni de Instagram. Pidió leones con mucho más detalle. Voz gastada: 868 caracteres.
 
 ## Guion por planos (texto exacto del usuario en `voz.json`)
 Cortes medidos en el vídeo original: 1,25 / 2,5 / 3,95 / 5,57 / 8,6 / 9,33 / 10,67 / 12,3 / 13,7 / 15,8 / 18 / 20,1 / 21,16 / 22,7 / 24,66 / 28,13 / 30,19 / 33,63 / 37,09 / 38,93 / 40,9 / 41,96 s.
@@ -55,3 +55,10 @@ Página aparte con el acabado del motor, 1080 x 1920, tres procesos a la vez. Po
 - Los 10.000 leones están de verdad en la escena, en tres detalles (16, 10 y 5 lados por pieza), cada uno con su fase de paso.
 - Galope calculado en la tarjeta: patas rígidas. De perfil se entiende; de cerca faltan codos, rodillas y cola.
 - Colores lavados en la prueba: hay que subir saturación y contraste.
+
+## Paso 2: animales (`biblioteca/animales/leon` y `pollito`)
+- Hojas en `diseno/`: cada `.jpg` sale de su `.json` con `node fabricas/animales/hoja.mjs <hoja.json> <salida.png|.mp4>`.
+- León jefe: mismo modelo con `variante` (`color` de melena y `cicatriz`). El ejército será el pollito con `color` y otra olla.
+- Muestras de voz en `muestras-voz/`: a) tráiler de broma, b) cuento tierno, c) amigo indignado. Textos en `muestras-voz.json`.
+- Tiempo real medido, tres procesos a la vez: 9,8 s por fotograma en el plano de Nugget con tres leones completos y 900 detrás. El vídeo entero, sin optimizar, hasta 75 min.
+- Pendiente para el paso 3: trama visible en los bordes del fondo desenfocado; probar los 10.000 leones nuevos juntos; unir `pradera.js` y `animales.js` a `guion.json`; lombriz, accesorios, especial, nubecitas, globos y rótulos.
