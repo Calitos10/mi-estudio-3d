@@ -1,0 +1,23 @@
+{
+ "nombre": "esquina-balcon",
+ "paso": [
+  1.2,
+  3.3
+ ],
+ "origen": "Creado por código: fabricas/escenarios/decorado.py esquina-balcon.json",
+ "licencia": "Propio",
+ "modelo": "modelo.glb",
+ "capas": [
+  "luna",
+  "ambar",
+  "sol"
+ ],
+ "pases": {
+  "cuerpo": {
+   "luna": "luna-cuerpo.exr",
+   "ambar": "ambar-cuerpo.exr",
+   "sol": "sol-cuerpo.exr"
+  }
+ },
+ "piezas": {}
+}

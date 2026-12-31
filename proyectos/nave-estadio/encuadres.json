@@ -1,0 +1,2670 @@
+[
+ {
+  "id": "p01",
+  "duracion": 1.5,
+  "camara": {
+   "fov": 42,
+   "pulso": 0,
+   "desenfoque": 0.002,
+   "claves": [
+    {
+     "t": 0,
+     "pos": [
+      0,
+      700,
+      1130
+     ],
+     "mira": [
+      0,
+      110,
+      0
+     ]
+    }
+   ]
+  },
+  "nave": {},
+  "_t": 0
+ },
+ {
+  "id": "p02",
+  "duracion": 5,
+  "camara": {
+   "fov": 66,
+   "pulso": 0,
+   "desenfoque": 0.0009,
+   "claves": [
+    {
+     "t": 0,
+     "pos": [
+      14,
+      150,
+      215
+     ],
+     "mira": [
+      2,
+      54,
+      0
+     ],
+     "foco": [
+      280
+     ]
+    }
+   ]
+  },
+  "orbita": {
+   "sol": [
+    -0.5,
+    0.5,
+    -1
+   ],
+   "luz": {
+    "principal": 0.2,
+    "relleno": 0.45,
+    "abajo": 0.2
+   }
+  },
+  "nave": {
+   "luces": [
+    {
+     "modo": "sectores",
+     "color": "azul",
+     "inicio": 0,
+     "fin": 2
+    }
+   ],
+   "dentro": true
+  },
+  "_t": 1.1
+ },
+ {
+  "id": "p02b",
+  "duracion": 5,
+  "camara": {
+   "fov": 42,
+   "pulso": 0,
+   "desenfoque": 0.002,
+   "claves": [
+    {
+     "t": 0,
+     "pos": [
+      0,
+      700,
+      1130
+     ],
+     "mira": [
+      0,
+      110,
+      0
+     ]
+    }
+   ]
+  },
+  "nave": {
+   "luces": [
+    {
+     "modo": "todo",
+     "color": "azul",
+     "inicio": -1,
+     "fin": 0
+    }
+   ]
+  },
+  "_t": 2
+ },
+ {
+  "id": "p03",
+  "duracion": 4,
+  "camara": {
+   "fov": 46,
+   "pulso": 0,
+   "desenfoque": 0.0015,
+   "claves": [
+    {
+     "t": 0,
+     "pos": [
+      -560,
+      230,
+      1150
+     ],
+     "mira": [
+      -290,
+      215,
+      0
+     ]
+    }
+   ]
+  },
+  "torre": true,
+  "orbita": {
+   "sol": [
+    -0.42,
+    0.55,
+    -1
+   ],
+   "tierra": {
+    "pos": [
+     0,
+     -4900,
+     -1500
+    ],
+    "radio": 4200,
+    "giro": [
+     1.0,
+     1.45,
+     0
+    ]
+   },
+   "planetas": [
+    {
+     "pos": [
+      7600,
+      7000,
+      -26000
+     ],
+     "radio": 2500,
+     "giro": [
+      0.55,
+      0,
+      -0.32
+     ],
+     "tipo": "manchas",
+     "colores": [
+      "#06282c",
+      "#1c6f6c",
+      "#59b3a2"
+     ],
+     "anillos": {
+      "de": 1.45,
+      "a": 2.1
+     },
+     "luz": 0.9,
+     "sol": [
+      -0.6,
+      0.5,
+      0.55
+     ]
+    }
+   ]
+  },
+  "nave": {},
+  "_t": 2
+ },
+ {
+  "id": "p07a",
+  "duracion": 3,
+  "camara": {
+   "fov": 44,
+   "pulso": 0,
+   "desenfoque": 0.0015,
+   "claves": [
+    {
+     "t": 0,
+     "pos": [
+      0,
+      -40,
+      1500
+     ],
+     "mira": [
+      0,
+      -10,
+      0
+     ]
+    }
+   ]
+  },
+  "orbita": {
+   "sol": [
+    -0.22,
+    0.24,
+    -1
+   ],
+   "tierra": {
+    "pos": [
+     0,
+     -4900,
+     -1500
+    ],
+    "radio": 4200,
+    "giro": [
+     1.0,
+     1.45,
+     0
+    ]
+   }
+  },
+  "nave": {
+   "motores": [
+    {
+     "inicio": 0,
+     "fin": 0.1
+    }
+   ]
+  },
+  "_t": 2,
+  "torre": {
+   "doble": true,
+   "brazos": [
+    -4
+   ],
+   "hasta": -309
+  }
+ },
+ {
+  "id": "p07b",
+  "duracion": 3,
+  "camara": {
+   "fov": 42,
+   "pulso": 0,
+   "desenfoque": 0.002,
+   "claves": [
+    {
+     "t": 0,
+     "pos": [
+      0,
+      560,
+      1000
+     ],
+     "mira": [
+      0,
+      60,
+      0
+     ]
+    }
+   ]
+  },
+  "estelas": {
+   "inicio": 0.5,
+   "fin": 3
+  },
+  "nave": {
+   "motores": [
+    {
+     "inicio": 0,
+     "fin": 0.1
+    }
+   ],
+   "luces": [
+    {
+     "modo": "centro",
+     "color": "dorado",
+     "inicio": 0,
+     "fin": 4
+    }
+   ]
+  },
+  "_t": 1.6
+ },
+ {
+  "id": "p07c",
+  "duracion": 3,
+  "camara": {
+   "fov": 42,
+   "pulso": 0,
+   "desenfoque": 0.002,
+   "claves": [
+    {
+     "t": 0,
+     "pos": [
+      0,
+      560,
+      1090
+     ],
+     "mira": [
+      0,
+      40,
+      0
+     ]
+    }
+   ]
+  },
+  "orbita": {
+   "sol": [
+    -0.24,
+    0.02,
+    -1
+   ],
+   "tierra": null,
+   "rebote": [
+    0.1,
+    0.55,
+    0.6
+   ],
+   "color_abajo": "#3fd0d8",
+   "planetas": [
+    {
+     "pos": [
+      0,
+      -2300,
+      -5600
+     ],
+     "radio": 1750,
+     "giro": [
+      0.3,
+      0,
+      -0.16
+     ],
+     "anillos": {
+      "de": 1.3,
+      "a": 2.0
+     }
+    }
+   ]
+  },
+  "nave": {
+   "motores": [
+    {
+     "inicio": 0,
+     "fin": 0.1,
+     "a": 0.45
+    }
+   ],
+   "luces": [
+    {
+     "modo": "centro",
+     "color": "dorado",
+     "inicio": -3,
+     "fin": 0
+    }
+   ]
+  },
+  "_t": 2
+ },
+ {
+  "id": "p08",
+  "duracion": 2.5,
+  "camara": {
+   "fov": 64,
+   "pulso": 0,
+   "desenfoque": 0.0009,
+   "claves": [
+    {
+     "t": 0,
+     "pos": [
+      -36,
+      146,
+      212
+     ],
+     "mira": [
+      -46,
+      50,
+      0
+     ],
+     "foco": [
+      270
+     ]
+    }
+   ]
+  },
+  "orbita": {
+   "sol": [
+    -0.6,
+    0.6,
+    -1
+   ],
+   "luz": {
+    "principal": 0.2,
+    "relleno": 0.45,
+    "abajo": 0.2
+   }
+  },
+  "nave": {
+   "luces": [],
+   "dentro": true
+  },
+  "_t": 1
+ },
+ {
+  "id": "p09a",
+  "duracion": 2.5,
+  "camara": {
+   "fov": 65,
+   "pulso": 0,
+   "desenfoque": 0.0009,
+   "claves": [
+    {
+     "t": 0,
+     "pos": [
+      -14,
+      148,
+      214
+     ],
+     "mira": [
+      -10,
+      52,
+      0
+     ],
+     "foco": [
+      280
+     ]
+    }
+   ]
+  },
+  "orbita": {
+   "sol": [
+    -0.6,
+    0.6,
+    -1
+   ],
+   "luz": {
+    "principal": 0.06,
+    "relleno": 0.1,
+    "abajo": 0.05
+   }
+  },
+  "nave": {
+   "cesped": 0,
+   "luces": [
+    {
+     "modo": "todo",
+     "color": "rojo",
+     "inicio": -1,
+     "fin": 0
+    }
+   ],
+   "dentro": true
+  },
+  "_t": 1
+ },
+ {
+  "id": "p13",
+  "duracion": 3.5,
+  "camara": {
+   "fov": 42,
+   "pulso": 0,
+   "desenfoque": 0,
+   "claves": [
+    {
+     "t": 0,
+     "pos": [
+      -700,
+      1050,
+      2600
+     ],
+     "mira": [
+      0,
+      260,
+      0
+     ]
+    }
+   ]
+  },
+  "orbita": {
+   "sol": [
+    -0.9,
+    0.5,
+    -1
+   ],
+   "tierra": null,
+   "luz": {
+    "principal": 2.2,
+    "abajo": 0.5
+   }
+  },
+  "nave": {
+   "motores": [
+    {
+     "inicio": 0,
+     "fin": 0.1,
+     "a": 0.6
+    }
+   ],
+   "luces": [
+    {
+     "modo": "todo",
+     "color": "dorado",
+     "inicio": -1,
+     "fin": 0,
+     "a": 0.55
+    }
+   ],
+   "puntos": [
+    {
+     "capsula": [
+      199,
+      585
+     ],
+     "inicio": 0,
+     "tam": 130
+    }
+   ]
+  },
+  "_t": 0.25
+ },
+ {
+  "id": "p04",
+  "escenario": "pared-capsulas",
+  "duracion": 9.7,
+  "sala": "pared",
+  "sonido": "nave",
+  "acabado": {
+   "saturacion": 1.05,
+   "contraste": 1.1,
+   "vineta": 0.3,
+   "brillo": 0.32,
+   "radio": 0.5
+  },
+  "altura_subtitulos": 0.17,
+  "corte": 0,
+  "camara": {
+   "fov": 36,
+   "pulso": 0.0012,
+   "desenfoque": 0.008,
+   "claves": [
+    {
+     "t": 0,
+     "pos": [
+      0.9,
+      0.45,
+      8.9
+     ],
+     "mira": [
+      -0.2,
+      -0.1,
+      0
+     ],
+     "foco": [
+      0,
+      0,
+      0.1
+     ]
+    }
+   ],
+   "cenida": true
+  },
+  "luces": [],
+  "ambiente": {
+   "frio": 1.5,
+   "ambar": 1.3,
+   "rojo": 0
+  },
+  "espacio": {
+   "celdas": {
+    "capsulas": {
+     "personas": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       -1,
+       -1
+      ],
+      [
+       0,
+       2
+      ],
+      [
+       -1,
+       1
+      ],
+      [
+       2,
+       -2
+      ],
+      [
+       1,
+       -2
+      ],
+      [
+       -2,
+       1
+      ],
+      [
+       2,
+       2
+      ]
+     ]
+    }
+   },
+   "cambios": [
+    {
+     "capa": "ambar",
+     "cuales": [
+      [
+       0,
+       0
+      ]
+     ],
+     "inicio": 1.55,
+     "dura": 0.55,
+     "falla": true
+    },
+    {
+     "capa": "ambar",
+     "cuales": {
+      "azar": 0.45,
+      "semilla": 5,
+      "cols": [
+       -4,
+       5
+      ],
+      "filas": [
+       -9,
+       9
+      ],
+      "menos": [
+       [
+        0,
+        0
+       ]
+      ]
+     },
+     "inicio": 2.95,
+     "reparto": 1.1,
+     "dura": 0.22
+    },
+    {
+     "capa": "ambar",
+     "a": 0,
+     "cuales": {
+      "menos": [
+       [
+        0,
+        0
+       ]
+      ]
+     },
+     "inicio": 7.25,
+     "reparto": 0.55,
+     "dura": 0.15
+    },
+    {
+     "capa": "ambar",
+     "a": 0,
+     "cuales": [
+      [
+       0,
+       0
+      ]
+     ],
+     "inicio": 7.8,
+     "dura": 0.2
+    }
+   ],
+   "calcas": [
+    {
+     "celda": [
+      0,
+      0
+     ],
+     "tipo": "texto",
+     "texto": "TÚ",
+     "graba": true,
+     "inicio": 5.2,
+     "dura": 0.95,
+     "color": "#fffaf0",
+     "brillo": 1.6,
+     "en": [
+      0.22,
+      0.03,
+      0.056
+     ],
+     "tam": [
+      0.5,
+      0.36
+     ]
+    }
+   ],
+   "tintes": {
+    "ambar": "#ffd0dc"
+   }
+  },
+  "_t": 2.15
+ },
+ {
+  "id": "p05a",
+  "escenario": "pared-capsulas",
+  "duracion": 9.7,
+  "sala": "pared",
+  "sonido": "nave",
+  "acabado": {
+   "saturacion": 1.05,
+   "contraste": 1.1,
+   "vineta": 0.3,
+   "brillo": 0.32,
+   "radio": 0.5
+  },
+  "altura_subtitulos": 0.17,
+  "corte": 0,
+  "camara": {
+   "fov": 36,
+   "pulso": 0.0012,
+   "desenfoque": 0.008,
+   "claves": [
+    {
+     "t": 0,
+     "pos": [
+      1.6,
+      1.2,
+      19
+     ],
+     "mira": [
+      0.15,
+      0.3,
+      0
+     ],
+     "foco": [
+      0,
+      0,
+      0.1
+     ]
+    }
+   ],
+   "cenida": true
+  },
+  "luces": [],
+  "ambiente": {
+   "frio": 1.5,
+   "ambar": 1.3,
+   "rojo": 0
+  },
+  "espacio": {
+   "celdas": {
+    "capsulas": {
+     "personas": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       -1,
+       -1
+      ],
+      [
+       0,
+       2
+      ],
+      [
+       -1,
+       1
+      ],
+      [
+       2,
+       -2
+      ],
+      [
+       1,
+       -2
+      ],
+      [
+       -2,
+       1
+      ],
+      [
+       2,
+       2
+      ]
+     ]
+    }
+   },
+   "cambios": [
+    {
+     "capa": "ambar",
+     "cuales": [
+      [
+       0,
+       0
+      ]
+     ],
+     "inicio": 1.55,
+     "dura": 0.55,
+     "falla": true
+    },
+    {
+     "capa": "ambar",
+     "cuales": {
+      "azar": 0.45,
+      "semilla": 5,
+      "cols": [
+       -4,
+       5
+      ],
+      "filas": [
+       -9,
+       9
+      ],
+      "menos": [
+       [
+        0,
+        0
+       ]
+      ]
+     },
+     "inicio": 2.95,
+     "reparto": 1.1,
+     "dura": 0.22
+    },
+    {
+     "capa": "ambar",
+     "a": 0,
+     "cuales": {
+      "menos": [
+       [
+        0,
+        0
+       ]
+      ]
+     },
+     "inicio": 7.25,
+     "reparto": 0.55,
+     "dura": 0.15
+    },
+    {
+     "capa": "ambar",
+     "a": 0,
+     "cuales": [
+      [
+       0,
+       0
+      ]
+     ],
+     "inicio": 7.8,
+     "dura": 0.2
+    }
+   ],
+   "calcas": [
+    {
+     "celda": [
+      0,
+      0
+     ],
+     "tipo": "texto",
+     "texto": "TÚ",
+     "graba": true,
+     "inicio": 5.2,
+     "dura": 0.95,
+     "color": "#fffaf0",
+     "brillo": 1.6,
+     "en": [
+      0.22,
+      0.03,
+      0.056
+     ],
+     "tam": [
+      0.5,
+      0.36
+     ]
+    }
+   ],
+   "tintes": {
+    "ambar": "#ffd0dc"
+   }
+  },
+  "_t": 4.0
+ },
+ {
+  "id": "p05b",
+  "escenario": "pared-capsulas",
+  "duracion": 9.7,
+  "sala": "pared",
+  "sonido": "nave",
+  "acabado": {
+   "saturacion": 1.05,
+   "contraste": 1.1,
+   "vineta": 0.3,
+   "brillo": 0.32,
+   "radio": 0.5
+  },
+  "altura_subtitulos": 0.17,
+  "corte": 0,
+  "camara": {
+   "fov": 36,
+   "pulso": 0.0012,
+   "desenfoque": 0.008,
+   "claves": [
+    {
+     "t": 0,
+     "pos": [
+      0.95,
+      0.25,
+      5.7
+     ],
+     "mira": [
+      0.55,
+      -0.03,
+      0
+     ],
+     "foco": [
+      0.2,
+      0,
+      0.1
+     ]
+    }
+   ],
+   "cenida": true
+  },
+  "luces": [],
+  "ambiente": {
+   "frio": 1.5,
+   "ambar": 1.3,
+   "rojo": 0
+  },
+  "espacio": {
+   "celdas": {
+    "capsulas": {
+     "personas": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       -1,
+       -1
+      ],
+      [
+       0,
+       2
+      ],
+      [
+       -1,
+       1
+      ],
+      [
+       2,
+       -2
+      ],
+      [
+       1,
+       -2
+      ],
+      [
+       -2,
+       1
+      ],
+      [
+       2,
+       2
+      ]
+     ]
+    }
+   },
+   "cambios": [
+    {
+     "capa": "ambar",
+     "cuales": [
+      [
+       0,
+       0
+      ]
+     ],
+     "inicio": 1.55,
+     "dura": 0.55,
+     "falla": true
+    },
+    {
+     "capa": "ambar",
+     "cuales": {
+      "azar": 0.45,
+      "semilla": 5,
+      "cols": [
+       -4,
+       5
+      ],
+      "filas": [
+       -9,
+       9
+      ],
+      "menos": [
+       [
+        0,
+        0
+       ]
+      ]
+     },
+     "inicio": 2.95,
+     "reparto": 1.1,
+     "dura": 0.22
+    },
+    {
+     "capa": "ambar",
+     "a": 0,
+     "cuales": {
+      "menos": [
+       [
+        0,
+        0
+       ]
+      ]
+     },
+     "inicio": 7.25,
+     "reparto": 0.55,
+     "dura": 0.15
+    },
+    {
+     "capa": "ambar",
+     "a": 0,
+     "cuales": [
+      [
+       0,
+       0
+      ]
+     ],
+     "inicio": 7.8,
+     "dura": 0.2
+    }
+   ],
+   "calcas": [
+    {
+     "celda": [
+      0,
+      0
+     ],
+     "tipo": "texto",
+     "texto": "TÚ",
+     "graba": true,
+     "inicio": 5.2,
+     "dura": 0.95,
+     "color": "#fffaf0",
+     "brillo": 1.6,
+     "en": [
+      0.22,
+      0.03,
+      0.056
+     ],
+     "tam": [
+      0.5,
+      0.36
+     ]
+    }
+   ],
+   "tintes": {
+    "ambar": "#ffd0dc"
+   }
+  },
+  "_t": 6.05
+ },
+ {
+  "id": "p06",
+  "escenario": "pared-capsulas",
+  "duracion": 9.7,
+  "sala": "pared",
+  "sonido": "nave",
+  "acabado": {
+   "saturacion": 1.05,
+   "contraste": 1.1,
+   "vineta": 0.3,
+   "brillo": 0.32,
+   "radio": 0.5
+  },
+  "altura_subtitulos": 0.17,
+  "corte": 0,
+  "camara": {
+   "fov": 36,
+   "pulso": 0.0012,
+   "desenfoque": 0.008,
+   "claves": [
+    {
+     "t": 0,
+     "pos": [
+      3.2,
+      2.2,
+      50
+     ],
+     "mira": [
+      0.4,
+      0,
+      0
+     ],
+     "foco": [
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "cenida": true
+  },
+  "luces": [],
+  "ambiente": {
+   "frio": 1.9,
+   "ambar": 1.3,
+   "rojo": 0
+  },
+  "espacio": {
+   "celdas": {
+    "capsulas": {
+     "personas": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       -1,
+       -1
+      ],
+      [
+       0,
+       2
+      ],
+      [
+       -1,
+       1
+      ],
+      [
+       2,
+       -2
+      ],
+      [
+       1,
+       -2
+      ],
+      [
+       -2,
+       1
+      ],
+      [
+       2,
+       2
+      ]
+     ]
+    }
+   },
+   "cambios": [
+    {
+     "capa": "ambar",
+     "cuales": [
+      [
+       0,
+       0
+      ]
+     ],
+     "inicio": 1.55,
+     "dura": 0.55,
+     "falla": true
+    },
+    {
+     "capa": "ambar",
+     "cuales": {
+      "azar": 0.45,
+      "semilla": 5,
+      "cols": [
+       -4,
+       5
+      ],
+      "filas": [
+       -9,
+       9
+      ],
+      "menos": [
+       [
+        0,
+        0
+       ]
+      ]
+     },
+     "inicio": 2.95,
+     "reparto": 1.1,
+     "dura": 0.22
+    },
+    {
+     "capa": "ambar",
+     "a": 0,
+     "cuales": {
+      "menos": [
+       [
+        0,
+        0
+       ]
+      ]
+     },
+     "inicio": 7.25,
+     "reparto": 0.55,
+     "dura": 0.15
+    },
+    {
+     "capa": "ambar",
+     "a": 0,
+     "cuales": [
+      [
+       0,
+       0
+      ]
+     ],
+     "inicio": 7.8,
+     "dura": 0.2
+    }
+   ],
+   "calcas": [
+    {
+     "celda": [
+      0,
+      0
+     ],
+     "tipo": "texto",
+     "texto": "TÚ",
+     "graba": true,
+     "inicio": 5.2,
+     "dura": 0.95,
+     "color": "#fffaf0",
+     "brillo": 1.6,
+     "en": [
+      0.22,
+      0.03,
+      0.056
+     ],
+     "tam": [
+      0.5,
+      0.36
+     ]
+    }
+   ],
+   "tintes": {
+    "ambar": "#ffd0dc"
+   }
+  },
+  "_t": 8.9
+ },
+ {
+  "id": "p07d",
+  "escenario": "desierto-cristales",
+  "duracion": 3.333,
+  "sala": "llano",
+  "sonido": "desierto",
+  "acabado": {
+   "saturacion": 1.3,
+   "contraste": 1.22,
+   "vineta": 0.1,
+   "brillo": 0.14,
+   "radio": 0.5
+  },
+  "altura_subtitulos": 0.17,
+  "corte": 0,
+  "camara": {
+   "fov": 50,
+   "pulso": 0.0012,
+   "desenfoque": 0.0009,
+   "claves": [
+    {
+     "t": 0,
+     "pos": [
+      0.4,
+      2.6,
+      8.2
+     ],
+     "mira": [
+      0.2,
+      3.4,
+      -30
+     ],
+     "foco": [
+      -8,
+      8,
+      -120
+     ]
+    }
+   ],
+   "cenida": true
+  },
+  "luces": [],
+  "ambiente": {
+   "dia": 1.05,
+   "sol": 1.05,
+   "azul": 0.4,
+   "fuego": 0,
+   "luces": 0.05
+  },
+  "espacio": {
+   "conjuntos": {
+    "nave": {
+     "ver": false
+    }
+   },
+   "estadio": {
+    "escala": 0.07,
+    "claves": [
+     {
+      "t": 0,
+      "pos": [
+       -12,
+       0,
+       -138
+      ]
+     }
+    ],
+    "luces": [
+     {
+      "modo": "todo",
+      "color": "dorado",
+      "inicio": -2,
+      "fin": -1
+     }
+    ],
+    "bruma": {
+     "color": "#c98d98",
+     "densidad": 0.002
+    },
+    "luz": {
+     "principal": 3.0,
+     "relleno": 0.8,
+     "suelo": 0.7
+    },
+    "reflejo": 0.8
+   },
+   "universo": {
+    "sol": [
+     0.16,
+     0.33,
+     -1
+    ],
+    "fuerza": 0.66,
+    "disco": 1.3,
+    "a": "#0f6f86"
+   }
+  },
+  "_t": 2.6
+ },
+ {
+  "id": "p09b",
+  "escenario": "pared-capsulas",
+  "duracion": 18.133,
+  "sala": "pared",
+  "sonido": "nave",
+  "acabado": {
+   "saturacion": 1.12,
+   "contraste": 1.1,
+   "vineta": 0.3,
+   "brillo": 0.32,
+   "radio": 0.5
+  },
+  "altura_subtitulos": 0.17,
+  "corte": 0,
+  "camara": {
+   "fov": 36,
+   "pulso": 0.0012,
+   "desenfoque": 0.006,
+   "reflejos": [
+    36.4,
+    7.32,
+    3.5
+   ],
+   "claves": [
+    {
+     "t": 0,
+     "pos": [
+      37.0,
+      7.75,
+      8.6
+     ],
+     "mira": [
+      36.3,
+      7.25,
+      0
+     ],
+     "foco": [
+      36.4,
+      7.32,
+      0.1
+     ]
+    }
+   ],
+   "cenida": true
+  },
+  "luces": [],
+  "ambiente": {
+   "frio": 0.04,
+   "ambar": 1,
+   "rojo": 1.05
+  },
+  "efectos": [],
+  "espacio": {
+   "dentro": [
+    {
+     "celda": [
+      14,
+      6
+     ],
+     "color": "#ff0f08",
+     "nivel": 0.7,
+     "rojo": 1.7,
+     "inicio": 0.4,
+     "dura": 0.8,
+     "late": true
+    }
+   ],
+   "calcas": [
+    {
+     "celda": [
+      14,
+      6
+     ],
+     "tipo": "texto",
+     "texto": "666",
+     "color": "#ff2a1c",
+     "brillo": 2.6,
+     "en": [
+      0.255,
+      0.03,
+      0.056
+     ],
+     "tam": [
+      0.43,
+      0.225
+     ],
+     "inicio": 1.2,
+     "dura": 0.5
+    },
+    {
+     "celda": [
+      14,
+      6
+     ],
+     "tipo": "mano",
+     "color": "#140102",
+     "en": [
+      -0.665,
+      0.01,
+      0.056
+     ],
+     "tam": [
+      0.235,
+      0.32
+     ],
+     "inclina": 12,
+     "inicio": 5.35,
+     "dura": 0.1
+    },
+    {
+     "celda": [
+      14,
+      6
+     ],
+     "tipo": "mano",
+     "color": "#140102",
+     "en": [
+      -0.265,
+      -0.04,
+      0.057
+     ],
+     "tam": [
+      0.235,
+      0.32
+     ],
+     "inclina": -10,
+     "espejo": true,
+     "inicio": 5.85,
+     "dura": 0.1
+    },
+    {
+     "celda": [
+      14,
+      6
+     ],
+     "tipo": "ojos",
+     "en": [
+      -0.468,
+      0.02,
+      -0.05
+     ],
+     "tam": [
+      0.3,
+      0.2
+     ],
+     "inicio": 17.15,
+     "dura": 0.16,
+     "parpadea": 17.77
+    }
+   ],
+   "barras": {
+    "celda": [
+     14,
+     6
+    ],
+    "inicio": 4.1,
+    "cada": 0.14,
+    "en": [
+     -0.86,
+     -0.055,
+     0.56
+    ]
+   },
+   "botones": {
+    "titulo": "Elige en comentarios",
+    "altura": 0.52,
+    "inicio": 9.3,
+    "fuera": 14.75,
+    "lista": [
+     {
+      "texto": "LAS VENTANAS",
+      "icono": "ventana",
+      "color": [
+       "#3f8cf0",
+       "#1b56b4"
+      ],
+      "t": 9.6
+     },
+     {
+      "texto": "LOS MOTORES",
+      "icono": "motor",
+      "color": [
+       "#f09a35",
+       "#c05f10"
+      ],
+      "t": 11.1
+     },
+     {
+      "texto": "LA 666",
+      "icono": "ojo",
+      "color": [
+       "#e8434a",
+       "#a3161f"
+      ],
+      "t": 12.6
+     }
+    ]
+   }
+  },
+  "_t": 2.3
+ },
+ {
+  "id": "p09c",
+  "escenario": "pared-capsulas",
+  "duracion": 18.133,
+  "sala": "pared",
+  "sonido": "nave",
+  "acabado": {
+   "saturacion": 1.12,
+   "contraste": 1.1,
+   "vineta": 0.3,
+   "brillo": 0.32,
+   "radio": 0.5
+  },
+  "altura_subtitulos": 0.17,
+  "corte": 0,
+  "camara": {
+   "fov": 36,
+   "pulso": 0.0012,
+   "desenfoque": 0.006,
+   "reflejos": [
+    36.4,
+    7.32,
+    3.5
+   ],
+   "claves": [
+    {
+     "t": 0,
+     "pos": [
+      36.9,
+      7.6,
+      7.0
+     ],
+     "mira": [
+      36.4,
+      7.3,
+      0
+     ],
+     "foco": [
+      36.4,
+      7.32,
+      0.1
+     ]
+    }
+   ],
+   "cenida": true
+  },
+  "luces": [],
+  "ambiente": {
+   "frio": 0.04,
+   "ambar": 1,
+   "rojo": 1.05
+  },
+  "efectos": [],
+  "espacio": {
+   "dentro": [
+    {
+     "celda": [
+      14,
+      6
+     ],
+     "color": "#ff0f08",
+     "nivel": 0.7,
+     "rojo": 1.7,
+     "inicio": 0.4,
+     "dura": 0.8,
+     "late": true
+    }
+   ],
+   "calcas": [
+    {
+     "celda": [
+      14,
+      6
+     ],
+     "tipo": "texto",
+     "texto": "666",
+     "color": "#ff2a1c",
+     "brillo": 2.6,
+     "en": [
+      0.255,
+      0.03,
+      0.056
+     ],
+     "tam": [
+      0.43,
+      0.225
+     ],
+     "inicio": 1.2,
+     "dura": 0.5
+    },
+    {
+     "celda": [
+      14,
+      6
+     ],
+     "tipo": "mano",
+     "color": "#140102",
+     "en": [
+      -0.665,
+      0.01,
+      0.056
+     ],
+     "tam": [
+      0.235,
+      0.32
+     ],
+     "inclina": 12,
+     "inicio": 5.35,
+     "dura": 0.1
+    },
+    {
+     "celda": [
+      14,
+      6
+     ],
+     "tipo": "mano",
+     "color": "#140102",
+     "en": [
+      -0.265,
+      -0.04,
+      0.057
+     ],
+     "tam": [
+      0.235,
+      0.32
+     ],
+     "inclina": -10,
+     "espejo": true,
+     "inicio": 5.85,
+     "dura": 0.1
+    },
+    {
+     "celda": [
+      14,
+      6
+     ],
+     "tipo": "ojos",
+     "en": [
+      -0.468,
+      0.02,
+      -0.05
+     ],
+     "tam": [
+      0.3,
+      0.2
+     ],
+     "inicio": 17.15,
+     "dura": 0.16,
+     "parpadea": 17.77
+    }
+   ],
+   "barras": {
+    "celda": [
+     14,
+     6
+    ],
+    "inicio": 4.1,
+    "cada": 0.14,
+    "en": [
+     -0.86,
+     -0.055,
+     0.56
+    ]
+   },
+   "botones": {
+    "titulo": "Elige en comentarios",
+    "altura": 0.52,
+    "inicio": 9.3,
+    "fuera": 14.75,
+    "lista": [
+     {
+      "texto": "LAS VENTANAS",
+      "icono": "ventana",
+      "color": [
+       "#3f8cf0",
+       "#1b56b4"
+      ],
+      "t": 9.6
+     },
+     {
+      "texto": "LOS MOTORES",
+      "icono": "motor",
+      "color": [
+       "#f09a35",
+       "#c05f10"
+      ],
+      "t": 11.1
+     },
+     {
+      "texto": "LA 666",
+      "icono": "ojo",
+      "color": [
+       "#e8434a",
+       "#a3161f"
+      ],
+      "t": 12.6
+     }
+    ]
+   }
+  },
+  "_t": 6.5
+ },
+ {
+  "id": "p10",
+  "escenario": "pared-capsulas",
+  "duracion": 18.133,
+  "sala": "pared",
+  "sonido": "nave",
+  "acabado": {
+   "saturacion": 1.12,
+   "contraste": 1.1,
+   "vineta": 0.3,
+   "brillo": 0.32,
+   "radio": 0.5
+  },
+  "altura_subtitulos": 0.17,
+  "corte": 0,
+  "camara": {
+   "fov": 36,
+   "pulso": 0.0012,
+   "desenfoque": 0.0025,
+   "reflejos": [
+    36.4,
+    7.32,
+    3.5
+   ],
+   "claves": [
+    {
+     "t": 0,
+     "pos": [
+      32.6,
+      4.9,
+      17
+     ],
+     "mira": [
+      34,
+      6.4,
+      0
+     ],
+     "foco": [
+      36,
+      7,
+      0.1
+     ]
+    },
+    {
+     "t": 1.7,
+     "pos": [
+      35.3,
+      7.9,
+      10.5
+     ],
+     "mira": [
+      36.2,
+      7.32,
+      0
+     ],
+     "foco": [
+      36.4,
+      7.32,
+      0.1
+     ]
+    },
+    {
+     "t": 3,
+     "pos": [
+      37.2,
+      7.75,
+      7.4
+     ],
+     "mira": [
+      36.42,
+      7.32,
+      0
+     ],
+     "foco": [
+      36.4,
+      7.32,
+      0.1
+     ]
+    },
+    {
+     "t": 5.2,
+     "pos": [
+      37.1,
+      7.7,
+      7
+     ],
+     "mira": [
+      36.42,
+      7.32,
+      0
+     ],
+     "foco": [
+      36.4,
+      7.32,
+      0.1
+     ]
+    },
+    {
+     "t": 6.4,
+     "pos": [
+      36.9,
+      7.55,
+      5.6
+     ],
+     "mira": [
+      36.36,
+      7.32,
+      0
+     ],
+     "foco": [
+      36.4,
+      7.32,
+      0.1
+     ]
+    },
+    {
+     "t": 7,
+     "pos": [
+      36.85,
+      7.55,
+      5.5
+     ],
+     "mira": [
+      36.36,
+      7.32,
+      0
+     ],
+     "foco": [
+      36.4,
+      7.32,
+      0.1
+     ]
+    },
+    {
+     "t": 8.5,
+     "pos": [
+      35.2,
+      8.8,
+      28.5
+     ],
+     "mira": [
+      33.1,
+      6.6,
+      0
+     ],
+     "foco": [
+      34,
+      7,
+      0.1
+     ]
+    },
+    {
+     "t": 14.6,
+     "pos": [
+      34.7,
+      8.6,
+      27.5
+     ],
+     "mira": [
+      33.1,
+      6.6,
+      0
+     ],
+     "foco": [
+      34,
+      7,
+      0.1
+     ]
+    },
+    {
+     "t": 16.7,
+     "pos": [
+      37,
+      7.65,
+      6.6
+     ],
+     "mira": [
+      36.38,
+      7.34,
+      0
+     ],
+     "foco": [
+      36.4,
+      7.32,
+      0.1
+     ]
+    },
+    {
+     "t": 18.133,
+     "pos": [
+      36.8,
+      7.5,
+      5.3
+     ],
+     "mira": [
+      36.34,
+      7.33,
+      0
+     ],
+     "foco": [
+      36.4,
+      7.32,
+      0.1
+     ]
+    }
+   ],
+   "cenida": true
+  },
+  "luces": [],
+  "ambiente": {
+   "frio": 0.3,
+   "ambar": 1,
+   "rojo": 0.95
+  },
+  "efectos": [],
+  "espacio": {
+   "dentro": [
+    {
+     "celda": [
+      14,
+      6
+     ],
+     "color": "#ff0f08",
+     "nivel": 0.7,
+     "rojo": 1.7,
+     "inicio": 0.4,
+     "dura": 0.8,
+     "late": true
+    }
+   ],
+   "calcas": [
+    {
+     "celda": [
+      14,
+      6
+     ],
+     "tipo": "texto",
+     "texto": "666",
+     "color": "#ff2a1c",
+     "brillo": 2.6,
+     "en": [
+      0.255,
+      0.03,
+      0.056
+     ],
+     "tam": [
+      0.43,
+      0.225
+     ],
+     "inicio": 1.2,
+     "dura": 0.5
+    },
+    {
+     "celda": [
+      14,
+      6
+     ],
+     "tipo": "mano",
+     "color": "#140102",
+     "en": [
+      -0.665,
+      0.01,
+      0.056
+     ],
+     "tam": [
+      0.235,
+      0.32
+     ],
+     "inclina": 12,
+     "inicio": 5.35,
+     "dura": 0.1
+    },
+    {
+     "celda": [
+      14,
+      6
+     ],
+     "tipo": "mano",
+     "color": "#140102",
+     "en": [
+      -0.265,
+      -0.04,
+      0.057
+     ],
+     "tam": [
+      0.235,
+      0.32
+     ],
+     "inclina": -10,
+     "espejo": true,
+     "inicio": 5.85,
+     "dura": 0.1
+    },
+    {
+     "celda": [
+      14,
+      6
+     ],
+     "tipo": "ojos",
+     "en": [
+      -0.468,
+      0.02,
+      -0.05
+     ],
+     "tam": [
+      0.3,
+      0.2
+     ],
+     "inicio": 17.15,
+     "dura": 0.16,
+     "parpadea": 17.77
+    }
+   ],
+   "barras": {
+    "celda": [
+     14,
+     6
+    ],
+    "inicio": 4.1,
+    "cada": 0.14,
+    "en": [
+     -0.86,
+     -0.055,
+     0.56
+    ]
+   },
+   "botones": {
+    "titulo": "Elige en comentarios",
+    "altura": 0.52,
+    "inicio": 9.3,
+    "fuera": 14.75,
+    "lista": [
+     {
+      "texto": "LAS VENTANAS",
+      "icono": "ventana",
+      "color": [
+       "#3f8cf0",
+       "#1b56b4"
+      ],
+      "t": 9.6
+     },
+     {
+      "texto": "LOS MOTORES",
+      "icono": "motor",
+      "color": [
+       "#f09a35",
+       "#c05f10"
+      ],
+      "t": 11.1
+     },
+     {
+      "texto": "LA 666",
+      "icono": "ojo",
+      "color": [
+       "#e8434a",
+       "#a3161f"
+      ],
+      "t": 12.6
+     }
+    ]
+   }
+  },
+  "_t": 14.0
+ },
+ {
+  "id": "p11",
+  "escenario": "pared-capsulas",
+  "duracion": 18.133,
+  "sala": "pared",
+  "sonido": "nave",
+  "acabado": {
+   "saturacion": 1.12,
+   "contraste": 1.1,
+   "vineta": 0.3,
+   "brillo": 0.32,
+   "radio": 0.5
+  },
+  "altura_subtitulos": 0.17,
+  "corte": 0,
+  "camara": {
+   "fov": 36,
+   "pulso": 0.0012,
+   "desenfoque": 0.006,
+   "reflejos": [
+    36.4,
+    7.32,
+    3.5
+   ],
+   "claves": [
+    {
+     "t": 0,
+     "pos": [
+      37.0,
+      7.6,
+      7.6
+     ],
+     "mira": [
+      36.4,
+      7.25,
+      0
+     ],
+     "foco": [
+      36.4,
+      7.32,
+      0.1
+     ]
+    }
+   ],
+   "cenida": true
+  },
+  "luces": [],
+  "ambiente": {
+   "frio": 0.04,
+   "ambar": 1,
+   "rojo": 1.05
+  },
+  "efectos": [],
+  "espacio": {
+   "dentro": [
+    {
+     "celda": [
+      14,
+      6
+     ],
+     "color": "#ff0f08",
+     "nivel": 0.7,
+     "rojo": 1.7,
+     "inicio": 0.4,
+     "dura": 0.8,
+     "late": true
+    }
+   ],
+   "calcas": [
+    {
+     "celda": [
+      14,
+      6
+     ],
+     "tipo": "texto",
+     "texto": "666",
+     "color": "#ff2a1c",
+     "brillo": 2.6,
+     "en": [
+      0.255,
+      0.03,
+      0.056
+     ],
+     "tam": [
+      0.43,
+      0.225
+     ],
+     "inicio": 1.2,
+     "dura": 0.5
+    },
+    {
+     "celda": [
+      14,
+      6
+     ],
+     "tipo": "mano",
+     "color": "#140102",
+     "en": [
+      -0.665,
+      0.01,
+      0.056
+     ],
+     "tam": [
+      0.235,
+      0.32
+     ],
+     "inclina": 12,
+     "inicio": 5.35,
+     "dura": 0.1
+    },
+    {
+     "celda": [
+      14,
+      6
+     ],
+     "tipo": "mano",
+     "color": "#140102",
+     "en": [
+      -0.265,
+      -0.04,
+      0.057
+     ],
+     "tam": [
+      0.235,
+      0.32
+     ],
+     "inclina": -10,
+     "espejo": true,
+     "inicio": 5.85,
+     "dura": 0.1
+    },
+    {
+     "celda": [
+      14,
+      6
+     ],
+     "tipo": "ojos",
+     "en": [
+      -0.468,
+      0.02,
+      -0.05
+     ],
+     "tam": [
+      0.3,
+      0.2
+     ],
+     "inicio": 17.15,
+     "dura": 0.16,
+     "parpadea": 17.77
+    }
+   ],
+   "barras": {
+    "celda": [
+     14,
+     6
+    ],
+    "inicio": 4.1,
+    "cada": 0.14,
+    "en": [
+     -0.86,
+     -0.055,
+     0.56
+    ]
+   },
+   "botones": {
+    "titulo": "Elige en comentarios",
+    "altura": 0.52,
+    "inicio": 9.3,
+    "fuera": 14.75,
+    "lista": [
+     {
+      "texto": "LAS VENTANAS",
+      "icono": "ventana",
+      "color": [
+       "#3f8cf0",
+       "#1b56b4"
+      ],
+      "t": 9.6
+     },
+     {
+      "texto": "LOS MOTORES",
+      "icono": "motor",
+      "color": [
+       "#f09a35",
+       "#c05f10"
+      ],
+      "t": 11.1
+     },
+     {
+      "texto": "LA 666",
+      "icono": "ojo",
+      "color": [
+       "#e8434a",
+       "#a3161f"
+      ],
+      "t": 12.6
+     }
+    ]
+   }
+  },
+  "_t": 17.5
+ },
+ {
+  "id": "p12a",
+  "escenario": "espacio-movil",
+  "duracion": 5.2,
+  "sala": "vacio",
+  "sonido": "nave",
+  "acabado": {
+   "saturacion": 1.12,
+   "contraste": 1.1,
+   "vineta": 0.3,
+   "brillo": 0.32,
+   "radio": 0.5
+  },
+  "altura_subtitulos": 0.17,
+  "corte": 0,
+  "camara": {
+   "fov": 36,
+   "pulso": 0.0012,
+   "desenfoque": 0,
+   "claves": [
+    {
+     "t": 0,
+     "pos": [
+      0.055,
+      0.012,
+      0.36
+     ],
+     "mira": [
+      0.004,
+      0.004,
+      0
+     ],
+     "foco": [
+      0,
+      0,
+      0
+     ],
+     "inclina": -3
+    },
+    {
+     "t": 1.7,
+     "pos": [
+      0.02,
+      0.004,
+      0.345
+     ],
+     "mira": [
+      0,
+      0.004,
+      0
+     ],
+     "foco": [
+      0,
+      0,
+      0
+     ],
+     "inclina": -1
+    },
+    {
+     "t": 3.6,
+     "pos": [
+      -0.035,
+      0,
+      0.335
+     ],
+     "mira": [
+      0,
+      0.004,
+      0
+     ],
+     "foco": [
+      0,
+      0,
+      0
+     ],
+     "inclina": 1
+    },
+    {
+     "t": 5.2,
+     "pos": [
+      -0.045,
+      0,
+      0.33
+     ],
+     "mira": [
+      0,
+      0.004,
+      0
+     ],
+     "foco": [
+      0,
+      0,
+      0
+     ],
+     "inclina": 1.5
+    }
+   ],
+   "cenida": true
+  },
+  "luces": [],
+  "ambiente": {
+   "sol": 1
+  },
+  "espacio": {
+   "fundido": {
+    "inicio": 3.7,
+    "dura": 1.2
+   },
+   "universo": {
+    "sol": [
+     1,
+     0.3,
+     -0.35
+    ],
+    "fuerza": 1.15,
+    "b": "#2450b8",
+    "c": "#6a2f8a"
+   }
+  },
+  "objetos": [
+   {
+    "objeto": "movil",
+    "en": "mundo",
+    "pantalla": {
+     "tipo": "compartir",
+     "fotos": [
+      "nave-estadio.jpg",
+      "capsulas-apagadas.jpg",
+      "capsulas-encendidas.jpg"
+     ],
+     "panel": -0.5,
+     "elige": 0.55,
+     "envia": 1.15,
+     "pasa": [
+      {
+       "t": 1.55,
+       "foto": 1
+      },
+      {
+       "t": 2,
+       "foto": 2,
+       "dura": 0.35
+      }
+     ]
+    },
+    "claves": [
+     {
+      "t": 0,
+      "pos": [
+       0,
+       0,
+       0
+      ],
+      "giro": [
+       0,
+       0,
+       0
+      ]
+     }
+    ]
+   }
+  ],
+  "_t": 0.95
+ },
+ {
+  "id": "p12b",
+  "escenario": "espacio-movil",
+  "duracion": 5.2,
+  "sala": "vacio",
+  "sonido": "nave",
+  "acabado": {
+   "saturacion": 1.12,
+   "contraste": 1.1,
+   "vineta": 0.3,
+   "brillo": 0.32,
+   "radio": 0.5
+  },
+  "altura_subtitulos": 0.17,
+  "corte": 0,
+  "camara": {
+   "fov": 36,
+   "pulso": 0.0012,
+   "desenfoque": 0,
+   "claves": [
+    {
+     "t": 0,
+     "pos": [
+      0.055,
+      0.012,
+      0.36
+     ],
+     "mira": [
+      0.004,
+      0.004,
+      0
+     ],
+     "foco": [
+      0,
+      0,
+      0
+     ],
+     "inclina": -3
+    },
+    {
+     "t": 1.7,
+     "pos": [
+      0.02,
+      0.004,
+      0.345
+     ],
+     "mira": [
+      0,
+      0.004,
+      0
+     ],
+     "foco": [
+      0,
+      0,
+      0
+     ],
+     "inclina": -1
+    },
+    {
+     "t": 3.6,
+     "pos": [
+      -0.035,
+      0,
+      0.335
+     ],
+     "mira": [
+      0,
+      0.004,
+      0
+     ],
+     "foco": [
+      0,
+      0,
+      0
+     ],
+     "inclina": 1
+    },
+    {
+     "t": 5.2,
+     "pos": [
+      -0.045,
+      0,
+      0.33
+     ],
+     "mira": [
+      0,
+      0.004,
+      0
+     ],
+     "foco": [
+      0,
+      0,
+      0
+     ],
+     "inclina": 1.5
+    }
+   ],
+   "cenida": true
+  },
+  "luces": [],
+  "ambiente": {
+   "sol": 1
+  },
+  "espacio": {
+   "fundido": {
+    "inicio": 3.7,
+    "dura": 1.2
+   },
+   "universo": {
+    "sol": [
+     1,
+     0.3,
+     -0.35
+    ],
+    "fuerza": 1.15,
+    "b": "#2450b8",
+    "c": "#6a2f8a"
+   }
+  },
+  "objetos": [
+   {
+    "objeto": "movil",
+    "en": "mundo",
+    "pantalla": {
+     "tipo": "compartir",
+     "fotos": [
+      "nave-estadio.jpg",
+      "capsulas-apagadas.jpg",
+      "capsulas-encendidas.jpg"
+     ],
+     "panel": -0.5,
+     "elige": 0.55,
+     "envia": 1.15,
+     "pasa": [
+      {
+       "t": 1.55,
+       "foto": 1
+      },
+      {
+       "t": 2,
+       "foto": 2,
+       "dura": 0.35
+      }
+     ]
+    },
+    "claves": [
+     {
+      "t": 0,
+      "pos": [
+       0,
+       0,
+       0
+      ],
+      "giro": [
+       0,
+       0,
+       0
+      ]
+     }
+    ]
+   }
+  ],
+  "_t": 2.9
+ }
+]

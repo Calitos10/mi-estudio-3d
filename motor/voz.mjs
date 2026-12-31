@@ -3,7 +3,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
-import { ErrorEstudio, huella, leerJSON } from './util.mjs';
+import { ejecutar, ErrorEstudio, huella, leerJSON } from './util.mjs';
 
 export const contarCaracteres = lineas => lineas.reduce((n, l) => n + [...l.texto].length, 0);
 
@@ -25,7 +25,14 @@ export function rutaVoz(carpeta, linea, voz, cfg) {
 }
 
 // Lo que se dice, sin signos ni mayúsculas, para comparar la toma con el guion.
-export const normalizar = x => quitarEtiquetas(x).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9ñ]+/g, ' ').trim();
+// La transcripción escribe los números en cifra ("666", "100.000") y el guion en letra: se comparan los dos en letra.
+export function enLetra(n) {
+  const U = ['', 'uno', 'dos', 'tres', 'cuatro', 'cinco', 'seis', 'siete', 'ocho', 'nueve', 'diez', 'once', 'doce', 'trece', 'catorce', 'quince', 'dieciseis', 'diecisiete', 'dieciocho', 'diecinueve', 'veinte', 'veintiuno', 'veintidos', 'veintitres', 'veinticuatro', 'veinticinco', 'veintiseis', 'veintisiete', 'veintiocho', 'veintinueve'], D = ['', '', '', 'treinta', 'cuarenta', 'cincuenta', 'sesenta', 'setenta', 'ochenta', 'noventa'], C = ['', 'ciento', 'doscientos', 'trescientos', 'cuatrocientos', 'quinientos', 'seiscientos', 'setecientos', 'ochocientos', 'novecientos'];
+  const corto = k => k === 100 ? 'cien' : [C[Math.floor(k / 100)], k % 100 < 30 ? U[k % 100] : D[Math.floor(k % 100 / 10)] + (k % 10 ? ' y ' + U[k % 10] : '')].filter(Boolean).join(' '), mil = Math.floor(n / 1000);
+  return n === 0 ? 'cero' : n > 999999 ? String(n) : [mil && (mil === 1 ? '' : corto(mil).replace(/uno$/, 'un') + ' ') + 'mil', corto(n % 1000)].filter(Boolean).join(' ');
+}
+const cifras = x => x.replace(/\d{1,3}(?:\.\d{3})+(?!\d)|\d+/g, c => enLetra(Number(c.replace(/\./g, ''))));
+export const normalizar = x => cifras(quitarEtiquetas(x)).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9ñ]+/g, ' ').trim();
 
 // Todo entra por la entrada estándar: así la clave no aparece en la lista de procesos.
 function pedir(url, lineas) {
@@ -66,6 +73,12 @@ export function generarVoz(carpeta, linea, voz, cfg, aviso = () => { }) {
 // ¿Responde ElevenLabs y acepta la clave? Consulta la voz: no gasta caracteres.
 export const hayVoz = cfg => `responde, voz "${pedir(`${cfg.url ?? 'https://api.elevenlabs.io'}/v1/voices/${cfg.voz_por_defecto}`, []).name}"`;
 const lasPalabras = d => (d.words ?? []).filter(w => w.type === 'word').map(w => ({ texto: w.text, inicio: w.start, fin: w.end }));
+// La misma voz algo más rápida o más lenta, sin cambiar el tono. No toca la grabación original.
+export function aRitmo(v, ritmo, dir) {
+  if (!ritmo || ritmo === 1) return v; const q = x => x / ritmo, t = v.tiempos, tiempos = { ...t, inicio: t.inicio.map(q), fin: t.fin.map(q), ...(t.palabras && { palabras: t.palabras.map(w => ({ ...w, inicio: q(w.inicio), fin: q(w.fin) })) }) };
+  if (!v.mp3) return { ...v, tiempos }; fs.mkdirSync(dir, { recursive: true }); const wav = path.join(dir, `${path.basename(v.mp3, '.mp3')}-${ritmo}.wav`);
+  if (!fs.existsSync(wav)) ejecutar('ffmpeg', ['-v', 'error', '-y', '-i', v.mp3, '-af', `atempo=${ritmo}`, '-c:a', 'pcm_s16le', wav]); return { ...v, mp3: wav, tiempos };
+}
 // Para grabaciones anteriores a guardar las palabras: las pide una vez y las deja junto al audio.
 export function completarPalabras(r, cfg) {
   if (r.tiempos.palabras || !cfg.revision) return r.tiempos.palabras;

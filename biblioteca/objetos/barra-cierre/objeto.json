@@ -1,0 +1,17 @@
+{
+ "nombre": "Barra de cierre",
+ "origen": "Creado por código: fabricas/escenarios/decorado.py barra-cierre.json",
+ "licencia": "Propio",
+ "modelo": "modelo.glb",
+ "capas": [
+  "frio",
+  "rojo"
+ ],
+ "pases": {
+  "barra": {
+   "frio": "frio-barra.exr",
+   "rojo": "rojo-barra.exr"
+  }
+ },
+ "piezas": {}
+}

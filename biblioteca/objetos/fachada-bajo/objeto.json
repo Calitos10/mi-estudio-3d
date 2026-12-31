@@ -1,0 +1,24 @@
+{
+ "nombre": "fachada-bajo",
+ "paso": [
+  3.0,
+  3.3
+ ],
+ "origen": "Creado por código: fabricas/escenarios/decorado.py fachada-bajo.json",
+ "licencia": "Propio",
+ "modelo": "modelo.glb",
+ "capas": [
+  "luna",
+  "ambar",
+  "sol"
+ ],
+ "pases": {
+  "cuerpo": {
+   "luna": "luna-cuerpo.exr",
+   "ambar": "ambar-cuerpo.exr",
+   "sol": "sol-cuerpo.exr"
+  }
+ },
+ "piezas": {},
+ "lejos": "lejos.glb"
+}

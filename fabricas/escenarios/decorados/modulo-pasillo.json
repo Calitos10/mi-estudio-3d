@@ -1,0 +1,40 @@
+{
+ "objeto": true,
+ "capas": [
+  "frio",
+  "rojo"
+ ],
+ "mapas": {
+  "suelo": 1400,
+  "estructura": 1800
+ },
+ "mundo": {
+  "frio": "#0a1430",
+  "rojo": "#150202"
+ },
+ "vista": {
+  "pos": [
+   0,
+   4.2,
+   14
+  ],
+  "mira": [
+   0,
+   4.2,
+   0
+  ],
+  "fov": 60,
+  "exposicion": 0
+ },
+ "piezas": [
+  {
+   "pieza": "modulo_pasillo",
+   "grupo": "estructura"
+  }
+ ],
+ "luces": [],
+ "escenario": {
+  "nombre": "Tramo de pasillo",
+  "largo": 5.2
+ }
+}

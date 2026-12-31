@@ -13,7 +13,7 @@ Para el usuario: escribe la idea en el chat («una comedia de 25 s en una cocina
 7. Transcribe también el vídeo terminado: el control de cada toma puede pasar por alto un tartamudeo (pasó con «Ca-Café Lunes»). Si ocurre, cambia la etiqueta de esa frase y regraba solo esa. No uses `[clear]` en las etiquetas: la voz carraspea.
 
 ## El guion corto
-- `categoria`: comedia, terror, misterio, romance, aventura, drama, anuncio o explicacion. Decide luz de relleno, ritmo, cámara, color y música (`motor/estilos.json`).
+- `categoria`: comedia, terror, misterio, romance, aventura, drama, anuncio, explicacion, espacial o ciudad. Decide luz de relleno, ritmo, cámara, color y música (`motor/estilos.json`).
 - `plano`: `general` (todos), `primer`, `muycerca`, `hombro` (por encima del otro), `detalle` (un objeto), `cenital` (desde arriba), `ojos` (lo que ve un personaje: `"ojos": "nora", "ver_a": "leo"`) y `negro`.
 - Con más de dos personas, `sobre` elige el hombro o a quién da la cara. `foco` cambia el enfoque: `[{"t": 0, "en": "leo"}, {"t": 1, "en": "nora"}]`. `viene` trae la cámara desde otro sitio, `fija` impide que el revisor la cambie, `luz_caras` aclara solo a los personajes y `sin_reflejo` (en el personaje) lo borra de los cristales. Ejemplo: `proyectos/cuatro-platos/guion.json`.
 - `a`: a quién se ve. `actuan`: emoción, a qué mira, gesto (mesa, senalar, pensar, ofrecer, encoger, taparse, libre) y `mastica`, con `t` para cambiar a mitad de plano. Lo que no se dice sigue igual que en el plano anterior.
@@ -37,13 +37,29 @@ Noche y miedo (ejemplo: `cocina-noche.json` y `proyectos/a-las-3-07`):
 - `pantalla` en una escena pone el móvil en la mesa (sitio `movil` del escenario): `tipo` `chat` o `bloqueo`, `hora`, `cambios` de hora, `audio` (con `suena`), `graba` y `reflejo`. Sigue igual en los planos siguientes.
 - Voz `por`: `movil` (altavoz), `pasillo` (lejos, con eco) o `interfono`. Con `por`, la boca no se mueve.
 - Figura de fondo: personaje con `fondo: true` y `oscuro` (0 a 1). `ver` dice en qué segundos aparece; `sitios: {"otra": null}` la quita.
-- `reloj` pone la hora del reloj digital y el efecto `planta` la cambia. Efecto `luz` con `mudo`: sin golpe de apagón. Ruidos: `respira`, `latido`, `chispazo`, `subida`.
+- `reloj` pone la hora del reloj digital y el efecto `planta` la cambia. Efecto `luz` con `mudo`: sin golpe de apagón. Ruidos: `respira`, `latido`, `chispazo`, `subida`. De ciudad: `clic` (interruptor), `farola`, `oleada` (`cae: false` si sube), `tren`, `zumbido` (bombilla) y `amanecer`; de fondo, `sonido: "viento"`.
 - Encuadre fino: `angulo`, `aire`, `nitido`, `pulso`. `rotulos`: texto pequeño.
 - `bucle: true` y último plano con `mover: "llegar"`: acaba justo donde empieza el primero. `portada: {plano, t}`: fotograma de portada.
 
 Vapor: `humos` en `escenario`, con el punto y la altura.
 
 En la lista van también los `sitios` (dónde se sienta o está cada personaje), los `detalles` (objetos para primeros planos) y los planos `generales`. Hace falta fondo largo en las direcciones de cámara: otra habitación, una ventana.
+
+Espacio y cámara libre (ejemplo: `proyectos/capsula-666`):
+- `ritmo_voz` (1.08 = un 8 % más rápida): cambia la velocidad sin tocar la grabación ni gastar caracteres; los subtítulos la siguen. `musica` (con los estilos `espacial` y `ciudad`): `inquieta` es el plano desde el que la música se vuelve tensa, `golpe` (`plano`, `t`) el momento al que suben los latidos, `fuerza` el volumen por plano y `calla` el plano en el que la música se corta en seco y no suena (con `silencio: true` en ese plano también se quita el ambiente).
+- La música y los efectos bajan solos cuando hay voz (`"agacha": true` en el estilo).
+- `plano: "libre"`: la cámara se escribe en `claves` (`t`, `pos`, `mira`, `foco`, `inclina`, `fov`) y pasa por esos puntos sin salirse. `dura` manda; `sigue: true` en una frase deja que continúe en el plano siguiente.
+- `espacio` (motor en `motor/espacio.js`): `celdas` (`personas`), `cambios` de luz por cápsula, `olas`, `dentro`, `calcas` (`texto`, `mano`, `ojos`), `barras`, `conjuntos` (mover la nave), `fuego`, `nubes`, `ojo_de_buey`, `botones` y `fundido`. Una cápsula se nombra por `[columna, fila]`: así la 666 está siempre en el mismo sitio.
+- Escenarios hechos de objetos: `repetidos` (rejillas y series), `conjuntos`, `universo` (cielo y planetas), `telones` y `brillos`. Los objetos salen de `decorado.py` con `"objeto": true` y van a `biblioteca/objetos`; con `lejos` se guarda además una versión ligera.
+- Nave gigante (ejemplo: `proyectos/nave-estadio`): escenario `nave-estadio`, siempre con `plano: "libre"`, `pulso: 0` y `desenfoque` de .0009 a .002. `nave`: `luces` (`modo` sectores, centro, borde o todo; `color` azul, dorado, rojo o apagado; `inicio`, `fin`), `motores`, `puntos`, `claves` (moverla), `cesped` y `dentro`. `orbita`: sol, Tierra, planetas y luz. `torre` y `estelas`, aparte. Para posarla en otro lugar: `espacio.estadio`.
+- La persona dormida de `capsula` se prepara antes con `node fabricas/personajes/posar.mjs fabricas/personajes/posturas/durmiente.json .cache/fab/durmiente.json`.
+- `subtitulos: {estilo: "palabras", destaca: [...]}`: arriba, palabra a palabra y con recuadro azul. `cifras` en una frase cambia lo dicho por el número escrito.
+- Móvil con `pantalla.tipo: "compartir"`: fotos de `biblioteca/objetos/movil/fotos`.
+- Ciudad de noche (ejemplo: `proyectos/ventana-404`): escenario `ciudad`, siempre con `plano: "libre"`. Todo va dentro de `ciudad`, con tiempos desde el principio del plano:
+  - `luz`: lista de claves con `dia`, `luna`, `rojo` (0 a 1), `alt` (altura en metros a la que baja el sol), `niebla`, `baja` y `alto` (niebla de los valles; desde el aire, `baja` 3 y `alto` 70-85) y `ambar`.
+  - `encendidas` (parte de ventanas encendidas al empezar) y `cambios`, hasta 6 olas: `inicio`, `centro`, `vel` en m/s, `reparto` en segundos, `parte`, `a` (1 enciende, 0 apaga) y `falla` (parpadea).
+  - `especiales`, hasta 6 ventanas con nombre: `color`, `claves` con `n`, `falla`, `late`, `foco` (luz que echa a la fachada) y `tinte` (0 a 1: cuánto cede el papel de la pared ante el color de la luz; .72 para una habitación amarilla). Los nombres se definen en `ventanas` del escenario, por torre, cara y celda.
+  - `siluetas` (personaje, ventana y sus gestos; `oculta` quita partes como la barba, `ojos` los hace brillar y `corta` las corta a la altura de la repisa; con `oscuro: 0` y `luces` por delante se ve a la persona a color, con `emociones`, `mira` y `manos`), `calcas` (texto en el cristal), `farolas` (se encienden calle a calle), `tren`, `estacion` y `charcos` (solo a pie de calle).
 
 ## Caché
 Los trozos dibujados se guardan en `.cache/planos` (máximo 3 GB; se borra lo más antiguo). Cambiar un guion redibuja solo los planos tocados; cambiar el motor o un decorado, todo lo que lo use. La caché no va al repositorio: en una sesión nueva se dibuja todo otra vez.

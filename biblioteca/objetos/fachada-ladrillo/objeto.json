@@ -1,0 +1,73 @@
+{
+ "nombre": "fachada-ladrillo",
+ "paso": [
+  3.0,
+  3.3
+ ],
+ "cristal": [
+  1.32,
+  1.78,
+  1.76,
+  -0.2
+ ],
+ "origen": "Creado por código: fabricas/escenarios/decorado.py fachada-ladrillo.json",
+ "licencia": "Propio",
+ "modelo": "modelo.glb",
+ "capas": [
+  "luna",
+  "ambar",
+  "sol"
+ ],
+ "pases": {
+  "cuerpo": {
+   "luna": "luna-cuerpo.exr",
+   "ambar": "ambar-cuerpo.exr",
+   "sol": "sol-cuerpo.exr"
+  }
+ },
+ "piezas": {},
+ "lejos": "lejos.glb",
+ "tapa": {
+  "como": 0,
+  "pos": [
+   [
+    -0.73,
+    0.804,
+    0.03
+   ],
+   [
+    0.73,
+    0.804,
+    0.03
+   ],
+   [
+    0.73,
+    0.804,
+    -0.2
+   ],
+   [
+    -0.73,
+    0.804,
+    -0.2
+   ]
+  ],
+  "uv": [
+   [
+    0.6251,
+    0.2371
+   ],
+   [
+    0.6251,
+    0.3969
+   ],
+   [
+    0.6012,
+    0.3969
+   ],
+   [
+    0.6012,
+    0.2371
+   ]
+  ]
+ }
+}

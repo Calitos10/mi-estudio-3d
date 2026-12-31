@@ -1,0 +1,55 @@
+{
+ "nombre": "Cohete de pasajeros",
+ "ojo": [
+  0,
+  11.37,
+  1.52
+ ],
+ "motores": [
+  [
+   -0.82,
+   0,
+   0.35
+  ],
+  [
+   0.82,
+   0,
+   0.35
+  ],
+  [
+   0,
+   0,
+   0.62
+  ]
+ ],
+ "origen": "Creado por código: fabricas/escenarios/decorado.py nave.json",
+ "licencia": "Propio",
+ "modelo": "modelo.glb",
+ "capas": [
+  "sol",
+  "azul",
+  "fuego",
+  "luces"
+ ],
+ "pases": {
+  "centro": {
+   "sol": "sol-centro.exr",
+   "azul": "azul-centro.exr",
+   "fuego": "fuego-centro.exr",
+   "luces": "luces-centro.exr"
+  },
+  "cuerpo": {
+   "sol": "sol-cuerpo.exr",
+   "azul": "azul-cuerpo.exr",
+   "fuego": "fuego-cuerpo.exr",
+   "luces": "luces-cuerpo.exr"
+  },
+  "paneles": {
+   "sol": "sol-paneles.exr",
+   "azul": "azul-paneles.exr",
+   "fuego": "fuego-paneles.exr",
+   "luces": "luces-paneles.exr"
+  }
+ },
+ "piezas": {}
+}

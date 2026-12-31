@@ -1,0 +1,17 @@
+{
+ "nombre": "Compuerta redonda",
+ "origen": "Creado por código: fabricas/escenarios/decorado.py puerta-redonda.json",
+ "licencia": "Propio",
+ "modelo": "modelo.glb",
+ "capas": [
+  "frio",
+  "rojo"
+ ],
+ "pases": {
+  "puerta": {
+   "frio": "frio-puerta.exr",
+   "rojo": "rojo-puerta.exr"
+  }
+ },
+ "piezas": {}
+}

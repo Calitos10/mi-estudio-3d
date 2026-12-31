@@ -1,0 +1,30 @@
+{
+ "nombre": "fachada-metal",
+ "paso": [
+  3.0,
+  3.3
+ ],
+ "cristal": [
+  2.5,
+  2.06,
+  1.92,
+  -0.18
+ ],
+ "origen": "Creado por código: fabricas/escenarios/decorado.py fachada-metal.json",
+ "licencia": "Propio",
+ "modelo": "modelo.glb",
+ "capas": [
+  "luna",
+  "ambar",
+  "sol"
+ ],
+ "pases": {
+  "cuerpo": {
+   "luna": "luna-cuerpo.exr",
+   "ambar": "ambar-cuerpo.exr",
+   "sol": "sol-cuerpo.exr"
+  }
+ },
+ "piezas": {},
+ "lejos": "lejos.glb"
+}

@@ -5,7 +5,7 @@ import os, json; exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__
 D = json.load(open(A[1])); HOR = op('--hornear', ''); MATS = {}; BR = {}; PIEZAS = {}; LUC = {}
 def col(h): return tuple(((int(h[i:i + 2], 16) / 255 + .055) / 1.055) ** 2.4 if int(h[i:i + 2], 16) > 10 else int(h[i:i + 2], 16) / 3294 for i in (1, 3, 5))
 def suave(nt, b, c): une(nt, mezcla(nt, ruido(nt, 1.6, 4.), [x * .93 for x in c], [min(1, x * 1.05) for x in c]), b.inputs['Base Color'])
-TEX = {'liso': None, 'suave': suave, 'pintura': pintura, 'tela': fibra, 'madera': madera((1, 9, 9)), 'maderaX': madera((9, 1, 9)), 'maderaZ': madera((9, 9, 1)), 'hormigon': hormigon, 'cepillado': cepillado}
+TEX = {'liso': None, 'suave': suave, 'pintura': pintura, 'tela': fibra, 'tejido': tejido, 'madera': madera((1, 9, 9)), 'maderaX': madera((9, 1, 9)), 'maderaZ': madera((9, 9, 1)), 'hormigon': hormigon, 'cepillado': cepillado}
 def M(h, r=.6, tex='liso', m=0, e=0, capa=None):
     k = (h, r, tex, m, e, capa)
     if k not in MATS:
@@ -261,7 +261,9 @@ def arbol_navidad(q, d):
         t = math.sqrt(rnd()) ; y = .32 + (h - .32) * (1 - t); r = .50 * h / 1.7 * t * (.82 + .25 * rnd()); a = i * 2.4; v = Vector((math.cos(a), math.sin(a), -.35)); b = Vector(q.p(r * .75 * math.cos(a), y, r * .75 * math.sin(a))); o = bola('p', b, .5, random.choice(V_), q.g, (.075, .045, .20)); o.rotation_mode = 'QUATERNION'; o.rotation_quaternion = v.to_track_quat('Z', 'Y')
     for i in range(70): t = math.sqrt((i + .5) / 70); y = .34 + (h - .36) * (1 - t); r = .50 * h / 1.7 * t + .03; a = i * 2.4; (q.bola(r * math.cos(a), y, r * math.sin(a), .032, M(('#c93a2e', '#d9a441', '#e9e2d2')[i % 3], .2)) if i % 2 else q.bola(r * math.cos(a), y, r * math.sin(a), .013, M('#ffdf9a', .3, e=12, capa=d.get('capa', 'lampara'))))
     q.bola(0, h + .03, 0, .06, M('#ffd76a', .3, e=4, capa=d.get('capa', 'lampara')))
-CATALOGO = {k: v for k, v in globals().items() if k in ('habitacion', 'encimera', 'nevera', 'mesa_redonda', 'silla', 'estante', 'lampara_colgante', 'cuadro', 'reloj', 'planta', 'taza', 'plato', 'cafetera', 'frutero', 'caja_rosa', 'sofa', 'alfombra', 'lampara_pie', 'donut', 'migas', 'paloma', 'exterior', 'caja_simple', 'barra', 'taburete', 'espresso', 'paquete', 'granos', 'azulejos', 'pizarra', 'rotulo', 'ciudad', 'guirnalda', 'tendedero', 'jardinera', 'reloj_digital', 'mesa_mantel', 'servicio', 'cazuela', 'pan', 'aparador', 'vela', 'foto', 'cortinas', 'friso', 'alfombra_recta', 'arbol_navidad')}
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'piezas_espacio.py')).read())
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'piezas_ciudad.py')).read())
+CATALOGO = {k: v for k, v in globals().items() if k in ('habitacion', 'encimera', 'nevera', 'mesa_redonda', 'silla', 'estante', 'lampara_colgante', 'cuadro', 'reloj', 'planta', 'taza', 'plato', 'cafetera', 'frutero', 'caja_rosa', 'sofa', 'alfombra', 'lampara_pie', 'donut', 'migas', 'paloma', 'exterior', 'caja_simple', 'barra', 'taburete', 'espresso', 'paquete', 'granos', 'azulejos', 'pizarra', 'rotulo', 'ciudad', 'guirnalda', 'tendedero', 'jardinera', 'reloj_digital', 'mesa_mantel', 'servicio', 'cazuela', 'pan', 'aparador', 'vela', 'foto', 'cortinas', 'friso', 'alfombra_recta', 'arbol_navidad') + NUEVAS}
 for d in D['piezas']:
     if d['pieza'] not in CATALOGO: raise SystemExit(f"No existe la pieza {d['pieza']}. Hay: {', '.join(sorted(CATALOGO))}")
     g = d.get('suelta') or d.get('grupo', 'muebles'); q = Pz(d, g); CATALOGO[d['pieza']](q, d)
@@ -272,11 +274,20 @@ for d in D['piezas']:
 C3 = lambda p: (p[0], -p[2], p[1])
 for l in D['luces']:
     k = dict(angle=R(l.get('suave', 1.5))) if l['tipo'] == 'SUN' else dict(shape='RECTANGLE', size=l['ancho'], size_y=l['alto']); o = luz(l['tipo'], 'l', C3(l['pos']), l['fuerza'], col(l['color']), C3(l['hacia']), **k); LUC.setdefault(l['capa'], []).append(o)
-if '--vista' in A: v = D['vista']; vista(C3(v['pos']), C3(v['mira']), v['fov'], op('--vista', ''), exposicion=v.get('exposicion', 0)); sys.exit()
+if '--solo' in A:   # vista con unas capas de luz, separadas por comas
+    for c, l in LUC.items():
+        for o in l: o.hide_render = c not in op('--solo', '').split(',')
+    for c, l in BR.items():
+        for m in l: next(x for x in m.node_tree.nodes if x.type == 'BSDF_PRINCIPLED').inputs['Emission Strength'].default_value *= c in op('--solo', '').split(',')
+if '--vista' in A: v = D['vista']; vista(C3(v['pos']), C3(v['mira']), v['fov'], op('--vista', ''), exposicion=v.get('exposicion', 0), tam=v.get('tam', (540, 960))); sys.exit()
 def aparta(J, capa, g):   # lo que se puede quitar no deja su sombra pintada en el resto
     for n in PIEZAS: J[n].location.z = 0 if capa is None or n == g else 40
     bpy.context.view_layer.update()
+for o in [o for o in GR if GR[o] == 'apoyo']: GR.pop(o)   # piezas que solo dan sombra o rebotan luz
 CAP = D['capas']; T_ = D['mapas']; tam = {g: (T_.get(g, T_.get('*', 900)), CAP if g not in D.get('solo_primera', []) else CAP[:1]) for g in dict.fromkeys(GR.values())}
 hornear(HOR, {c: dict(luces=LUC.get(c, []), mats=BR.get(c, [])) for c in CAP}, tam, {c: col(v) for c, v in D.get('mundo', {}).items()}, aparta)
-esc = {**D['escenario'], 'origen': f'Creado por código: fabricas/escenarios/decorado.py {os.path.basename(A[1])}', 'licencia': 'Propio', 'modelo': 'modelo.glb', 'capas': CAP, 'pases': {g: {c: f'{c}-{g}.exr' for c in cs} for g, (_, cs) in tam.items()}, 'piezas': PIEZAS}
-json.dump(esc, open(HOR + '/escenario.json', 'w'), ensure_ascii=False, indent=1)
+esc = {**D['escenario'], 'origen': f'Creado por código: fabricas/escenarios/decorado.py {os.path.basename(A[1])}', 'licencia': 'Propio', 'modelo': 'modelo.glb', 'capas': CAP + D['escenario'].get('capas_de_objetos', []), 'pases': {g: {c: f'{c}-{g}.exr' for c in cs} for g, (_, cs) in tam.items()}, 'piezas': PIEZAS}
+if D.get('lejos'):   # versión ligera, para cuando se repite muchas veces a lo lejos
+    for o in list(bpy.context.selected_objects): k = o.modifiers.new('d', 'DECIMATE'); k.ratio = D['lejos']; k.use_collapse_triangulate = True; bpy.context.view_layer.objects.active = o; bpy.ops.object.modifier_apply(modifier='d'); print('LEJOS', o.name, len(o.data.polygons))
+    bpy.ops.export_scene.gltf(filepath=HOR + '/lejos.glb', export_lights=False, export_cameras=False, use_selection=True, export_vertex_color='ACTIVE'); esc['lejos'] = 'lejos.glb'
+json.dump(esc, open(HOR + ('/objeto.json' if D.get('objeto') else '/escenario.json'), 'w'), ensure_ascii=False, indent=1)

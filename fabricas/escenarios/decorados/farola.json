@@ -1,0 +1,115 @@
+{
+ "capas": [
+  "luna",
+  "ambar",
+  "sol"
+ ],
+ "mapas": {
+  "cuerpo": 900
+ },
+ "mundo": {
+  "luna": "#1a2130",
+  "sol": "#4a3f4c"
+ },
+ "vista": {
+  "pos": [
+   4,
+   3,
+   14
+  ],
+  "mira": [
+   0.3,
+   3.3,
+   0
+  ],
+  "fov": 32,
+  "exposicion": 0.4,
+  "tam": [
+   600,
+   660
+  ]
+ },
+ "piezas": [
+  {
+   "pieza": "farola",
+   "grupo": "cuerpo"
+  }
+ ],
+ "luces": [
+  {
+   "tipo": "SUN",
+   "capa": "luna",
+   "pos": [
+    -3,
+    5.2,
+    4.5
+   ],
+   "hacia": [
+    0,
+    0,
+    0
+   ],
+   "fuerza": 2.6,
+   "color": "#cfe0ff",
+   "suave": 3
+  },
+  {
+   "tipo": "AREA",
+   "capa": "luna",
+   "pos": [
+    4,
+    -6,
+    18
+   ],
+   "hacia": [
+    0.3,
+    3.3,
+    0
+   ],
+   "ancho": 16,
+   "alto": 12,
+   "fuerza": 440,
+   "color": "#9dbcff"
+  },
+  {
+   "tipo": "SUN",
+   "capa": "sol",
+   "pos": [
+    -5,
+    1.7,
+    3.4
+   ],
+   "hacia": [
+    0,
+    0,
+    0
+   ],
+   "fuerza": 5.2,
+   "color": "#ffb673",
+   "suave": 1.2
+  },
+  {
+   "tipo": "AREA",
+   "capa": "sol",
+   "pos": [
+    4,
+    10,
+    18
+   ],
+   "hacia": [
+    0.3,
+    3.3,
+    0
+   ],
+   "ancho": 18,
+   "alto": 12,
+   "fuerza": 600,
+   "color": "#ffc9b0"
+  }
+ ],
+ "escenario": {
+  "nombre": "farola"
+ },
+ "objeto": true,
+ "lejos": 0.25
+}

@@ -1,0 +1,128 @@
+{
+ "origen": "Escrito a mano: junta objetos de la biblioteca que el motor repite",
+ "licencia": "Propio",
+ "capas": [
+  "sol",
+  "azul",
+  "fuego",
+  "luces"
+ ],
+ "cerca": 0.3,
+ "lejos": 900,
+ "reflejo_fino": 256,
+ "ambiente": {
+  "sol": 1,
+  "azul": 1,
+  "fuego": 0,
+  "luces": 0
+ },
+ "salas": {
+  "vacio": {
+   "min": [
+    -400,
+    -400,
+    -400
+   ],
+   "max": [
+    400,
+    400,
+    400
+   ],
+   "centro": [
+    0,
+    10,
+    8
+   ]
+  }
+ },
+ "generales": [
+  {
+   "pos": [
+    0,
+    4,
+    6
+   ],
+   "mira": [
+    0,
+    4,
+    -20
+   ],
+   "fov": 50
+  }
+ ],
+ "nombre": "Torre de lanzamiento en el espacio",
+ "conjuntos": [
+  {
+   "nombre": "nave",
+   "objeto": "nave",
+   "sin_reflejo": true
+  },
+  {
+   "nombre": "torre",
+   "objeto": "torre-lanzamiento",
+   "sin_reflejo": true
+  }
+ ],
+ "universo": {
+  "sol": [
+   -1,
+   0.45,
+   -0.55
+  ],
+  "planetas": [
+   {
+    "nombre": "tierra",
+    "tipo": "tierra",
+    "dir": [
+     0,
+     -0.86,
+     -1
+    ],
+    "lejos": 420,
+    "radio": 300,
+    "colores": [
+     "#1d4f96",
+     "#4a6a3c",
+     "#8a7348"
+    ],
+    "aire": "#5fa8ff",
+    "nivel_aire": 1.5,
+    "giro": [
+     20,
+     30,
+     0
+    ]
+   },
+   {
+    "nombre": "anillos",
+    "tipo": "roca",
+    "dir": [
+     0.112,
+     0.125,
+     -1
+    ],
+    "lejos": 790,
+    "radio": 53,
+    "colores": [
+     "#17474c",
+     "#0b2329"
+    ],
+    "aire": "#49c7c4",
+    "nivel_aire": 0.8,
+    "anillo": {
+     "radios": [
+      1.45,
+      2.25
+     ],
+     "color": "#a9d4e6",
+     "alfa": 0.75
+    },
+    "giro": [
+     18,
+     0,
+     -20
+    ]
+   }
+  ]
+ }
+}

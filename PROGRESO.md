@@ -9,9 +9,22 @@
 - **Fase 5:** aprobada (`el-ultimo-donut`, comedia de 32 s).
 - **Fase 6:** aprobada (`anuncio-cafe-lunes` y `por-que-el-cielo-es-azul`).
 - **Fase 7:** aprobada. `PLAN.md` está completo.
-- **Rama:** todo está en `main`.
+- **Rama:** `claude/happy-franklin-7pi6on` reúne `claude/zealous-hypatia-ah49a5`, `claude/admiring-cray-vhfi7i` y `fase-1-cadena-minima`. `main` sigue en «3:07»; no tocarla sin permiso.
 
 ## Siguiente paso
+Vídeo `ventana-404` (ciudad de noche, 53,6 s, 11 planos): los tres pasos hechos y entregado; a la espera de la opinión del usuario. Encargo en `prompt.md`; frases en `voz.json`; se rehace con `node estudio.mjs crear ventana-404` (unos 32 min, sin gastar voz).
+- Voz gastada: unos 1.975 caracteres. El guion son 1.233; el resto, tomas descartadas: «Tú.», que `eleven_v4` repetía (se recortó la toma buena, como en `capsula-666`), unos 340 por llamar dos veces al control con esa frase sin arreglar, y una toma en la que decía «mea» por «vea».
+- Hecho: `motor/ciudad.js`, escenario `ciudad` y 16 piezas en la biblioteca, botones con iconos nuevos, subtítulos con tamaño ajustable (`tam`, `max`), torres escalonadas, siluetas anónimas (`oculta` quita partes, `ojos` brillan, `corta` las corta en la repisa), estilo `ciudad` con música que se corta en seco (`musica.calla`) y siete sonidos nuevos (medidos, sin escuchar).
+- Revisado en movimiento: vuelos entre torres, tren, oleada, amanecer, giro de cabeza y unión del final con el principio, sin atravesar paredes ni parpadeos. 39 pruebas bien.
+- Cambio pedido por el usuario tras verlo: en la ventana «TÚ» se ve a la persona a color (Leo, que sonríe y saluda) y la habitación es más amarilla (`tinte`). De paso: sin franja negra sobre la repisa de ladrillo (`tapa` en `objeto.json`) y casetas de azotea con chapa y rejilla.
+- La silueta de la 404 y la de la última ventana siguen a oscuras (modelo de Tomás), porque son la figura de miedo.
+- Unión de ramas: 9 archivos con choques, resueltos conservando lo de las dos partes. 7 fotogramas de `capsula-666`, `nave-estadio` y `cuatro-platos` idénticos a los de sus ramas.
+
+Vídeo `capsula-666`: terminado; al usuario le encanta y es la referencia de `ventana-404`. 53,5 s, 10 planos, sin ninguna marca. Decorados y voz aprobados.
+- Gastado en voz: 1.863 caracteres. El guion son 1.308; el resto son tomas descartadas: 369 por un fallo del control (corregido) y 186 de «¿Y quién duerme ahí dentro? Tú.», que `eleven_v4` repetía. De la última toma se recortó la parte buena.
+- Nuevo: 6 escenarios y 8 objetos en la biblioteca, cámara libre, subtítulos palabra a palabra, `ritmo_voz`, música espacial con giro inquietante y tensión hasta un golpe, música que baja con la voz, y sonidos de nave, motores, barras y golpe (sin escuchar, solo medidos).
+- Aprendido: conviene mirar de cerca los detalles pequeños (ojos, letras) antes del dibujo completo; un cambio en `motor/*.js` del navegador obliga a dibujarlo todo. El vídeo entero tarda unos 22 minutos.
+
 Vídeos nuevos a partir de la idea del usuario, según `GUIA.md`. Primero el guion, y esperar su aprobación antes de gastar voz.
 
 ## Vídeo «cuatro-platos» (aprobado)
@@ -28,6 +41,13 @@ Vídeos nuevos a partir de la idea del usuario, según `GUIA.md`. Primero el gui
 - `a-las-3-07` y `a-las-3-07-b`: 27,7 s, 10 planos, dos ganchos que solo cambian en los 3 primeros segundos. Aprobado por el usuario. 231 caracteres.
 - Nuevo: decorado `cocina-noche` (cocina con pasillo largo, 4 luces), móvil apoyado con chat, audio, grabación y reflejo, reloj digital, voces por móvil y por pasillo, figura de fondo, rótulos, portada elegida y final en bucle.
 - Límite: Nora no puede sostener el móvil; se apoya en una taza.
+
+## Vídeo «nave-estadio»
+- Pasos 1 y 2 aprobados. Paso 3: vídeo completo montado desde `guion.json` y dibujado (12 planos, 58,3 s). Pendiente de la aprobación final del usuario. Voz: 181 caracteres; el resto se reutiliza de `capsula-666`.
+- Nuevo: escenario `nave-estadio`, que se dibuja en directo, sin Blender (`"vivo": "orbita"`). `motor/estadio.js` (nave, gradas por sector, fila y color, motores, torre) y `motor/orbita.js` (espacio, Tierra, planetas con anillos, estelas).
+- Nuevo en el motor: `orbita`, `nave`, `torre` y `estelas` se escriben en `guion.json`; `fundido` también en escenarios en directo; sin motas al ver la nave de lejos; los subtítulos por palabras no acaban en artículo ni preposición.
+- Aprendido: en planos enormes el desenfoque debe ser muy bajo (.0009 a .002) o la nave parece una maqueta.
+- Comparte cápsulas, 666, ventanal, planetas, desierto, móvil, botones y 13 frases con `capsula-666`, que se hace en otra rama. Buscar allí antes de fabricar nada.
 
 ## Resultado de la fase 7
 - Prueba desde cero: repositorio descargado en una carpeta vacía, `npm ci` (2 s) y vídeo completo `por-que-el-cielo-es-azul` sin gastar voz. Sonido idéntico al aprobado; imagen indistinguible, no idéntica bit a bit (PSNR medio 58 dB, mínimo 50).

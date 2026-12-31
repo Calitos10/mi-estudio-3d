@@ -24,6 +24,8 @@
 | referencia_1.mp4, referencia_2.mp4 | De terceros (@ultimadecision2) | Solo análisis. No se reutiliza nada |
 | `biblioteca/escenarios/cocina` y su catálogo de piezas | Creados por código: `fabricas/escenarios/decorado.py` | Propio |
 | Música de `motor/musica.mjs` y sonidos nuevos (cocina, mordisco, arrullo, plop) | Propios, hechos por código | `el-ultimo-donut` |
+| Música espacial de `motor/musica.mjs` y sonidos de nave, motores, barras y golpe | Propios, hechos por código | `capsula-666` |
+| Música de ciudad (estilo `ciudad`) y sonidos de viento, interruptor, farola, oleada, tren, zumbido y amanecer | Propios, hechos por código | `ventana-404` |
 | Voces de `proyectos/el-ultimo-donut` | ElevenLabs, plan Starter: Marina (Nora) y Ricky (Tomás) | 376 caracteres |
 | `biblioteca/escenarios/cafeteria` y marca «Café Lunes» | Creados por código; marca inventada para el ejercicio. Antes de usarla en un negocio real habría que comprobar que está libre | Propio |
 | Voces de `proyectos/anuncio-cafe-lunes` | ElevenLabs, plan Starter: Marina (Nora) y Ricky (Tomás) | 337 caracteres, más una frase regrabada (unos 100) |
@@ -31,7 +33,16 @@
 | Voces de `proyectos/por-que-el-cielo-es-azul` | ElevenLabs, plan Starter: Marina (Nora) y Ricky (Tomás) | 637 caracteres, más una frase regrabada (unos 130) |
 | `biblioteca/escenarios/cocina-noche`, `biblioteca/objetos/movil` y pantallas de mensajes (`motor/mensajes.js`) | Creados por código | Propio |
 | Voces de `proyectos/a-las-3-07` (y su versión B) | ElevenLabs, plan Starter: Marina (Nora) | 231 caracteres |
+| `biblioteca/texturas/tierra/dia.jpg` | «Blue Marble» de la NASA, dominio público (copia del paquete three-globe) | Superficie de la Tierra |
+| Escenario `nave-estadio`, `motor/estadio.js` y `motor/orbita.js` | Creados por código | Propio |
+| Voces de `proyectos/nave-estadio` | ElevenLabs, plan Starter: Ricky | 181 caracteres |
+| Figtree (de @fontsource/figtree 6.0.1, convertida a TTF) | OFL 1.1, texto en motor/fuentes | Subtítulos palabra a palabra, botones y grabados |
+| `biblioteca/escenarios/` lanzamiento, orbita, pasillo-capsulas, pared-capsulas, desierto-cristales y espacio-movil; `biblioteca/objetos/` capsula, nave, torre-lanzamiento, modulo-pasillo, puerta-redonda, pasarela, ventanal y barra-cierre | Creados por código: `fabricas/escenarios/` y `motor/espacio.js` | Propio |
+| Voces de `proyectos/capsula-666` | ElevenLabs, plan Starter: Ricky | 1.863 caracteres (1.308 del guion y el resto en tomas descartadas) |
+| Voces de `proyectos/ventana-404` | ElevenLabs, plan Starter: Ricky | Unos 1.975 caracteres (1.233 del guion y el resto en tomas descartadas o repetidas) |
+| `biblioteca/objetos/movil/fotos/nave-estadio.jpg` | Fotograma propio del escenario `nave-estadio` | Pantalla del móvil |
 | `biblioteca/personajes/amparo` y `leo` | Creados por código: `fabricas/personajes/` | Propios |
 | `biblioteca/escenarios/comedor` y su foto de Navidad | Creados por código; la foto es una imagen del propio motor | Propio |
 | Muestras de `proyectos/cuatro-platos/muestras-voz` | ElevenLabs, plan Starter, voces de España de su biblioteca: Rosa, Tete, Alegría Sana, Mateo, Álvaro y Diego | 429 caracteres |
 | Voces de `proyectos/cuatro-platos/audio` | ElevenLabs, plan Starter: Marina (Nora), Diego (Leo), Tete (Amparo) y Ricky (Tomás) | Unos 665 caracteres, con dos tomas repetidas |
+| Escenario `ciudad`, `motor/ciudad.js` y `biblioteca/objetos/` fachada-*, esquina-*, cornisa, ventana-404, azotea-404, farola, semaforo, viaducto, vagon, estacion y deposito | Creados por código: `fabricas/escenarios/piezas_ciudad.py` y `motor/ciudad.js` | Propio |

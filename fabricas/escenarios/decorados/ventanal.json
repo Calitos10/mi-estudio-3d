@@ -1,0 +1,121 @@
+{
+ "objeto": true,
+ "capas": [
+  "frio",
+  "rojo"
+ ],
+ "mapas": {
+  "ventanal": 1300
+ },
+ "mundo": {
+  "frio": "#10131c"
+ },
+ "vista": {
+  "pos": [
+   2,
+   1,
+   16
+  ],
+  "mira": [
+   0,
+   0,
+   0
+  ],
+  "fov": 30,
+  "tam": [
+   900,
+   760
+  ]
+ },
+ "piezas": [
+  {
+   "pieza": "ventanal",
+   "grupo": "ventanal",
+   "tam": [
+    7.8,
+    6.1
+   ],
+   "partes": [
+    3,
+    3
+   ]
+  }
+ ],
+ "luces": [
+  {
+   "tipo": "AREA",
+   "capa": "frio",
+   "pos": [
+    -1.6,
+    6.8,
+    5.8
+   ],
+   "hacia": [
+    0,
+    0,
+    0
+   ],
+   "ancho": 7.68,
+   "alto": 1.92,
+   "fuerza": 480,
+   "color": "#dfe9ff"
+  },
+  {
+   "tipo": "AREA",
+   "capa": "frio",
+   "pos": [
+    3.0,
+    -3.0,
+    8
+   ],
+   "hacia": [
+    0,
+    0,
+    0
+   ],
+   "ancho": 9.6,
+   "alto": 7.199999999999999,
+   "fuerza": 104,
+   "color": "#a9c4ff"
+  },
+  {
+   "tipo": "AREA",
+   "capa": "rojo",
+   "pos": [
+    1.8,
+    5.2,
+    4.4
+   ],
+   "hacia": [
+    0,
+    0,
+    0
+   ],
+   "ancho": 2.88,
+   "alto": 0.96,
+   "fuerza": 240,
+   "color": "#ff2414"
+  },
+  {
+   "tipo": "AREA",
+   "capa": "rojo",
+   "pos": [
+    -4,
+    -3.2,
+    6
+   ],
+   "hacia": [
+    0,
+    0,
+    0
+   ],
+   "ancho": 7.199999999999999,
+   "alto": 4.8,
+   "fuerza": 56,
+   "color": "#ff3a20"
+  }
+ ],
+ "escenario": {
+  "nombre": "Ventanal"
+ }
+}

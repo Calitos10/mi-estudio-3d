@@ -1,0 +1,158 @@
+{
+ "origen": "Escrito a mano: junta objetos de la biblioteca que el motor repite",
+ "licencia": "Propio",
+ "nombre": "Pasillo infinito de cápsulas",
+ "fondo": "#02040a",
+ "capas": [
+  "frio",
+  "ambar",
+  "rojo"
+ ],
+ "cerca": 0.1,
+ "lejos": 140,
+ "ambiente": {
+  "frio": 1,
+  "ambar": 1,
+  "rojo": 0
+ },
+ "tintes": {
+  "frio": "#9dbcff"
+ },
+ "niebla": {
+  "densidad": 0.0145,
+  "capas": [
+   "frio"
+  ],
+  "colores": {
+   "frio": "#12326f",
+   "rojo": "#1c0305"
+  }
+ },
+ "salas": {
+  "pasillo": {
+   "min": [
+    -5,
+    0,
+    -90
+   ],
+   "max": [
+    5,
+    15.4,
+    8
+   ],
+   "centro": [
+    0,
+    5,
+    -6
+   ]
+  }
+ },
+ "espejos": {
+  "suelo": {
+   "punto": [
+    0,
+    0,
+    0
+   ],
+   "normal": [
+    0,
+    1,
+    0
+   ]
+  }
+ },
+ "repetidos": [
+  {
+   "nombre": "capsulas",
+   "objeto": "capsula",
+   "lod": 9,
+   "rejillas": [
+    {
+     "origen": [
+      -5.2,
+      1.11,
+      -1.3
+     ],
+     "giro": 90,
+     "cols": [
+      -3,
+      24
+     ],
+     "filas": [
+      0,
+      11
+     ]
+    },
+    {
+     "origen": [
+      5.2,
+      1.11,
+      -1.3
+     ],
+     "giro": -90,
+     "cols": [
+      -24,
+      3
+     ],
+     "filas": [
+      0,
+      11
+     ]
+    }
+   ]
+  },
+  {
+   "nombre": "tramos",
+   "objeto": "modulo-pasillo",
+   "serie": {
+    "desde": [
+     0,
+     0,
+     7.8
+    ],
+    "paso": [
+     0,
+     0,
+     -5.2
+    ],
+    "n": 14
+   },
+   "espejo": {
+    "malla": "suelo",
+    "nombre": "suelo"
+   }
+  },
+  {
+   "nombre": "compuerta",
+   "objeto": "puerta-redonda",
+   "serie": {
+    "desde": [
+     0,
+     4.4,
+     -64.6
+    ],
+    "paso": [
+     0,
+     0,
+     0
+    ],
+    "n": 1
+   }
+  }
+ ],
+ "generales": [
+  {
+   "pos": [
+    0,
+    4,
+    6
+   ],
+   "mira": [
+    0,
+    4,
+    -20
+   ],
+   "fov": 50
+  }
+ ]
+}

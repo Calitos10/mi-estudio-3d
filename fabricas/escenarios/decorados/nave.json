@@ -1,0 +1,153 @@
+{
+ "objeto": true,
+ "capas": [
+  "sol",
+  "azul",
+  "fuego",
+  "luces"
+ ],
+ "mapas": {
+  "cuerpo": 2300,
+  "centro": 2300,
+  "paneles": 1100
+ },
+ "mundo": {
+  "sol": "#1a1a30"
+ },
+ "vista": {
+  "pos": [
+   2,
+   9,
+   34
+  ],
+  "mira": [
+   0,
+   10.8,
+   0
+  ],
+  "fov": 40,
+  "exposicion": 0
+ },
+ "piezas": [
+  {
+   "pieza": "nave",
+   "grupo": "cuerpo"
+  }
+ ],
+ "luces": [
+  {
+   "tipo": "SUN",
+   "capa": "sol",
+   "pos": [
+    -12,
+    6.5,
+    7.5
+   ],
+   "hacia": [
+    0,
+    0,
+    0
+   ],
+   "fuerza": 5.2,
+   "color": "#fff1dc",
+   "suave": 2.5
+  },
+  {
+   "tipo": "AREA",
+   "capa": "azul",
+   "pos": [
+    13,
+    6,
+    -7
+   ],
+   "hacia": [
+    0,
+    10,
+    0
+   ],
+   "ancho": 10,
+   "alto": 26,
+   "fuerza": 9000,
+   "color": "#5a8dff"
+  },
+  {
+   "tipo": "AREA",
+   "capa": "azul",
+   "pos": [
+    4,
+    -16,
+    12
+   ],
+   "hacia": [
+    0,
+    4,
+    0
+   ],
+   "ancho": 30,
+   "alto": 18,
+   "fuerza": 7000,
+   "color": "#7fb0ff"
+  },
+  {
+   "tipo": "AREA",
+   "capa": "fuego",
+   "pos": [
+    0,
+    -1.2,
+    0.45
+   ],
+   "hacia": [
+    0,
+    5,
+    0.45
+   ],
+   "ancho": 2.6,
+   "alto": 1.2,
+   "fuerza": 900,
+   "color": "#9cc6ff"
+  },
+  {
+   "tipo": "AREA",
+   "capa": "fuego",
+   "pos": [
+    0,
+    -3.5,
+    5
+   ],
+   "hacia": [
+    0,
+    5,
+    0
+   ],
+   "ancho": 5,
+   "alto": 3,
+   "fuerza": 1500,
+   "color": "#a8ccff"
+  }
+ ],
+ "escenario": {
+  "nombre": "Cohete de pasajeros",
+  "ojo": [
+   0,
+   11.37,
+   1.52
+  ],
+  "motores": [
+   [
+    -0.82,
+    0,
+    0.35
+   ],
+   [
+    0.82,
+    0,
+    0.35
+   ],
+   [
+    0,
+    0,
+    0.62
+   ]
+  ]
+ }
+}

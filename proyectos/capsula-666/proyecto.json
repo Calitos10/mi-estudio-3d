@@ -1,0 +1,1908 @@
+{
+ "titulo": "Cápsula 666",
+ "formato": "9:16",
+ "semilla": 66,
+ "uso": "personal",
+ "categoria": "espacial",
+ "publicacion": "100.000 cápsulas. Una ya estaba cerrada. Desde dentro.\n\nSígueme y coge la tuya antes de que se despierte.\n\n#espacio #historiasdemiedo #animacion3d #cienciaficcion\n\nComentario para fijar:\n¿Ventanas, motores o la 666?",
+ "portada": {
+  "plano": "p09",
+  "t": 6.6
+ },
+ "subtitulos": {
+  "estilo": "palabras",
+  "altura": 0.165,
+  "destaca": [
+   "nombre",
+   "nadie",
+   "planeta",
+   "666",
+   "despierte"
+  ]
+ },
+ "ritmo_voz": 1.08,
+ "musica": {
+  "inquieta": "p08",
+  "golpe": {
+   "plano": "p09",
+   "t": 17.2
+  },
+  "fuerza": {
+   "p01": 0.9,
+   "p02": 0.95,
+   "p04": 0.85,
+   "p05": 1.35,
+   "p06": 1.3,
+   "p07": 1.3,
+   "p10": 1.5
+  }
+ },
+ "personajes": {
+  "narrador": {
+   "nombre": "Narrador",
+   "color": "#ffffff"
+  }
+ },
+ "planos": [
+  {
+   "id": "p01",
+   "escenario": "orbita",
+   "duracion": 1.46666,
+   "sala": "vacio",
+   "sonido": "nave",
+   "acabado": {
+    "saturacion": 1.12,
+    "contraste": 1.1,
+    "vineta": 0.3,
+    "brillo": 0.32,
+    "radio": 0.5
+   },
+   "altura_subtitulos": 0.17,
+   "corte": 0,
+   "camara": {
+    "fov": 34,
+    "pulso": 0,
+    "desenfoque": 0,
+    "claves": [
+     {
+      "t": 0,
+      "pos": [
+       3.2,
+       14.5,
+       44
+      ],
+      "mira": [
+       0.3,
+       12.6,
+       0
+      ],
+      "foco": [
+       0,
+       11.4,
+       1.5
+      ],
+      "inclina": -3
+     },
+     {
+      "t": 0.62,
+      "pos": [
+       1.5,
+       12,
+       12.5
+      ],
+      "mira": [
+       0.15,
+       11.55,
+       0
+      ],
+      "foco": [
+       0,
+       11.4,
+       1.5
+      ],
+      "inclina": -1.5
+     },
+     {
+      "t": 1.467,
+      "pos": [
+       0,
+       11.37,
+       2.35
+      ],
+      "mira": [
+       0,
+       11.37,
+       0
+      ],
+      "foco": [
+       0,
+       11.37,
+       1.5
+      ],
+      "inclina": 0
+     }
+    ],
+    "cenida": true
+   },
+   "luces": [],
+   "ambiente": {
+    "sol": 1,
+    "azul": 1,
+    "fuego": 0,
+    "luces": 0.06
+   },
+   "espacio": {
+    "planetas": {
+     "turquesa": [
+      {
+       "t": 0,
+       "escala": 0.001
+      }
+     ]
+    },
+    "ojo_de_buey": {
+     "de": "nave",
+     "foto": "pasillo.jpg",
+     "brillo": 0.6
+    }
+   },
+   "dialogos": [
+    {
+     "personaje": "narrador",
+     "texto": "[hushed wonder, intriguing, steady pace] Esta nave tiene cien mil cápsulas para dormir y no hay nadie en ninguna.",
+     "inicio": 0,
+     "sigue": true,
+     "cifras": {
+      "cien mil": "100.000"
+     }
+    }
+   ]
+  },
+  {
+   "id": "p02",
+   "escenario": "pasillo-capsulas",
+   "duracion": 3.5,
+   "sala": "pasillo",
+   "sonido": "nave",
+   "acabado": {
+    "saturacion": 1.12,
+    "contraste": 1.1,
+    "vineta": 0.3,
+    "brillo": 0.32,
+    "radio": 0.5
+   },
+   "altura_subtitulos": 0.17,
+   "corte": 0,
+   "camara": {
+    "fov": 74,
+    "pulso": 0.0012,
+    "desenfoque": 0.004,
+    "claves": [
+     {
+      "t": 0,
+      "pos": [
+       0,
+       5.6,
+       7.4
+      ],
+      "mira": [
+       0,
+       5.1,
+       -30
+      ],
+      "foco": [
+       0,
+       4,
+       -9
+      ]
+     },
+     {
+      "t": 3.5,
+      "pos": [
+       0,
+       4.9,
+       -6.5
+      ],
+      "mira": [
+       0,
+       4.6,
+       -60
+      ],
+      "foco": [
+       0,
+       4,
+       -22
+      ]
+     }
+    ],
+    "cenida": true
+   },
+   "luces": [],
+   "ambiente": {
+    "frio": 0.62,
+    "ambar": 1,
+    "rojo": 0
+   },
+   "espacio": {
+    "celdas": {
+     "capsulas": {
+      "frio": 1.9
+     }
+    },
+    "olas": [
+     {
+      "inicio": 0.75,
+      "dura": 1.1,
+      "largo": 75,
+      "fuerza": 6,
+      "ancho": 70
+     }
+    ]
+   },
+   "dialogos": [
+    {
+     "personaje": "narrador",
+     "texto": "[adventurous, warm, then firm on the condition] Va a llevar gente a un planeta nuevo, pero no se mueve hasta que esté llena.",
+     "inicio": 3.25,
+     "sigue": true
+    }
+   ]
+  },
+  {
+   "id": "p03",
+   "escenario": "lanzamiento",
+   "duracion": 4.36666,
+   "sala": "vacio",
+   "sonido": "nave",
+   "acabado": {
+    "saturacion": 1.12,
+    "contraste": 1.1,
+    "vineta": 0.3,
+    "brillo": 0.32,
+    "radio": 0.5
+   },
+   "altura_subtitulos": 0.17,
+   "corte": 0,
+   "camara": {
+    "fov": 34,
+    "pulso": 0.0012,
+    "desenfoque": 0,
+    "claves": [
+     {
+      "t": 0,
+      "pos": [
+       3.4,
+       19.6,
+       25
+      ],
+      "mira": [
+       0.8,
+       17.9,
+       0
+      ],
+      "foco": [
+       0,
+       17,
+       1.5
+      ]
+     },
+     {
+      "t": 1.5,
+      "pos": [
+       2.4,
+       15.4,
+       18
+      ],
+      "mira": [
+       0.5,
+       13.6,
+       0
+      ],
+      "foco": [
+       0,
+       13,
+       1.5
+      ]
+     },
+     {
+      "t": 2.7,
+      "pos": [
+       1.2,
+       9,
+       24
+      ],
+      "mira": [
+       0.35,
+       8.6,
+       0
+      ],
+      "foco": [
+       0,
+       9,
+       1.5
+      ]
+     },
+     {
+      "t": 4.367,
+      "pos": [
+       2.2,
+       11.5,
+       76
+      ],
+      "mira": [
+       0.6,
+       12.4,
+       0
+      ],
+      "foco": [
+       0,
+       9,
+       1.5
+      ]
+     }
+    ],
+    "cenida": true
+   },
+   "luces": [],
+   "ambiente": {
+    "sol": 1,
+    "azul": 1,
+    "fuego": 0,
+    "luces": 0.12
+   }
+  },
+  {
+   "id": "p04",
+   "escenario": "pared-capsulas",
+   "duracion": 9.69999,
+   "sala": "pared",
+   "sonido": "nave",
+   "acabado": {
+    "saturacion": 1.05,
+    "contraste": 1.1,
+    "vineta": 0.3,
+    "brillo": 0.32,
+    "radio": 0.5
+   },
+   "altura_subtitulos": 0.17,
+   "corte": 0,
+   "camara": {
+    "fov": 36,
+    "pulso": 0.0012,
+    "desenfoque": 0.008,
+    "claves": [
+     {
+      "t": 0,
+      "pos": [
+       3.6,
+       -1.1,
+       11.2
+      ],
+      "mira": [
+       1.5,
+       -0.55,
+       0
+      ],
+      "foco": [
+       1,
+       0,
+       0.1
+      ]
+     },
+     {
+      "t": 1.35,
+      "pos": [
+       1.15,
+       0.42,
+       7.7
+      ],
+      "mira": [
+       0.12,
+       0,
+       0
+      ],
+      "foco": [
+       0,
+       0,
+       0.1
+      ]
+     },
+     {
+      "t": 2.7,
+      "pos": [
+       0.95,
+       0.36,
+       7.2
+      ],
+      "mira": [
+       0.1,
+       0,
+       0
+      ],
+      "foco": [
+       0,
+       0,
+       0.1
+      ]
+     },
+     {
+      "t": 4,
+      "pos": [
+       2.2,
+       1.8,
+       21
+      ],
+      "mira": [
+       0.3,
+       0.35,
+       0
+      ],
+      "foco": [
+       0,
+       0,
+       0.1
+      ]
+     },
+     {
+      "t": 5.2,
+      "pos": [
+       0.95,
+       0.3,
+       5.5
+      ],
+      "mira": [
+       0.22,
+       -0.02,
+       0
+      ],
+      "foco": [
+       0.2,
+       0,
+       0.1
+      ]
+     },
+     {
+      "t": 6.9,
+      "pos": [
+       0.7,
+       0.22,
+       5.2
+      ],
+      "mira": [
+       0.24,
+       -0.01,
+       0
+      ],
+      "foco": [
+       0.2,
+       0,
+       0.1
+      ]
+     },
+     {
+      "t": 8.6,
+      "pos": [
+       3.5,
+       2.6,
+       60
+      ],
+      "mira": [
+       0,
+       0,
+       0
+      ],
+      "foco": [
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "t": 9.7,
+      "pos": [
+       3.2,
+       2.4,
+       62
+      ],
+      "mira": [
+       0,
+       0,
+       0
+      ],
+      "foco": [
+       0,
+       0,
+       0
+      ]
+     }
+    ],
+    "cenida": true
+   },
+   "luces": [],
+   "ambiente": {
+    "frio": 0.85,
+    "ambar": 1.05,
+    "rojo": 0
+   },
+   "ruidos": [
+    {
+     "tipo": "encendido",
+     "t": 1.95,
+     "volumen": 0.12
+    },
+    {
+     "tipo": "grabado",
+     "t": 5.45,
+     "dura": 0.95,
+     "volumen": 0.1
+    }
+   ],
+   "espacio": {
+    "celdas": {
+     "capsulas": {
+      "personas": [
+       [
+        0,
+        0
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        -1,
+        -1
+       ],
+       [
+        0,
+        2
+       ],
+       [
+        -1,
+        1
+       ],
+       [
+        2,
+        -2
+       ],
+       [
+        1,
+        -2
+       ],
+       [
+        -2,
+        1
+       ],
+       [
+        2,
+        2
+       ]
+      ]
+     }
+    },
+    "cambios": [
+     {
+      "capa": "ambar",
+      "cuales": [
+       [
+        0,
+        0
+       ]
+      ],
+      "inicio": 1.9,
+      "dura": 0.35,
+      "falla": true
+     },
+     {
+      "capa": "ambar",
+      "cuales": {
+       "azar": 0.45,
+       "semilla": 5,
+       "cols": [
+        -4,
+        5
+       ],
+       "filas": [
+        -9,
+        9
+       ],
+       "menos": [
+        [
+         0,
+         0
+        ]
+       ]
+      },
+      "inicio": 2.95,
+      "reparto": 1.1,
+      "dura": 0.22
+     },
+     {
+      "capa": "ambar",
+      "a": 0,
+      "cuales": {
+       "menos": [
+        [
+         0,
+         0
+        ]
+       ]
+      },
+      "inicio": 7.85,
+      "reparto": 0.55,
+      "dura": 0.15
+     },
+     {
+      "capa": "ambar",
+      "a": 0,
+      "cuales": [
+       [
+        0,
+        0
+       ]
+      ],
+      "inicio": 8.4,
+      "dura": 0.2
+     }
+    ],
+    "calcas": [
+     {
+      "celda": [
+       0,
+       0
+      ],
+      "tipo": "texto",
+      "texto": "TÚ",
+      "graba": true,
+      "inicio": 5.45,
+      "dura": 0.95,
+      "color": "#fffaf0",
+      "brillo": 1.6,
+      "en": [
+       0.22,
+       0.03,
+       0.056
+      ],
+      "tam": [
+       0.5,
+       0.36
+      ]
+     }
+    ]
+   },
+   "dialogos": [
+    {
+     "personaje": "narrador",
+     "texto": "[playful curiosity, leaning in, ending with a soft, certain answer] ¿Y quién duerme ahí dentro?... Tú.",
+     "inicio": 0.15,
+     "sigue": true
+    },
+    {
+     "personaje": "narrador",
+     "texto": "[inviting, sincere, growing excitement] Cada uno que me sigue se queda una cápsula, con su nombre grabado en el cristal.",
+     "inicio": 2.75,
+     "sigue": true
+    },
+    {
+     "personaje": "narrador",
+     "texto": "[quiet, wistful, slower] Y ahora mismo no ha subido nadie.",
+     "inicio": 6.85,
+     "sigue": true
+    }
+   ]
+  },
+  {
+   "id": "p05",
+   "escenario": "lanzamiento",
+   "duracion": 4.46666,
+   "sala": "vacio",
+   "sonido": "nave",
+   "acabado": {
+    "saturacion": 1.12,
+    "contraste": 1.1,
+    "vineta": 0.3,
+    "brillo": 0.32,
+    "radio": 0.5
+   },
+   "altura_subtitulos": 0.17,
+   "corte": 0,
+   "camara": {
+    "fov": 34,
+    "pulso": 0.004,
+    "desenfoque": 0,
+    "claves": [
+     {
+      "t": 0,
+      "pos": [
+       -2.6,
+       5.6,
+       22
+      ],
+      "mira": [
+       0.6,
+       4.4,
+       0
+      ],
+      "foco": [
+       0,
+       4,
+       1.5
+      ]
+     },
+     {
+      "t": 1.6,
+      "pos": [
+       -1.8,
+       3.6,
+       27
+      ],
+      "mira": [
+       0.4,
+       4.2,
+       0
+      ],
+      "foco": [
+       0,
+       4,
+       1.5
+      ]
+     },
+     {
+      "t": 3,
+      "pos": [
+       -1.2,
+       3.2,
+       40
+      ],
+      "mira": [
+       0.3,
+       7.4,
+       0
+      ],
+      "foco": [
+       0,
+       6,
+       1.5
+      ]
+     },
+     {
+      "t": 4.467,
+      "pos": [
+       -1,
+       3,
+       52
+      ],
+      "mira": [
+       0.2,
+       12.5,
+       0
+      ],
+      "foco": [
+       0,
+       12,
+       1.5
+      ]
+     }
+    ],
+    "cenida": true
+   },
+   "luces": [],
+   "ambiente": {
+    "sol": 0.9,
+    "azul": 1,
+    "fuego": 0,
+    "luces": 0.12
+   },
+   "efectos": [
+    {
+     "tipo": "luz",
+     "capa": "luces",
+     "a": 0.42,
+     "inicio": 0.6,
+     "fin": 1.3,
+     "mudo": true
+    }
+   ],
+   "ruidos": [
+    {
+     "tipo": "motores",
+     "t": 0.9,
+     "dura": 3.6,
+     "volumen": 0.15
+    }
+   ],
+   "espacio": {
+    "fuego": {
+     "de": "nave",
+     "claves": [
+      {
+       "t": 0,
+       "n": 0
+      },
+      {
+       "t": 0.95,
+       "n": 0
+      },
+      {
+       "t": 1.25,
+       "n": 1,
+       "largo": 0.55
+      },
+      {
+       "t": 2.9,
+       "n": 1,
+       "largo": 0.7
+      },
+      {
+       "t": 3.3,
+       "n": 1.6,
+       "largo": 1.6
+      },
+      {
+       "t": 4.467,
+       "n": 1.7,
+       "largo": 2.6
+      }
+     ]
+    },
+    "conjuntos": {
+     "nave": {
+      "claves": [
+       {
+        "t": 0,
+        "pos": [
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "t": 2.95,
+        "pos": [
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "t": 4.467,
+        "pos": [
+         0,
+         26,
+         0
+        ],
+        "ritmo": "acelera"
+       }
+      ],
+      "tiembla": 0.018,
+      "tiembla_desde": 1
+     }
+    },
+    "nubes": [
+     {
+      "en": [
+       0,
+       -0.4,
+       1
+      ],
+      "inicio": 1,
+      "dura": 2.2,
+      "radio": 7.5,
+      "tam": 3.4,
+      "cuantas": 44,
+      "fuego": 1.3,
+      "alfa": 0.5
+     }
+    ]
+   },
+   "dialogos": [
+    {
+     "personaje": "narrador",
+     "texto": "[energy rising, anticipation] Al llegar a mil arrancan los motores.",
+     "inicio": 0.05,
+     "sigue": true
+    },
+    {
+     "personaje": "narrador",
+     "texto": "[bold, epic, triumphant] A los diez mil despegamos.",
+     "inicio": 2.4,
+     "sigue": true,
+     "cifras": {
+      "diez mil": "10.000"
+     }
+    },
+    {
+     "personaje": "narrador",
+     "texto": "[awed, soaring, softening at the end] Y a los cien mil aterrizamos en un planeta que nunca ha pisado nadie.",
+     "inicio": 4.25,
+     "sigue": true,
+     "cifras": {
+      "cien mil": "100.000"
+     }
+    }
+   ]
+  },
+  {
+   "id": "p06",
+   "escenario": "orbita",
+   "duracion": 1.2,
+   "sala": "vacio",
+   "sonido": "nave",
+   "acabado": {
+    "saturacion": 1.12,
+    "contraste": 1.1,
+    "vineta": 0.3,
+    "brillo": 0.32,
+    "radio": 0.5
+   },
+   "altura_subtitulos": 0.17,
+   "corte": 0,
+   "camara": {
+    "fov": 38,
+    "pulso": 0.0012,
+    "desenfoque": 0,
+    "claves": [
+     {
+      "t": 0,
+      "pos": [
+       4.5,
+       16,
+       58
+      ],
+      "mira": [
+       1.5,
+       2.5,
+       0
+      ],
+      "foco": [
+       0,
+       10,
+       0
+      ]
+     },
+     {
+      "t": 1.2,
+      "pos": [
+       3.8,
+       14,
+       50
+      ],
+      "mira": [
+       1,
+       1,
+       0
+      ],
+      "foco": [
+       0,
+       10,
+       0
+      ]
+     }
+    ],
+    "cenida": true
+   },
+   "luces": [],
+   "ambiente": {
+    "sol": 1,
+    "azul": 1,
+    "fuego": 0.8,
+    "luces": 0.4
+   },
+   "ruidos": [
+    {
+     "tipo": "motores",
+     "t": 0,
+     "dura": 1.2,
+     "volumen": 0.08
+    }
+   ],
+   "espacio": {
+    "conjuntos": {
+     "nave": {
+      "claves": [
+       {
+        "t": 0,
+        "pos": [
+         0,
+         2,
+         0
+        ]
+       },
+       {
+        "t": 1.2,
+        "pos": [
+         0,
+         -4,
+         0
+        ]
+       }
+      ],
+      "recta": true
+     }
+    },
+    "fuego": {
+     "de": "nave",
+     "claves": [
+      {
+       "t": 0,
+       "n": 0.9,
+       "largo": 0.7
+      },
+      {
+       "t": 1.2,
+       "n": 1.1,
+       "largo": 0.8
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "p07",
+   "escenario": "desierto-cristales",
+   "duracion": 3.33333,
+   "sala": "llano",
+   "sonido": "desierto",
+   "acabado": {
+    "saturacion": 1.3,
+    "contraste": 1.22,
+    "vineta": 0.1,
+    "brillo": 0.32,
+    "radio": 0.5
+   },
+   "altura_subtitulos": 0.17,
+   "corte": 0,
+   "camara": {
+    "fov": 50,
+    "pulso": 0.0012,
+    "desenfoque": 0.0018,
+    "claves": [
+     {
+      "t": 0,
+      "pos": [
+       1.5,
+       2.4,
+       8.5
+      ],
+      "mira": [
+       -0.2,
+       8.6,
+       -30
+      ],
+      "foco": [
+       -3,
+       6,
+       -44
+      ]
+     },
+     {
+      "t": 1.2,
+      "pos": [
+       0.7,
+       2.1,
+       8.2
+      ],
+      "mira": [
+       -0.2,
+       7.6,
+       -30
+      ],
+      "foco": [
+       -3,
+       6,
+       -44
+      ]
+     },
+     {
+      "t": 3.333,
+      "pos": [
+       -0.4,
+       1.9,
+       7.2
+      ],
+      "mira": [
+       -0.1,
+       7.2,
+       -30
+      ],
+      "foco": [
+       -3,
+       6,
+       -44
+      ]
+     }
+    ],
+    "cenida": true
+   },
+   "luces": [],
+   "ambiente": {
+    "dia": 1.05,
+    "sol": 1.05,
+    "azul": 0.4,
+    "fuego": 0,
+    "luces": 0.05
+   },
+   "ruidos": [
+    {
+     "tipo": "motores",
+     "t": 0,
+     "dura": 1.7,
+     "volumen": 0.1
+    }
+   ],
+   "espacio": {
+    "conjuntos": {
+     "nave": {
+      "claves": [
+       {
+        "t": 0,
+        "pos": [
+         -3,
+         17,
+         -44
+        ]
+       },
+       {
+        "t": 1.5,
+        "pos": [
+         -3,
+         0.2,
+         -44
+        ],
+        "ritmo": "frena"
+       }
+      ]
+     }
+    },
+    "fuego": {
+     "de": "nave",
+     "ilumina": 0.7,
+     "claves": [
+      {
+       "t": 0,
+       "n": 1.2,
+       "largo": 0.8
+      },
+      {
+       "t": 1.3,
+       "n": 1,
+       "largo": 0.4
+      },
+      {
+       "t": 1.7,
+       "n": 0
+      }
+     ]
+    },
+    "nubes": [
+     {
+      "en": [
+       -3,
+       0.2,
+       -43
+      ],
+      "inicio": 0.35,
+      "dura": 1.3,
+      "radio": 10,
+      "tam": 5,
+      "cuantas": 40,
+      "vida": 2.6,
+      "claro": "#f6d3c2",
+      "oscuro": "#a9707a",
+      "alfa": 0.5,
+      "fuego": 0.25
+     }
+    ]
+   }
+  },
+  {
+   "id": "p08",
+   "escenario": "pasillo-capsulas",
+   "duracion": 2.16666,
+   "sala": "pasillo",
+   "sonido": "nave",
+   "acabado": {
+    "saturacion": 1.12,
+    "contraste": 1.1,
+    "vineta": 0.3,
+    "brillo": 0.32,
+    "radio": 0.5
+   },
+   "altura_subtitulos": 0.17,
+   "corte": 0,
+   "camara": {
+    "fov": 74,
+    "pulso": 0.0012,
+    "desenfoque": 0.004,
+    "claves": [
+     {
+      "t": 0,
+      "pos": [
+       0,
+       5.4,
+       4
+      ],
+      "mira": [
+       0,
+       4.9,
+       -40
+      ],
+      "foco": [
+       0,
+       4,
+       -12
+      ]
+     },
+     {
+      "t": 2.167,
+      "pos": [
+       0,
+       5,
+       -1.5
+      ],
+      "mira": [
+       0,
+       4.6,
+       -50
+      ],
+      "foco": [
+       0,
+       4,
+       -16
+      ]
+     }
+    ],
+    "cenida": true
+   },
+   "luces": [],
+   "ambiente": {
+    "frio": 0.55,
+    "ambar": 1,
+    "rojo": 0
+   },
+   "efectos": [
+    {
+     "tipo": "luz",
+     "capa": "frio",
+     "a": 0.03,
+     "inicio": 1.72,
+     "fin": 1.8
+    },
+    {
+     "tipo": "luz",
+     "capa": "rojo",
+     "a": 0.75,
+     "inicio": 1.86,
+     "fin": 1.98,
+     "mudo": true
+    }
+   ],
+   "espacio": {
+    "celdas": {
+     "capsulas": {
+      "frio": 1.9
+     }
+    }
+   },
+   "dialogos": [
+    {
+     "personaje": "narrador",
+     "texto": "[suddenly low, confidential, ominous] Pero hay una cosa que no te he dicho.",
+     "inicio": 0,
+     "sigue": true
+    }
+   ]
+  },
+  {
+   "id": "p09",
+   "escenario": "pared-capsulas",
+   "duracion": 18.13333,
+   "sala": "pared",
+   "sonido": "nave",
+   "acabado": {
+    "saturacion": 1.12,
+    "contraste": 1.1,
+    "vineta": 0.3,
+    "brillo": 0.32,
+    "radio": 0.5
+   },
+   "altura_subtitulos": 0.17,
+   "corte": 0,
+   "camara": {
+    "fov": 36,
+    "pulso": 0.0012,
+    "desenfoque": 0.006,
+    "reflejos": [
+     36.4,
+     7.32,
+     3.5
+    ],
+    "claves": [
+     {
+      "t": 0,
+      "pos": [
+       32.6,
+       4.9,
+       17
+      ],
+      "mira": [
+       34,
+       6.4,
+       0
+      ],
+      "foco": [
+       36,
+       7,
+       0.1
+      ]
+     },
+     {
+      "t": 1.7,
+      "pos": [
+       35.3,
+       7.9,
+       10.5
+      ],
+      "mira": [
+       36.2,
+       7.32,
+       0
+      ],
+      "foco": [
+       36.4,
+       7.32,
+       0.1
+      ]
+     },
+     {
+      "t": 3,
+      "pos": [
+       37.2,
+       7.75,
+       7.4
+      ],
+      "mira": [
+       36.42,
+       7.32,
+       0
+      ],
+      "foco": [
+       36.4,
+       7.32,
+       0.1
+      ]
+     },
+     {
+      "t": 5.2,
+      "pos": [
+       37.1,
+       7.7,
+       7
+      ],
+      "mira": [
+       36.42,
+       7.32,
+       0
+      ],
+      "foco": [
+       36.4,
+       7.32,
+       0.1
+      ]
+     },
+     {
+      "t": 6.4,
+      "pos": [
+       36.9,
+       7.55,
+       5.6
+      ],
+      "mira": [
+       36.36,
+       7.32,
+       0
+      ],
+      "foco": [
+       36.4,
+       7.32,
+       0.1
+      ]
+     },
+     {
+      "t": 7.1,
+      "pos": [
+       36.85,
+       7.55,
+       5.5
+      ],
+      "mira": [
+       36.36,
+       7.32,
+       0
+      ],
+      "foco": [
+       36.4,
+       7.32,
+       0.1
+      ]
+     },
+     {
+      "t": 8.75,
+      "pos": [
+       35.2,
+       8.8,
+       28.5
+      ],
+      "mira": [
+       33.1,
+       6.6,
+       0
+      ],
+      "foco": [
+       34,
+       7,
+       0.1
+      ]
+     },
+     {
+      "t": 14.5,
+      "pos": [
+       34.7,
+       8.6,
+       27.5
+      ],
+      "mira": [
+       33.1,
+       6.6,
+       0
+      ],
+      "foco": [
+       34,
+       7,
+       0.1
+      ]
+     },
+     {
+      "t": 16.7,
+      "pos": [
+       37,
+       7.65,
+       6.6
+      ],
+      "mira": [
+       36.38,
+       7.34,
+       0
+      ],
+      "foco": [
+       36.4,
+       7.32,
+       0.1
+      ]
+     },
+     {
+      "t": 18.133,
+      "pos": [
+       36.8,
+       7.5,
+       5.3
+      ],
+      "mira": [
+       36.34,
+       7.33,
+       0
+      ],
+      "foco": [
+       36.4,
+       7.32,
+       0.1
+      ]
+     }
+    ],
+    "cenida": true
+   },
+   "luces": [],
+   "ambiente": {
+    "frio": 0.05,
+    "ambar": 1,
+    "rojo": 0.85
+   },
+   "efectos": [
+    {
+     "tipo": "luz",
+     "capa": "frio",
+     "a": 0.2,
+     "inicio": 7.2,
+     "fin": 8.4,
+     "mudo": true
+    },
+    {
+     "tipo": "luz",
+     "capa": "rojo",
+     "a": 0.62,
+     "inicio": 7.2,
+     "fin": 8.4,
+     "mudo": true
+    },
+    {
+     "tipo": "luz",
+     "capa": "frio",
+     "a": 0.03,
+     "inicio": 14.8,
+     "fin": 16.2,
+     "mudo": true
+    },
+    {
+     "tipo": "luz",
+     "capa": "rojo",
+     "a": 0.78,
+     "inicio": 14.8,
+     "fin": 16.2,
+     "mudo": true
+    }
+   ],
+   "ruidos": [
+    {
+     "tipo": "cierre",
+     "t": 4.84,
+     "volumen": 0.4
+    },
+    {
+     "tipo": "cierre",
+     "t": 4.9799999999999995,
+     "volumen": 0.4
+    },
+    {
+     "tipo": "cierre",
+     "t": 5.12,
+     "volumen": 0.4
+    },
+    {
+     "tipo": "golpe",
+     "t": 17.2,
+     "volumen": 0.5
+    }
+   ],
+   "espacio": {
+    "dentro": [
+     {
+      "celda": [
+       14,
+       6
+      ],
+      "color": "#ff0f08",
+      "nivel": 0.34,
+      "rojo": 1.25,
+      "inicio": 0.4,
+      "dura": 0.8,
+      "late": true
+     }
+    ],
+    "calcas": [
+     {
+      "celda": [
+       14,
+       6
+      ],
+      "tipo": "texto",
+      "texto": "666",
+      "color": "#ff2a1c",
+      "brillo": 2.6,
+      "en": [
+       0.255,
+       0.03,
+       0.056
+      ],
+      "tam": [
+       0.43,
+       0.225
+      ],
+      "inicio": 1.2,
+      "dura": 0.5
+     },
+     {
+      "celda": [
+       14,
+       6
+      ],
+      "tipo": "mano",
+      "color": "#140102",
+      "en": [
+       -0.665,
+       0.01,
+       0.056
+      ],
+      "tam": [
+       0.235,
+       0.32
+      ],
+      "inclina": 12,
+      "inicio": 5.98,
+      "dura": 0.1
+     },
+     {
+      "celda": [
+       14,
+       6
+      ],
+      "tipo": "mano",
+      "color": "#140102",
+      "en": [
+       -0.265,
+       -0.04,
+       0.057
+      ],
+      "tam": [
+       0.235,
+       0.32
+      ],
+      "inclina": -10,
+      "espejo": true,
+      "inicio": 6.42,
+      "dura": 0.1
+     },
+     {
+      "celda": [
+       14,
+       6
+      ],
+      "tipo": "ojos",
+      "en": [
+       -0.468,
+       0.02,
+       -0.05
+      ],
+      "tam": [
+       0.3,
+       0.2
+      ],
+      "inicio": 17.2,
+      "dura": 0.16,
+      "parpadea": 17.82
+     }
+    ],
+    "barras": {
+     "celda": [
+      14,
+      6
+     ],
+     "inicio": 4.72,
+     "cada": 0.14,
+     "en": [
+      -0.86,
+      -0.055,
+      0.56
+     ]
+    },
+    "botones": {
+     "titulo": "Elige en comentarios",
+     "altura": 0.52,
+     "inicio": 9.2,
+     "fuera": 14.55,
+     "lista": [
+      {
+       "texto": "LAS VENTANAS",
+       "icono": "ventana",
+       "color": [
+        "#3f8cf0",
+        "#1b56b4"
+       ],
+       "t": 9.7
+      },
+      {
+       "texto": "LOS MOTORES",
+       "icono": "motor",
+       "color": [
+        "#f09a35",
+        "#c05f10"
+       ],
+       "t": 11.15
+      },
+      {
+       "texto": "LA 666",
+       "icono": "ojo",
+       "color": [
+        "#e8434a",
+        "#a3161f"
+       ],
+       "t": 12.85
+      }
+     ]
+    }
+   },
+   "dialogos": [
+    {
+     "personaje": "narrador",
+     "texto": "[grave, slow, unsettling storytelling] Cuando encontramos la nave, la cápsula seiscientos sesenta y seis ya estaba cerrada.",
+     "inicio": 0.05,
+     "sigue": true,
+     "cifras": {
+      "seiscientos sesenta y seis": "666"
+     }
+    },
+    {
+     "personaje": "narrador",
+     "texto": "[chilling whisper, very slow] Desde dentro.",
+     "inicio": 5.7,
+     "sigue": true
+    },
+    {
+     "personaje": "narrador",
+     "texto": "[conspiratorial, inviting, unhurried list] Dime en comentarios dónde duermes: junto a las ventanas, al lado de los motores o pegado a la seiscientos sesenta y seis.",
+     "inicio": 7.1,
+     "sigue": true,
+     "cifras": {
+      "seiscientos sesenta y seis": "666"
+     }
+    },
+    {
+     "personaje": "narrador",
+     "texto": "[urgent, low, tense] Sígueme y coge tu cápsula antes de que se despierte.",
+     "inicio": 14.45,
+     "sigue": true
+    }
+   ]
+  },
+  {
+   "id": "p10",
+   "escenario": "espacio-movil",
+   "duracion": 5.2,
+   "sala": "vacio",
+   "sonido": "nave",
+   "acabado": {
+    "saturacion": 1.12,
+    "contraste": 1.1,
+    "vineta": 0.3,
+    "brillo": 0.32,
+    "radio": 0.5
+   },
+   "altura_subtitulos": 0.17,
+   "corte": 0,
+   "camara": {
+    "fov": 36,
+    "pulso": 0.0012,
+    "desenfoque": 0,
+    "claves": [
+     {
+      "t": 0,
+      "pos": [
+       0.055,
+       0.012,
+       0.36
+      ],
+      "mira": [
+       0.004,
+       0.004,
+       0
+      ],
+      "foco": [
+       0,
+       0,
+       0
+      ],
+      "inclina": -3
+     },
+     {
+      "t": 1.7,
+      "pos": [
+       0.02,
+       0.004,
+       0.345
+      ],
+      "mira": [
+       0,
+       0.004,
+       0
+      ],
+      "foco": [
+       0,
+       0,
+       0
+      ],
+      "inclina": -1
+     },
+     {
+      "t": 3.6,
+      "pos": [
+       -0.035,
+       0,
+       0.335
+      ],
+      "mira": [
+       0,
+       0.004,
+       0
+      ],
+      "foco": [
+       0,
+       0,
+       0
+      ],
+      "inclina": 1
+     },
+     {
+      "t": 5.2,
+      "pos": [
+       -0.045,
+       0,
+       0.33
+      ],
+      "mira": [
+       0,
+       0.004,
+       0
+      ],
+      "foco": [
+       0,
+       0,
+       0
+      ],
+      "inclina": 1.5
+     }
+    ],
+    "cenida": true
+   },
+   "luces": [],
+   "ambiente": {
+    "sol": 1
+   },
+   "espacio": {
+    "fundido": {
+     "inicio": 3.7,
+     "dura": 1.2
+    }
+   },
+   "objetos": [
+    {
+     "objeto": "movil",
+     "en": "mundo",
+     "pantalla": {
+      "tipo": "compartir",
+      "fotos": [
+       "nave.jpg",
+       "capsulas-apagadas.jpg",
+       "capsulas-encendidas.jpg"
+      ],
+      "panel": -0.5,
+      "elige": 0.55,
+      "envia": 1.15,
+      "pasa": [
+       {
+        "t": 1.55,
+        "foto": 1
+       },
+       {
+        "t": 2,
+        "foto": 2,
+        "dura": 0.35
+       }
+      ]
+     },
+     "claves": [
+      {
+       "t": 0,
+       "pos": [
+        0,
+        0,
+        0
+       ],
+       "giro": [
+        0,
+        0,
+        0
+       ]
+      }
+     ]
+    }
+   ],
+   "dialogos": [
+    {
+     "personaje": "narrador",
+     "texto": "[warm again, friendly, smiling] Y mándaselo a un amigo para que se suba a bordo contigo.",
+     "inicio": 0.1,
+     "sigue": true
+    }
+   ]
+  }
+ ]
+}

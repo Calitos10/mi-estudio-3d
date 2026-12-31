@@ -1,0 +1,115 @@
+{
+ "capas": [
+  "luna",
+  "ambar",
+  "sol"
+ ],
+ "mapas": {
+  "cuerpo": 2400
+ },
+ "mundo": {
+  "luna": "#1a2130",
+  "sol": "#4a3f4c"
+ },
+ "vista": {
+  "pos": [
+   13,
+   4,
+   15
+  ],
+  "mira": [
+   0,
+   4.6,
+   0
+  ],
+  "fov": 36,
+  "exposicion": 0.4,
+  "tam": [
+   600,
+   660
+  ]
+ },
+ "piezas": [
+  {
+   "pieza": "viaducto",
+   "grupo": "cuerpo"
+  }
+ ],
+ "luces": [
+  {
+   "tipo": "SUN",
+   "capa": "luna",
+   "pos": [
+    -3,
+    5.2,
+    4.5
+   ],
+   "hacia": [
+    0,
+    0,
+    0
+   ],
+   "fuerza": 2.6,
+   "color": "#cfe0ff",
+   "suave": 3
+  },
+  {
+   "tipo": "AREA",
+   "capa": "luna",
+   "pos": [
+    6,
+    -9,
+    27
+   ],
+   "hacia": [
+    0,
+    4.6,
+    0
+   ],
+   "ancho": 24,
+   "alto": 18,
+   "fuerza": 990,
+   "color": "#9dbcff"
+  },
+  {
+   "tipo": "SUN",
+   "capa": "sol",
+   "pos": [
+    -5,
+    1.7,
+    3.4
+   ],
+   "hacia": [
+    0,
+    0,
+    0
+   ],
+   "fuerza": 5.2,
+   "color": "#ffb673",
+   "suave": 1.2
+  },
+  {
+   "tipo": "AREA",
+   "capa": "sol",
+   "pos": [
+    6,
+    15,
+    27
+   ],
+   "hacia": [
+    0,
+    4.6,
+    0
+   ],
+   "ancho": 27,
+   "alto": 18,
+   "fuerza": 1350,
+   "color": "#ffc9b0"
+  }
+ ],
+ "escenario": {
+  "nombre": "viaducto"
+ },
+ "objeto": true,
+ "lejos": 0.3
+}

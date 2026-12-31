@@ -52,7 +52,9 @@
     "aventura",
     "drama",
     "anuncio",
-    "explicacion"
+    "explicacion",
+    "espacial",
+    "ciudad"
    ],
    "description": "Estilo de motor/estilos.json: luz, ritmo, cámara y música"
   },
@@ -209,6 +211,10 @@
           ]
          }
         }
+       },
+       "cenida": {
+        "type": "boolean",
+        "description": "La curva nunca se pasa de los puntos marcados"
        }
       }
      },
@@ -307,12 +313,27 @@
           "chispazo",
           "latido",
           "subida",
+          "motores",
+          "cierre",
+          "golpe",
+          "grabado",
+          "encendido",
+          "estadio",
+          "gradas",
+          "gradas_fuera",
           "lluvia",
           "trueno",
           "cubierto",
           "reloj",
           "grave",
-          "lampara"
+          "lampara",
+          "clic",
+          "farola",
+          "oleada",
+          "tren",
+          "zumbido",
+          "amanecer",
+          "viento"
          ]
         },
         "t": {
@@ -327,6 +348,10 @@
         "dura": {
          "type": "number",
          "minimum": 0
+        },
+        "cae": {
+         "type": "boolean",
+         "description": "Solo oleada: false si sube en vez de caer"
         }
        }
       }
@@ -356,7 +381,10 @@
        "cafeteria",
        "azotea",
        "nevera",
-       "lluvia"
+       "nave",
+       "desierto",
+       "lluvia",
+       "viento"
       ],
       "description": "Ambiente propio del lugar"
      },
@@ -462,9 +490,7 @@
         "pantalla": {
          "type": "object",
          "additionalProperties": false,
-         "required": [
-          "nombre"
-         ],
+         "required": [],
          "properties": {
           "nombre": {
            "type": "string"
@@ -489,7 +515,8 @@
           "tipo": {
            "enum": [
             "chat",
-            "bloqueo"
+            "bloqueo",
+            "compartir"
            ]
           },
           "cambios": {
@@ -578,6 +605,32 @@
            },
            "minItems": 2,
            "maxItems": 2
+          },
+          "fotos": {
+           "type": "array",
+           "items": {
+            "type": "string"
+           },
+           "description": "compartir: imágenes de biblioteca/objetos/movil/fotos"
+          },
+          "panel": {
+           "type": "number"
+          },
+          "elige": {
+           "type": "number"
+          },
+          "envia": {
+           "type": "number"
+          },
+          "pasa": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "required": [
+             "t",
+             "foto"
+            ]
+           }
           }
          }
         },
@@ -1178,6 +1231,17 @@
         "inicio": {
          "type": "number",
          "minimum": 0
+        },
+        "sigue": {
+         "type": "boolean",
+         "description": "La frase puede continuar durante el plano siguiente"
+        },
+        "cifras": {
+         "type": "object",
+         "additionalProperties": {
+          "type": "string"
+         },
+         "description": "Cómo se escribe en el subtítulo lo que se dice en letra: {\"cien mil\": \"100.000\"}"
         }
        }
       }
@@ -1220,6 +1284,33 @@
       "type": "number",
       "description": "Aire tras la última frase; negativo: el corte llega antes de que acabe el audio"
      },
+     "espacio": {
+      "type": "object",
+      "description": "Extras de motor/espacio.js: celdas, cambios, olas, dentro, calcas, barras, conjuntos, fuego, nubes, planetas, botones, tintes, densidad, universo, fundido, estadio (la nave-estadio posada en el lugar)"
+     },
+     "orbita": {
+      "type": "object",
+      "description": "Escenarios en directo (motor/orbita.js): sol, tierra, planetas, luz, rebote"
+     },
+     "nave": {
+      "type": "object",
+      "description": "La nave-estadio: luces por sectores, centro, borde o todo; motores, puntos, cesped, dentro, claves"
+     },
+     "torre": {
+      "anyOf": [
+       {
+        "type": "object"
+       },
+       {
+        "type": "boolean"
+       }
+      ],
+      "description": "Torre de amarre de la nave-estadio"
+     },
+     "estelas": {
+      "type": "object",
+      "description": "Rayas de velocidad: inicio, fin"
+     },
      "quita": {
       "type": "array",
       "items": {
@@ -1230,6 +1321,10 @@
      "negro": {
       "type": "boolean",
       "description": "Pantalla en negro"
+     },
+     "ciudad": {
+      "type": "object",
+      "description": "Escenario ciudad (motor/ciudad.js): luz, cambios (olas de ventanas), especiales, siluetas, calcas, farolas, tren, estacion, charcos"
      }
     }
    }
@@ -1253,6 +1348,15 @@
      "minimum": 0
     }
    }
+  },
+  "subtitulos": {
+   "type": "object"
+  },
+  "ritmo_voz": {
+   "type": "number"
+  },
+  "musica": {
+   "type": "object"
   }
  }
 }

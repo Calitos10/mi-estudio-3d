@@ -1,0 +1,19 @@
+{
+ "nombre": "azotea-404",
+ "origen": "Creado por código: fabricas/escenarios/decorado.py azotea-404.json",
+ "licencia": "Propio",
+ "modelo": "modelo.glb",
+ "capas": [
+  "luna",
+  "ambar",
+  "sol"
+ ],
+ "pases": {
+  "cuerpo": {
+   "luna": "luna-cuerpo.exr",
+   "ambar": "ambar-cuerpo.exr",
+   "sol": "sol-cuerpo.exr"
+  }
+ },
+ "piezas": {}
+}

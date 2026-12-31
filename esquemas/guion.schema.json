@@ -98,6 +98,7 @@
        "muycerca",
        "hombro",
        "detalle",
+       "libre",
        "cenital",
        "ojos",
        "negro"
@@ -397,6 +398,17 @@
         },
         "pausa": {
          "type": "number"
+        },
+        "sigue": {
+         "type": "boolean",
+         "description": "La frase puede continuar durante el plano siguiente"
+        },
+        "cifras": {
+         "type": "object",
+         "additionalProperties": {
+          "type": "string"
+         },
+         "description": "Cómo se escribe en el subtítulo lo que se dice en letra: {\"cien mil\": \"100.000\"}"
         }
        }
       }
@@ -446,6 +458,55 @@
       ],
       "description": "Menos desenfoque: el fondo importa. Un número afina: 0 nada, 1 lo normal"
      },
+     "claves": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+       "type": "object",
+       "required": [
+        "t",
+        "pos",
+        "mira"
+       ]
+      },
+      "description": "Solo en \"libre\": recorrido de la cámara"
+     },
+     "fov": {
+      "type": "number",
+      "description": "Apertura de la cámara en grados: más, más ancho"
+     },
+     "desenfoque": {
+      "type": "number"
+     },
+     "reflejos": {
+      "type": "array"
+     },
+     "acabado": {
+      "type": "object"
+     },
+     "espacio": {
+      "type": "object",
+      "description": "Extras de motor/espacio.js: celdas, cambios, olas, dentro, calcas, barras, conjuntos, fuego, nubes, planetas, botones, tintes, densidad, universo, fundido, estadio (la nave-estadio posada en el lugar)"
+     },
+     "orbita": {
+      "type": "object",
+      "description": "Escenarios en directo (motor/orbita.js): sol, tierra, planetas, luz, rebote"
+     },
+     "nave": {
+      "type": "object",
+      "description": "La nave-estadio: luces por sectores, centro, borde o todo; motores, puntos, cesped, dentro, claves"
+     },
+     "torre": {
+      "type": [
+       "object",
+       "boolean"
+      ],
+      "description": "Torre de amarre de la nave-estadio"
+     },
+     "estelas": {
+      "type": "object",
+      "description": "Rayas de velocidad: inicio, fin"
+     },
      "sobre": {
       "type": "string",
       "description": "La otra persona: sobre cuyo hombro se mira, o a la que da la cara"
@@ -473,10 +534,6 @@
      "atras": {
       "type": "number",
       "description": "Metros que se aleja el punto de vista para que quepa más"
-     },
-     "fov": {
-      "type": "number",
-      "description": "Apertura de la cámara en grados: más, más ancho"
      },
      "fija": {
       "type": "boolean",
@@ -623,6 +680,10 @@
        }
       },
       "description": "Luces de más para las caras de este plano"
+     },
+     "ciudad": {
+      "type": "object",
+      "description": "Escenario ciudad (motor/ciudad.js): luz, cambios (olas de ventanas), especiales, siluetas, calcas, farolas, tren, estacion, charcos"
      }
     }
    }
@@ -644,6 +705,66 @@
     },
     "t": {
      "type": "number"
+    }
+   }
+  },
+  "subtitulos": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "estilo": {
+     "enum": [
+      "palabras"
+     ]
+    },
+    "destaca": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "altura": {
+     "type": "number"
+    },
+    "tam": {
+     "type": "number",
+     "description": "Alto de la letra respecto al vídeo. Normal: .0285"
+    },
+    "max": {
+     "type": "integer",
+     "description": "Letras por línea. Normal: 19"
+    }
+   },
+   "description": "\"palabras\": arriba, la palabra que se dice en blanco, las anteriores atenuadas y recuadro en las de \"destaca\""
+  },
+  "ritmo_voz": {
+   "type": "number",
+   "minimum": 0.9,
+   "maximum": 1.2,
+   "description": "Velocidad de la voz sin cambiar el tono"
+  },
+  "musica": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "inquieta": {
+     "type": "string",
+     "description": "Plano desde el que la música se vuelve inquietante"
+    },
+    "golpe": {
+     "type": "object",
+     "description": "{plano, t}: los latidos y la tensión suben hasta ese momento"
+    },
+    "fuerza": {
+     "type": "object",
+     "additionalProperties": {
+      "type": "number"
+     },
+     "description": "Volumen de la música por plano; 1 es lo normal"
+    },
+    "calla": {
+     "type": "string",
+     "description": "Plano en el que la música se corta en seco y no suena"
     }
    }
   }

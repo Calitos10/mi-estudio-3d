@@ -1,0 +1,86 @@
+[
+ {
+  "planos": "1-2",
+  "de": 0,
+  "a": 6.5,
+  "texto": "[hushed wonder, intriguing, steady pace] Esta nave tiene cien mil cápsulas para dormir, como un estadio entero, y no hay nadie en ninguna."
+ },
+ {
+  "planos": "3",
+  "de": 6.5,
+  "a": 10.5,
+  "texto": "[adventurous, warm, then firm on the condition] Va a llevar gente a un planeta nuevo, pero no se mueve hasta que esté llena."
+ },
+ {
+  "planos": "4",
+  "de": 10.5,
+  "a": 13,
+  "texto": "[playful curiosity, leaning in, ending with a soft, certain answer] ¿Y quién duerme ahí dentro?... Tú."
+ },
+ {
+  "planos": "5",
+  "de": 13,
+  "a": 17.5,
+  "texto": "[inviting, sincere, growing excitement] Cada uno que me sigue se queda una cápsula, con su nombre grabado en el cristal."
+ },
+ {
+  "planos": "6",
+  "de": 17.5,
+  "a": 20,
+  "texto": "[quiet, wistful, slower] Y ahora mismo no ha subido nadie."
+ },
+ {
+  "planos": "7",
+  "de": 20,
+  "a": 22.2,
+  "texto": "[energy rising, anticipation] Al llegar a mil arrancan los motores."
+ },
+ {
+  "planos": "7",
+  "de": 22.2,
+  "a": 24.4,
+  "texto": "[bold, epic, triumphant] A los diez mil despegamos."
+ },
+ {
+  "planos": "7",
+  "de": 24.4,
+  "a": 29,
+  "texto": "[awed, soaring, softening at the end] Y a los cien mil aterrizamos en un planeta que nunca ha pisado nadie."
+ },
+ {
+  "planos": "8",
+  "de": 29,
+  "a": 31.5,
+  "texto": "[suddenly low, confidential, ominous] Pero hay una cosa que no te he dicho."
+ },
+ {
+  "planos": "9",
+  "de": 31.5,
+  "a": 36.2,
+  "texto": "[grave, slow, unsettling storytelling] Cuando encontramos la nave, la cápsula seiscientos sesenta y seis ya estaba cerrada."
+ },
+ {
+  "planos": "9",
+  "de": 36.2,
+  "a": 38,
+  "texto": "[chilling whisper, very slow] Desde dentro."
+ },
+ {
+  "planos": "10",
+  "de": 38,
+  "a": 45.5,
+  "texto": "[conspiratorial, inviting, unhurried list] Dime en comentarios dónde duermes: junto a las ventanas, al lado de los motores o pegado a la seiscientos sesenta y seis."
+ },
+ {
+  "planos": "11",
+  "de": 45.5,
+  "a": 49,
+  "texto": "[urgent, low, tense] Sígueme y coge tu cápsula antes de que se despierte."
+ },
+ {
+  "planos": "12",
+  "de": 49,
+  "a": 52.5,
+  "texto": "[warm again, friendly, smiling] Y mándaselo a un amigo para que se suba a bordo contigo."
+ }
+]

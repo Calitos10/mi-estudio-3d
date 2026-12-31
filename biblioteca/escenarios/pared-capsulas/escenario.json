@@ -1,0 +1,408 @@
+{
+ "origen": "Escrito a mano: junta objetos de la biblioteca que el motor repite",
+ "licencia": "Propio",
+ "nombre": "Pared de cápsulas con ventanal",
+ "nota": "Casilla = [columna, fila]. «TÚ» es la [0, 0] y la 666 es siempre la [14, 6], con el ventanal en las columnas 10 a 12.",
+ "fondo": "#02040a",
+ "capas": [
+  "frio",
+  "ambar",
+  "rojo"
+ ],
+ "cerca": 0.1,
+ "lejos": 160,
+ "ambiente": {
+  "frio": 1,
+  "ambar": 1,
+  "rojo": 0
+ },
+ "tintes": {
+  "frio": "#eef0ff",
+  "ambar": "#ffd873"
+ },
+ "niebla": {
+  "densidad": 0.004,
+  "capas": [
+   "frio"
+  ],
+  "colores": {
+   "frio": "#0b1226",
+   "rojo": "#1a0305"
+  }
+ },
+ "salas": {
+  "pared": {
+   "min": [
+    -30,
+    -24,
+    -1
+   ],
+   "max": [
+    70,
+    28,
+    9
+   ],
+   "centro": [
+    0,
+    0,
+    4
+   ]
+  }
+ },
+ "repetidos": [
+  {
+   "nombre": "capsulas",
+   "objeto": "capsula",
+   "lod": 11,
+   "rejillas": [
+    {
+     "origen": [
+      0,
+      0,
+      0
+     ],
+     "cols": [
+      -8,
+      24
+     ],
+     "filas": [
+      -18,
+      20
+     ],
+     "salta_filas": [
+      -15,
+      -9,
+      -3,
+      3,
+      9,
+      15
+     ],
+     "huecos": [
+      [
+       10,
+       12,
+       4,
+       8
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "nombre": "pasarelas",
+   "objeto": "pasarela",
+   "rejillas": [
+    {
+     "origen": [
+      0,
+      0,
+      0
+     ],
+     "cols": [
+      -8,
+      24
+     ],
+     "filas_lista": [
+      -15,
+      -9,
+      -3,
+      3,
+      9,
+      15
+     ]
+    }
+   ]
+  },
+  {
+   "nombre": "enfrente",
+   "objeto": "capsula",
+   "solo_reflejo": true,
+   "rejillas": [
+    {
+     "origen": [
+      0,
+      0,
+      9.5
+     ],
+     "giro": 180,
+     "cols": [
+      -20,
+      6
+     ],
+     "filas": [
+      -6,
+      12
+     ]
+    }
+   ]
+  }
+ ],
+ "conjuntos": [
+  {
+   "nombre": "ventanal",
+   "objeto": "ventanal",
+   "pos": [
+    28.6,
+    7.32,
+    0
+   ]
+  }
+ ],
+ "brillos": [
+  {
+   "pos": [
+    20,
+    -9.5,
+    7.5
+   ],
+   "tam": [
+    130,
+    0.22
+   ],
+   "color": "#dfeaff",
+   "capa": "frio",
+   "fuerza": 5
+  },
+  {
+   "pos": [
+    20,
+    -2.2,
+    7.5
+   ],
+   "tam": [
+    130,
+    0.22
+   ],
+   "color": "#dfeaff",
+   "capa": "frio",
+   "fuerza": 5
+  },
+  {
+   "pos": [
+    20,
+    5.2,
+    7.5
+   ],
+   "tam": [
+    130,
+    0.22
+   ],
+   "color": "#dfeaff",
+   "capa": "frio",
+   "fuerza": 5
+  },
+  {
+   "pos": [
+    20,
+    12.5,
+    7.5
+   ],
+   "tam": [
+    130,
+    0.22
+   ],
+   "color": "#dfeaff",
+   "capa": "frio",
+   "fuerza": 5
+  },
+  {
+   "pos": [
+    20,
+    19.8,
+    7.5
+   ],
+   "tam": [
+    130,
+    0.22
+   ],
+   "color": "#dfeaff",
+   "capa": "frio",
+   "fuerza": 5
+  },
+  {
+   "pos": [
+    20,
+    -9.85,
+    7.5
+   ],
+   "tam": [
+    130,
+    0.16
+   ],
+   "color": "#ff2a18",
+   "capa": "rojo",
+   "fuerza": 4
+  },
+  {
+   "pos": [
+    20,
+    -2.5500000000000003,
+    7.5
+   ],
+   "tam": [
+    130,
+    0.16
+   ],
+   "color": "#ff2a18",
+   "capa": "rojo",
+   "fuerza": 4
+  },
+  {
+   "pos": [
+    20,
+    4.8500000000000005,
+    7.5
+   ],
+   "tam": [
+    130,
+    0.16
+   ],
+   "color": "#ff2a18",
+   "capa": "rojo",
+   "fuerza": 4
+  },
+  {
+   "pos": [
+    20,
+    12.15,
+    7.5
+   ],
+   "tam": [
+    130,
+    0.16
+   ],
+   "color": "#ff2a18",
+   "capa": "rojo",
+   "fuerza": 4
+  },
+  {
+   "pos": [
+    20,
+    19.45,
+    7.5
+   ],
+   "tam": [
+    130,
+    0.16
+   ],
+   "color": "#ff2a18",
+   "capa": "rojo",
+   "fuerza": 4
+  }
+ ],
+ "universo": {
+  "a": "#080c26",
+  "b": "#1f3c96",
+  "c": "#7a2f86",
+  "fuerza": 0.6,
+  "sol": [
+   -0.62,
+   0.3,
+   -1
+  ],
+  "planetas": [
+   {
+    "nombre": "oscuro",
+    "tipo": "roca",
+    "dir": [
+     -0.155,
+     -0.085,
+     -1
+    ],
+    "lejos": 140,
+    "radio": 8.6,
+    "colores": [
+     "#2f6a70",
+     "#123038"
+    ],
+    "aire": "#6fd0d8",
+    "nivel_aire": 1.0,
+    "sol": [
+     -0.7,
+     0.5,
+     0.35
+    ]
+   }
+  ],
+  "sin_reflejo": true
+ },
+ "generales": [
+  {
+   "pos": [
+    0,
+    4,
+    6
+   ],
+   "mira": [
+    0,
+    4,
+    -20
+   ],
+   "fov": 50
+  }
+ ],
+ "telones": [
+  {
+   "pos": [
+    -2.5500000000000007,
+    2.0,
+    -0.82
+   ],
+   "tam": [
+    54.9,
+    52
+   ],
+   "color": "#1a2132"
+  },
+  {
+   "pos": [
+    51.15,
+    2.0,
+    -0.82
+   ],
+   "tam": [
+    37.7,
+    52
+   ],
+   "color": "#1a2132"
+  },
+  {
+   "pos": [
+    28.599999999999998,
+    -9.75,
+    -0.82
+   ],
+   "tam": [
+    7.399999999999999,
+    28.5
+   ],
+   "color": "#1a2132"
+  },
+  {
+   "pos": [
+    28.599999999999998,
+    19.075,
+    -0.82
+   ],
+   "tam": [
+    7.399999999999999,
+    17.85
+   ],
+   "color": "#1a2132"
+  },
+  {
+   "pos": [
+    20,
+    2,
+    10.4
+   ],
+   "tam": [
+    220,
+    120
+   ],
+   "giro": 180,
+   "color": "#0d1220",
+   "solo_reflejo": true
+  }
+ ]
+}

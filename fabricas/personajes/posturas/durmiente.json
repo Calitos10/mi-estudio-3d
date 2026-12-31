@@ -1,0 +1,132 @@
+{
+ "modelo": "nora",
+ "giro": [
+  -90,
+  90,
+  0
+ ],
+ "actor": {
+  "personaje": "durmiente",
+  "pos": [
+   0,
+   0
+  ],
+  "emociones": [
+   {
+    "t": 0,
+    "emocion": "dormido",
+    "fuerza": 1.25,
+    "dura": 0.05
+   }
+  ],
+  "cabeza": [
+   {
+    "t": 0,
+    "dura": 0.05,
+    "giro": [
+     4,
+     -24,
+     0
+    ]
+   }
+  ],
+  "mira": [
+   {
+    "t": 0,
+    "a": [
+     0,
+     1.0,
+     3
+    ]
+   }
+  ],
+  "manos": [
+   {
+    "t": 0,
+    "dura": 0.05,
+    "lado": "der",
+    "en": [
+     -0.02,
+     0.955,
+     0.092
+    ],
+    "dedos": [
+     1,
+     -0.1,
+     -0.12
+    ],
+    "palma": [
+     0,
+     0,
+     -1
+    ],
+    "forma": "relajada"
+   },
+   {
+    "t": 0,
+    "dura": 0.05,
+    "lado": "izq",
+    "en": [
+     0.05,
+     0.9,
+     0.105
+    ],
+    "dedos": [
+     -1,
+     -0.05,
+     -0.15
+    ],
+    "palma": [
+     0,
+     0,
+     -1
+    ],
+    "forma": "relajada"
+   }
+  ]
+ },
+ "partes": {
+  "piel": {
+   "tex": "vertices",
+   "reduce": 0.16
+  },
+  "pelo": {
+   "color": "#e2bd6e",
+   "tex": "liso",
+   "tinte": null,
+   "rug": 0.45,
+   "reduce": 0.5
+  },
+  "cejas": {
+   "color": "#a67d3c",
+   "tinte": null
+  },
+  "ropa": {
+   "color": "#2f62b8",
+   "tex": "tejido",
+   "tinte": null,
+   "rug": 0.9,
+   "reduce": 0.6
+  },
+  "pantalon": {
+   "color": "#4a5876",
+   "tex": "tejido",
+   "tinte": null,
+   "reduce": 0.6
+  },
+  "zapato": {
+   "color": "#e9e6df",
+   "tex": "tejido",
+   "tinte": null,
+   "rug": 0.9,
+   "reduce": 0.4
+  },
+  "mano-relajada": {
+   "tex": "vertices",
+   "reduce": 0.4
+  },
+  "dientes": null,
+  "lengua": null,
+  "ojo": null
+ }
+}

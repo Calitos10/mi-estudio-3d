@@ -1,0 +1,76 @@
+{
+ "vivo": "ciudad",
+ "origen": "Creado por código: motor/ciudad.js con las piezas de fabricas/escenarios/piezas_ciudad.py",
+ "licencia": "Propio",
+ "fondo": "#04091c",
+ "cerca": 0.12,
+ "lejos": 3600,
+ "objetos": [
+  "fachada-ladrillo",
+  "esquina-ladrillo",
+  "fachada-metal",
+  "esquina-metal",
+  "fachada-balcon",
+  "esquina-balcon",
+  "fachada-bajo",
+  "cornisa",
+  "ventana-404",
+  "farola",
+  "semaforo",
+  "viaducto",
+  "vagon",
+  "estacion",
+  "azotea-404",
+  "deposito"
+ ],
+ "reflejo": 0,
+ "luces": [],
+ "acabado": {
+  "exposicion": 1.15,
+  "brillo": 0.3,
+  "umbral": 0.95,
+  "radio": 0.5,
+  "saturacion": 1.18,
+  "contraste": 1.14,
+  "vineta": 0.32
+ },
+ "ciudad": {
+  "vecinos": [
+   30,
+   58
+  ],
+  "ventanas": {
+   "tu": {
+    "torre": "izq",
+    "cara": 0,
+    "celda": [
+     2,
+     11
+    ]
+   },
+   "cuatro": {
+    "pos": [
+     0,
+     12.6,
+     -4.4
+    ]
+   },
+   "ultima": {
+    "torre": "cerca",
+    "cara": 1,
+    "celda": [
+     4,
+     7
+    ]
+   },
+   "atico": {
+    "torre": "izq",
+    "cara": 0,
+    "celda": [
+     2,
+     29
+    ]
+   }
+  }
+ }
+}
