@@ -14,6 +14,14 @@
 ## Siguiente paso
 Vídeos nuevos a partir de la idea del usuario, según `GUIA.md`. Primero el guion, y esperar su aprobación antes de gastar voz.
 
+## Vídeo «nochevieja-2027» (en marcha)
+- Idea completa en `proyectos/nochevieja-2027/prompt.md`. El usuario pide que Leo, Rubio y Rizos se parezcan a tres fotos suyas, en dibujo.
+- Paso 1, hecho: las tres cabezas y su ropa, con medidas tomadas de las fotos (`fabricas/personajes/retratos.py`; el modelador es `retrato.py`). **Pendiente de que el usuario apruebe el parecido.** Sin voces grabadas: 0 caracteres.
+- El repositorio es público: no subir las fotos ni láminas con ellas. Los modelos `galan`, `rubio` y `rizos` no están en el repositorio hasta que se aprueben. Se rehacen en unos 2 min: `python fabricas/personajes/personaje.py galan exportar --paso .10 biblioteca/personajes/galan`.
+- `leo` es el de «cuatro-platos»; el Leo de este vídeo es `galan`.
+- Después: gatos, chicas, duende, cachimba, humo, confeti, fuegos, salón, calle, voces y música.
+- Comprobado: `npm test` 31 de 31; `leo` sale idéntico con la fábrica nueva y la antigua.
+
 ## Vídeo «cuatro-platos» (aprobado)
 - Paso 1, guion de 18 planos y 51 s: aprobado (en `proyectos/cuatro-platos/guion-aprobado.md`). «Amparo, no empieces» en lugar de «Abuela».
 - Paso 2: Amparo, Leo y el decorado `comedor` hechos. Pendiente de que el usuario los apruebe y elija voces en `muestras-voz/`.

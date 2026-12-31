@@ -2,7 +2,7 @@
 Uso: python personaje.py <nora|tomas|amparo|leo> <gesto> [--paso cm] salida.png     (hoja de diseño)
      python personaje.py <nora|tomas|amparo|leo> exportar [--paso cm] carpeta        (modelo animable para el motor; el bueno, con --paso .08)
 Centímetros. Origen: centro de la cabeza. X derecha, Y arriba, Z hacia delante."""
-import sys, math
+import os, sys, math
 import numpy as np
 from skimage.measure import marching_cubes
 import bpy
@@ -40,10 +40,14 @@ P = {
  'leo': dict(piel=(.64, .37, .265), rubor=(.66, .23, .17), labio=(.47, .175, .14), iris=(.115, .055, .025), pelo=(.020, .014, .012), ropa=(.66, .61, .51), ropa2=(.7, .7, .7),
    ancho=6.65, menton=(0, -7.5, 3.5, 2.35), mandibula=(5.1, 6.0, 5.7), pomulo=2.45, nariz=(.52, .98, 8.75), ala=.60, cuello=2.85, hombro=11.1, ojo=1.86, ceja=.36, labios=.46,
    peinado='flequillo', escote=True, an=.86, alto=167, estira=1.12, grueso=1.06, cadera=89, rodilla=47.5, brazos=(28.5, 25), mano=1.05, dedo=1.04, pantalon=(.050, .052, .060), zapato=(.30, .28, .25), parpado=.20),
-}[QUIEN]
+}
+RETRATOS = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'retratos.py')
+if QUIEN not in P: exec(open(RETRATOS).read())
+P = P[QUIEN]
 FINO = QUIEN != 'tomas'                                    # familia de proporciones: la de Nora (fina) o la de Tomás (ancha)
 PEINADO, CHAQUETA = P.get('peinado', 'rizos' if FINO else 'calva'), P.get('chaqueta', not FINO)
-G = {'neutro': dict(abre=0, parpado=.44, ceja=.05, frunce=0, comisura=.30, mira=(0, 0)),
+G = {'sonrie': dict(abre=.34, parpado=.55, ceja=.1, frunce=0, comisura=1.15, mira=(0, 0)), 'media': dict(abre=0, parpado=.40, ceja=0, frunce=0, comisura=.55, mira=(0, 0)),
+     'serio': dict(abre=0, parpado=.42, ceja=0, frunce=0, comisura=.05, mira=(0, 0)), 'neutro': dict(abre=0, parpado=.44, ceja=.05, frunce=0, comisura=.30, mira=(0, 0)),
      'miedo': dict(abre=.55, parpado=.06, ceja=.75, frunce=.75, comisura=-.3, mira=(-.12, .02)),
      'habla': dict(abre=.55, parpado=.28, ceja=.25, frunce=.1, comisura=.1, mira=(0, 0)),
      # Postura de fabricación: labios separados y ojos abiertos; el motor los cierra deformando la malla.
@@ -65,16 +69,17 @@ def superficie(x, y, f=None, ext=0):
 def sobre(x, y, d=0): return V(x, y, superficie(x, y) + d)
 BY = -4.05 if FINO else -4.45      # altura de la boca
 ANB = 2.25 if FINO else 2.35
+if 'cara' in P: FASE = 1; exec(open(RETRATOS.replace('retratos', 'retrato')).read())      # cabeza medida sobre una foto
 def linea_boca(s, n=9):
     """s=+1 labio superior, -1 inferior."""
     r = []
     for t in np.linspace(-1, 1, n):
         x = t * ANB * (1 - .10 * G['abre']); y = BY + G['comisura'] * t * t * 1.2 + (s * (.24 + G['abre'] * (.55 if s > 0 else 2.0))) * (1 - t * t)**.6
         if s > 0: y += .16 * math.exp(-((abs(t) - .28) / .2)**2) - .05 * math.exp(-(t / .12)**2)
-        r.append(sobre(x, y, -.20 - .25 * abs(t)**3))
+        r.append(sobre(x, y, (-.20 if 'cara' not in P else -.46) - .25 * abs(t)**3))
     return r
 LS, LI = linea_boca(1), linea_boca(-1)
-gl = P['labios']; RS = [gl * (.32 + .55 * (1 - t * t)**.7) for t in np.linspace(-1, 1, 9)]; RI = [gl * (.32 + .78 * (1 - t * t)**.7) for t in np.linspace(-1, 1, 9)]
+gl = P['labios']; TL = .32 if 'cara' not in P else .12; Y1, Y2 = (.55, .78) if 'cara' not in P else (.6624, .90); RS = [gl * (TL + Y1 * (1 - t * t)**.7) for t in np.linspace(-1, 1, 9)]; RI = [gl * (TL + Y2 * (1 - t * t)**.7) for t in np.linspace(-1, 1, 9)]
 def labios(p): return une(curva(p, LS, RS), curva(p, LI, RI), .10)
 def hueco(p):
     if G['abre'] < .05: return cap(p, LS[1] + V(0, -.2, .75), LS[-2] + V(0, -.2, .75), .06, .06) * 0 + 9
@@ -95,6 +100,7 @@ def nariz(p):
 def oreja(p):
     q = par(p) - V(P['ancho'] + .15, .1, -1.0); c, s = math.cos(.5), math.sin(.5); q = np.stack([q[..., 0] * c + q[..., 2] * s, q[..., 1], -q[..., 0] * s + q[..., 2] * c], -1)
     k = 1.0 if FINO else 1.22; d = elip(q, (0, 0, 0), (.62, 2.05 * k, 1.35 * k)); return quita(d, elip(q, (.62, .25, .1), (.5, 1.4 * k, .82 * k)), .35)
+if 'cara' in P: nariz, oreja, hueco = nariz_r, oreja_r, hueco_r
 def piel(p):
     d = craneo(p); d = une(d, nariz(p), .75); d = une(d, oreja(p), .5)
     d = une(d, cap(p, (0, -5.5, -1.6), (0, -15, -2.6), P['cuello'], P['cuello'] * 1.08), .9)
@@ -193,6 +199,7 @@ def ceja_pts(s):
 CEJ = ceja_pts(1)
 def cejas(p):
     q = par(p); c = P['ceja']; d = curva(q, CEJ, [c * k for k in (.8, 1.05, 1.0, .82, .55, .15)], .5); return d + .012 * np.sin(q[..., 0] * 8 - q[..., 1] * 9)
+if 'cara' in P: FASE = 2; exec(open(RETRATOS.replace('retratos', 'retrato')).read())
 AN = P.get('an', .82 if FINO else 1)
 def ropa(p):
     q = par(p); h = P['hombro']; d = une(elip(p, (0, -27, -3), (h * .86, 13.5, 8.2)), cap(q, (4, -15.8, -3), (h, -18.8, -3.2), 3.3 * AN, 4.3 * AN), 3.2)
@@ -206,6 +213,8 @@ def ropa(p):
     e = L(p - V(0, 0, 0) * 0); t = np.sqrt((L(np.stack([p[..., 0], (p[..., 2] + 2.4) * 1.06], -1)) - 4.6)**2 + (p[..., 1] + 13.2 - .10 * (p[..., 2] + 2.4) * -1)**2) - 1.15
     a = np.arctan2(p[..., 0], p[..., 2] + 2.4); return une(d, t - .10 * np.cos(a * 34), .35)
 def cuello_redondo(p, d):
+    if 'cara' in P:
+        e = np.stack([p[..., 0], (p[..., 2] + 2.3) * 1.0], -1); corte = p[..., 1] + 14.5 + .30 * (p[..., 2] + 2.5); d = np.maximum(d, -np.maximum(L(e) - 5.0, -(corte + .5))); return une(d, np.sqrt((L(e) - 5.2)**2 + ((p[..., 1] + 14.5 + .30 * (p[..., 2] + 2.5)) * .6)**2) - .62, .3)
     e = np.stack([p[..., 0], (p[..., 2] + 2.5) * 1.05], -1); d = np.maximum(d, -np.maximum(L(e) - 4.7, -(p[..., 1] + 19)))
     t = np.sqrt((L(e) - 5.05)**2 + ((p[..., 1] + 13.8 + .30 * (p[..., 2] + 2.5)) * .8)**2) - .85; a = np.arctan2(p[..., 0], p[..., 2] + 2.5); return une(d, t - .06 * np.cos(a * 40), .3)
 def camisa(p):
@@ -216,7 +225,13 @@ def camisa(p):
 # ---- Mallas ----
 def malla(f, lo, hi, paso):
     ej = [np.arange(a, b, paso) for a, b in zip(lo, hi)]; val = np.empty([len(e) for e in ej], np.float32)
-    for i in range(0, len(ej[0]), 12): val[i:i + 12] = f(np.stack(np.meshgrid(ej[0][i:i + 12], ej[1], ej[2], indexing='ij'), -1))
+    if 'cara' in P:                                                                                  # solo se calculan los bloques por los que puede pasar la superficie
+        B_ = 10; c0 = [np.array([e[i:i + B_].mean() for i in range(0, len(e), B_)]) for e in ej]; lejos = f(np.stack(np.meshgrid(*c0, indexing='ij'), -1)); val[:] = np.repeat(np.repeat(np.repeat(lejos, B_, 0), B_, 1), B_, 2)[:val.shape[0], :val.shape[1], :val.shape[2]]
+        G_ = np.argwhere(np.abs(lejos) < paso * B_ * .87 * 1.35 + .5) * B_; r = np.arange(B_)
+        for k in range(0, len(G_), 220):
+            ix = [np.minimum(G_[k:k + 220, j, None] + r, len(ej[j]) - 1) for j in range(3)]; I, J, K = ix[0][:, :, None, None], ix[1][:, None, :, None], ix[2][:, None, None, :]; q = np.stack(np.broadcast_arrays(ej[0][I], ej[1][J], ej[2][K]), -1); val[I, J, K] = f(q.reshape(-1, 3)).reshape(q.shape[:-1])
+    else:
+        for i in range(0, len(ej[0]), 12): val[i:i + 12] = f(np.stack(np.meshgrid(ej[0][i:i + 12], ej[1], ej[2], indexing='ij'), -1))
     v, c, _, _ = marching_cubes(val, 0, spacing=(paso,) * 3); return v + np.array(lo), c
 def normales(f, v, h=.03):
     n = np.stack([f(v + np.eye(3)[i] * h) - f(v - np.eye(3)[i] * h) for i in range(3)], -1); return n / np.maximum(L(n), 1e-6)[:, None]
@@ -233,19 +248,20 @@ S = lambda x: np.clip(x, 0, 1)[:, None]
 def color_piel(v):
     q = par(v)
     col = np.broadcast_to(np.array(P['piel']), v.shape).copy()
-    rub = np.maximum.reduce([(.38 if FINO else .5) * np.exp(-(L(q - sobre(4.3, -1.9)) / 2.3)**2), .6 * np.exp(-(L(v - V(0, -1.9, P['nariz'][2])) / 1.5)**2), .5 * np.exp(-(L(q - V(P['ancho'] + .3, .1, -1)) / 2.2)**2)]); col += (np.array(P['rubor']) - col) * rub[:, None]
-    lab = S(1 - labios(v) / .13) * S((np.abs(v[:, 1] - BY) < 4) * 1.); col += (np.array(P['labio']) - col) * lab * (.85 if FINO else .7)
+    rub = np.maximum.reduce([(.38 if FINO else .5) * np.exp(-(L(q - sobre(4.3, -1.9)) / 2.3)**2), .6 * np.exp(-(L(v - (V(0, P['nariz']['y'], P['nariz']['z']) if 'cara' in P else V(0, -1.9, P['nariz'][2]))) / 1.5)**2), .5 * np.exp(-(L(q - V(P['ancho'] + .3, .1, -1)) / 2.2)**2)]); col += (np.array(P['rubor']) - col) * rub[:, None]
+    lab = S(1 - labios(v) / (.13 if 'cara' not in P else .34)) * S((np.abs(v[:, 1] - BY) < 4) * 1.); col += (np.array(P['labio']) - col) * lab * (.85 if FINO else .7)
+    if 'lunar' in P: x, y, r = P['lunar']; col += (V(.10, .045, .03) - col) * S(1.3 - L(v - sobre(x, y)) / r)
     if G['abre'] < .05:                                                                                # línea de unión de los labios
         t = np.clip(v[:, 0] / ANB, -1, 1); med = BY + G['comisura'] * t * t * 1.2; lin = np.exp(-((v[:, 1] - med) / .085)**2) * (np.abs(v[:, 0]) < ANB * 1.04) * (v[:, 2] > 3); col += (V(.07, .015, .012) - col) * (.92 * lin)[:, None]
-    if G['abre'] >= .05: den = S(1 - (hueco(v) - .03) / .12) * S(v[:, 2] > 1); col += (V(.09, .012, .012) - col) * den
+    if G['abre'] >= .05: den = S(1 - (hueco(v) - (.03 if 'cara' not in P else -.02)) / (.12 if 'cara' not in P else .09)) * S(v[:, 2] > 1); col += (V(.09, .012, .012) - col) * den
     pes = S(1 - np.abs(np.arctan2(q[:, 1] - OY, np.maximum(q[:, 2] - OZ, .01)) - (.72 - G['parpado'] * 1.05 - .30 * ((q[:, 0] - OX) / OR)**2 + .06 * (q[:, 0] - OX) / OR)) / .10) * S((L(q - V(OX, OY, OZ)) < OR + .42) * 1.); col += (np.array(P.get('pestana', np.array(P['pelo']) * .6)) - col) * pes * (.95 if FINO else .45)
     return col
 if GESTO == 'exportar': exec(compile(open(__file__.replace('personaje.py', 'animable.py')).read(), 'animable.py', 'exec')); sys.exit()
 v, c = malla(piel, (-10.5, -16, -11), (10.5, 12.5, 12), PASO); n = normales(piel, v); col = color_piel(v)
 objeto('piel', v, c, n, col, .46, .22)
-for n_, f, lo, hi, co, rug, paso in ([('pelo', pelo, (-13, -9, -14), (13, 16, 11), P['pelo'], .42, PASO * 1.1)] + ([('barba', barba, (-9.8, -14.5, -5), (9.8, 5, 11), P['pelo'], .6, PASO)] if BARBA else [])
-    + [('cejas', cejas, (-6, 1, 3), (6, 7, 9.5), np.array(P['pelo']) * (.75 if QUIEN == 'tomas' else 1), .6, PASO * .7), ('ropa', ropa, (-24, -32, -14), (24, -8, 9), P['ropa'], .9, PASO * 1.8)] + ([('camisa', camisa, (-14, -32, -11), (14, -8, 7), P['ropa2'], .85, PASO * 1.6)] if CHAQUETA else [])):
-    v, c = malla(f, lo, hi, paso); objeto(n_, v, c, normales(f, v), np.array(co), rug, velo=.4 if n_ in ('ropa', 'camisa') else 0)
+for n_, f, lo, hi, co, rug, paso in ([('pelo', pelo, (-13, -9, -14), (13, 18, 13), color_pelo if 'cara' in P else P['pelo'], .55 if 'cara' in P else .42, PASO * 1.1)] + ([('barba', barba, (-9.8, -14.5, -5), (9.8, 5, 11), P['pelo'], .6, PASO)] if BARBA else [])
+    + [('cejas', cejas, (-6, 1, 3), (6, 7, 9.5), np.array(P.get('color_ceja', P['pelo'])) * (.75 if QUIEN == 'tomas' else 1), .6, PASO * .7), ('ropa', ropa, (-24, -32, -14), (24, -8, 9), P['ropa'], .9, PASO * 1.8)] + ([('camisa', camisa, (-14, -32, -11), (14, -8, 7), P['ropa2'], .85, PASO * 1.6)] if CHAQUETA else []) + [(n, f, lo, hi, co, m['rug'], pa * 1.15) for n, f, lo, hi, pa, co, _, m in globals().get('COMPL', [])]):
+    v, c = malla(f, lo, hi, paso); objeto(n_, v, c, normales(f, v), np.array(co(v) if callable(co) else co), rug, velo=.4 if n_ in ('ropa', 'camisa') else 0)
 for s in (-1, 1):                                                                                   # ojos: esfera con el polo hacia delante, así el iris sale redondo
     a = np.r_[np.linspace(0, .9, 46), np.linspace(.95, math.pi, 30)]; b = np.linspace(0, 2 * math.pi, 65)[:-1]; A, B = np.meshgrid(a, b, indexing='ij'); u = np.stack([np.sin(A) * np.cos(B), np.sin(A) * np.sin(B), np.cos(A)], -1).reshape(-1, 3)
     gx, gy = G['mira']; giro = np.array([[math.cos(gx), 0, math.sin(gx)], [0, 1, 0], [-math.sin(gx), 0, math.cos(gx)]]); w = u @ giro.T; w[:, 1] += gy * w[:, 2]
@@ -256,6 +272,7 @@ if FINO:
     pass
 if G['abre'] >= .05:
     y, z = LS[4][1], LS[4][2]; t = lambda p: np.maximum(np.abs(L(np.stack([p[..., 0], (p[..., 2] - z + 3.4) * .9], -1)) - 2.35) - .25, np.abs(p[..., 1] - (y + (.02 if FINO else .30))) - .46) - .1
+    if 'cara' in P: t = dientes_f
     v, c = malla(t, (-4, y - 2, z - 3.3), (4, y + 1.5, z + 1), .1); objeto('dientes', v, c, normales(t, v), V(.74, .70, .62), .25)
     k = LI[4]; t = lambda p: elip(p, (0, k[1] + .15, k[2] - 2.3), (1.5, .6, 1.9)); v, c = malla(t, (-3, k[1] - 2, k[2] - 5), (3, k[1] + 2, k[2] + 1), .12); objeto('lengua', v, c, normales(t, v), V(.42, .09, .08), .35)
 
@@ -264,7 +281,7 @@ def luz(l, e, co, s):
     d = bpy.data.lights.new('l', 'AREA'); d.energy = e; d.color = co; d.size = s; d.shape = 'DISK'; o = bpy.data.objects.new('l', d); o.location = l; o.rotation_euler = (Vector((0, 0, -3)) - o.location).to_track_quat('-Z', 'Y').to_euler(); Sc.collection.objects.link(o)
 luz((-45, -60, 45), 62000, (.80, .88, 1), 26); luz((60, 10, -5), 60000, (1, .52, .22), 24); luz((30, -90, 5), 12000, (1, .86, .74), 50); luz((-35, 55, 45), 30000, (.45, .6, 1), 20)
 w = bpy.data.worlds.new('w'); Sc.world = w; w.use_nodes = True; w.node_tree.nodes['Background'].inputs[0].default_value = (.035, .05, .10, 1)
-Sc.render.engine = 'CYCLES'; Sc.cycles.samples = 40; Sc.cycles.use_denoising = True; Sc.cycles.max_bounces = 4; Sc.view_settings.view_transform = 'AgX'; Sc.view_settings.look = 'AgX - Medium High Contrast'; Sc.render.resolution_x, Sc.render.resolution_y = 600, 720
+Sc.render.engine = 'CYCLES'; Sc.cycles.samples = 24; Sc.cycles.use_denoising = True; Sc.cycles.max_bounces = 4; Sc.view_settings.view_transform = 'AgX'; Sc.view_settings.look = 'AgX - Medium High Contrast'; Sc.render.resolution_x, Sc.render.resolution_y = 600, 720
 cam = bpy.data.cameras.new('c'); cam.lens = 85; o = bpy.data.objects.new('c', cam); Sc.collection.objects.link(o); Sc.camera = o
-for i, l in enumerate([(0, -98, 1), (-62, -76, 3)] if GESTO == 'neutro' else [(26, -94, 1)]):
+for i, l in enumerate([(0, -98, 1), (-62, -76, 3)] if GESTO == 'neutro' or 'cara' in P else [(26, -94, 1)]):
     o.location = l; o.rotation_euler = (Vector((0, 0, -4.5)) - o.location).to_track_quat('-Z', 'Y').to_euler(); Sc.render.filepath = SAL.replace('.png', f'-{i}.png'); bpy.ops.render.render(write_still=True)
