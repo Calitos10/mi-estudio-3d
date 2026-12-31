@@ -2963,7 +2963,7 @@
       "t": 0,
       "pos": [
        0.38,
-       1.46,
+       1.24,
        1.85
       ],
       "mira": [
@@ -2976,7 +2976,7 @@
       "t": 4.1,
       "pos": [
        0.42,
-       1.46,
+       1.24,
        1.6
       ],
       "mira": [
@@ -4572,7 +4572,7 @@
        "t": 0,
        "dura": 0.01,
        "emocion": "dormido",
-       "fuerza": 1
+       "fuerza": 1.3
       }
      ],
      "cabeza": [
@@ -4995,6 +4995,7 @@
     {
      "objeto": "fideos",
      "sala": "cuarto",
+     "boca": "oscar",
      "n": 6,
      "claves": [
       {
@@ -8183,7 +8184,7 @@
         0.25,
         0.1
        ],
-       "forma": "agarre"
+       "forma": "tubo"
       },
       {
        "t": -1,
@@ -8267,7 +8268,12 @@
      "sala": "cuarto",
      "mano": {
       "actor": "oscar",
-      "lado": "izq"
+      "lado": "izq",
+      "pos": [
+       -0.028,
+       -0.079,
+       0.012
+      ]
      },
      "claves": [
       {
@@ -8358,10 +8364,10 @@
       "texto": "CONTESTA",
       "inicio": 0.5,
       "pos": [
-       0.775,
-       0.452
+       0.785,
+       0.474
       ],
-      "tam": 70,
+      "tam": 62,
       "giro": -4,
       "fondo": "#f07a1a",
       "late": true,
@@ -8371,10 +8377,10 @@
       "texto": "CORTA LA LUZ",
       "inicio": 1.25,
       "pos": [
-       0.275,
-       0.488
+       0.265,
+       0.505
       ],
-      "tam": 66,
+      "tam": 62,
       "giro": -4,
       "fondo": "#1f56b8",
       "late": true,
