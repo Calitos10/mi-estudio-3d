@@ -223,3 +223,8 @@ test('el tono cambia la altura de la voz, no lo que dura, y los sonidos de fiest
   assert.ok(Math.abs(r[1] / r[0] - 2 ** (-5 / 12)) < .06, `${r}`);
   for (const tipo of ['burbujeo', 'maullido', 'ronroneo', 'explosion', 'cohete', 'resbalon', 'caida', 'campanada', 'matasuegras', 'frenazo']) assert.ok(medir(escribirSonidos([{ tipo, inicio: 0, dur: 1, vol: .3 }], 3, 1, path.join(dir, 's.wav'))).pico < -1, tipo); fs.rmSync(dir, { recursive: true });
 });
+test('voz_delante iguala voces flojas y fuertes sin saturar', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'voz-')), v = [-34, -12].map((db, i) => { const mp3 = path.join(dir, `${i}.mp3`); ejecutar('ffmpeg', ['-v', 'error', '-y', '-f', 'lavfi', '-i', `sine=f=300:d=2,volume=${db + 18}dB`, mp3]); return { mp3, inicio: i * 3, dur: 2 }; });
+  const salto = vozDelante => { const d = path.join(dir, String(vozDelante)); fs.mkdirSync(d); const f = mezclar({ voces: v, dur: 5.5, semilla: 1, vol: { objetivo_lufs: -15, pico_max_dbtp: -1 }, dir: d, fondo: 'claro', vozDelante }); assert.ok(medir(f).pico <= -.9); const m = a => Number(ejecutar('ffmpeg', ['-hide_banner', '-nostats', '-ss', String(a), '-t', '1', '-i', f, '-af', 'volumedetect', '-f', 'null', '-']).stderr.match(/mean_volume: ([-\d.]+)/)[1]); return Math.abs(m(3.5) - m(.5)); };
+  const sin = salto(false), con = salto(true); assert.ok(con < sin - 4, `sin ${sin}, con ${con}`); fs.rmSync(dir, { recursive: true });
+});

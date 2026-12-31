@@ -1012,6 +1012,10 @@
      }
     }
    }
+  },
+  "voz_delante": {
+   "type": "boolean",
+   "description": "Iguala el volumen de todas las voces y baja música y efectos mientras hablan"
   }
  }
 }

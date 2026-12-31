@@ -56,6 +56,7 @@
    "volumen": 0.1
   }
  ],
+ "voz_delante": true,
  "personajes": {
   "Leo": {
    "nombre": "Leo",
@@ -5875,7 +5876,15 @@
     "noche": 1,
     "lampara": 1,
     "puerta": 1
-   }
+   },
+   "ruidos": [
+    {
+     "tipo": "reloj",
+     "t": 0,
+     "dura": 1.8,
+     "volumen": 0.16
+    }
+   ]
   },
   {
    "id": "p12",

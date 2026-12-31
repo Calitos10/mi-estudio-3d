@@ -3,6 +3,7 @@
  "categoria": "comedia",
  "formato": "9:16",
  "semilla": 27,
+ "voz_delante": true,
  "uso": "personal",
  "escenario": "salon-nochevieja",
  "personajes": {
@@ -2631,7 +2632,15 @@
       "foco": "Vera"
      }
     ]
-   }
+   },
+   "ruidos": [
+    {
+     "tipo": "reloj",
+     "t": 0,
+     "dura": 1.8,
+     "volumen": 0.16
+    }
+   ]
   },
   {
    "plano": "libre",

@@ -31,6 +31,7 @@ Para escenas de cuerpo entero. Ejemplo completo: `proyectos/nochevieja-2027/guio
 - `fiesta`: `cachimba`, `humo`, `confeti`, `destellos`, `fuegos`, `cielo` y `titulo`. `congela`: segundo en el que se para la imagen.
 - `musica` (en el guion, no en la escena): `[{ tema, desde: "p01", hasta: "p03" }]` con `epica`, `celestial`, `galan`, `heroica` o `fiesta`.
 - `tono` en un personaje: voz más grave (negativo) o más aguda, en semitonos.
+- `voz_delante: true` (en el guion): iguala las voces y baja música y efectos mientras hablan.
 
 ## Decorados nuevos
 Primero `bash fabricas/preparar.sh` (menos de un minuto): instala Blender para Python en `.cache/blender` y dice qué `python` usar abajo.
