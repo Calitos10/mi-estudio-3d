@@ -4,11 +4,11 @@ import path from 'node:path';
 import Ajv from 'ajv/dist/2020.js';
 import { ErrorEstudio, duracionDe, ejecutar, leerJSON, quejas } from './motor/util.mjs';
 import { energia, habla } from './motor/habla.mjs';
-import { aRitmo, completarPalabras, hayVoz, contarCaracteres, generarVoz, quitarEtiquetas, rutaVoz, sinEtiquetas, tiemposEstimados } from './motor/voz.mjs';
+import { aRitmo, completarPalabras, conPausas, hayVoz, contarCaracteres, generarVoz, quitarEtiquetas, rutaVoz, sinEtiquetas, tiemposEstimados } from './motor/voz.mjs';
 import { agrupar, assPalabras, palabrasDe, subsDe } from './motor/palabras.mjs';
 import { afinar, ajustar, ass, srt, trocear } from './motor/subtitulos.mjs';
 import { dirigir, juzgar, VARIANTES } from './motor/director.mjs';
-import { musicaDe, musicaEspacial } from './motor/musica.mjs';
+import { musicaDe, musicaEpica, musicaEspacial, tramosDe } from './motor/musica.mjs';
 import { CHROME, medirPlanos, muestras, renderizar } from './motor/render.mjs';
 import { escribirSonidos, sonidosDe } from './motor/sonidos.mjs';
 import { comprobar, mezclar, montar } from './motor/montaje.mjs';
@@ -67,7 +67,7 @@ export async function crear(nombre, op = {}) {
   for (const q of p.planos) {
     let dur = q.duracion; const bocas = {};
     for (const d of q.dialogos ?? []) {
-      const pj = p.personajes[d.personaje], v0 = op.sinVoz ? { tiempos: tiemposEstimados(d.texto) } : generarVoz(audioDir, d, pj.voz, cfg.voz, di); if (v0.mp3) completarPalabras(v0, cfg.voz); const v = aRitmo(v0, p.ritmo_voz, path.join(dir, '.temporal'));
+      const pj = p.personajes[d.personaje], v0 = op.sinVoz ? { tiempos: tiemposEstimados(d.texto) } : generarVoz(audioDir, d, pj.voz, cfg.voz, di); if (v0.mp3) completarPalabras(v0, cfg.voz); const v = conPausas(aRitmo(v0, p.ritmo_voz, path.join(dir, '.temporal')), d.pausas, path.join(dir, '.temporal'));
       const largo = v.mp3 ? duracionDe(v.mp3) : v.tiempos.fin.at(-1);
       if (!d.sigue) dur = Math.max(dur, d.inicio + largo + (q.corte ?? .4));
       if (!d.por && q.actores?.some(a => a.personaje === d.personaje)) (bocas[d.personaje] ??= []).push(boca(v, d.inicio, largo, cfg));
@@ -79,6 +79,7 @@ export async function crear(nombre, op = {}) {
   }
   const est = p.categoria && leerJSON(path.join(RAIZ, 'motor/estilos.json'))[p.categoria]; let tq = 0; const calla = planos.flatMap(q => { const a = tq; tq += q.duracion; return q.silencio ? [[a, tq]] : []; });
   if (est?.musica?.tipo === 'espacial') { let a = 0; sonidos.push(...musicaEspacial(est.musica, planos.map((q, i) => { const de = a; a += q.duracion; return { de, a, fuerza: p.musica?.fuerza?.[q.id] ?? 1, inquieta: !!p.musica?.inquieta && i >= planos.findIndex(x => x.id === p.musica.inquieta), final: p.musica?.golpe?.plano === q.id ? de + p.musica.golpe.t : null }; }), p.semilla)); }
+  else if (est?.musica?.tipo === 'epica') { const { partes, calla: mudo } = tramosDe(p.musica, planos); calla.push(...mudo); sonidos.push(...musicaEpica(est.musica, partes, p.semilla, calla)); }
   else if (est?.musica) sonidos.push(...musicaDe(est.musica, t0, p.semilla, calla));
   if (p.bucle && subs[0]?.inicio < .5) subs[0].inicio = 0; // al repetirse, el texto está desde el primer fotograma
   const grupos = agrupar(dichas); if (porPalabra) subs.push(...subsDe(grupos)); const listos = ajustar(subs.sort((a, b) => a.inicio - b.inicio), t0), tmp = path.join(dir, '.temporal'), sal = path.join(dir, 'salida');

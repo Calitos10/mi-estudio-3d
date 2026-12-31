@@ -79,6 +79,15 @@ export function aRitmo(v, ritmo, dir) {
   if (!v.mp3) return { ...v, tiempos }; fs.mkdirSync(dir, { recursive: true }); const wav = path.join(dir, `${path.basename(v.mp3, '.mp3')}-${ritmo}.wav`);
   if (!fs.existsSync(wav)) ejecutar('ffmpeg', ['-v', 'error', '-y', '-i', v.mp3, '-af', `atempo=${ritmo}`, '-c:a', 'pcm_s16le', wav]); return { ...v, mp3: wav, tiempos };
 }
+// Silencios añadidos a una grabación: "pausas": [{ tras: "pío", dura: .6 }]. No la vuelve a grabar; mueve los tiempos de lo que sigue.
+export function conPausas(v, pausas, dir) {
+  if (!pausas?.length || !v.tiempos.palabras) return v; const w = v.tiempos.palabras; let desde = 0;
+  const cortes = pausas.map(({ tras, dura }) => { const i = w.findIndex((x, k) => k >= desde && normalizar(x.texto) === normalizar(tras)); if (i < 0) throw new ErrorEstudio(`La pausa va tras "${tras}", que no está en "${quitarEtiquetas(v.tiempos.texto)}".`); desde = i + 1; return { t: w[i + 1] ? (w[i].fin + w[i + 1].inicio) / 2 : w[i].fin, dura }; });
+  const q = x => x + cortes.reduce((s, c) => x >= c.t - 1e-6 ? s + c.dura : s, 0), tiempos = { ...v.tiempos, inicio: v.tiempos.inicio.map(q), fin: v.tiempos.fin.map(q), palabras: w.map(x => ({ ...x, inicio: q(x.inicio), fin: q(x.inicio) + x.fin - x.inicio })) };
+  if (!v.mp3) return { ...v, tiempos }; fs.mkdirSync(dir, { recursive: true }); const wav = path.join(dir, `${huella(v.mp3, cortes)}-pausas.wav`), n = cortes.length + 1;
+  if (!fs.existsSync(wav)) { const F = .012, tr = Array.from({ length: n }, (_, i) => { const a = cortes[i - 1]?.t ?? 0, b = cortes[i]?.t; return `[p${i}]atrim=${a}${b ? ':' + b : ''},asetpts=PTS-STARTPTS${i ? `,afade=t=in:d=${F}` : ''}${b ? `,afade=t=out:st=${b - a - F}:d=${F},apad=pad_dur=${cortes[i].dura}` : ''}[q${i}]`; }); ejecutar('ffmpeg', ['-v', 'error', '-y', '-i', v.mp3, '-filter_complex', `[0]aresample=48000,asplit=${n}${tr.map((_, i) => `[p${i}]`).join('')};${tr.join(';')};${tr.map((_, i) => `[q${i}]`).join('')}concat=n=${n}:v=0:a=1[s]`, '-map', '[s]', '-c:a', 'pcm_s16le', wav]); }
+  return { ...v, mp3: wav, tiempos };
+}
 // Para grabaciones anteriores a guardar las palabras: las pide una vez y las deja junto al audio.
 export function completarPalabras(r, cfg) {
   if (r.tiempos.palabras || !cfg.revision) return r.tiempos.palabras;

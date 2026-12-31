@@ -21,10 +21,10 @@ export const sumar = (...ps) => { const r = {}; for (const p of ps) for (const [
 // ---- Caras: valores sencillos que se convierten en giros de huesos ----
 // abre: boca (0 a 1). ojo / ojo_i / ojo_d: 0 cerrado, 1 abierto. bolsa: párpado de abajo. ceja: altura. enfado: inclina cejas y párpados. belfo: enseña los dientes.
 export function cara({ abre = 0, ojo = .85, ojo_i, ojo_d, bolsa, ceja = 0, ceja_i, ceja_d, enfado = 0, belfo = 0, oreja = 0 } = {}, tipo) {
-  const p = { mandibula: { r: [(tipo.boca ?? [-14, 30])[0] + abre * ((tipo.boca ?? [-14, 30])[1] - (tipo.boca ?? [-14, 30])[0]), 0, 0] } }, q = tipo.cara ?? {};
+  const p = { mandibula: { r: [(tipo.boca ?? [-14, 30])[0] + abre * ((tipo.boca ?? [-14, 30])[1] - (tipo.boca ?? [-14, 30])[0]), 0, 0] } }, q = tipo.cara ?? {}, [z0, z1] = q.cierra ?? [8, 6]; // rendija que queda con el ojo cerrado, en grados
   for (const [s, k] of [['_i', 1], ['_d', -1]]) {
     const a = (s === '_i' ? ojo_i : ojo_d) ?? ojo, b = bolsa ?? a, c = (s === '_i' ? ceja_i : ceja_d) ?? ceja;
-    p['parpado' + s] = { r: [-(8 + 64 * a), 0, enfado * 24 * k] }; p['bolsa' + s] = { r: [6 + 56 * b, 0, enfado * 5 * k] };
+    p['parpado' + s] = { r: [-(z0 + (72 - z0) * a), 0, enfado * 24 * k] }; p['bolsa' + s] = { r: [z1 + (62 - z1) * b, 0, enfado * 5 * k] };
     p['ceja' + s] = { m: [-enfado * .012 * k, (c * .035 - Math.max(0, enfado) * .022) * (q.ceja ?? 1), enfado > 0 ? .006 : 0], r: [0, 0, enfado * 20 * k] }; p['belfo' + s] = { m: [belfo * .006 * k, belfo * .030, belfo * .006], r: [-belfo * 10, 0, belfo * 9 * k] }; p['oreja' + s] = { r: [-oreja * 30, 0, -oreja * 25 * k] };
   }
   return p;

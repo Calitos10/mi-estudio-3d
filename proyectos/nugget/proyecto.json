@@ -3,10 +3,11 @@
  "formato": "9:16",
  "semilla": 31,
  "uso": "personal",
- "categoria": "aventura",
+ "categoria": "epica",
+ "publicacion": "A este pollito se lo quieren comer 10.000 leones... y encima se llama Nugget. 🐥🍳\nFaltan 4 días para la batalla y, por ahora, su ejército es una lombriz.\n\nCada comentario es un pollito más. ¿Cuál le mandas: ninja, tanque o volador? 👇\nLos 5 comentarios con más me gusta inventan un pollito especial, que pelea con su nombre arriba.\n\n#pollito #animacion3d #humor #batalla #leones\n\nComentario para fijar:\nNinja, tanque o volador. Nugget os está leyendo. 🐥",
  "portada": {
   "plano": "p04",
-  "t": 1.3
+  "t": 1.21
  },
  "subtitulos": {
   "estilo": "palabras",
@@ -18,6 +19,79 @@
   ],
   "altura": 0.165
  },
+ "ritmo_voz": 1.08,
+ "musica": {
+  "partes": [
+   {
+    "desde": "p01",
+    "modo": "comica"
+   },
+   {
+    "desde": "p02",
+    "modo": "epica",
+    "fuerza": 0.62
+   },
+   {
+    "desde": "p04",
+    "modo": "comica"
+   },
+   {
+    "desde": "p07",
+    "modo": "comica"
+   },
+   {
+    "desde": "p08",
+    "modo": "tension"
+   },
+   {
+    "desde": "p10",
+    "modo": "comica"
+   },
+   {
+    "desde": "p17",
+    "modo": "tension"
+   },
+   {
+    "desde": "p18",
+    "t": 1.023,
+    "modo": "epica"
+   },
+   {
+    "desde": "p19",
+    "t": 0.6,
+    "modo": "epica"
+   },
+   {
+    "desde": "p21",
+    "modo": "comica"
+   },
+   {
+    "desde": "p23",
+    "modo": "final"
+   }
+  ],
+  "calla": [
+   {
+    "desde": "p05",
+    "t": 2.301,
+    "hasta": "p07"
+   },
+   {
+    "desde": "p12",
+    "t": 1.592,
+    "hasta": "p14"
+   },
+   {
+    "desde": "p18",
+    "t": 0,
+    "hasta_t": 1.023
+   },
+   {
+    "desde": "p22",
+    "hasta": "p23"
+   }
+  ]
+ },
  "personajes": {
   "narrador": {
    "nombre": "Narrador",
@@ -28,7 +102,7 @@
   {
    "id": "p01",
    "escenario": "pradera",
-   "duracion": 1.267,
+   "duracion": 1.3,
    "acabado": {},
    "altura_subtitulos": 0.17,
    "corte": 0,
@@ -151,7 +225,7 @@
   {
    "id": "p02",
    "escenario": "pradera",
-   "duracion": 1.233,
+   "duracion": 1.2,
    "acabado": {},
    "altura_subtitulos": 0.17,
    "corte": 0,
@@ -237,6 +311,20 @@
    },
    "luces": [],
    "ambiente": {},
+   "ruidos": [
+    {
+     "tipo": "estampida",
+     "t": 0,
+     "volumen": 0.22,
+     "dura": 1.25
+    },
+    {
+     "tipo": "rugido",
+     "t": 0.2,
+     "volumen": 0.27,
+     "dura": 0.62
+    }
+   ],
    "pradera": {
     "manada": {
      "n": 2600,
@@ -431,7 +519,7 @@
   {
    "id": "p03",
    "escenario": "pradera",
-   "duracion": 1.433,
+   "duracion": 1.3,
    "acabado": {},
    "altura_subtitulos": 0.17,
    "corte": 0,
@@ -467,7 +555,7 @@
       ]
      },
      {
-      "t": 1.45,
+      "t": 1.3,
       "pos": [
        0,
        19,
@@ -484,6 +572,14 @@
    },
    "luces": [],
    "ambiente": {},
+   "ruidos": [
+    {
+     "tipo": "estampida",
+     "t": 0,
+     "volumen": 0.13,
+     "dura": 1.3
+    }
+   ],
    "pradera": {
     "manada": {
      "n": 10000,
@@ -542,7 +638,7 @@
   {
    "id": "p04",
    "escenario": "pradera",
-   "duracion": 1.633,
+   "duracion": 1.333,
    "acabado": {},
    "altura_subtitulos": 0.17,
    "corte": 0,
@@ -570,7 +666,7 @@
       ]
      },
      {
-      "t": 1.62,
+      "t": 1.333,
       "pos": [
        -0.26,
        1.1,
@@ -646,7 +742,7 @@
         }
        },
        {
-        "t": 1.12,
+        "t": 0.663,
         "dura": 0.3,
         "cara": {
          "ojo": 0.74,
@@ -766,12 +862,26 @@
       }
      }
     }
-   }
+   },
+   "dialogos": [
+    {
+     "personaje": "narrador",
+     "texto": "[gossiping friend, mock proud, then outraged dry punchline] Para defenderse tiene una olla en la cabeza y un pío que no asusta... ni a una lombriz.",
+     "inicio": 1.28,
+     "sigue": true,
+     "pausas": [
+      {
+       "tras": "pío",
+       "dura": 0.64
+      }
+     ]
+    }
+   ]
   },
   {
    "id": "p05",
    "escenario": "pradera",
-   "duracion": 3.033,
+   "duracion": 3.367,
    "acabado": {},
    "altura_subtitulos": 0.17,
    "corte": 0,
@@ -785,7 +895,20 @@
       "pos": [
        0,
        0.92,
-       3.7
+       3.75
+      ],
+      "mira": [
+       0,
+       0.95,
+       0
+      ]
+     },
+     {
+      "t": 1.256,
+      "pos": [
+       0,
+       0.92,
+       3.35
       ],
       "mira": [
        0,
@@ -794,28 +917,28 @@
       ]
      },
      {
-      "t": 1.1,
+      "t": 2.765,
       "pos": [
        0,
-       0.92,
+       0.89,
        3
       ],
       "mira": [
        0,
-       0.9,
+       0.89,
        0
       ]
      },
      {
-      "t": 3.03,
+      "t": 3.367,
       "pos": [
        0,
        0.88,
-       2.62
+       2.72
       ],
       "mira": [
        0,
-       0.86,
+       0.88,
        0
       ]
      }
@@ -824,6 +947,28 @@
    },
    "luces": [],
    "ambiente": {},
+   "ruidos": [
+    {
+     "tipo": "olla",
+     "t": 1.456,
+     "volumen": 0.3
+    },
+    {
+     "tipo": "olla",
+     "t": 2.203,
+     "volumen": 0.13
+    },
+    {
+     "tipo": "respira",
+     "t": 2.181,
+     "volumen": 0.14
+    },
+    {
+     "tipo": "pio",
+     "t": 2.765,
+     "volumen": 0.36
+    }
+   ],
    "pradera": {
     "sombra": {
      "centro": [
@@ -850,7 +995,21 @@
         }
        },
        {
-        "t": 0.95,
+        "t": 0.55,
+        "dura": 0.3,
+        "cara": {
+         "enfado": 0.8,
+         "ojo": 0.7
+        },
+        "cabeza": [
+         5,
+         0,
+         -4
+        ],
+        "estira": 0.03
+       },
+       {
+        "t": 1.376,
         "dura": 0.2,
         "olla": {
          "m": [
@@ -865,7 +1024,8 @@
          ]
         },
         "cara": {
-         "ojo": 0.3
+         "ojo": 0.3,
+         "enfado": 0
         },
         "estira": -0.06,
         "pose": {
@@ -879,7 +1039,7 @@
         }
        },
        {
-        "t": 1.25,
+        "t": 1.676,
         "dura": 0.3,
         "estira": 0,
         "cabeza": [
@@ -889,7 +1049,7 @@
         ]
        },
        {
-        "t": 1.62,
+        "t": 2.153,
         "dura": 0.26,
         "pose": {
          "cabeza": {
@@ -922,8 +1082,8 @@
         ]
        },
        {
-        "t": 2.02,
-        "dura": 0.22,
+        "t": 2.301,
+        "dura": 0.24,
         "estira": -0.1,
         "cabeza": [
          10,
@@ -935,8 +1095,8 @@
         }
        },
        {
-        "t": 2.26,
-        "dura": 0.2,
+        "t": 2.765,
+        "dura": 0.18,
         "estira": 0.1,
         "cabeza": [
          -16,
@@ -978,7 +1138,7 @@
         }
        },
        {
-        "t": 2.8,
+        "t": 3.265,
         "dura": 0.2,
         "cara": {
          "abre": 0.15,
@@ -997,20 +1157,12 @@
       }
      }
     }
-   },
-   "dialogos": [
-    {
-     "personaje": "narrador",
-     "texto": "[gossiping friend, mock proud, then outraged dry punchline] Para defenderse tiene una olla en la cabeza y un pío que no asusta... ni a una lombriz.",
-     "inicio": 0.03,
-     "sigue": true
-    }
-   ]
+   }
   },
   {
    "id": "p06",
    "escenario": "pradera",
-   "duracion": 0.733,
+   "duracion": 0.867,
    "acabado": {},
    "altura_subtitulos": 0.17,
    "corte": 0,
@@ -1033,7 +1185,7 @@
       ]
      },
      {
-      "t": 0.73,
+      "t": 0.867,
       "pos": [
        0.05,
        1.3,
@@ -1050,6 +1202,14 @@
    },
    "luces": [],
    "ambiente": {},
+   "ruidos": [
+    {
+     "tipo": "grillos",
+     "t": 0.02,
+     "volumen": 0.16,
+     "dura": 0.767
+    }
+   ],
    "pradera": {
     "manada": {
      "n": 900,
@@ -1216,7 +1376,7 @@
   {
    "id": "p07",
    "escenario": "pradera",
-   "duracion": 1.333,
+   "duracion": 1.4,
    "acabado": {},
    "altura_subtitulos": 0.17,
    "corte": 0,
@@ -1244,7 +1404,7 @@
       ]
      },
      {
-      "t": 1.34,
+      "t": 1.4,
       "pos": [
        -0.26,
        1.1,
@@ -1504,7 +1664,7 @@
   {
    "id": "p08",
    "escenario": "pradera",
-   "duracion": 1.633,
+   "duracion": 1.767,
    "acabado": {},
    "altura_subtitulos": 0.17,
    "corte": 0,
@@ -1527,7 +1687,7 @@
       ]
      },
      {
-      "t": 1.63,
+      "t": 1.767,
       "pos": [
        0,
        1.46,
@@ -1675,7 +1835,7 @@
     {
      "personaje": "narrador",
      "texto": "[fast, indignant, rallying, pointing at the viewer] Por eso necesita un ejército, y lo armas tú:",
-     "inicio": 0.03,
+     "inicio": 0,
      "sigue": true
     }
    ]
@@ -1683,7 +1843,7 @@
   {
    "id": "p09",
    "escenario": "pradera",
-   "duracion": 1.4,
+   "duracion": 1,
    "acabado": {},
    "altura_subtitulos": 0.17,
    "corte": 0,
@@ -1706,7 +1866,7 @@
       ]
      },
      {
-      "t": 1.4,
+      "t": 1,
       "pos": [
        0,
        1.18,
@@ -1723,6 +1883,13 @@
    },
    "luces": [],
    "ambiente": {},
+   "ruidos": [
+    {
+     "tipo": "goma",
+     "t": 0.22,
+     "volumen": 0.1
+    }
+   ],
    "pradera": {
     "sombra": {
      "centro": [
@@ -1847,7 +2014,7 @@
   {
    "id": "p10",
    "escenario": "pradera",
-   "duracion": 2.1,
+   "duracion": 2,
    "acabado": {},
    "altura_subtitulos": 0.17,
    "corte": 0,
@@ -1870,7 +2037,7 @@
       ]
      },
      {
-      "t": 2.1,
+      "t": 2,
       "pos": [
        0.5,
        1.38,
@@ -2080,7 +2247,7 @@
     {
      "personaje": "narrador",
      "texto": "[quick gossiping friend, cheerful, persuasive] cada comentario es un pollito más, y cada seguidor nuevo, tres.",
-     "inicio": 0,
+     "inicio": 0.03,
      "sigue": true
     }
    ]
@@ -2088,7 +2255,7 @@
   {
    "id": "p11",
    "escenario": "pradera",
-   "duracion": 2.2,
+   "duracion": 1.967,
    "acabado": {},
    "altura_subtitulos": 0.17,
    "corte": 0,
@@ -2111,7 +2278,7 @@
       ]
      },
      {
-      "t": 2.2,
+      "t": 1.967,
       "pos": [
        0,
        3.1,
@@ -2134,7 +2301,7 @@
       "tipo": "aviso",
       "texto": "+1 seguidor",
       "t": 0.15,
-      "hasta": 1.95,
+      "hasta": 1.847,
       "en": [
        0.5,
        0.335
@@ -2164,7 +2331,7 @@
         "camara": 1
        },
        {
-        "t": 0.75,
+        "t": 0.829,
         "dura": 0.25,
         "cabeza": [
          -20,
@@ -2178,7 +2345,7 @@
         ]
        },
        {
-        "t": 1.3,
+        "t": 1.379,
         "dura": 0.25,
         "cabeza": [
          -6,
@@ -2191,7 +2358,7 @@
         ]
        },
        {
-        "t": 1.7,
+        "t": 1.699,
         "dura": 0.3,
         "cabeza": [
          0,
@@ -2222,7 +2389,7 @@
         "camara": 1
        },
        {
-        "t": 1.55,
+        "t": 1.579,
         "dura": 0.4,
         "camara": 0,
         "cabeza": [
@@ -2256,7 +2423,7 @@
       "camara": 1,
       "entra": {
        "como": "cae",
-       "t": 0.78,
+       "t": 0.759,
        "alto": 2.3
       }
      },
@@ -2270,7 +2437,7 @@
       "camara": 1,
       "entra": {
        "como": "cae",
-       "t": 0.98,
+       "t": 0.939,
        "alto": 2.3
       }
      },
@@ -2284,7 +2451,7 @@
       "camara": 1,
       "entra": {
        "como": "cae",
-       "t": 1.18,
+       "t": 1.119,
        "alto": 2.3
       }
      }
@@ -2342,12 +2509,20 @@
       }
      }
     }
-   }
+   },
+   "dialogos": [
+    {
+     "personaje": "narrador",
+     "texto": "[playful gossip, dropping to a sneaky hush] Escribe ninja, y cae uno del cielo sin hacer ruido.",
+     "inicio": 1.92,
+     "sigue": true
+    }
+   ]
   },
   {
    "id": "p12",
    "escenario": "pradera",
-   "duracion": 2.1,
+   "duracion": 2.533,
    "acabado": {},
    "altura_subtitulos": 0.17,
    "corte": 0,
@@ -2370,7 +2545,7 @@
       ]
      },
      {
-      "t": 2.1,
+      "t": 2.533,
       "pos": [
        -0.05,
        1.8,
@@ -2392,8 +2567,8 @@
      {
       "tipo": "bocadillo",
       "texto": "ninja",
-      "t": 0.08,
-      "hasta": 1.1,
+      "t": 0.542,
+      "hasta": 1.622,
       "en": [
        0.34,
        0.37
@@ -2423,7 +2598,7 @@
         "camara": 1
        },
        {
-        "t": 1.62,
+        "t": 2.262,
         "dura": 0.25,
         "camara": 0,
         "cabeza": [
@@ -2454,7 +2629,7 @@
         "camara": 1
        },
        {
-        "t": 1.8,
+        "t": 2.392,
         "dura": 0.3,
         "cabeza": [
          6,
@@ -2514,7 +2689,7 @@
       ],
       "entra": {
        "como": "cae",
-       "t": 1,
+       "t": 1.642,
        "alto": 4.2,
        "dura": 0.46,
        "bota": 0,
@@ -2535,7 +2710,7 @@
         ]
        },
        {
-        "t": 1.75,
+        "t": 2.302,
         "dura": 0.2,
         "cabeza": [
          4,
@@ -2612,20 +2787,12 @@
       }
      }
     }
-   },
-   "dialogos": [
-    {
-     "personaje": "narrador",
-     "texto": "[playful gossip, dropping to a sneaky hush] Escribe ninja, y cae uno del cielo sin hacer ruido.",
-     "inicio": 0,
-     "sigue": true
-    }
-   ]
+   }
   },
   {
    "id": "p13",
    "escenario": "pradera",
-   "duracion": 1.067,
+   "duracion": 1.033,
    "acabado": {},
    "altura_subtitulos": 0.17,
    "corte": 0,
@@ -2648,7 +2815,7 @@
       ]
      },
      {
-      "t": 1.06,
+      "t": 1.033,
       "pos": [
        -0.44,
        0.7,
@@ -2665,6 +2832,18 @@
    },
    "luces": [],
    "ambiente": {},
+   "ruidos": [
+    {
+     "tipo": "tic",
+     "t": 0.3,
+     "volumen": 0.05
+    },
+    {
+     "tipo": "tic",
+     "t": 0.62,
+     "volumen": 0.07
+    }
+   ],
    "pradera": {
     "sombra": {
      "centro": [
@@ -2788,7 +2967,7 @@
         ]
        },
        {
-        "t": 0.66,
+        "t": 0.62,
         "dura": 0.16,
         "cabeza": [
          4,
@@ -2852,12 +3031,20 @@
       }
      }
     }
-   }
+   },
+   "dialogos": [
+    {
+     "personaje": "narrador",
+     "texto": "[amused gossip, incredulous, holding back a laugh] Escribe tanque, y llega uno rodando de tan gordo.",
+     "inicio": 0.93,
+     "sigue": true
+    }
+   ]
   },
   {
    "id": "p14",
    "escenario": "pradera",
-   "duracion": 1.533,
+   "duracion": 1.7,
    "acabado": {},
    "altura_subtitulos": 0.17,
    "corte": 0,
@@ -2880,7 +3067,7 @@
       ]
      },
      {
-      "t": 1.54,
+      "t": 1.7,
       "pos": [
        0.14,
        1.8,
@@ -2902,8 +3089,8 @@
      {
       "tipo": "bocadillo",
       "texto": "tanque",
-      "t": 0.06,
-      "hasta": 1.1,
+      "t": 0.626,
+      "hasta": 1.335,
       "en": [
        0.62,
        0.37
@@ -2933,7 +3120,7 @@
         "camara": 1
        },
        {
-        "t": 0.85,
+        "t": 1.509,
         "dura": 0.25,
         "camara": 0,
         "cabeza": [
@@ -2967,7 +3154,7 @@
         "camara": 1
        },
        {
-        "t": 1.15,
+        "t": 1.679,
         "dura": 0.3,
         "camara": 0,
         "cabeza": [
@@ -2995,7 +3182,7 @@
       "camara": 1,
       "claves": [
        {
-        "t": 0.95,
+        "t": 1.579,
         "dura": 0.25,
         "cabeza": [
          0,
@@ -3050,7 +3237,7 @@
       ],
       "entra": {
        "como": "rueda",
-       "t": 0.45,
+       "t": 1.009,
        "dura": 1.9,
        "desde": [
         2.6,
@@ -3136,20 +3323,12 @@
       ]
      }
     }
-   },
-   "dialogos": [
-    {
-     "personaje": "narrador",
-     "texto": "[amused gossip, incredulous, holding back a laugh] Escribe tanque, y llega uno rodando de tan gordo.",
-     "inicio": 0.03,
-     "sigue": true
-    }
-   ]
+   }
   },
   {
    "id": "p15",
    "escenario": "pradera",
-   "duracion": 1.967,
+   "duracion": 1.867,
    "acabado": {},
    "altura_subtitulos": 0.17,
    "corte": 0,
@@ -3177,7 +3356,7 @@
       ]
      },
      {
-      "t": 1.96,
+      "t": 1.867,
       "pos": [
        0.02,
        0.46,
@@ -3376,20 +3555,12 @@
       ]
      }
     }
-   },
-   "dialogos": [
-    {
-     "personaje": "narrador",
-     "texto": "[gossiping friend, light, affectionate] Escribe volador, y baja uno colgado de tres globos.",
-     "inicio": 1.9,
-     "sigue": true
-    }
-   ]
+   }
   },
   {
    "id": "p16",
    "escenario": "pradera",
-   "duracion": 3.467,
+   "duracion": 3.4,
    "acabado": {},
    "altura_subtitulos": 0.17,
    "corte": 0,
@@ -3412,7 +3583,7 @@
       ]
      },
      {
-      "t": 3.47,
+      "t": 3.4,
       "pos": [
        0.25,
        1.55,
@@ -3434,8 +3605,8 @@
      {
       "tipo": "bocadillo",
       "texto": "volador",
-      "t": 0.1,
-      "hasta": 1.3,
+      "t": 0.474,
+      "hasta": 1.182,
       "en": [
        0.5,
        0.385
@@ -3465,7 +3636,7 @@
         "camara": 1
        },
        {
-        "t": 0.7,
+        "t": 1.432,
         "dura": 0.35,
         "camara": 0,
         "cabeza": [
@@ -3479,7 +3650,7 @@
         ]
        },
        {
-        "t": 2.9,
+        "t": 3.232,
         "dura": 0.35,
         "cabeza": [
          -11,
@@ -3508,7 +3679,7 @@
         "camara": 1
        },
        {
-        "t": 1.15,
+        "t": 1.832,
         "dura": 0.4,
         "camara": 0,
         "dobla": [
@@ -3538,7 +3709,7 @@
       "camara": 1,
       "claves": [
        {
-        "t": 0.75,
+        "t": 1.482,
         "dura": 0.3,
         "cabeza": [
          -22,
@@ -3558,7 +3729,7 @@
       "camara": 1,
       "claves": [
        {
-        "t": 0.87,
+        "t": 1.602,
         "dura": 0.3,
         "cabeza": [
          -22,
@@ -3578,7 +3749,7 @@
       "camara": 1,
       "claves": [
        {
-        "t": 0.99,
+        "t": 1.722,
         "dura": 0.3,
         "cabeza": [
          -22,
@@ -3598,7 +3769,7 @@
       "camara": 1,
       "claves": [
        {
-        "t": 1.11,
+        "t": 1.842,
         "dura": 0.3,
         "cabeza": [
          -22,
@@ -3618,7 +3789,7 @@
       "camara": 1,
       "claves": [
        {
-        "t": 1.23,
+        "t": 1.962,
         "dura": 0.3,
         "cabeza": [
          -22,
@@ -3638,7 +3809,7 @@
       "camara": 1,
       "claves": [
        {
-        "t": 1.35,
+        "t": 2.082,
         "dura": 0.3,
         "cabeza": [
          -22,
@@ -3657,8 +3828,8 @@
       ],
       "entra": {
        "como": "globos",
-       "t": 0.72,
-       "dura": 2.4,
+       "t": 1.432,
+       "dura": 1.668,
        "alto": 4.6,
        "queda": 1.78
       },
@@ -3677,7 +3848,7 @@
         "camara": 1
        },
        {
-        "t": 2.6,
+        "t": 3.082,
         "dura": 0.4,
         "cara": {
          "ojo": 0.7,
@@ -3795,12 +3966,20 @@
       }
      }
     }
-   }
+   },
+   "dialogos": [
+    {
+     "personaje": "narrador",
+     "texto": "[gossiping friend, light, affectionate] Escribe volador, y baja uno colgado de tres globos.",
+     "inicio": 0,
+     "sigue": true
+    }
+   ]
   },
   {
    "id": "p17",
    "escenario": "pradera",
-   "duracion": 2.067,
+   "duracion": 2.3,
    "acabado": {},
    "altura_subtitulos": 0.17,
    "corte": 0,
@@ -3823,7 +4002,7 @@
       ]
      },
      {
-      "t": 2.06,
+      "t": 2.3,
       "pos": [
        0,
        2.15,
@@ -4079,7 +4258,7 @@
     {
      "personaje": "narrador",
      "texto": "[excited gossiping friend, epic build-up, proud ending] Y los cinco comentarios con más me gusta inventan un pollito especial, que pelea con tu nombre arriba.",
-     "inicio": 0,
+     "inicio": 0.03,
      "sigue": true
     }
    ]
@@ -4087,7 +4266,7 @@
   {
    "id": "p18",
    "escenario": "pradera",
-   "duracion": 3.433,
+   "duracion": 3.467,
    "acabado": {},
    "altura_subtitulos": 0.17,
    "corte": 0,
@@ -4110,7 +4289,7 @@
       ]
      },
      {
-      "t": 0.95,
+      "t": 0.903,
       "pos": [
        0,
        0.98,
@@ -4123,7 +4302,7 @@
       ]
      },
      {
-      "t": 1.3,
+      "t": 1.253,
       "pos": [
        0,
        1.05,
@@ -4136,7 +4315,7 @@
       ]
      },
      {
-      "t": 3.44,
+      "t": 3.467,
       "pos": [
        0,
        0.92,
@@ -4153,20 +4332,38 @@
    },
    "luces": [],
    "ambiente": {},
+   "ruidos": [
+    {
+     "tipo": "redoble",
+     "t": 0.15,
+     "dura": 0.823,
+     "volumen": 0.2
+    },
+    {
+     "tipo": "goma",
+     "t": 1.993,
+     "volumen": 0.16
+    },
+    {
+     "tipo": "brillo",
+     "t": 2.835,
+     "volumen": 0.22
+    }
+   ],
    "pradera": {
     "letreros": [
      {
       "tipo": "duda",
       "texto": "?",
       "t": 0.08,
-      "hasta": 1,
+      "hasta": 0.803,
       "sobre": "misterio",
       "alto": 0.2
      },
      {
       "tipo": "nombre",
       "texto": "TU NOMBRE",
-      "t": 1.95,
+      "t": 2.355,
       "sobre": "especial",
       "alto": 0.14
      }
@@ -4188,7 +4385,7 @@
        0.75
       ],
       "camara": 1,
-      "sale": 1.05,
+      "sale": 0.993,
       "claves": [
        {
         "t": 0,
@@ -4197,7 +4394,7 @@
         }
        },
        {
-        "t": 0.55,
+        "t": 0.45,
         "dura": 0.3,
         "miedo": 1.6,
         "cara": {
@@ -4223,7 +4420,7 @@
         }
        },
        {
-        "t": 1.25,
+        "t": 1.193,
         "dura": 0.25,
         "cabeza": [
          -10,
@@ -4251,7 +4448,7 @@
         }
        },
        {
-        "t": 1.25,
+        "t": 1.193,
         "dura": 0.25,
         "cabeza": [
          -10,
@@ -4279,7 +4476,7 @@
         }
        },
        {
-        "t": 1.25,
+        "t": 1.193,
         "dura": 0.25,
         "cabeza": [
          -10,
@@ -4307,7 +4504,7 @@
         }
        },
        {
-        "t": 1.25,
+        "t": 1.193,
         "dura": 0.25,
         "cabeza": [
          -10,
@@ -4327,7 +4524,7 @@
       ],
       "entra": {
        "como": "plof",
-       "t": 1.08,
+       "t": 1.023,
        "bulto": 1.7
       },
       "camara": 1,
@@ -4366,7 +4563,7 @@
         }
        },
        {
-        "t": 1.75,
+        "t": 1.993,
         "dura": 0.32,
         "cabeza": [
          4,
@@ -4406,8 +4603,8 @@
         "estira": 0.04
        },
        {
-        "t": 2.75,
-        "dura": 0.3,
+        "t": 2.825,
+        "dura": 0.22,
         "cara": {
          "ojo_i": 0.08,
          "abre": 0.25
@@ -4419,7 +4616,7 @@
         ]
        },
        {
-        "t": 3.05,
+        "t": 3.135,
         "dura": 0.2,
         "cara": {
          "ojo_i": 0.66
@@ -4452,7 +4649,7 @@
   {
    "id": "p19",
    "escenario": "pradera",
-   "duracion": 3.467,
+   "duracion": 3.233,
    "acabado": {},
    "altura_subtitulos": 0.17,
    "corte": 0,
@@ -4475,7 +4672,7 @@
       ]
      },
      {
-      "t": 1.7,
+      "t": 1.55,
       "pos": [
        0,
        5.6,
@@ -4488,7 +4685,7 @@
       ]
      },
      {
-      "t": 3.46,
+      "t": 3.233,
       "pos": [
        0,
        17,
@@ -4505,6 +4702,14 @@
    },
    "luces": [],
    "ambiente": {},
+   "ruidos": [
+    {
+     "tipo": "estampida",
+     "t": 0,
+     "volumen": 0.09,
+     "dura": 3.233
+    }
+   ],
    "pradera": {
     "manada": {
      "n": 10000,
@@ -4525,7 +4730,7 @@
       "tipo": "rotulo",
       "texto": "12 comentarios",
       "t": 0.12,
-      "hasta": 1.55,
+      "hasta": 1.057,
       "en": [
        0.5,
        0.4
@@ -4534,8 +4739,8 @@
      {
       "tipo": "rotulo",
       "texto": "12 pollitos",
-      "t": 1.72,
-      "hasta": 3.1,
+      "t": 1.187,
+      "hasta": 2.933,
       "en": [
        0.5,
        0.4
@@ -4610,7 +4815,7 @@
       "giro": 166.802,
       "entra": {
        "como": "cae",
-       "t": 0.72,
+       "t": 0.6,
        "alto": 3,
        "dura": 0.4
       }
@@ -4625,7 +4830,7 @@
       "giro": 160.158,
       "entra": {
        "como": "cae",
-       "t": 0.795,
+       "t": 0.67,
        "alto": 3,
        "dura": 0.4
       }
@@ -4640,7 +4845,7 @@
       "giro": 174.803,
       "entra": {
        "como": "cae",
-       "t": 0.87,
+       "t": 0.74,
        "alto": 3,
        "dura": 0.4
       }
@@ -4655,7 +4860,7 @@
       "giro": 162.749,
       "entra": {
        "como": "cae",
-       "t": 0.945,
+       "t": 0.81,
        "alto": 3,
        "dura": 0.4
       }
@@ -4670,7 +4875,7 @@
       "giro": 158.326,
       "entra": {
        "como": "cae",
-       "t": 1.02,
+       "t": 0.88,
        "alto": 3,
        "dura": 0.4
       }
@@ -4685,7 +4890,7 @@
       "giro": 175.08,
       "entra": {
        "como": "cae",
-       "t": 1.095,
+       "t": 0.95,
        "alto": 3,
        "dura": 0.4
       }
@@ -4700,7 +4905,7 @@
       "giro": 200.898,
       "entra": {
        "como": "cae",
-       "t": 1.17,
+       "t": 1.02,
        "alto": 3,
        "dura": 0.4
       }
@@ -4715,7 +4920,7 @@
       "giro": 195.023,
       "entra": {
        "como": "cae",
-       "t": 1.245,
+       "t": 1.09,
        "alto": 3,
        "dura": 0.4
       }
@@ -4730,7 +4935,7 @@
       "giro": 193.258,
       "entra": {
        "como": "cae",
-       "t": 1.32,
+       "t": 1.16,
        "alto": 3,
        "dura": 0.4
       }
@@ -4745,7 +4950,7 @@
       "giro": 166.096,
       "entra": {
        "como": "cae",
-       "t": 1.395,
+       "t": 1.23,
        "alto": 3,
        "dura": 0.4
       }
@@ -4760,7 +4965,7 @@
       "giro": 181.834,
       "entra": {
        "como": "cae",
-       "t": 1.47,
+       "t": 1.3,
        "alto": 3,
        "dura": 0.4
       }
@@ -4775,7 +4980,7 @@
       "giro": 168.834,
       "entra": {
        "como": "cae",
-       "t": 1.545,
+       "t": 1.37,
        "alto": 3,
        "dura": 0.4
       }
@@ -4919,7 +5124,7 @@
   {
    "id": "p20",
    "escenario": "pradera",
-   "duracion": 1.833,
+   "duracion": 1.867,
    "acabado": {},
    "altura_subtitulos": 0.17,
    "corte": 0,
@@ -4942,7 +5147,7 @@
       ]
      },
      {
-      "t": 1.84,
+      "t": 1.867,
       "pos": [
        0.1,
        0.95,
@@ -4959,6 +5164,14 @@
    },
    "luces": [],
    "ambiente": {},
+   "ruidos": [
+    {
+     "tipo": "rugido",
+     "t": 0.12,
+     "volumen": 0.3,
+     "dura": 1.617
+    }
+   ],
    "pradera": {
     "manada": {
      "n": 1200,
@@ -4976,7 +5189,7 @@
      {
       "tipo": "calendario",
       "texto": "FALTAN 4 DÍAS",
-      "t": 0.42,
+      "t": 0.359,
       "en": [
        0.5,
        0.86
@@ -5162,12 +5375,20 @@
       }
      }
     }
-   }
+   },
+   "dialogos": [
+    {
+     "personaje": "narrador",
+     "texto": "[deflated, incredulous, tiny pause before the end] y su ejército, por ahora, es la lombriz.",
+     "inicio": 1.75,
+     "sigue": true
+    }
+   ]
   },
   {
    "id": "p21",
    "escenario": "pradera",
-   "duracion": 1.967,
+   "duracion": 2.333,
    "acabado": {},
    "altura_subtitulos": 0.17,
    "corte": 0,
@@ -5190,7 +5411,7 @@
       ]
      },
      {
-      "t": 1.97,
+      "t": 2.333,
       "pos": [
        0,
        2.5,
@@ -5310,7 +5531,7 @@
        0.25
       ],
       "camara": 1,
-      "sale": 1.54,
+      "sale": 1.68,
       "claves": [
        {
         "t": 0,
@@ -5329,7 +5550,7 @@
        0.25
       ],
       "camara": 1,
-      "sale": 1.356,
+      "sale": 1.516,
       "claves": [
        {
         "t": 0,
@@ -5348,7 +5569,7 @@
        -0.95
       ],
       "camara": 1,
-      "sale": 1.632,
+      "sale": 1.762,
       "claves": [
        {
         "t": 0,
@@ -5367,7 +5588,7 @@
        -0.95
       ],
       "camara": 1,
-      "sale": 1.448,
+      "sale": 1.598,
       "claves": [
        {
         "t": 0,
@@ -5386,7 +5607,7 @@
        1.15
       ],
       "camara": 1,
-      "sale": 0.804,
+      "sale": 1.024,
       "claves": [
        {
         "t": 0,
@@ -5405,7 +5626,7 @@
        0.95
       ],
       "camara": 1,
-      "sale": 0.712,
+      "sale": 0.942,
       "claves": [
        {
         "t": 0,
@@ -5424,7 +5645,7 @@
        -1.5
       ],
       "camara": 1,
-      "sale": 0.988,
+      "sale": 1.188,
       "claves": [
        {
         "t": 0,
@@ -5451,7 +5672,7 @@
        -0.85
       ],
       "camara": 1,
-      "sale": 1.08,
+      "sale": 1.27,
       "claves": [
        {
         "t": 0,
@@ -5470,7 +5691,7 @@
        -1.45
       ],
       "camara": 1,
-      "sale": 1.264,
+      "sale": 1.434,
       "claves": [
        {
         "t": 0,
@@ -5489,7 +5710,7 @@
        -2
       ],
       "camara": 1,
-      "sale": 1.172,
+      "sale": 1.352,
       "claves": [
        {
         "t": 0,
@@ -5508,7 +5729,7 @@
        -2.3
       ],
       "camara": 1,
-      "sale": 0.896,
+      "sale": 1.106,
       "claves": [
        {
         "t": 0,
@@ -5527,7 +5748,7 @@
        -2
       ],
       "camara": 1,
-      "sale": 0.62,
+      "sale": 0.86,
       "claves": [
        {
         "t": 0,
@@ -5686,20 +5907,12 @@
       }
      }
     }
-   },
-   "dialogos": [
-    {
-     "personaje": "narrador",
-     "texto": "[deflated, incredulous, tiny pause before the end] y su ejército, por ahora, es la lombriz.",
-     "inicio": 0,
-     "sigue": true
-    }
-   ]
+   }
   },
   {
    "id": "p22",
    "escenario": "pradera",
-   "duracion": 1.067,
+   "duracion": 1.367,
    "acabado": {},
    "altura_subtitulos": 0.17,
    "silencio": true,
@@ -5723,11 +5936,11 @@
       ]
      },
      {
-      "t": 1.06,
+      "t": 1.367,
       "pos": [
        0.12,
        1.52,
-       2.55
+       2.5
       ],
       "mira": [
        0.12,
@@ -5740,6 +5953,14 @@
    },
    "luces": [],
    "ambiente": {},
+   "ruidos": [
+    {
+     "tipo": "grillos",
+     "t": 0.05,
+     "volumen": 0.17,
+     "dura": 1.217
+    }
+   ],
    "pradera": {
     "sombra": {
      "centro": [
@@ -5840,12 +6061,20 @@
       }
      }
     }
-   }
+   },
+   "dialogos": [
+    {
+     "personaje": "narrador",
+     "texto": "[warm gossiping friend, direct, cheeky smile] ¿Qué pollito le mandas a Nugget?",
+     "inicio": 1.3,
+     "sigue": true
+    }
+   ]
   },
   {
    "id": "p23",
    "escenario": "pradera",
-   "duracion": 2.033,
+   "duracion": 2.167,
    "acabado": {},
    "altura_subtitulos": 0.17,
    "corte": 0,
@@ -5873,7 +6102,7 @@
       ]
      },
      {
-      "t": 2.04,
+      "t": 2.167,
       "pos": [
        -0.26,
        1.1,
@@ -5895,6 +6124,13 @@
    },
    "luces": [],
    "ambiente": {},
+   "ruidos": [
+    {
+     "tipo": "brillo",
+     "t": 1.547,
+     "volumen": 0.1
+    }
+   ],
    "pradera": {
     "manada": {
      "n": 2400,
@@ -5939,7 +6175,7 @@
         }
        },
        {
-        "t": 1.05,
+        "t": 0.95,
         "dura": 0.3,
         "cabeza": [
          -2,
@@ -6108,15 +6344,7 @@
       }
      }
     }
-   },
-   "dialogos": [
-    {
-     "personaje": "narrador",
-     "texto": "[warm gossiping friend, direct, cheeky smile] ¿Qué pollito le mandas a Nugget?",
-     "inicio": 0.03,
-     "sigue": true
-    }
-   ]
+   }
   }
  ]
 }

@@ -53,7 +53,8 @@
     "drama",
     "anuncio",
     "explicacion",
-    "espacial"
+    "espacial",
+    "epica"
    ],
    "description": "Estilo de motor/estilos.json: luz, ritmo, cámara y música"
   },
@@ -325,7 +326,23 @@
           "cubierto",
           "reloj",
           "grave",
-          "lampara"
+          "lampara",
+          "estampida",
+          "rugido",
+          "pio",
+          "pop",
+          "bote",
+          "salto",
+          "olla",
+          "tierra",
+          "rodar",
+          "choque",
+          "aire",
+          "grillos",
+          "redoble",
+          "goma",
+          "ping",
+          "platillo"
          ]
         },
         "t": {
@@ -1229,6 +1246,27 @@
           "type": "string"
          },
          "description": "Cómo se escribe en el subtítulo lo que se dice en letra: {\"cien mil\": \"100.000\"}"
+        },
+        "pausas": {
+         "type": "array",
+         "description": "Silencios dentro de una frase ya grabada: [{\"tras\": \"pío\", \"dura\": 0.6}]",
+         "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+           "tras",
+           "dura"
+          ],
+          "properties": {
+           "tras": {
+            "type": "string"
+           },
+           "dura": {
+            "type": "number",
+            "minimum": 0
+           }
+          }
+         }
         }
        }
       }

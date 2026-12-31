@@ -409,6 +409,27 @@
           "type": "string"
          },
          "description": "Cómo se escribe en el subtítulo lo que se dice en letra: {\"cien mil\": \"100.000\"}"
+        },
+        "pausas": {
+         "type": "array",
+         "description": "Silencios dentro de una frase ya grabada: [{\"tras\": \"pío\", \"dura\": 0.6}]",
+         "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+           "tras",
+           "dura"
+          ],
+          "properties": {
+           "tras": {
+            "type": "string"
+           },
+           "dura": {
+            "type": "number",
+            "minimum": 0
+           }
+          }
+         }
         }
        }
       }
@@ -922,6 +943,62 @@
       "type": "number"
      },
      "description": "Volumen de la música por plano; 1 es lo normal"
+    },
+    "partes": {
+     "type": "array",
+     "description": "Estilo epica: qué suena desde cada plano",
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "desde",
+       "modo"
+      ],
+      "properties": {
+       "desde": {
+        "type": "string"
+       },
+       "t": {
+        "type": "number"
+       },
+       "modo": {
+        "enum": [
+         "comica",
+         "epica",
+         "tension",
+         "final"
+        ]
+       },
+       "fuerza": {
+        "type": "number"
+       }
+      }
+     }
+    },
+    "calla": {
+     "type": "array",
+     "description": "Tramos en silencio, para un chiste",
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "desde"
+      ],
+      "properties": {
+       "desde": {
+        "type": "string"
+       },
+       "t": {
+        "type": "number"
+       },
+       "hasta": {
+        "type": "string"
+       },
+       "hasta_t": {
+        "type": "number"
+       }
+      }
+     }
     }
    }
   },
