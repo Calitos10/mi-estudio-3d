@@ -71,7 +71,7 @@ function encuadre(t) {
 window.dibujar = t => {
   if (plano.negro) { r.setRenderTarget(null); r.setClearColor('#000000', 1); return r.clear(); }
   const n = plano.camara.pulso ?? 0, q0 = encuadre(t);
-  const tiembla = i => n * (Math.sin(t * 1.7 + fases[i]) + .5 * Math.sin(t * 3.9 + fases[i + 3]));
+  const tf = t + (plano.fase ?? 0), tiembla = i => n * (Math.sin(tf * 1.7 + fases[i]) + .5 * Math.sin(tf * 3.9 + fases[i + 3]));
   c.position.copy(q0.pos).add(new T.Vector3(tiembla(0), tiembla(1), 0));
   c.lookAt(q0.mira.clone().add(new T.Vector3(tiembla(2) * .5, 0, 0))); if (q0.inclina) c.rotateZ(q0.inclina * Math.PI / 180); if (c.fov !== q0.fov) { c.fov = q0.fov; c.updateProjectionMatrix(); }
   if (cine?.lente) { const f = q0.foco; c.updateMatrixWorld(); cine.lente.foco = Math.max(.12, f ? (f.length === 3 ? -v(f).applyMatrix4(c.matrixWorldInverse).z : f[0]) : c.position.distanceTo(q0.mira)); }
@@ -118,7 +118,7 @@ async function poblar(p, objetos, actores, semilla) {
   }
   if (puestos.length) await document.fonts.load('40px Oswald').catch(() => { });
   const gente = [], lamparas = [];
-  for (const [i, q] of (p.actores ?? []).entries()) { const a = await crearActor(actores[q.modelo], q, semilla * 31 + i * 977); s.add(a.raiz); gente.push(a); }
+  for (const [i, q] of (p.actores ?? []).entries()) { const a = await crearActor(actores[q.modelo], { fase: p.fase ?? 0, ...q }, semilla * 31 + i * 977); s.add(a.raiz); gente.push(a); }
   for (const l of [...(p.luces ?? [])].sort((a, b) => !!a.rejilla - !!b.rejilla)) { // luces propias del plano, para personajes y objetos
     if (l.foco) { // linterna o rendija: sombras nítidas, como las rayas que deja una puerta de lamas
       const o = new T.SpotLight(l.color, l.fuerza, l.corta ?? 0, l.foco * Math.PI / 360, .5, 2); o.position.copy(v(l.desde)); o.target.position.copy(v(l.hacia)); s.add(o, o.target); if (l.con) lamparas.push([o, l]);

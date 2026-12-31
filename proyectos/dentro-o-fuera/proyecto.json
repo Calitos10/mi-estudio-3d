@@ -595,6 +595,7 @@
    "id": "p02",
    "escenario": "escondite",
    "duracion": 8,
+   "fase": 3,
    "sala": "pasillo",
    "sonido": "casa",
    "acabado": {
@@ -607,10 +608,29 @@
    "camara": {
     "fov": 41,
     "pulso": 0.004,
-    "desenfoque": 0.018000000000000002,
+    "desenfoque": 0.0084,
     "claves": [
      {
       "t": 0,
+      "pos": [
+       -0.27,
+       0.92,
+       1.18
+      ],
+      "mira": [
+       0.95,
+       0.748,
+       1.05
+      ],
+      "foco": [
+       0.95,
+       0.878,
+       1.05
+      ],
+      "fov": 41
+     },
+     {
+      "t": 1.3,
       "pos": [
        -0.27,
        0.92,
@@ -792,7 +812,7 @@
       {
        "t": 0,
        "emocion": "ilusion",
-       "fuerza": 0.9,
+       "fuerza": 1.1,
        "dura": 0.05
       },
       {
@@ -837,9 +857,9 @@
        "t": 0,
        "dura": 0.05,
        "giro": [
-        -1.372,
+        -5.372,
         1.666,
-        0
+        6
        ]
       },
       {
@@ -856,8 +876,8 @@
        "dura": 0.9,
        "giro": [
         2.598,
-        62,
-        0
+        32,
+        2
        ]
       },
       {
@@ -884,7 +904,7 @@
        "t": 0,
        "dura": 0.25,
        "giro": [
-        0,
+        7,
         0,
         0
        ]
@@ -1434,6 +1454,7 @@
    "id": "p03",
    "escenario": "escondite",
    "duracion": 7.4,
+   "fase": 11,
    "sala": "pasillo",
    "sonido": "casa",
    "acabado": {
@@ -1444,28 +1465,28 @@
    "altura_subtitulos": 0.79,
    "corte": 0.1,
    "camara": {
-    "fov": 40,
+    "fov": 38,
     "pulso": 0.004,
-    "desenfoque": 0.018000000000000002,
+    "desenfoque": 0.0084,
     "claves": [
      {
       "t": 0,
       "pos": [
        -0.2,
        0.92,
-       0.99
+       0.97
       ],
       "mira": [
        0.95,
-       0.8,
-       1.1
+       0.79,
+       1.14
       ],
       "foco": [
        0.95,
        0.878,
        1.05
       ],
-      "fov": 40
+      "fov": 38
      },
      {
       "t": 0.45,
@@ -1642,8 +1663,14 @@
       {
        "t": 0,
        "emocion": "miedo",
-       "fuerza": 0.8,
+       "fuerza": 1,
        "dura": 0.05
+      },
+      {
+       "t": 0.04,
+       "emocion": "miedo",
+       "fuerza": 0.8,
+       "dura": 0.25
       },
       {
        "t": 0.45,
@@ -1674,6 +1701,15 @@
       {
        "t": 0,
        "dura": 0.05,
+       "giro": [
+        -4.461,
+        -6.384,
+        5
+       ]
+      },
+      {
+       "t": 0.04,
+       "dura": 0.25,
        "giro": [
         7.046,
         -38.293,
@@ -1723,6 +1759,15 @@
        "dura": 0.25,
        "giro": [
         0,
+        0,
+        0
+       ]
+      },
+      {
+       "t": 0.04,
+       "dura": 0.45,
+       "giro": [
+        0,
         -11.701,
         0
        ]
@@ -1767,6 +1812,10 @@
      "mira": [
       {
        "t": 0,
+       "a": "camara"
+      },
+      {
+       "t": 0.04,
        "a": [
         0,
         0.62,
@@ -1804,6 +1853,48 @@
        "dura": 0.05,
        "lado": "der",
        "en": [
+        0.813,
+        0.633,
+        1.004
+       ],
+       "dedos": [
+        0.006,
+        0.62,
+        0.802
+       ],
+       "palma": [
+        1.005,
+        0,
+        0.03
+       ],
+       "forma": "coger"
+      },
+      {
+       "t": -1,
+       "dura": 0.05,
+       "lado": "izq",
+       "en": [
+        0.801,
+        0.628,
+        1.111
+       ],
+       "dedos": [
+        -0.106,
+        0.55,
+        -0.795
+       ],
+       "palma": [
+        0.991,
+        0,
+        -0.17
+       ],
+       "forma": "coger"
+      },
+      {
+       "t": 0.04,
+       "dura": 0.5,
+       "lado": "der",
+       "en": [
         0.776,
         0.699,
         0.775
@@ -1821,8 +1912,8 @@
        "forma": "abierta"
       },
       {
-       "t": -1,
-       "dura": 0.05,
+       "t": 0.04,
+       "dura": 0.5,
        "lado": "izq",
        "en": [
         0.839,
@@ -1935,7 +2026,8 @@
        ],
        "forma": "abierta"
       }
-     ]
+     ],
+     "temblor": 0.5
     },
     {
      "personaje": "otra",
@@ -2652,7 +2744,7 @@
    "camara": {
     "fov": 38,
     "pulso": 0.004,
-    "desenfoque": 0.018000000000000002,
+    "desenfoque": 0.0108,
     "claves": [
      {
       "t": 0,
@@ -3240,7 +3332,8 @@
   {
    "id": "p06",
    "escenario": "escondite",
-   "duracion": 9.933333333333334,
+   "duracion": 9.866666666666667,
+   "fase": 5.367,
    "sala": "pasillo",
    "sonido": "casa",
    "acabado": {
@@ -3251,7 +3344,7 @@
    "altura_subtitulos": 0.79,
    "corte": 0.3,
    "camara": {
-    "fov": 36,
+    "fov": 38,
     "pulso": 0.004,
     "desenfoque": 0.0108,
     "claves": [
@@ -3263,16 +3356,16 @@
        1.21
       ],
       "mira": [
-       0.24,
-       0.79,
-       0.34
+       0.27,
+       0.765,
+       0.38
       ],
       "foco": [
        0.34,
        0.878,
        0.38
       ],
-      "fov": 36
+      "fov": 38
      },
      {
       "t": 1.75,
@@ -3481,14 +3574,14 @@
      "emociones": [
       {
        "t": 0,
-       "emocion": "miedo",
-       "fuerza": 0.6,
+       "emocion": "sospecha",
+       "fuerza": 0.4,
        "dura": 0.05
       },
       {
        "t": 0.9,
-       "emocion": "sorpresa",
-       "fuerza": 0.6,
+       "emocion": "miedo",
+       "fuerza": 0.8,
        "dura": 0.4
       }
      ],

@@ -282,6 +282,22 @@
       0.92,
       1.18
      ],
+     "mira": "ines",
+     "mueve": [
+      0,
+      -0.13,
+      0
+     ],
+     "foco": "ines",
+     "fov": 41
+    },
+    {
+     "t": 1.3,
+     "pos": [
+      -0.27,
+      0.92,
+      1.18
+     ],
      "mira": [
       0.95,
       0.76,
@@ -341,9 +357,15 @@
      {
       "t": 0,
       "emocion": "ilusion",
-      "fuerza": 0.9,
+      "fuerza": 1.1,
       "mira": "camara",
-      "gesto": "asustar"
+      "gesto": "asustar",
+      "inclina": 7,
+      "cabeza": [
+       -4,
+       0,
+       6
+      ]
      },
      {
       "t": 0.9,
@@ -376,7 +398,12 @@
       "fuerza": 0.45,
       "dura": 0.9,
       "mira": "escalera",
-      "inquieto": 4.2
+      "inquieto": 4.2,
+      "cabeza": [
+       0,
+       -30,
+       2
+      ]
      },
      {
       "t": 4.5,
@@ -455,11 +482,12 @@
      "texto": "[scared, nervous, voice trembling, fast] ¡Esa no soy yo!"
     }
    ],
-   "nitido": 0.75,
+   "nitido": 0.35,
    "ver": {
     "teo": [],
     "otra": []
-   }
+   },
+   "sigue": true
   },
   {
    "plano": "libre",
@@ -471,15 +499,15 @@
      "pos": [
       -0.2,
       0.92,
-      0.99
+      0.97
      ],
      "mira": [
       0.95,
-      0.8,
-      1.1
+      0.79,
+      1.14
      ],
      "foco": "ines",
-     "fov": 40
+     "fov": 38
     },
     {
      "t": 0.45,
@@ -532,10 +560,24 @@
      {
       "t": 0,
       "emocion": "miedo",
+      "fuerza": 1,
+      "mira": "camara",
+      "gesto": "pecho",
+      "cabeza": [
+       -3,
+       0,
+       5
+      ],
+      "temblor": 0.5
+     },
+     {
+      "t": 0.04,
+      "emocion": "miedo",
       "fuerza": 0.8,
       "mira": "puerta",
       "gesto": "apartar",
-      "hacia": "puerta"
+      "hacia": "puerta",
+      "dura": 0.25
      },
      {
       "t": 0.45,
@@ -642,12 +684,13 @@
      "texto": "[frustrated, offended, almost crying] ¡Que no soy yo!"
     }
    ],
-   "nitido": 0.75,
+   "nitido": 0.35,
    "ver": {
     "teo": [],
     "otra": []
    },
-   "estela": 0.5
+   "estela": 0.5,
+   "sigue": true
   },
   {
    "plano": "libre",
@@ -946,7 +989,7 @@
      "texto": "[whispering, chilled, swallowing] Vale…"
     }
    ],
-   "nitido": 0.75,
+   "nitido": 0.45,
    "ver": {
     "teo": [],
     "otra": []
@@ -954,7 +997,7 @@
   },
   {
    "plano": "libre",
-   "dura": 9.93,
+   "dura": 9.86,
    "cola": 0.3,
    "camara": [
     {
@@ -965,12 +1008,12 @@
       1.21
      ],
      "mira": [
-      0.24,
-      0.79,
-      0.34
+      0.27,
+      0.765,
+      0.38
      ],
      "foco": "ines",
-     "fov": 36
+     "fov": 38
     },
     {
      "t": 1.75,
@@ -1052,15 +1095,15 @@
     "ines": [
      {
       "t": 0,
-      "emocion": "miedo",
-      "fuerza": 0.6,
+      "emocion": "sospecha",
+      "fuerza": 0.4,
       "mira": "rendija",
       "gesto": "libre"
      },
      {
       "t": 0.9,
-      "emocion": "sorpresa",
-      "fuerza": 0.6,
+      "emocion": "miedo",
+      "fuerza": 0.8,
       "mira": "rendija",
       "gesto": "pecho",
       "dura": 0.4
@@ -1126,7 +1169,8 @@
       2.15
      ]
     ]
-   }
+   },
+   "sigue": true
   },
   {
    "plano": "libre",

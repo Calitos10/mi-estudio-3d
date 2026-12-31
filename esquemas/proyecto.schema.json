@@ -1318,6 +1318,11 @@
      "libre": {
       "type": "boolean",
       "description": "Cámara llevada por el guion: el revisor no la juzga"
+     },
+     "fase": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Segundos que ya lleva la toma cuando el plano sigue al anterior"
      }
     }
    }

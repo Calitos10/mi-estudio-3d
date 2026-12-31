@@ -1040,6 +1040,10 @@
       "type": "number",
       "minimum": 0,
       "description": "Estela al girar rápido la cámara en un plano libre: 0 nada, 1 la de una cámara de cine"
+     },
+     "sigue": {
+      "type": "boolean",
+      "description": "El plano sigue al anterior sin corte: la respiración y el pulso de la cámara no vuelven a empezar"
      }
     }
    }

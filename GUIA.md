@@ -31,6 +31,7 @@ Para el usuario: escribe la idea en el chat («una comedia de 25 s en una cocina
 - Voz `por`: `cuarto` (al otro lado de una puerta) y `detras` (quien lleva la cámara). Con estas dos la boca sí se mueve si se ve.
 - Ruidos: `cruje`, `tela`, `impacto`, `giro`, `paso`, `pomo`. Ambiente: `casa`.
 - Decorado: `luz_actores.fijas` son lámparas que no se mueven con la cámara; con `foco` dan sombra nítida, y `dan_sombra` dice qué piezas la proyectan (las rayas de la puerta de lamas).
+- `"sigue": true` en una escena la une a la anterior sin salto: copia en su primera clave la cámara, el gesto y la postura con que acabó la otra; la respiración y el pulso siguen solos.
 
 ## Decorados nuevos
 Primero `bash fabricas/preparar.sh` (menos de un minuto): instala Blender para Python en `.cache/blender` y dice qué `python` usar abajo.
