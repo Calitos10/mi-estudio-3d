@@ -4,7 +4,7 @@ Encargo: vídeo nuevo, capítulo 1 de una comedia romántica por capítulos. Ver
 
 Idea: Vega se ha enamorado del ascensor de su oficina. Cree que es una inteligencia artificial, pero es Óscar, escondido en el cuarto de máquinas, justo encima.
 
-Estado: paso 1 aprobado, con las cinco propuestas: «Planta doce» deformada en el 10a con la misma grabación, diálogos solo en bocadillo (Óscar, verde), Ricky de narrador con voces nuevas para los demás, y se mantiene «Mañana se hace lo que digáis». **Paso 2 entregado, pendiente de aprobación** (hojas en `diseno/`, voces y música en `muestras-voz/`). Voz gastada: 1.040 caracteres. Rama: `claude/confident-cerf-zi32re` (sale de `main` y añade `claude/happy-franklin-7pi6on`).
+Estado: paso 1 aprobado, con las cinco propuestas: «Planta doce» deformada en el 10a con la misma grabación, diálogos solo en bocadillo (Óscar, verde), Ricky de narrador con voces nuevas para los demás, y se mantiene «Mañana se hace lo que digáis». Pasos 2 y 3 aprobados. **Paso 4 entregado, pendiente de opinión** (vídeo, SRT, portada y publicación en `salida/`). Voz gastada: 1.040 caracteres. Rama: `claude/confident-cerf-zi32re` (sale de `main` y añade `claude/happy-franklin-7pi6on`).
 
 ## Guion por planos (57 s, 25 cortes; tiempos calculados a 14,5 letras por segundo, se ajustan al grabar)
 Frases exactas del usuario; con interpretación en `voz.json`. N = narrador, A = ascensor, V = Vega, O = Óscar.
