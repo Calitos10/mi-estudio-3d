@@ -8,7 +8,7 @@ import { ajustar, ass, lineas, srt, trocear } from '../motor/subtitulos.mjs';
 import { contarCaracteres, explicar, generarVoz, rutaVoz, sinEtiquetas, tiemposEstimados } from '../motor/voz.mjs';
 import { ajustarLetras, habla } from '../motor/habla.mjs';
 import { medir, mezclar } from '../motor/montaje.mjs';
-import { ejecutar } from '../motor/util.mjs';
+import { ejecutar, leerJSON } from '../motor/util.mjs';
 const raiz = path.resolve(import.meta.dirname, '..'), ej = () => JSON.parse(fs.readFileSync(path.join(raiz, 'proyectos/prueba-minima/proyecto.json')));
 
 test('acepta el proyecto de ejemplo y rechaza los erróneos', () => {
@@ -205,4 +205,21 @@ test('lluvia, trueno, cubiertos, reloj y música grave suenan sin saturar', asyn
   const { escribirSonidos } = await import('../motor/sonidos.mjs'), f = path.join(os.tmpdir(), `ruido-${process.pid}.wav`);
   for (const tipo of ['lluvia', 'trueno', 'cubierto', 'reloj', 'grave']) { const b = fs.readFileSync(escribirSonidos([{ tipo, inicio: 0, dur: 2, vol: 1 }], 2, 3, f)); let p = 0; for (let i = 44; i < b.length; i += 4) p = Math.max(p, Math.abs(b.readFloatLE(i))); assert.ok(p > .05 && p < 2.5, `${tipo}: pico ${p}`); }
   fs.rmSync(f);
+});
+test('plano libre: la cámara sigue el guion, el personaje anda y se queda donde llegó, y los gestos de manos salen', async () => {
+  const { dirigir, juzgar } = await import('../motor/director.mjs'), g = { titulo: 'x', categoria: 'terror', escenario: 'escondite', personajes: { i: { nombre: 'I', color: '#ffffff', modelo: 'ines', sitio: 'junto-a-teo' }, o: { nombre: 'O', color: '#ffd84a', modelo: 'ines', sitio: 'otro-lado', quieto: true, cursiva: true } }, subtitulos: { progresivo: true }, escenas: [
+    { plano: 'libre', dura: 4, camara: [{ t: 0, pos: [-.3, .93, 1.2], mira: 'puerta' }, { t: 1, pos: [-.3, .93, 1.2], mira: 'i', mueve: [0, -.1, 0], fov: 30 }], actuan: { i: [{ gesto: 'pecho', inquieto: 1 }, { t: 1.5, mira: 'camara', gesto: 'contar', dedos: 3, anda: { a: 'junto-a-la-puerta', dura: 1 } }, { t: 3, mira: 'o', solo_ojos: true, gesto: 'silencio' }] } },
+    { plano: 'libre', dura: 1, camara: [{ t: 0, pos: [0, .9, 1.2], mira: 'i' }] }] };
+  const p = validar(dirigir(g, { duracionVoz: () => 1 })), [a, b] = p.planos, i = a.actores[0], sitio = leerJSON(path.join(raiz, 'biblioteca/escenarios/escondite/escenario.json')).sitios['junto-a-la-puerta'];
+  assert.deepEqual(i.pasos, [{ t: 1.5, dura: 1, a: sitio.pos, giro: sitio.giro }]); assert.deepEqual(b.actores[0].pos, sitio.pos); assert.ok(i.manos.some(m => m.forma === 'tres') && i.manos.some(m => m.forma === 'indice') && i.manos.some(m => Array.isArray(m.forma)));
+  assert.ok(a.camara.sin_rebote && a.camara.estela > 0 && a.camara.claves[1].fov === 30); assert.equal(i.cabeza.length, 2); assert.ok(a.actores[1].quieto); assert.ok(a.luces.some(l => l.foco && l.sombra)); assert.equal(juzgar([{ actores: [{ personaje: 'i', dentro: 0, tapado: 1, luz: 0 }] }], a).nota, 0);
+  assert.throws(() => dirigir({ ...g, escenas: [{ plano: 'libre', dura: 1 }] }, { duracionVoz: () => 1 }), /camara/); assert.throws(() => dirigir({ ...g, escenas: [{ ...g.escenas[0], actuan: { i: [{ anda: { a: 'luna' } }] } }] }, { duracionVoz: () => 1 }), /luna/);
+});
+test('subtítulos por palabras: aparecen a su tiempo, sin perder texto, con cursiva y rótulos de colores', () => {
+  const s = trocear({ letras: [...'No se abre.'], inicio: [...'No se abre.'].map((_, i) => i * .1), fin: [...'No se abre.'].map((_, i) => i * .1 + .1) }, 22).map(x => ({ ...x, color: '#ffd84a', cursiva: true })), t = ass(s, [1080, 1920], { ...leerJSON(path.join(raiz, 'config/config.json')).subtitulos, progresivo: true }, [{ texto: '¿DENTRO o FUERA?', inicio: 0, fin: 1, colores: { DENTRO: '#ff0000' }, salta: true }]);
+  const l = t.split('\n').filter(x => x.startsWith('Dialogue')); assert.match(l[0], /\\fax/); assert.match(l[0], /\\t\(270,350/); assert.equal(l[0].split(',S,')[1].replace(/\{[^}]*\}/g, ''), 'No se abre.'); assert.match(l[1], /\\c&H000000FF&\}DENTRO/);
+});
+test('los sonidos de la casa salen siempre iguales y no saturan', async () => {
+  const { escribirSonidos } = await import('../motor/sonidos.mjs'), f = path.join(os.tmpdir(), `casa-${process.pid}.wav`), l = ['casa', 'cruje', 'tela', 'impacto', 'giro'].map((tipo, i) => ({ tipo, inicio: i, dur: 1, vol: .3 })); escribirSonidos(l, 7, 3, f); const a = fs.readFileSync(f); escribirSonidos(l, 7, 3, f); assert.ok(a.equals(fs.readFileSync(f)));
+  const x = new Float32Array(a.buffer.slice(a.byteOffset + 44)); for (let i = 0; i < 5; i++) assert.ok(x.subarray(i * 48000, (i + 1) * 48000).some(v => Math.abs(v) > .004), l[i].tipo); assert.ok(x.every(v => Math.abs(v) < .8)); fs.rmSync(f);
 });

@@ -1,0 +1,371 @@
+{
+ "nombre": "Casa del escondite: pasillo con escalera y cuarto tras una puerta de lamas",
+ "fondo": "#040306",
+ "sin_sombra": [
+  "puerta",
+  "cuarto",
+  "pantalla",
+  "cortina"
+ ],
+ "dan_sombra": [
+  "puerta"
+ ],
+ "luces": [
+  {
+   "tipo": "cielo",
+   "color": "#7d86b8",
+   "suelo": "#3a2418",
+   "fuerza": 0.16
+  }
+ ],
+ "ambiente": {
+  "lampara": 1,
+  "cuarto": 1,
+  "luna": 0.6
+ },
+ "salas": {
+  "pasillo": {
+   "min": [
+    -1.15,
+    0,
+    0
+   ],
+   "max": [
+    4.9,
+    2.75,
+    2.0
+   ],
+   "centro": [
+    1.0,
+    1.1,
+    1.0
+   ]
+  },
+  "cuarto": {
+   "min": [
+    -1.9,
+    0,
+    -3.4
+   ],
+   "max": [
+    1.8,
+    2.75,
+    -0.1
+   ],
+   "centro": [
+    0,
+    1.1,
+    -1.6
+   ]
+  }
+ },
+ "espejos": {
+  "suelo": {
+   "mallas": [
+    "suelo"
+   ],
+   "punto": [
+    0,
+    0,
+    0
+   ],
+   "normal": [
+    0,
+    1,
+    0
+   ]
+  }
+ },
+ "acabado": {
+  "exposicion": 1.75,
+  "brillo": 0.16,
+  "umbral": 1.5,
+  "saturacion": 1.02,
+  "contraste": 1.08,
+  "vineta": 0.36
+ },
+ "sitios": {
+  "junto-a-teo": {
+   "pos": [
+    0.95,
+    1.05
+   ],
+   "giro": -86
+  },
+  "junto-a-la-puerta": {
+   "pos": [
+    0.34,
+    0.38
+   ],
+   "giro": -64
+  },
+  "fondo-del-cuarto": {
+   "pos": [
+    0.8,
+    -2.15
+   ],
+   "giro": -40
+  },
+  "otro-lado": {
+   "pos": [
+    -0.1,
+    -1.0
+   ],
+   "giro": 2
+  },
+  "escondite": {
+   "pos": [
+    -0.3,
+    1.2
+   ],
+   "giro": 174,
+   "altura": 0.84
+  },
+  "escondite-atras": {
+   "pos": [
+    -0.36,
+    1.56
+   ],
+   "giro": 172,
+   "altura": 0.82
+  },
+  "pegada-a-la-puerta": {
+   "pos": [
+    -0.17,
+    -0.5
+   ],
+   "giro": 4
+  }
+ },
+ "detalles": {
+  "escalera": {
+   "en": [
+    2.9,
+    0.75,
+    1.35
+   ],
+   "desde": [
+    -1.6,
+    0.2,
+    -0.1
+   ]
+  },
+  "puerta": {
+   "en": [
+    0.0,
+    0.62,
+    -0.05
+   ],
+   "desde": [
+    -0.2,
+    0.25,
+    1.2
+   ]
+  },
+  "zapatillas": {
+   "en": [
+    -0.1,
+    0.05,
+    -0.96
+   ],
+   "desde": [
+    -0.2,
+    0.6,
+    1.6
+   ]
+  },
+  "lampara": {
+   "en": [
+    2.45,
+    0.9,
+    0.27
+   ],
+   "desde": [
+    -1,
+    0.1,
+    0.6
+   ]
+  },
+  "rendija": {
+   "en": [
+    -0.3,
+    0.86,
+    -0.02
+   ],
+   "desde": [
+    -0.1,
+    0.1,
+    1
+   ]
+  }
+ },
+ "generales": [
+  {
+   "pos": [
+    -0.3,
+    0.95,
+    1.25
+   ],
+   "mira": [
+    0.0,
+    0.6,
+    -1.0
+   ],
+   "fov": 48
+  }
+ ],
+ "luz_actores": {
+  "fijas": [
+   {
+    "color": "#ffc48a",
+    "fuerza": 2.6,
+    "desde": [
+     2.45,
+     1.0,
+     0.3
+    ],
+    "hacia": [
+     0.35,
+     0.55,
+     0.85
+    ],
+    "foco": 112,
+    "sombra": true,
+    "borde": 5,
+    "corta": 3.2,
+    "con": "lampara"
+   },
+   {
+    "color": "#ffcfa6",
+    "fuerza": 1.05,
+    "desde": [
+     -0.75,
+     1.45,
+     1.0
+    ],
+    "hacia": [
+     0.9,
+     0.85,
+     1.0
+    ],
+    "punto": true,
+    "corta": 3.0,
+    "con": "lampara"
+   },
+   {
+    "color": "#9fb0ee",
+    "fuerza": 0.55,
+    "desde": [
+     1.6,
+     2.3,
+     1.9
+    ],
+    "hacia": [
+     0.6,
+     0.8,
+     0.8
+    ],
+    "con": "luna"
+   },
+   {
+    "color": "#ffc48a",
+    "fuerza": 3.4,
+    "desde": [
+     -0.75,
+     1.9,
+     -1.35
+    ],
+    "hacia": [
+     -0.05,
+     0.45,
+     -0.85
+    ],
+    "foco": 110,
+    "sombra": true,
+    "borde": 5,
+    "corta": 2.4,
+    "con": "cuarto"
+   },
+   {
+    "color": "#ffb060",
+    "fuerza": 26,
+    "desde": [
+     -0.75,
+     0.16,
+     -1.75
+    ],
+    "hacia": [
+     0.36,
+     0.86,
+     0.42
+    ],
+    "foco": 30,
+    "sombra": true,
+    "corta": 4.6,
+    "con": "cuarto",
+    "rejilla": true
+   }
+  ]
+ },
+ "origen": "Creado por código: fabricas/escenarios/decorado.py escondite.json",
+ "licencia": "Propio",
+ "modelo": "modelo.glb",
+ "capas": [
+  "lampara",
+  "cuarto",
+  "luna"
+ ],
+ "pases": {
+  "muros": {
+   "lampara": "lampara-muros.exr",
+   "cuarto": "cuarto-muros.exr",
+   "luna": "luna-muros.exr"
+  },
+  "suelo": {
+   "lampara": "lampara-suelo.exr",
+   "cuarto": "cuarto-suelo.exr",
+   "luna": "luna-suelo.exr"
+  },
+  "cuarto": {
+   "lampara": "lampara-cuarto.exr",
+   "cuarto": "cuarto-cuarto.exr",
+   "luna": "luna-cuarto.exr"
+  },
+  "puerta": {
+   "lampara": "lampara-puerta.exr",
+   "cuarto": "cuarto-puerta.exr",
+   "luna": "luna-puerta.exr"
+  },
+  "cortina": {
+   "lampara": "lampara-cortina.exr",
+   "cuarto": "cuarto-cortina.exr",
+   "luna": "luna-cortina.exr"
+  },
+  "muebles": {
+   "lampara": "lampara-muebles.exr",
+   "cuarto": "cuarto-muebles.exr",
+   "luna": "luna-muebles.exr"
+  },
+  "pantalla": {
+   "lampara": "lampara-pantalla.exr",
+   "cuarto": "cuarto-pantalla.exr",
+   "luna": "luna-pantalla.exr"
+  },
+  "escalera": {
+   "lampara": "lampara-escalera.exr",
+   "cuarto": "cuarto-escalera.exr",
+   "luna": "luna-escalera.exr"
+  },
+  "cuadros": {
+   "lampara": "lampara-cuadros.exr",
+   "cuarto": "cuarto-cuadros.exr",
+   "luna": "luna-cuadros.exr"
+  },
+  "cuarto-muebles": {
+   "lampara": "lampara-cuarto-muebles.exr",
+   "cuarto": "cuarto-cuarto-muebles.exr",
+   "luna": "luna-cuarto-muebles.exr"
+  }
+ },
+ "piezas": {}
+}

@@ -1,6 +1,6 @@
 """Personajes estilizados hechos por código. Diseño propio.
-Uso: python personaje.py <nora|tomas|amparo|leo> <gesto> [--paso cm] salida.png     (hoja de diseño)
-     python personaje.py <nora|tomas|amparo|leo> exportar [--paso cm] carpeta        (modelo animable para el motor; el bueno, con --paso .08)
+Uso: python personaje.py <nora|tomas|amparo|leo|ines|teo> <gesto> [--paso cm] salida.png     (hoja de diseño)
+     python personaje.py <nora|tomas|amparo|leo|ines|teo> exportar [--paso cm] carpeta        (modelo animable para el motor; el bueno, con --paso .08)
 Centímetros. Origen: centro de la cabeza. X derecha, Y arriba, Z hacia delante."""
 import sys, math
 import numpy as np
@@ -40,6 +40,15 @@ P = {
  'leo': dict(piel=(.64, .37, .265), rubor=(.66, .23, .17), labio=(.47, .175, .14), iris=(.115, .055, .025), pelo=(.020, .014, .012), ropa=(.66, .61, .51), ropa2=(.7, .7, .7),
    ancho=6.65, menton=(0, -7.5, 3.5, 2.35), mandibula=(5.1, 6.0, 5.7), pomulo=2.45, nariz=(.52, .98, 8.75), ala=.60, cuello=2.85, hombro=11.1, ojo=1.86, ceja=.36, labios=.46,
    peinado='flequillo', escote=True, an=.86, alto=167, estira=1.12, grueso=1.06, cadera=89, rodilla=47.5, brazos=(28.5, 25), mano=1.05, dedo=1.04, pantalon=(.050, .052, .060), zapato=(.30, .28, .25), parpado=.20),
+
+ # Niños: cabeza grande, ojos enormes y cuerpo pequeño. Cuerpo, trenzas y manos articuladas en infantil.py
+ 'ines': dict(piel=(.74, .415, .280), rubor=(.76, .17, .10), colorete=.62, labio=(.55, .16, .125), iris=(.075, .30, .085), pelo=(.33, .056, .011), ropa=(.61, .285, .022), ropa2=(.40, .022, .020),
+   ancho=7.75, menton=(0, -5.0, 3.6, 3.0), mandibula=(6.7, 5.5, 6.2), pomulo=3.25, nariz=(.24, .64, 7.95), ala=.26, cuello=2.15, hombro=8.6, ojo=2.55, ceja=.23, labios=.34,
+   parpado=.10, peinado='trenzas', nino=True, ox=3.50, oy=.15, oz=4.85, cuenca=1.05, frente=.55, arco=3.0, cejay=3.45, boca=-4.55, ancho_boca=1.95, nariz_y=-2.10, puente=5.6, hondo=.95, pecas=(.42, .150, .070), pestana=(.055, .020, .012), iris_ang=(.31, .675),
+   an=.80, alto=88, cadera=41, rodilla=23, brazos=(14.6, 13.6), mano=.80, dedo=1.16, parpado=.04, zapato=(.42, .022, .020), zapato2=(.035, .165, .050), boton=(.80, .72, .55)),
+ 'teo': dict(piel=(.66, .375, .265), rubor=(.68, .20, .14), labio=(.5, .17, .13), iris=(.1, .06, .03), pelo=(.03, .02, .01), ropa=(.012, .026, .085), ropa2=(.020, .042, .125),
+   ancho=7.75, menton=(0, -5.0, 3.6, 3.0), mandibula=(6.7, 5.5, 6.2), pomulo=3.25, nariz=(.30, .80, 8.25), ala=.36, cuello=2.15, hombro=9.0, ojo=2.55, ceja=.27, labios=.44,
+   peinado='trenzas', nino=True, solo_brazos=True, ox=3.50, oy=.15, oz=4.85, an=.80, alto=92, cadera=42, rodilla=23, brazos=(16.5, 15.5), mano=.86, dedo=1.14),
 }[QUIEN]
 FINO = QUIEN != 'tomas'                                    # familia de proporciones: la de Nora (fina) o la de Tomás (ancha)
 PEINADO, CHAQUETA = P.get('peinado', 'rizos' if FINO else 'calva'), P.get('chaqueta', not FINO)
@@ -50,21 +59,21 @@ G = {'neutro': dict(abre=0, parpado=.44, ceja=.05, frunce=0, comisura=.30, mira=
      'exportar': dict(abre=.30, mand=0, parpado=.20, ceja=0, frunce=0, comisura=0, mira=(0, 0)),
      'enfado': dict(abre=.12, parpado=.5, ceja=-.55, frunce=-.8, comisura=-.35, mira=(0, 0))}[GESTO]
 G.setdefault('mand', G['abre'])
-OX, OY, OZ, OR = 3.15, .9, 5.35 if FINO else 5.5, P['ojo']
+OX, OY, OZ, OR = P.get('ox', 3.15), P.get('oy', .9), P.get('oz', 5.35 if FINO else 5.5), P['ojo']; KC, ARCO, CEJAY = P.get('cuenca', 1), P.get('arco', 3.), P.get('cejay', 3.05)
 
 def craneo(p):
     q = par(p); q[..., 0] = np.sqrt(q[..., 0]**2 + .5) - .35 * np.exp(-q[..., 0]); m = P['menton']; a = 1.9 * G['mand']
     d = une(elip(p, (0, 2.6, -1.2), (P['ancho'], 8.3, 8.4)), elip(p, (0, -3.4 - a * .35, 1.0), P['mandibula']), 3.2)
     d = une(d, L(p - V(m[0], m[1] - a, m[2] - .25 * a)) - m[3], 2.6)
     d = une(d, L(q - (V(3.75, -1.7, 3.95) if FINO else V(4.0, -2.2, 3.9))) - P['pomulo'], 2.6)
-    d = quita(d, elip(q, (3.3, 1.1, 8.3), (2.5, 1.9, 1.35 if FINO else 1.6)), 1.6)                       # cuencas
-    d = une(d, cap(q, (1.2, 3.0, 6.75), (4.6, 3.1, 5.2), .75, .6), 1.5)                   # arco de las cejas
+    d = quita(d, elip(q, (OX + .15, OY + .2, 8.3), (2.5 * KC, 1.9 * KC, P.get('hondo', 1.35 if FINO else 1.6))), 1.6)                       # cuencas
+    d = une(d, cap(q, (1.2, ARCO, 6.75 - P.get('frente', 0)), (4.6, ARCO + .1, 5.2 - P.get('frente', 0)), .75, .6), 1.5)                   # arco de las cejas
     return d
 def superficie(x, y, f=None, ext=0):
     z = np.linspace(13, 0, 1301); v = (f or craneo)(np.stack([np.full_like(z, x), np.full_like(z, y), z], -1)); i = np.argmax(v < ext); return z[i]
 def sobre(x, y, d=0): return V(x, y, superficie(x, y) + d)
-BY = -4.05 if FINO else -4.45      # altura de la boca
-ANB = 2.25 if FINO else 2.35
+BY = P.get('boca', -4.05 if FINO else -4.45)      # altura de la boca
+ANB = P.get('ancho_boca', 2.25 if FINO else 2.35)
 def linea_boca(s, n=9):
     """s=+1 labio superior, -1 inferior."""
     r = []
@@ -88,15 +97,15 @@ def parpados(p):
     if GESTO == 'exportar': return np.maximum(quita(casc - .03, -abre, .22), -(q[..., 2] + .9))   # borde redondeado
     return np.maximum(np.maximum(casc, abre), -(q[..., 2] + .9))
 def nariz(p):
-    q = par(p); a, b, z = P['nariz']; y = -1.75 if FINO else -2.0
-    d = une(cap(p, (0, 1.7, 7.0), (0, y + .5, z - .5), a, b * .82), L(p - V(0, y, z - .35)) - b, .7)
+    q = par(p); a, b, z = P['nariz']; y = P.get('nariz_y', -1.75 if FINO else -2.0)
+    d = une(cap(p, (0, 1.7, P.get('puente', 7.0)), (0, y + .5, z - .5), a, b * .82), L(p - V(0, y, z - .35)) - b, .7)
     d = une(d, elip(q, (b * .95, y - .22, z - 1.25), (P['ala'], P['ala'] * .85, P['ala'] * 1.15)), .45)
     return quita(d, elip(q, (b * .52, y - .98 * b, z - .85), (.30, .34, .5)), .25)
 def oreja(p):
     q = par(p) - V(P['ancho'] + .15, .1, -1.0); c, s = math.cos(.5), math.sin(.5); q = np.stack([q[..., 0] * c + q[..., 2] * s, q[..., 1], -q[..., 0] * s + q[..., 2] * c], -1)
     k = 1.0 if FINO else 1.22; d = elip(q, (0, 0, 0), (.62, 2.05 * k, 1.35 * k)); return quita(d, elip(q, (.62, .25, .1), (.5, 1.4 * k, .82 * k)), .35)
 def piel(p):
-    d = craneo(p); d = une(d, nariz(p), .75); d = une(d, oreja(p), .5)
+    d = craneo(p); d = une(d, nariz(p), 1.15 if P.get('nino') else .75); d = une(d, oreja(p), .5)
     d = une(d, cap(p, (0, -5.5, -1.6), (0, -15, -2.6), P['cuello'], P['cuello'] * 1.08), .9)
     d = np.minimum(d, 1e9); d = quita(d, L(par(p) - V(OX, OY, OZ)) - OR * 1.0, .12); d = une(d, parpados(p), .42)
     d = une(d, labios(p), .30)
@@ -139,6 +148,32 @@ if PEINADO == 'flequillo':                                                      
             if fi1 - fi0 < .3: continue
             sube = .055 + .035 * rnd.random() + .05 * max(0, q0[2]) / 8; r = .78 + .22 * rnd.random()
             RIZOS.append(([en(fi0 + (fi1 - fi0) * t, te + giro * (fi0 + (fi1 - fi0) * t), sube * math.sin(math.pi * (.12 + .76 * t))) for t in (0, .22, .45, .68, .86, 1)], [r * .6, r * .95, r, r * .85, r * .55, .12]))
+if PEINADO == 'trenzas':                                                                         # raya a un lado, mechones hacia dos trenzas y flequillo cruzado
+    CP, RP = V(0, 2.4, -1.2), V(P['ancho'] + .55, 8.95, 9.0); RAYA = 1.9
+    def en3(d, alto=0): d = d / np.linalg.norm(d); return CP + d * RP * (1 + alto)
+    def arco(d0, d1, n, alto, r0, r1, r2):
+        d0, d1 = d0 / np.linalg.norm(d0), d1 / np.linalg.norm(d1); w = math.acos(np.clip(d0 @ d1, -1, 1)); pts, rr = [], []
+        for t in np.linspace(0, 1, n): pts.append(en3((d0 * math.sin((1 - t) * w) + d1 * math.sin(t * w)) / math.sin(w), alto * math.sin(math.pi * min(1, t * 1.1 + .05)))); rr.append((r0 + (r1 - r0) * math.sin(math.pi * min(1, t * 1.6) * .5)) * (1 - t)**.0 + (r2 - r1) * t**3)
+        return pts, rr
+    RAIZ_T = V(.93, -.50, -.20)
+    for s in (-1, 1):
+        for i, f in enumerate(np.linspace(.95, 2.85, 19)):                                        # f: ángulo desde el frente por encima de la cabeza hasta la nuca
+            d0 = V(RAYA / RP[0] * (1 - rampa(f, 1.9, 2.5)) + s * .030, math.sin(f), math.cos(f)); u = (i - 6) / 14; d1 = RAIZ_T * V(s, 1, 1) + V(0, .10 * math.cos(i * 2.2) + .05 * u, .16 - .30 * u if u < 0 else .10 - .16 * u)
+            RIZOS.append(arco(d0, d1, 15, .012 + .026 * rnd.random() + .012 * (i % 2), .30, .98 + .20 * rnd.random(), .62))
+    def suelto(pts, rr, n=22):                                                                   # mechón libre: curva suave por varios puntos
+        pts, rr = np.array(pts, float), np.array(rr, float); u = np.linspace(0, len(pts) - 1, n); e = np.vstack([2 * pts[0] - pts[1], pts, 2 * pts[-1] - pts[-2]]); q_ = []
+        for x in u: k = min(int(x), len(pts) - 2); t = x - k; a, b, c, d = e[k:k + 4]; q_.append(.5 * (2 * b + (c - a) * t + (2 * a - 5 * b + 4 * c - d) * t * t + (3 * b - a - 3 * c + d) * t**3))
+        return q_, np.interp(u, range(len(rr)), rr)
+    for (tx, ty, tz), (mx, my, mz), g_ in (((-8.35, -.6, 1.4), (-5.6, 7.0, 5.6), 1.05), ((-7.55, 1.3, 4.5), (-4.6, 7.0, 6.9), 1.10), ((-6.3, 2.75, 6.5), (-3.5, 7.15, 7.75), 1.05), ((-4.7, 3.9, 7.9), (-2.3, 7.4, 8.2), .92), ((-2.9, 4.75, 8.5), (-1.2, 7.8, 8.2), .74)):  # flequillo de lado, con puntas sueltas
+        RIZOS.append(suelto([(1.7, 10.4, 3.6), (.6, 9.7, 6.2), (mx, my, mz), ((mx + tx) / 2 * 1.06 - .15, (my + ty) / 2 - .1, (mz + tz) / 2 + .55), (tx, ty, tz)], [.35, .95 * g_, 1.15 * g_, .80 * g_, .05]))
+    for (tx, ty, tz), (mx, my, mz), g_ in (((8.35, -1.6, 2.2), (6.7, 5.6, 4.8), .95), ((7.4, 1.9, 5.0), (5.5, 6.6, 6.5), .85)): RIZOS.append(suelto([(2.1, 10.3, 3.6), (3.2, 9.3, 5.9), (mx, my, mz), ((mx + tx) / 2 * 1.05, (my + ty) / 2, (mz + tz) / 2 + .45), (tx, ty, tz)], [.35, .85 * g_, 1.05 * g_, .72 * g_, .05]))
+def mecha(p, pts, r, surcos=3, hondo=.055):
+    """Mechón de pelo: tubo que sigue unos puntos, con surcos a lo largo."""
+    d = np.full(len(p), 9.); ang = np.zeros(len(p)); rad = np.ones(len(p))
+    for i in range(len(pts) - 1):
+        a, b = np.array(pts[i]), np.array(pts[i + 1]); ab = b - a; h = np.clip(((p - a) @ ab) / max(ab @ ab, 1e-9), 0, 1); q = p - a - h[:, None] * ab; rr = r[i] + (r[i + 1] - r[i]) * h; x = L(q) - rr; m = x < d
+        t = ab / np.linalg.norm(ab); c = (a + b) / 2 - V(0, 2, -1); u = np.cross(t, c); u /= max(np.linalg.norm(u), 1e-6); w = np.cross(u, t); d[m] = x[m]; ang[m] = np.arctan2(q[m] @ u, q[m] @ w); rad[m] = rr[m]
+    return d - hondo * rad * (np.cos(ang * surcos * 2) * .6 + .3 * np.cos(ang * surcos * 4 + 1))
 MONO = V(0, 11.3, -5.6)
 def pelo(p):
     y, z = p[..., 1], p[..., 2]; ax = np.abs(p[..., 0])
@@ -149,6 +184,14 @@ def pelo(p):
         q = p - MONO; b = elip(p, MONO, (3.7, 3.2, 3.5)); giro = np.arctan2(q @ w, q @ u); b = b - .17 * np.sin(giro * 2 + (q @ e) * 3.4 + L(q) * .6) - .05 * np.sin(giro * 9 + (q @ e) * 7)
         d = une(d, b, .7); g = MONO - e * 2.7; t = p - g; tt = t @ e; d = np.minimum(d, np.sqrt((np.sqrt(np.maximum(L(t)**2 - tt**2, 0)) - 2.75)**2 + tt**2) - .42)
         return np.maximum(d, -(craneo(p) + .9))
+    if PEINADO == 'trenzas':
+        borde = np.minimum(y + 4.6 - 11.5 * rampa(z, -2.2, 2.6), 9 + y * 0)
+        d = craneo(p) - (.50 + .45 * rampa(y, 3, 8)) * rampa(borde, -.1, 1.5) + 1.6 * rampa(-borde, 0, .5) + .075 * np.sin(np.arctan2(p[..., 0] - 1.7, z - 3.6) * 44) * rampa(np.hypot(p[..., 0] - 1.7, z - 3.6), .8, 3.5)      # peinado desde la raya
+        forma = d.shape; P_, d = p.reshape(-1, 3), d.reshape(-1); cr = craneo(P_); zona_ = np.flatnonzero((cr < 3.4) & (cr > -1.2)); Q, D_ = P_[zona_], d[zona_]          # solo cerca del cuero cabelludo
+        for pts, r in RIZOS:
+            a_ = np.array(pts); m = np.flatnonzero(((Q > a_.min(0) - 1.9) & (Q < a_.max(0) + 1.9)).all(1))
+            if len(m): D_[m] = une(D_[m], mecha(Q[m], pts, r), .07)
+        d[zona_] = D_; return np.maximum(d.reshape(forma), -(craneo(p) + .9))
     if PEINADO == 'flequillo':
         borde = np.minimum(np.minimum(y + 5.2 - 7.4 * rampa(z, -3.6, -1.6) - 5.2 * rampa(z, .9, 3.6), 9 + y * 0), 9 + y * 0)
         d = craneo(p) - (.55 + .75 * rampa(y, 3, 8)) * rampa(borde, -.1, 1.5) + 1.6 * rampa(-borde, 0, .5) + .045 * np.sin(y * 3.4 - z * 2.2 + np.sin(z)) + .03 * np.sin(z * 6 + y * 2)
@@ -187,12 +230,13 @@ def barba(p):
     return quita(np.maximum(d, -(craneo(p) + .9)), labios(p) - .10 if G['abre'] < .05 else np.minimum(labios(p) - .1, hueco(p) - .1), .15)
 def ceja_pts(s):
     r = []
-    for t in np.linspace(0, 1, 6):
-        x = 1.35 + 3.5 * t; y = 3.05 + .75 * math.sin(math.pi * min(1, t * .85 + .12)) + G['ceja'] * .75 + G['frunce'] * (1 - t)**1.5 * 1.0 - .25 * t; r.append(sobre(x, y, .02))
+    for t in np.linspace(0, 1, 6 if not P.get('nino') else 16):
+        x = 1.35 + 3.5 * t; y = CEJAY + .75 * math.sin(math.pi * min(1, t * .85 + .12)) + G['ceja'] * .75 + G['frunce'] * (1 - t)**1.5 * 1.0 - .25 * t; r.append(sobre(x, y, .02))
     return r
 CEJ = ceja_pts(1)
 def cejas(p):
-    q = par(p); c = P['ceja']; d = curva(q, CEJ, [c * k for k in (.8, 1.05, 1.0, .82, .55, .15)], .5); return d + .012 * np.sin(q[..., 0] * 8 - q[..., 1] * 9)
+    q = par(p); c = P['ceja']; d = curva(q, CEJ, c * np.interp(np.linspace(0, 1, len(CEJ)), np.linspace(0, 1, 6), (.8, 1.05, 1.0, .82, .55, .15)), .5 if len(CEJ) < 9 else .12); return d + .012 * np.sin(q[..., 0] * 8 - q[..., 1] * 9)
+IA, IB = P.get('iris_ang', (.235, .50))
 AN = P.get('an', .82 if FINO else 1)
 def ropa(p):
     q = par(p); h = P['hombro']; d = une(elip(p, (0, -27, -3), (h * .86, 13.5, 8.2)), cap(q, (4, -15.8, -3), (h, -18.8, -3.2), 3.3 * AN, 4.3 * AN), 3.2)
@@ -233,7 +277,13 @@ S = lambda x: np.clip(x, 0, 1)[:, None]
 def color_piel(v):
     q = par(v)
     col = np.broadcast_to(np.array(P['piel']), v.shape).copy()
-    rub = np.maximum.reduce([(.38 if FINO else .5) * np.exp(-(L(q - sobre(4.3, -1.9)) / 2.3)**2), .6 * np.exp(-(L(v - V(0, -1.9, P['nariz'][2])) / 1.5)**2), .5 * np.exp(-(L(q - V(P['ancho'] + .3, .1, -1)) / 2.2)**2)]); col += (np.array(P['rubor']) - col) * rub[:, None]
+    rub = np.maximum.reduce([P.get("colorete", .38 if FINO else .5) * np.exp(-(L(q - sobre(4.3, -1.9)) / 2.3)**2), (.6 if "nino" not in P else .22) * np.exp(-(L(v - V(0, -1.9, P["nariz"][2])) / 1.5)**2), .5 * np.exp(-(L(q - V(P['ancho'] + .3, .1, -1)) / 2.2)**2)]); col += (np.array(P['rubor']) - col) * rub[:, None]
+    if 'pecas' in P:                                                                         # pecas en nariz y mejillas, cada una con su tamaño
+        g = np.random.default_rng(12); n_ = 0
+        while n_ < 74:
+            x, y = g.uniform(-6.0, 6.0), g.uniform(-4.3, -1.2)
+            if g.random() > math.exp(-((abs(x) - 3.3) / 1.6)**2 - ((y + 2.75) / .85)**2) + .8 * math.exp(-(x / 1.5)**2 - ((y + 1.9) / .7)**2) or (abs(x) > 1.1 and L(V(abs(x) - OX, y - OY, 0)) < OR + .30): continue
+            c_ = V(x, y, superficie(x, y, lambda q_: une(craneo(q_), nariz(q_), .75))); rr = g.uniform(.10, .19); k_ = S(1.25 - L(v - c_) / rr) * g.uniform(.45, .85); col += (np.array(P['pecas']) - col) * k_; n_ += 1
     lab = S(1 - labios(v) / .13) * S((np.abs(v[:, 1] - BY) < 4) * 1.); col += (np.array(P['labio']) - col) * lab * (.85 if FINO else .7)
     if G['abre'] < .05:                                                                                # línea de unión de los labios
         t = np.clip(v[:, 0] / ANB, -1, 1); med = BY + G['comisura'] * t * t * 1.2; lin = np.exp(-((v[:, 1] - med) / .085)**2) * (np.abs(v[:, 0]) < ANB * 1.04) * (v[:, 2] > 3); col += (V(.07, .015, .012) - col) * (.92 * lin)[:, None]
@@ -250,7 +300,7 @@ for s in (-1, 1):                                                               
     a = np.r_[np.linspace(0, .9, 46), np.linspace(.95, math.pi, 30)]; b = np.linspace(0, 2 * math.pi, 65)[:-1]; A, B = np.meshgrid(a, b, indexing='ij'); u = np.stack([np.sin(A) * np.cos(B), np.sin(A) * np.sin(B), np.cos(A)], -1).reshape(-1, 3)
     gx, gy = G['mira']; giro = np.array([[math.cos(gx), 0, math.sin(gx)], [0, 1, 0], [-math.sin(gx), 0, math.cos(gx)]]); w = u @ giro.T; w[:, 1] += gy * w[:, 2]
     N = len(b); F = np.array([[i * N + j, (i + 1) * N + j, (i + 1) * N + (j + 1) % N, i * N + (j + 1) % N] for i in range(len(a) - 1) for j in range(N)]); an = A.ravel(); ii = np.array(P['iris'])
-    ray = (.75 + .5 * (np.sin(B.ravel() * 16) * .5 + .5))[:, None]; co = np.where((an < .235)[:, None], V(.004, .004, .005), np.where((an < .50)[:, None], ii * ray * (.55 + 1.7 * (np.maximum(an - .235, 0) / .27)[:, None]), np.where((an < .555)[:, None], ii * .22, V(.80, .77, .74))))
+    ray = (.75 + .5 * (np.sin(B.ravel() * 16) * .5 + .5))[:, None]; co = np.where((an < IA)[:, None], V(.004, .004, .005), np.where((an < IB)[:, None], ii * ray * (.55 + 1.7 * (np.maximum(an - IA, 0) / (IB - IA))[:, None]), np.where((an < IB + .055)[:, None], ii * .22, V(.80, .77, .74))))
     objeto('ojo', V(s * OX, OY, OZ) + w * OR * .985, F, None, co, .08, barniz=1)
 if FINO:
     pass

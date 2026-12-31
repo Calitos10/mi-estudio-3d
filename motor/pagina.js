@@ -6,7 +6,7 @@ import { HDRLoader } from 'three/examples/jsm/loaders/HDRLoader.js';
 import { crearActor } from './actores.js';
 import { crearCapas, crearEspejo, crearMarcador } from './capas.js';
 import { crearCielo, crearFotones, crearPrisma } from './luz.js';
-import { crearAcabado, crearFijo, crearHumo, crearPantalla, crearPolvo, crearReflejo, entorno } from './cine.js';
+import { crearAcabado, crearEstela, crearFijo, crearHumo, crearPantalla, crearPolvo, crearReflejo, entorno } from './cine.js';
 const suave = x => { x = Math.min(1, Math.max(0, x)); return x * x * x * (x * (6 * x - 15) + 10); };
 const v = a => new T.Vector3(...a);
 let r, s, c, plano, piezas, fases, cine;
@@ -51,15 +51,16 @@ window.preparar = async ({ plano: p, escenario: e, objetos = {}, actores = {}, t
   fases = Array.from({ length: 6 }, () => azar() * Math.PI * 2);
   if (!cine) return;
   s.add(c); cine.lente = p.camara.desenfoque ? { fuerza: p.camara.desenfoque, foco: 1 } : null; cine.acabado = crearAcabado(r, s, c, { ...e.acabado, ...p.acabado }, w, h, cine.lente);
+  if (p.camara.estela) cine.estela = crearEstela(r, w, h);
   cine.humos = (e.humos ?? []).map(crearHumo); cine.humos.forEach(h => s.add(h.o));
   cine.extras = [e.cielo && crearCielo(e.cielo, cine.uni.niveles), e.prisma && crearPrisma(e.prisma, p.rayos), p.fotones && crearFotones(p.fotones, azar)].filter(Boolean); cine.extras.forEach(x => s.add(x.o)); cine.sueltos = cine.extras.slice(e.cielo ? 1 : 0).map(x => x.o);
   if (p.polvo) { cine.polvo = crearPolvo(azar, encuadre(p.duracion / 2).mira); s.add(cine.polvo.o); }
   if (e.capas) return; const largo = !!Object.values(e.pases)[0].lampara; if (largo) cine.gente.forEach(a => { a.raiz.visible = false; }); cine.entorno = entorno(r, s, p.camara.reflejos ?? e.reflejos_desde ?? [0, 1.1, 1]); cine.gente.forEach(a => { a.raiz.visible = true; });
 };
 // Recorrido con varios puntos: curva suave que pasa por todos y sale y llega sin tirones.
-function curva(k, campo, t, defecto, recta) { // recta: sin inercia, para que el foco no se adelante
+function curva(k, campo, t, defecto, recta) { // recta: sin inercia, para que el foco no se adelante; sin_rebote: ni se pasa de largo ni coge carrerilla antes de un giro brusco
   const a = k.filter(x => x[campo] != null).map(x => ({ t: x.t, v: [x[campo]].flat() })); if (!a.length) return defecto; if (t <= a[0].t) return a[0].v; if (t >= a.at(-1).t) return a.at(-1).v;
-  const i = a.findIndex(x => x.t > t) - 1, p = a[i], q = a[i + 1], h = q.t - p.t, u = (t - p.t) / h, pend = j => j <= 0 || j >= a.length - 1 ? null : a[j].v.map((_, c) => (a[j + 1].v[c] - a[j - 1].v[c]) / (a[j + 1].t - a[j - 1].t)), m0 = recta ? null : pend(i), m1 = recta ? null : pend(i + 1), u2 = u * u, u3 = u2 * u;
+  const i = a.findIndex(x => x.t > t) - 1, p = a[i], q = a[i + 1], h = q.t - p.t, u = (t - p.t) / h, pend = j => j <= 0 || j >= a.length - 1 ? null : a[j].v.map((x, c) => { if (!plano.camara.sin_rebote) return (a[j + 1].v[c] - a[j - 1].v[c]) / (a[j + 1].t - a[j - 1].t); const s0 = (x - a[j - 1].v[c]) / (a[j].t - a[j - 1].t), s1 = (a[j + 1].v[c] - x) / (a[j + 1].t - a[j].t); return s0 * s1 <= 0 ? 0 : 2 * s0 * s1 / (s0 + s1); }), m0 = recta ? null : pend(i), m1 = recta ? null : pend(i + 1), u2 = u * u, u3 = u2 * u;
   return p.v.map((x, c) => (2 * u3 - 3 * u2 + 1) * x + (u3 - 2 * u2 + u) * h * (m0?.[c] ?? 0) + (3 * u2 - 2 * u3) * q.v[c] + (u3 - u2) * h * (m1?.[c] ?? 0));
 }
 function encuadre(t) {
@@ -78,8 +79,13 @@ window.dibujar = t => {
   for (const a of plano.acciones ?? []) { const q = piezas[a.pieza]; if (a.tipo === 'ocultar' || a.tipo === 'mostrar') { if (t >= a.inicio) q.g.visible = a.tipo === 'mostrar'; continue; } if (a.tipo === 'deslizar') { q.g.position.addScaledVector(v(a.mueve), suave((t - a.inicio) / (a.fin - a.inicio))); continue; } q.g.quaternion.multiply(new T.Quaternion().setFromAxisAngle(q.eje, a.grados * Math.PI / 180 * suave((t - a.inicio) / (a.fin - a.inicio)))); }
   if (!cine) return r.render(s, c);
   animarCine(t); if (cine.capas) capasListas(); else cine.reflejo?.dibujar(c);
-  cine.acabado(t);
+  cine.acabado(t); if (plano.camara.estela) cine.estela.dibujar(barrido(t));
 };
+// Cuánto se mueve la imagen mientras el obturador está abierto (1/60 s): en un giro brusco deja estela.
+function barrido(t) {
+  const d = .5 / 60 * plano.camara.estela, p = [t - d, t + d].map(x => { const q = encuadre(Math.min(plano.duracion, Math.max(0, x))); return c.position.clone().add(q.mira.sub(q.pos)).project(c); });
+  const x = (p[1].x - p[0].x) / 2, y = (p[1].y - p[0].y) / 2, l = Math.hypot(x, y); return l > .5 ? [x / l * .5, y / l * .5] : [x, y];
+}
 
 // ---- Escenarios con dos luces fijas (luna y rendija), objetos en mano y acabado de cine ----
 async function prepararCine(m, base, e, p, objetos, actores, semilla) {
@@ -113,8 +119,12 @@ async function poblar(p, objetos, actores, semilla) {
   if (puestos.length) await document.fonts.load('40px Oswald').catch(() => { });
   const gente = [], lamparas = [];
   for (const [i, q] of (p.actores ?? []).entries()) { const a = await crearActor(actores[q.modelo], q, semilla * 31 + i * 977); s.add(a.raiz); gente.push(a); }
-  for (const l of p.luces ?? []) { // luces propias del plano, para personajes y objetos
-    if (l.punto) { const o = new T.PointLight(l.color, l.fuerza, 0, 2); o.position.copy(v(l.desde)); s.add(o); if (l.con) lamparas.push([o, l]); if (l.sombra) { o.castShadow = true; o.shadow.mapSize.set(1024, 1024); o.shadow.camera.near = .08; o.shadow.camera.far = 6; o.shadow.bias = -.004; o.shadow.normalBias = .012; o.shadow.radius = 6; } continue; } // una lámpara de verdad: ilumina a cada uno desde su sitio
+  for (const l of [...(p.luces ?? [])].sort((a, b) => !!a.rejilla - !!b.rejilla)) { // luces propias del plano, para personajes y objetos
+    if (l.foco) { // linterna o rendija: sombras nítidas, como las rayas que deja una puerta de lamas
+      const o = new T.SpotLight(l.color, l.fuerza, l.corta ?? 0, l.foco * Math.PI / 360, .5, 2); o.position.copy(v(l.desde)); o.target.position.copy(v(l.hacia)); s.add(o, o.target); if (l.con) lamparas.push([o, l]);
+      if (l.sombra) { o.castShadow = true; o.shadow.mapSize.set(2048, 2048); o.shadow.camera.userData.rejilla = !!l.rejilla; o.shadow.camera.near = .1; o.shadow.camera.far = l.corta ?? 6; o.shadow.bias = -.0006; o.shadow.normalBias = .004; o.shadow.radius = l.borde ?? 2.5; } continue;
+    }
+    if (l.punto) { const o = new T.PointLight(l.color, l.fuerza, l.corta ?? 0, 2); o.position.copy(v(l.desde)); s.add(o); if (l.con) lamparas.push([o, l]); if (l.sombra) { o.castShadow = true; o.shadow.mapSize.set(1024, 1024); o.shadow.camera.near = .08; o.shadow.camera.far = 6; o.shadow.bias = -.004; o.shadow.normalBias = .012; o.shadow.radius = 6; } continue; } // una lámpara de verdad: ilumina a cada uno desde su sitio
     const o = new T.DirectionalLight(l.color, l.fuerza); o.position.copy(v(l.desde)); o.target.position.copy(v(l.hacia)); s.add(o, o.target); if (l.con) lamparas.push([o, l]);
     if (l.sombra) { o.castShadow = true; const k = o.shadow.camera; const z = l.alcance ?? .55; k.left = k.bottom = -z; k.right = k.top = z; k.near = .05; k.far = 4 + z * 3; o.shadow.mapSize.set(2048, 2048); const fina = z < .5 ? .25 : 1; o.shadow.bias = -.0012 * fina; o.shadow.normalBias = .008 * fina; o.shadow.radius = 5; }
   }
@@ -149,12 +159,14 @@ async function prepararCapas(m, base, e, p, objetos, actores, semilla) {
   const cubo = new T.WebGLCubeRenderTarget(128, { type: T.HalfFloatType, generateMipmaps: true, minFilter: T.LinearMipmapLinearFilter }), ojo = new T.CubeCamera(.05, 40, cubo), nada = new T.WebGLCubeRenderTarget(1); ojo.position.set(...centro);
   const com = { niveles, cubo: val(cubo.texture), cajaA: val(v(sala.min)), cajaB: val(v(sala.max)), centro: val(v(centro)), huella: val(Array.from({ length: 4 }, () => new T.Vector3())), espejando: val(0), tiempo: val(0), niebla: val(new T.Color(0, 0, 0)), densidad: val(e.niebla?.densidad ?? 0) }, carga = new EXRLoader();
   const mapa = async f => { const t = await carga.loadAsync(base + f); t.colorSpace = T.NoColorSpace; t.minFilter = T.LinearMipmapLinearFilter; t.magFilter = T.LinearFilter; t.generateMipmaps = true; t.anisotropy = 8; t.needsUpdate = true; return t; };
-  const W = r.domElement.width, H = r.domElement.height, espejos = Object.fromEntries((p.espejos ?? Object.keys(e.espejos ?? {})).map(k => { const q = e.espejos[k], f = q.limpio ? .8 : .5; return [k, Object.assign(crearEspejo(r, s, W * f | 0, H * f | 0, q.punto, q.normal), { q, limpio: q.limpio, charcos: q.charcos, vidrio: q.vidrio })]; })), sombras = [], mallas = {};
+  const W = r.domElement.width, H = r.domElement.height, espejos = Object.fromEntries((p.espejos ?? Object.keys(e.espejos ?? {})).map(k => { const q = e.espejos[k], f = q.limpio ? .8 : .5; return [k, Object.assign(crearEspejo(r, s, W * f | 0, H * f | 0, q.punto, q.normal), { q, limpio: q.limpio, charcos: q.charcos, vidrio: q.vidrio })]; })), sombras = [], mallas = {}, rejilla = new T.ShaderMaterial({ uniforms: { tapa: { value: 0 } }, vertexShader: 'uniform float tapa; void main(){ gl_Position = tapa > .5 ? projectionMatrix * modelViewMatrix * vec4(position, 1.) : vec4(2., 2., 2., 1.); }', fragmentShader: 'void main(){ gl_FragColor = vec4(1.); }' });
+  const lisos = (p.luces ?? []).filter(l => l.foco && l.sombra && !l.rejilla).length, soloLisos = T.ShaderChunk.shadowmask_pars_fragment.replaceAll('NUM_SPOT_LIGHT_SHADOWS', String(lisos)); // las rayas de la rejilla ya están pintadas en el decorado: su sombra solo cae sobre la gente
+
   for (const [n, f] of Object.entries(e.pases)) {
     const o = mallas[n] = m.getObjectByName(n); if (!o) throw new Error(`Falta la malla ${n} en el escenario`);
     const mp = {}; for (const [k, x] of Object.entries(f)) mp[k] = await mapa(x);
-    const esp = Object.values(espejos).find(x => x.q.mallas.includes(n)), mat = crearCapas(mp, com, esp, e.tonos?.[n]); o.traverse(x => { if (x.isMesh) { x.material = mat; if (e.piezas?.[n]) x.castShadow = true; } });
-    if (p.luces?.some(l => l.sombra) && !esp?.limpio && !e.sin_sombra?.includes(n)) { const l = []; o.traverse(x => { if (x.isMesh) l.push(x); }); for (const x of l) { const k = new T.Mesh(x.geometry, new T.ShadowMaterial({ opacity: p.sombra ?? e.sombra ?? .5, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -2, depthWrite: false })); k.receiveShadow = true; x.add(k); sombras.push(k); } }
+    const esp = Object.values(espejos).find(x => x.q.mallas.includes(n)), mat = crearCapas(mp, com, esp, e.tonos?.[n]); o.traverse(x => { if (x.isMesh) { x.material = mat; if (e.piezas?.[n]) x.castShadow = true; if (e.dan_sombra?.includes(n)) { x.castShadow = true; x.customDepthMaterial = x.customDistanceMaterial = rejilla; x.onBeforeShadow = (_, o, c1, camara) => { rejilla.uniforms.tapa.value = camara.userData.rejilla ? 1 : 0; rejilla.uniformsNeedUpdate = true; }; } } });
+    if (p.luces?.some(l => l.sombra) && !esp?.limpio && !e.sin_sombra?.includes(n)) { const l = []; o.traverse(x => { if (x.isMesh) l.push(x); }); for (const x of l) { const k = new T.Mesh(x.geometry, new T.ShadowMaterial({ opacity: p.sombra ?? e.sombra ?? .5, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -2, depthWrite: false })); if (e.dan_sombra) k.material.onBeforeCompile = z => { z.fragmentShader = z.fragmentShader.replace('#include <shadowmask_pars_fragment>', soloLisos); }; k.receiveShadow = true; x.add(k); sombras.push(k); } }
   }
   const res = await poblar(p, objetos, actores, semilla); if (e.niebla) s.fog = new T.FogExp2('#000000', e.niebla.densidad);
   const marcador = e.marcador && crearMarcador(e.marcador); if (marcador) s.add(marcador.o);

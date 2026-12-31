@@ -1,0 +1,1507 @@
+{
+ "titulo": "¿Dentro o fuera?",
+ "categoria": "terror",
+ "formato": "9:16",
+ "semilla": 21,
+ "uso": "personal",
+ "escenario": "escondite",
+ "sonido": "casa",
+ "publicacion": "Estoy jugando al escondite con Inés. Ella está a mi lado. ¿Entonces quién cuenta detrás de la puerta?\n\n¿Inés está DENTRO o FUERA?\nA — No abras.\nB — Abre la puerta.\n\nTe leo en comentarios.\n\n#terror #animacion3d #escondite #historiasdeterror",
+ "subtitulos": {
+  "fuente": "Baloo 2 ExtraBold",
+  "progresivo": true,
+  "tamano": 0.06,
+  "borde": 0.11,
+  "altura": 0.74,
+  "max_letras_linea": 18
+ },
+ "portada": {
+  "plano": "p08",
+  "t": 3.6
+ },
+ "personajes": {
+  "ines": {
+   "nombre": "Inés",
+   "color": "#ffffff",
+   "modelo": "ines",
+   "sitio": "junto-a-teo"
+  },
+  "otra": {
+   "nombre": "La otra Inés",
+   "color": "#ffd84a",
+   "cursiva": true,
+   "modelo": "ines",
+   "sitio": "fondo-del-cuarto",
+   "quieto": true
+  },
+  "teo": {
+   "nombre": "Teo",
+   "color": "#8fd3ff",
+   "modelo": "teo",
+   "sitio": "escondite",
+   "fondo": true
+  }
+ },
+ "escenas": [
+  {
+   "plano": "libre",
+   "dura": 3,
+   "cola": 0.2,
+   "altura_subtitulos": 0.74,
+   "camara": [
+    {
+     "t": 0,
+     "pos": [
+      -0.3,
+      0.93,
+      1.22
+     ],
+     "mira": [
+      -0.02,
+      0.6,
+      -0.25
+     ],
+     "foco": [
+      0,
+      0.6,
+      -1.2
+     ],
+     "fov": 46
+    },
+    {
+     "t": 1.35,
+     "pos": [
+      -0.27,
+      0.92,
+      1.1
+     ],
+     "mira": [
+      -0.02,
+      0.58,
+      -0.25
+     ],
+     "foco": [
+      0,
+      0.6,
+      -1.2
+     ]
+    },
+    {
+     "t": 1.72,
+     "pos": [
+      -0.29,
+      0.93,
+      1.18
+     ],
+     "mira": "ines",
+     "mueve": [
+      0,
+      -0.12,
+      0
+     ],
+     "foco": "ines",
+     "fov": 42
+    },
+    {
+     "t": 3,
+     "pos": [
+      -0.27,
+      0.92,
+      1.18
+     ],
+     "mira": "ines",
+     "mueve": [
+      0,
+      -0.13,
+      0
+     ],
+     "foco": "ines",
+     "fov": 41
+    }
+   ],
+   "actuan": {
+    "otra": [
+     {
+      "t": 0,
+      "emocion": "neutro",
+      "mira": [
+       0,
+       0.9,
+       0.5
+      ],
+      "gesto": "libre",
+      "anda": {
+       "a": "otro-lado",
+       "dura": 2.6
+      }
+     }
+    ],
+    "ines": [
+     {
+      "t": 0,
+      "emocion": "ilusion",
+      "fuerza": 0.7,
+      "mira": "camara",
+      "gesto": "libre"
+     },
+     {
+      "t": 1.35,
+      "emocion": "ilusion",
+      "fuerza": 1.1,
+      "mira": "camara",
+      "gesto": "asustar",
+      "dura": 0.25,
+      "inclina": 7,
+      "cabeza": [
+       -4,
+       0,
+       6
+      ]
+     }
+    ],
+    "teo": [
+     {
+      "t": 0,
+      "mira": "puerta",
+      "gesto": "libre",
+      "manos": [
+       {
+        "t": -1,
+        "dura": 0.05,
+        "lado": "der",
+        "en": [
+         -0.17,
+         0.66,
+         0.98
+        ],
+        "dedos": [
+         0.05,
+         0.35,
+         -1
+        ],
+        "palma": [
+         -0.35,
+         -1,
+         -0.2
+        ],
+        "forma": "suave"
+       },
+       {
+        "t": 0.1,
+        "dura": 1.2,
+        "lado": "der",
+        "en": [
+         -0.195,
+         0.775,
+         0.885
+        ],
+        "dedos": [
+         -0.05,
+         0.75,
+         -1
+        ],
+        "palma": [
+         -0.15,
+         -0.6,
+         -1
+        ],
+        "forma": "abierta"
+       },
+       {
+        "t": 1.35,
+        "dura": 0.3,
+        "lado": "der",
+        "en": [
+         -0.12,
+         0.62,
+         1.0
+        ],
+        "dedos": [
+         0.1,
+         0.3,
+         -1
+        ],
+        "palma": [
+         -0.35,
+         -1,
+         -0.2
+        ],
+        "forma": "coger"
+       }
+      ]
+     }
+    ]
+   },
+   "ruidos": [
+    {
+     "tipo": "cruje",
+     "t": 0.55,
+     "dura": 0.45,
+     "volumen": 0.1
+    },
+    {
+     "tipo": "giro",
+     "t": 1.33,
+     "dura": 0.45,
+     "volumen": 0.16
+    },
+    {
+     "tipo": "tela",
+     "t": 1.45,
+     "dura": 0.4,
+     "volumen": 0.16
+    }
+   ],
+   "dialogos": [
+    {
+     "personaje": "otra",
+     "por": "cuarto",
+     "inicio": 0.35,
+     "texto": "[calm, counting slowly, distant] …ocho…"
+    },
+    {
+     "personaje": "ines",
+     "inicio": 1.72,
+     "texto": "[excited, playful, triumphant giggle] ¡Te pillé!"
+    }
+   ],
+   "nitido": 0.35
+  },
+  {
+   "plano": "libre",
+   "dura": 8,
+   "cola": 0.2,
+   "camara": [
+    {
+     "t": 0,
+     "pos": [
+      -0.27,
+      0.92,
+      1.18
+     ],
+     "mira": [
+      0.95,
+      0.76,
+      1.05
+     ],
+     "foco": "ines",
+     "fov": 41
+    },
+    {
+     "t": 3.4,
+     "pos": [
+      -0.24,
+      0.92,
+      1.16
+     ],
+     "mira": [
+      0.95,
+      0.77,
+      1.06
+     ],
+     "foco": "ines",
+     "fov": 40
+    },
+    {
+     "t": 5.6,
+     "pos": [
+      -0.24,
+      0.92,
+      0.98
+     ],
+     "mira": [
+      0.95,
+      0.78,
+      1.17
+     ],
+     "foco": "ines",
+     "fov": 40
+    },
+    {
+     "t": 8,
+     "pos": [
+      -0.2,
+      0.92,
+      0.97
+     ],
+     "mira": [
+      0.95,
+      0.79,
+      1.14
+     ],
+     "foco": "ines",
+     "fov": 38
+    }
+   ],
+   "actuan": {
+    "ines": [
+     {
+      "t": 0,
+      "emocion": "ilusion",
+      "fuerza": 0.9,
+      "mira": "camara",
+      "gesto": "asustar"
+     },
+     {
+      "t": 0.9,
+      "emocion": "alegria",
+      "fuerza": 0.55,
+      "dura": 0.8,
+      "mira": [
+       0,
+       0.9,
+       -1
+      ],
+      "solo_ojos": true
+     },
+     {
+      "t": 1.5,
+      "emocion": "sorpresa",
+      "fuerza": 0.35,
+      "dura": 0.9,
+      "mira": "puerta",
+      "gesto": "pecho",
+      "cabeza": [
+       0,
+       0,
+       -3
+      ]
+     },
+     {
+      "t": 2.9,
+      "emocion": "miedo",
+      "fuerza": 0.45,
+      "dura": 0.9,
+      "mira": "escalera",
+      "inquieto": 4.2
+     },
+     {
+      "t": 4.5,
+      "emocion": "miedo",
+      "fuerza": 0.6,
+      "mira": "camara"
+     },
+     {
+      "t": 5.3,
+      "emocion": "miedo",
+      "fuerza": 0.8,
+      "mira": "puerta",
+      "solo_ojos": true
+     },
+     {
+      "t": 6.0,
+      "emocion": "miedo",
+      "fuerza": 1,
+      "mira": "camara",
+      "dura": 0.3,
+      "cabeza": [
+       -3,
+       0,
+       5
+      ],
+      "temblor": 0.5
+     }
+    ]
+   },
+   "ruidos": [
+    {
+     "tipo": "paso",
+     "t": 2.6,
+     "volumen": 0.1
+    },
+    {
+     "tipo": "cruje",
+     "t": 3.0,
+     "dura": 0.5,
+     "volumen": 0.12
+    },
+    {
+     "tipo": "tela",
+     "t": 1.6,
+     "dura": 0.6,
+     "volumen": 0.1
+    },
+    {
+     "tipo": "respira",
+     "t": 5.0,
+     "volumen": 0.1
+    }
+   ],
+   "dialogos": [
+    {
+     "personaje": "otra",
+     "por": "cuarto",
+     "inicio": 0.5,
+     "texto": "[calm, counting slowly, distant] …nueve… [long pause] diez…"
+    },
+    {
+     "personaje": "teo",
+     "por": "detras",
+     "inicio": 3.3,
+     "texto": "[whispering, uneasy, slow] Inés…"
+    },
+    {
+     "personaje": "otra",
+     "por": "cuarto",
+     "inicio": 4.7,
+     "texto": "[calm, counting slowly, distant] …once…"
+    },
+    {
+     "personaje": "ines",
+     "inicio": 6.1,
+     "texto": "[scared, nervous, voice trembling, fast] ¡Esa no soy yo!"
+    }
+   ],
+   "nitido": 0.75,
+   "ver": {
+    "teo": [],
+    "otra": []
+   }
+  },
+  {
+   "plano": "libre",
+   "dura": 7,
+   "cola": 0.2,
+   "camara": [
+    {
+     "t": 0,
+     "pos": [
+      -0.2,
+      0.92,
+      0.99
+     ],
+     "mira": [
+      0.95,
+      0.8,
+      1.1
+     ],
+     "foco": "ines",
+     "fov": 40
+    },
+    {
+     "t": 0.45,
+     "pos": [
+      -0.24,
+      0.92,
+      1.08
+     ],
+     "mira": [
+      0.95,
+      0.8,
+      1.05
+     ],
+     "foco": "ines",
+     "fov": 41
+    },
+    {
+     "t": 1.65,
+     "pos": [
+      -0.33,
+      0.93,
+      1.24
+     ],
+     "mira": [
+      0.22,
+      0.76,
+      0.34
+     ],
+     "foco": "ines",
+     "fov": 41
+    },
+    {
+     "t": 7,
+     "pos": [
+      -0.28,
+      0.92,
+      1.17
+     ],
+     "mira": [
+      0.29,
+      0.785,
+      0.36
+     ],
+     "foco": "ines",
+     "fov": 37
+    }
+   ],
+   "actuan": {
+    "ines": [
+     {
+      "t": 0,
+      "emocion": "miedo",
+      "fuerza": 0.8,
+      "mira": "puerta",
+      "gesto": "apartar",
+      "hacia": "puerta"
+     },
+     {
+      "t": 0.45,
+      "emocion": "enfado",
+      "fuerza": 0.55,
+      "mira": "puerta",
+      "gesto": "apartar",
+      "hacia": [
+       -0.3,
+       0.75,
+       0.6
+      ],
+      "anda": {
+       "a": "junto-a-la-puerta",
+       "dura": 1.25
+      }
+     },
+     {
+      "t": 1.75,
+      "emocion": "miedo",
+      "fuerza": 0.5,
+      "mira": [
+       -0.4,
+       0.86,
+       0.12
+      ],
+      "gesto": "libre",
+      "dura": 0.7
+     },
+     {
+      "t": 4.35,
+      "emocion": "enfado",
+      "fuerza": 0.45,
+      "mira": "camara",
+      "dura": 0.45
+     },
+     {
+      "t": 5.35,
+      "emocion": "enfado",
+      "fuerza": 0.95,
+      "mira": "camara",
+      "gesto": "encoger",
+      "dura": 0.35,
+      "cabeza": [
+       -4,
+       0,
+       -6
+      ]
+     }
+    ],
+    "otra": [
+     {
+      "t": 0,
+      "mira": [
+       0,
+       0.9,
+       0.5
+      ],
+      "gesto": "libre"
+     }
+    ]
+   },
+   "ruidos": [
+    {
+     "tipo": "tela",
+     "t": 0.4,
+     "dura": 0.7,
+     "volumen": 0.16
+    },
+    {
+     "tipo": "cruje",
+     "t": 1.35,
+     "dura": 0.4,
+     "volumen": 0.13
+    },
+    {
+     "tipo": "tela",
+     "t": 5.3,
+     "dura": 0.4,
+     "volumen": 0.13
+    }
+   ],
+   "dialogos": [
+    {
+     "personaje": "ines",
+     "inicio": 0.25,
+     "texto": "[urgent, bossy, scared] ¡Aparta!"
+    },
+    {
+     "personaje": "otra",
+     "por": "cuarto",
+     "inicio": 1.9,
+     "texto": "[calm, counting slowly, distant] …doce… [pause] catorce…"
+    },
+    {
+     "personaje": "teo",
+     "por": "detras",
+     "inicio": 3.95,
+     "texto": "[whispering, suspicious, realizing] Te has saltado el trece."
+    },
+    {
+     "personaje": "ines",
+     "inicio": 5.5,
+     "texto": "[frustrated, offended, almost crying] ¡Que no soy yo!"
+    }
+   ],
+   "nitido": 0.75,
+   "ver": {
+    "teo": [],
+    "otra": []
+   },
+   "estela": 0.5
+  },
+  {
+   "plano": "libre",
+   "dura": 9,
+   "cola": 0.4,
+   "camara": [
+    {
+     "t": 0,
+     "pos": [
+      -0.26,
+      0.92,
+      1.15
+     ],
+     "mira": [
+      0.34,
+      0.855,
+      0.38
+     ],
+     "foco": "ines",
+     "fov": 28
+    },
+    {
+     "t": 9,
+     "pos": [
+      -0.1,
+      0.9,
+      0.97
+     ],
+     "mira": [
+      0.34,
+      0.865,
+      0.38
+     ],
+     "foco": "ines",
+     "fov": 26
+    }
+   ],
+   "actuan": {
+    "ines": [
+     {
+      "t": 0,
+      "emocion": "enfado",
+      "fuerza": 0.6,
+      "mira": "camara",
+      "gesto": "libre"
+     },
+     {
+      "t": 1.5,
+      "emocion": "sorpresa",
+      "fuerza": 0.3,
+      "mira": "camara",
+      "dura": 0.15
+     },
+     {
+      "t": 2.4,
+      "emocion": "sospecha",
+      "fuerza": 0.5,
+      "mira": [
+       -0.4,
+       0.8,
+       -0.2
+      ],
+      "solo_ojos": true
+     },
+     {
+      "t": 3.1,
+      "emocion": "alegria",
+      "fuerza": 0.42,
+      "mira": "camara",
+      "dura": 0.9,
+      "cabeza": [
+       2,
+       0,
+       5
+      ]
+     },
+     {
+      "t": 5.0,
+      "emocion": "miedo",
+      "fuerza": 0.35,
+      "mira": "camara",
+      "dura": 0.4
+     },
+     {
+      "t": 6.4,
+      "emocion": "miedo",
+      "fuerza": 0.5,
+      "mira": [
+       0.1,
+       0.7,
+       1.0
+      ],
+      "solo_ojos": true
+     },
+     {
+      "t": 7.3,
+      "emocion": "sospecha",
+      "fuerza": 0.55,
+      "mira": "camara",
+      "dura": 1.2,
+      "cabeza": [
+       3,
+       0,
+       -4
+      ]
+     }
+    ],
+    "otra": [
+     {
+      "t": 0,
+      "mira": [
+       0,
+       0.9,
+       0.5
+      ],
+      "gesto": "libre"
+     }
+    ]
+   },
+   "ruidos": [
+    {
+     "tipo": "respira",
+     "t": 2.2,
+     "volumen": 0.1
+    },
+    {
+     "tipo": "grave",
+     "t": 3.5,
+     "dura": 5.5,
+     "volumen": 0.1
+    },
+    {
+     "tipo": "cruje",
+     "t": 8.2,
+     "dura": 0.5,
+     "volumen": 0.07
+    }
+   ],
+   "dialogos": [
+    {
+     "personaje": "teo",
+     "por": "detras",
+     "inicio": 0.3,
+     "texto": "[whispering, quiet, suspicious] Es que tú siempre te lo saltas."
+    },
+    {
+     "personaje": "teo",
+     "por": "detras",
+     "inicio": 3.7,
+     "texto": "[whispering, firm, slow] Cuenta. [pause] Desde diez."
+    },
+    {
+     "personaje": "ines",
+     "inicio": 5.6,
+     "texto": "[small nervous laugh, hesitant] ¿Ahora?"
+    },
+    {
+     "personaje": "teo",
+     "por": "detras",
+     "inicio": 6.8,
+     "texto": "[whispering, serious, warning] Inés."
+    }
+   ],
+   "nitido": 0.75,
+   "ver": {
+    "teo": [],
+    "otra": []
+   }
+  },
+  {
+   "plano": "libre",
+   "dura": 5,
+   "cola": 0.1,
+   "camara": [
+    {
+     "t": 0,
+     "pos": [
+      -0.24,
+      0.92,
+      1.13
+     ],
+     "mira": [
+      0.28,
+      0.775,
+      0.38
+     ],
+     "foco": "ines",
+     "fov": 38
+    },
+    {
+     "t": 3.6,
+     "pos": [
+      -0.22,
+      0.92,
+      1.11
+     ],
+     "mira": [
+      0.28,
+      0.775,
+      0.38
+     ],
+     "foco": "ines",
+     "fov": 37
+    },
+    {
+     "t": 5,
+     "pos": [
+      -0.29,
+      0.93,
+      1.21
+     ],
+     "mira": [
+      0.27,
+      0.765,
+      0.38
+     ],
+     "foco": "ines",
+     "fov": 38
+    }
+   ],
+   "actuan": {
+    "ines": [
+     {
+      "t": 0,
+      "emocion": "miedo",
+      "fuerza": 0.35,
+      "mira": "camara",
+      "gesto": "contar",
+      "dedos": 1
+     },
+     {
+      "t": 0.95,
+      "emocion": "calma",
+      "fuerza": 0.5,
+      "mira": "camara",
+      "gesto": "contar",
+      "dedos": 2,
+      "dura": 0.3
+     },
+     {
+      "t": 1.75,
+      "emocion": "calma",
+      "fuerza": 0.6,
+      "mira": "camara",
+      "gesto": "contar",
+      "dedos": 3,
+      "dura": 0.3
+     },
+     {
+      "t": 2.75,
+      "emocion": "neutro",
+      "mira": "camara",
+      "gesto": "contar",
+      "dedos": 4,
+      "dura": 0.3
+     },
+     {
+      "t": 4.2,
+      "emocion": "sospecha",
+      "fuerza": 0.4,
+      "mira": "rendija",
+      "gesto": "libre",
+      "dura": 0.6
+     }
+    ],
+    "otra": [
+     {
+      "t": 0,
+      "mira": [
+       0,
+       0.9,
+       0.5
+      ],
+      "gesto": "libre"
+     }
+    ]
+   },
+   "ruidos": [
+    {
+     "tipo": "tela",
+     "t": 0.1,
+     "dura": 0.4,
+     "volumen": 0.1
+    }
+   ],
+   "dialogos": [
+    {
+     "personaje": "ines",
+     "inicio": 0.15,
+     "texto": "[nervous, careful, counting slowly] Diez… once… doce… [short pause] catorce."
+    },
+    {
+     "personaje": "teo",
+     "por": "detras",
+     "inicio": 4.0,
+     "texto": "[whispering, chilled, swallowing] Vale…"
+    }
+   ],
+   "nitido": 0.75,
+   "ver": {
+    "teo": [],
+    "otra": []
+   }
+  },
+  {
+   "plano": "libre",
+   "dura": 11,
+   "cola": 0.3,
+   "camara": [
+    {
+     "t": 0,
+     "pos": [
+      -0.29,
+      0.93,
+      1.21
+     ],
+     "mira": [
+      0.24,
+      0.79,
+      0.34
+     ],
+     "foco": "ines",
+     "fov": 36
+    },
+    {
+     "t": 1.75,
+     "pos": [
+      -0.28,
+      0.93,
+      1.2
+     ],
+     "mira": [
+      0.22,
+      0.79,
+      0.32
+     ],
+     "foco": "ines",
+     "fov": 36
+    },
+    {
+     "t": 2.05,
+     "pos": [
+      -0.27,
+      0.92,
+      1.1
+     ],
+     "mira": [
+      -0.09,
+      0.5,
+      -0.6
+     ],
+     "foco": "otra",
+     "fov": 38
+    },
+    {
+     "t": 7.2,
+     "pos": [
+      -0.24,
+      0.9,
+      0.98
+     ],
+     "mira": [
+      -0.09,
+      0.5,
+      -0.6
+     ],
+     "foco": "otra",
+     "fov": 35
+    },
+    {
+     "t": 9.4,
+     "pos": [
+      -0.26,
+      0.8,
+      1.02
+     ],
+     "mira": [
+      -0.1,
+      0.09,
+      -0.95
+     ],
+     "foco": "zapatillas",
+     "fov": 31
+    },
+    {
+     "t": 11,
+     "pos": [
+      -0.25,
+      0.79,
+      1.0
+     ],
+     "mira": [
+      -0.1,
+      0.08,
+      -0.95
+     ],
+     "foco": "zapatillas",
+     "fov": 30
+    }
+   ],
+   "actuan": {
+    "ines": [
+     {
+      "t": 0,
+      "emocion": "miedo",
+      "fuerza": 0.6,
+      "mira": "rendija",
+      "gesto": "libre"
+     },
+     {
+      "t": 0.9,
+      "emocion": "sorpresa",
+      "fuerza": 0.6,
+      "mira": "rendija",
+      "gesto": "pecho",
+      "dura": 0.4
+     }
+    ],
+    "otra": [
+     {
+      "t": 0,
+      "emocion": "neutro",
+      "mira": [
+       -0.2,
+       0.93,
+       1.1
+      ],
+      "gesto": "libre"
+     }
+    ]
+   },
+   "ruidos": [
+    {
+     "tipo": "giro",
+     "t": 1.72,
+     "dura": 0.42,
+     "volumen": 0.18
+    },
+    {
+     "tipo": "impacto",
+     "t": 2.0,
+     "volumen": 0.3
+    },
+    {
+     "tipo": "respira",
+     "t": 7.4,
+     "volumen": 0.12
+    },
+    {
+     "tipo": "cruje",
+     "t": 10.0,
+     "dura": 0.5,
+     "volumen": 0.1
+    }
+   ],
+   "dialogos": [
+    {
+     "personaje": "otra",
+     "por": "cuarto",
+     "inicio": 0.5,
+     "texto": "[calm, singsong, finishing the count] ¡Y veinte!"
+    },
+    {
+     "personaje": "otra",
+     "por": "cuarto",
+     "inicio": 3.4,
+     "texto": "[calm, slow singsong, emotionless] Quien no se haya escondido… [long pause] tiempo ha tenido."
+    }
+   ],
+   "nitido": 0.45,
+   "ver": {
+    "teo": [],
+    "ines": [
+     [
+      0,
+      2.15
+     ]
+    ]
+   }
+  },
+  {
+   "plano": "libre",
+   "dura": 8,
+   "cola": 0.3,
+   "camara": [
+    {
+     "t": 0,
+     "pos": [
+      -0.36,
+      0.94,
+      1.56
+     ],
+     "mira": [
+      0.1,
+      0.67,
+      0.1
+     ],
+     "foco": "ines",
+     "fov": 60
+    },
+    {
+     "t": 3.6,
+     "pos": [
+      -0.35,
+      0.94,
+      1.52
+     ],
+     "mira": [
+      0.12,
+      0.68,
+      0.12
+     ],
+     "foco": "ines",
+     "fov": 58
+    },
+    {
+     "t": 5.4,
+     "pos": [
+      -0.2,
+      0.91,
+      1.08
+     ],
+     "mira": [
+      0.34,
+      0.86,
+      0.38
+     ],
+     "foco": "ines",
+     "fov": 31
+    },
+    {
+     "t": 8,
+     "pos": [
+      -0.02,
+      0.885,
+      0.76
+     ],
+     "mira": [
+      0.34,
+      0.868,
+      0.38
+     ],
+     "foco": "ines",
+     "fov": 25
+    }
+   ],
+   "actuan": {
+    "ines": [
+     {
+      "t": 0,
+      "emocion": "miedo",
+      "fuerza": 0.8,
+      "mira": "rendija",
+      "gesto": "pecho",
+      "inquieto": 3
+     },
+     {
+      "t": 2.9,
+      "emocion": "miedo",
+      "fuerza": 0.5,
+      "mira": "camara",
+      "ojos": 0.25,
+      "dura": 1.3
+     },
+     {
+      "t": 5.4,
+      "emocion": "sospecha",
+      "fuerza": 0.35,
+      "mira": "camara",
+      "dura": 1.2,
+      "cabeza": [
+       3,
+       0,
+       4
+      ]
+     },
+     {
+      "t": 7.2,
+      "emocion": "calma",
+      "fuerza": 0.45,
+      "mira": "camara",
+      "dura": 0.7,
+      "cabeza": [
+       4,
+       0,
+       5
+      ]
+     }
+    ],
+    "otra": [
+     {
+      "t": 0,
+      "emocion": "neutro",
+      "mira": [
+       -0.3,
+       0.93,
+       1.2
+      ],
+      "gesto": "libre"
+     }
+    ]
+   },
+   "ruidos": [
+    {
+     "tipo": "pomo",
+     "t": 0.1,
+     "dura": 0.6,
+     "volumen": 0.12
+    },
+    {
+     "tipo": "cruje",
+     "t": 3.0,
+     "dura": 0.6,
+     "volumen": 0.09
+    },
+    {
+     "tipo": "grave",
+     "t": 4.6,
+     "dura": 3.4,
+     "volumen": 0.13
+    },
+    {
+     "tipo": "latido",
+     "t": 5.9,
+     "volumen": 0.16
+    },
+    {
+     "tipo": "latido",
+     "t": 6.9,
+     "volumen": 0.18
+    }
+   ],
+   "dialogos": [
+    {
+     "personaje": "otra",
+     "por": "cuarto",
+     "inicio": 0.3,
+     "texto": "[calm, flat, polite] ¿Teo? [pause] No se abre. Ábreme."
+    },
+    {
+     "personaje": "ines",
+     "inicio": 3.9,
+     "texto": "[whispering, frightened, slow] ¿Cómo sabe que estás aquí?"
+    },
+    {
+     "personaje": "ines",
+     "inicio": 6.1,
+     "texto": "[whispering very low, grave] Si abres… [pause] entra."
+    }
+   ],
+   "nitido": 0.45,
+   "ver": {
+    "teo": []
+   },
+   "sitios": {
+    "otra": "pegada-a-la-puerta"
+   }
+  },
+  {
+   "plano": "libre",
+   "dura": 7,
+   "cola": 0.2,
+   "altura_subtitulos": 0.8,
+   "camara": [
+    {
+     "t": 0,
+     "pos": [
+      -0.36,
+      0.95,
+      1.6
+     ],
+     "mira": [
+      0.135,
+      0.66,
+      0.0
+     ],
+     "foco": "ines",
+     "fov": 62
+    },
+    {
+     "t": 7,
+     "pos": [
+      -0.35,
+      0.94,
+      1.55
+     ],
+     "mira": [
+      0.135,
+      0.66,
+      0.0
+     ],
+     "foco": "ines",
+     "fov": 60
+    }
+   ],
+   "actuan": {
+    "ines": [
+     {
+      "t": 0,
+      "emocion": "miedo",
+      "fuerza": 0.4,
+      "mira": "rendija",
+      "gesto": "libre"
+     },
+     {
+      "t": 1.3,
+      "emocion": "neutro",
+      "mira": "camara",
+      "dura": 0.6
+     },
+     {
+      "t": 1.9,
+      "emocion": "sospecha",
+      "fuerza": 0.25,
+      "mira": "camara",
+      "gesto": "silencio",
+      "dura": 0.6
+     }
+    ],
+    "otra": [
+     {
+      "t": 0,
+      "emocion": "neutro",
+      "mira": [
+       -0.36,
+       0.93,
+       1.4
+      ],
+      "gesto": "libre"
+     }
+    ],
+    "teo": [
+     {
+      "t": 0,
+      "mira": "puerta",
+      "gesto": "libre",
+      "manos": [
+       {
+        "t": -1,
+        "dura": 0.05,
+        "lado": "der",
+        "en": [
+         -0.2,
+         0.5,
+         1.4
+        ],
+        "dedos": [
+         0.05,
+         0.2,
+         -1
+        ],
+        "palma": [
+         -0.35,
+         -1,
+         -0.2
+        ],
+        "forma": "suave"
+       },
+       {
+        "t": 2.0,
+        "dura": 2.2,
+        "lado": "der",
+        "en": [
+         -0.215,
+         0.715,
+         1.24
+        ],
+        "dedos": [
+         -0.05,
+         0.55,
+         -1
+        ],
+        "palma": [
+         -0.25,
+         -0.8,
+         -0.7
+        ],
+        "forma": "suave"
+       }
+      ]
+     }
+    ]
+   },
+   "ruidos": [
+    {
+     "tipo": "cruje",
+     "t": 2.2,
+     "dura": 0.6,
+     "volumen": 0.1
+    },
+    {
+     "tipo": "impacto",
+     "t": 2.95,
+     "volumen": 0.24
+    },
+    {
+     "tipo": "respira",
+     "t": 4.0,
+     "volumen": 0.1
+    }
+   ],
+   "rotulos": [
+    {
+     "texto": "¿Inés está",
+     "inicio": 2.95,
+     "fin": 7,
+     "altura": 0.075,
+     "tam": 1.1,
+     "salta": true
+    },
+    {
+     "texto": "DENTRO o FUERA?",
+     "inicio": 2.95,
+     "fin": 7,
+     "altura": 0.125,
+     "tam": 1.25,
+     "salta": true,
+     "colores": {
+      "DENTRO": "#ff3b30",
+      "FUERA": "#ffd21f"
+     }
+    },
+    {
+     "texto": "A — No abras.",
+     "inicio": 3.5,
+     "fin": 7,
+     "altura": 0.795,
+     "tam": 0.98,
+     "salta": true,
+     "colores": {
+      "A": "#ffd21f"
+     }
+    },
+    {
+     "texto": "B — Abre la puerta.",
+     "inicio": 3.9,
+     "fin": 7,
+     "altura": 0.853,
+     "tam": 0.98,
+     "salta": true,
+     "colores": {
+      "B": "#ffd21f"
+     }
+    }
+   ],
+   "dialogos": [
+    {
+     "personaje": "otra",
+     "por": "cuarto",
+     "inicio": 0.35,
+     "texto": "[calm, quiet, curious, unsettling] ¿Con quién hablas?"
+    }
+   ],
+   "nitido": 0.22,
+   "sitios": {
+    "teo": "escondite-atras"
+   }
+  }
+ ]
+}

@@ -14,6 +14,16 @@
 ## Siguiente paso
 Vídeos nuevos a partir de la idea del usuario, según `GUIA.md`. Primero el guion, y esperar su aprobación antes de gastar voz.
 
+## Vídeo «dentro-o-fuera» (en marcha, encargo del 31-12-2026)
+- Encargo completo del usuario resumido en `proyectos/dentro-o-fuera/prompt.md`: 58 s, 8 planos, primera persona, dos Inés iguales. El guion lo ha dado él.
+- Paso 1 hecho: Inés, brazos de Teo, decorado `escondite`, `guion.json` completo (58,0 s con tiempos estimados), un fotograma por plano en `diseno/planos.jpg`, hoja de Inés en `diseno/ines.jpg`, prueba de movimiento sin voz de los planos 1 y 5 (`diseno/movimiento-sin-voz.mp4`) y muestras de voz en `muestras-voz/` (693 caracteres). **Pendiente: que el usuario lo apruebe y elija voces para Inés y para Teo.**
+- Las dos Inés usan el mismo modelo y la misma voz. No revelar nunca cuál es la verdadera.
+- Paso 2, tras la aprobación: `voz` en los tres personajes, `voces`, volver a cuadrar cada `inicio` con las duraciones reales sin pasar de 58 s, mirar varios fotogramas por plano, `crear`, transcribir el vídeo terminado.
+- Motor nuevo, para todos los vídeos: plano `libre`, `anda`, manos con dedos y sus gestos, trenzas con muelle, tejido de algodón, estela de giro rápido, focos con sombra de lamas, subtítulos por palabras, rótulos de colores, sonidos de casa y voces `cuarto` y `detras`. Los proyectos anteriores dan exactamente el mismo plan que con el motor de antes, y dos fotogramas de `la-escalera-cine` salen idénticos píxel a píxel.
+- Hornear `escondite` a `--tam .9` tarda unos 9 min; a `--tam .4`, menos de 2.
+- Medido: unos 4 s por fotograma a 1080x1920 en un proceso; el vídeo entero, con tres a la vez, entre una hora y hora y media.
+- Límites: el vídeo sale a 1080x1920; en 2160x3840 tardaría unas cuatro veces más y no se ha probado. No hay luz global en tiempo real: la del decorado va horneada y la de los personajes son lámparas colocadas a mano. Los pliegues del pijama no se mueven.
+
 ## Vídeo «cuatro-platos» (aprobado)
 - Paso 1, guion de 18 planos y 51 s: aprobado (en `proyectos/cuatro-platos/guion-aprobado.md`). «Amparo, no empieces» en lugar de «Abuela».
 - Paso 2: Amparo, Leo y el decorado `comedor` hechos. Pendiente de que el usuario los apruebe y elija voces en `muestras-voz/`.

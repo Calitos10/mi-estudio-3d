@@ -12,7 +12,9 @@ export function medir(f) {
 // Altavoz pequeño: sin graves ni agudos, comprimido y algo saturado.
 const INTERFONO = 'highpass=f=420,highpass=f=420,lowpass=f=3000,lowpass=f=3000,acompressor=threshold=.08:ratio=5:makeup=2.5,asoftclip=type=tanh,volume=1.25,';
 // Altavoz de un móvil: más claro que el interfono. Pasillo: la voz llega de lejos, apagada y con eco.
-const POR = { interfono: INTERFONO, movil: 'highpass=f=330,highpass=f=330,lowpass=f=3800,acompressor=threshold=.05:ratio=4:makeup=3,volume=1.1,', pasillo: 'highpass=f=140,lowpass=f=4200,aecho=.85:.75:37|61|97|143:.34|.27|.20|.13,volume=1.7,' };
+const POR = { interfono: INTERFONO, movil: 'highpass=f=330,highpass=f=330,lowpass=f=3800,acompressor=threshold=.05:ratio=4:makeup=3,volume=1.1,', pasillo: 'highpass=f=140,lowpass=f=4200,aecho=.85:.75:37|61|97|143:.34|.27|.20|.13,volume=1.7,',
+  // Al otro lado de una puerta de lamas: se entiende todo, con menos brillo y la habitación alrededor. Detrás: quien lleva la cámara, muy cerca.
+  cuarto: 'highpass=f=130,highshelf=f=3200:g=-7,aecho=.9:.7:23|41|67|103|149:.26|.22|.17|.12|.08,volume=1.25,', detras: 'highpass=f=90,bass=g=2:f=180,treble=g=-2:f=5000,volume=.95,' };
 // Ambiente hecho por código (ruido grave y zumbido); baja solo cuando hay voz.
 export function mezclar({ voces, efectos, dur, semilla, vol, dir, fondo = 'tenso', calla = [], bucle }) {
   const bruto = path.join(dir, 'mezcla.wav'), sal = path.join(dir, 'audio.wav');

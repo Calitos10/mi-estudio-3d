@@ -77,6 +77,14 @@
      "sin_reflejo": {
       "type": "boolean",
       "description": "No sale en espejos ni cristales"
+     },
+     "cursiva": {
+      "type": "boolean",
+      "description": "Sus subtítulos van algo inclinados"
+     },
+     "quieto": {
+      "type": "boolean",
+      "description": "Se mueve menos que los demás: inquietante"
      }
     }
    }
@@ -100,6 +108,7 @@
        "detalle",
        "cenital",
        "ojos",
+       "libre",
        "negro"
       ]
      },
@@ -226,6 +235,7 @@
             "tristeza",
             "enfado",
             "alegria",
+            "ilusion",
             "sospecha",
             "dormido"
            ]
@@ -256,7 +266,12 @@
             "pensar",
             "ofrecer",
             "encoger",
-            "taparse"
+            "taparse",
+            "asustar",
+            "pecho",
+            "apartar",
+            "contar",
+            "silencio"
            ]
           },
           "cabeza": {
@@ -277,12 +292,155 @@
            "type": "number"
           },
           "hacia": {
-           "type": "string",
+           "oneOf": [
+            {
+             "type": "string"
+            },
+            {
+             "type": "array",
+             "items": {
+              "type": "number"
+             },
+             "minItems": 3,
+             "maxItems": 3
+            }
+           ],
            "description": "A dónde señala, si no es a donde mira"
           },
           "come": {
            "type": "number",
            "description": "Segundos moviendo un poco las manos sobre el plato"
+          },
+          "anda": {
+           "type": "object",
+           "additionalProperties": false,
+           "properties": {
+            "a": {
+             "oneOf": [
+              {
+               "type": "string"
+              },
+              {
+               "type": "array",
+               "items": {
+                "type": "number"
+               },
+               "minItems": 2,
+               "maxItems": 2
+              }
+             ]
+            },
+            "dura": {
+             "type": "number",
+             "exclusiveMinimum": 0
+            },
+            "giro": {
+             "type": "number"
+            }
+           },
+           "description": "Camina hasta un sitio del decorado, o gira en el sitio"
+          },
+          "dedos": {
+           "type": "integer",
+           "minimum": 1,
+           "maximum": 5,
+           "description": "Con el gesto \"contar\""
+          },
+          "inquieto": {
+           "type": "number",
+           "description": "Segundos sin parar de mover los dedos"
+          },
+          "ojos": {
+           "type": "number",
+           "exclusiveMinimum": 0,
+           "description": "Segundos que tardan los ojos en llegar"
+          },
+          "solo_ojos": {
+           "type": "boolean",
+           "description": "Miran los ojos y la cabeza no acompaña"
+          },
+          "manos": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+             "lado"
+            ],
+            "dependentRequired": {
+             "en": [
+              "dedos",
+              "palma"
+             ]
+            },
+            "properties": {
+             "t": {
+              "type": "number"
+             },
+             "dura": {
+              "type": "number",
+              "exclusiveMinimum": 0
+             },
+             "lado": {
+              "enum": [
+               "izq",
+               "der"
+              ]
+             },
+             "en": {
+              "type": "array",
+              "items": {
+               "type": "number"
+              },
+              "minItems": 3,
+              "maxItems": 3
+             },
+             "dedos": {
+              "type": "array",
+              "items": {
+               "type": "number"
+              },
+              "minItems": 3,
+              "maxItems": 3
+             },
+             "palma": {
+              "type": "array",
+              "items": {
+               "type": "number"
+              },
+              "minItems": 3,
+              "maxItems": 3
+             },
+             "forma": {
+              "oneOf": [
+               {
+                "enum": [
+                 "relajada",
+                 "abierta",
+                 "suave",
+                 "coger",
+                 "puno",
+                 "uno",
+                 "dos",
+                 "tres",
+                 "cuatro",
+                 "cinco",
+                 "indice"
+                ]
+               },
+               {
+                "type": "array",
+                "items": {
+                 "type": "number"
+                },
+                "minItems": 5,
+                "maxItems": 5
+               }
+              ]
+             }
+            }
+           },
+           "description": "Manos llevadas a un punto exacto del decorado"
           }
          }
         },
@@ -309,6 +467,7 @@
              "tristeza",
              "enfado",
              "alegria",
+             "ilusion",
              "sospecha",
              "dormido"
             ]
@@ -339,7 +498,12 @@
              "pensar",
              "ofrecer",
              "encoger",
-             "taparse"
+             "taparse",
+             "asustar",
+             "pecho",
+             "apartar",
+             "contar",
+             "silencio"
             ]
            },
            "cabeza": {
@@ -360,12 +524,155 @@
             "type": "number"
            },
            "hacia": {
-            "type": "string",
+            "oneOf": [
+             {
+              "type": "string"
+             },
+             {
+              "type": "array",
+              "items": {
+               "type": "number"
+              },
+              "minItems": 3,
+              "maxItems": 3
+             }
+            ],
             "description": "A dónde señala, si no es a donde mira"
            },
            "come": {
             "type": "number",
             "description": "Segundos moviendo un poco las manos sobre el plato"
+           },
+           "anda": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+             "a": {
+              "oneOf": [
+               {
+                "type": "string"
+               },
+               {
+                "type": "array",
+                "items": {
+                 "type": "number"
+                },
+                "minItems": 2,
+                "maxItems": 2
+               }
+              ]
+             },
+             "dura": {
+              "type": "number",
+              "exclusiveMinimum": 0
+             },
+             "giro": {
+              "type": "number"
+             }
+            },
+            "description": "Camina hasta un sitio del decorado, o gira en el sitio"
+           },
+           "dedos": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5,
+            "description": "Con el gesto \"contar\""
+           },
+           "inquieto": {
+            "type": "number",
+            "description": "Segundos sin parar de mover los dedos"
+           },
+           "ojos": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "description": "Segundos que tardan los ojos en llegar"
+           },
+           "solo_ojos": {
+            "type": "boolean",
+            "description": "Miran los ojos y la cabeza no acompaña"
+           },
+           "manos": {
+            "type": "array",
+            "items": {
+             "type": "object",
+             "additionalProperties": false,
+             "required": [
+              "lado"
+             ],
+             "dependentRequired": {
+              "en": [
+               "dedos",
+               "palma"
+              ]
+             },
+             "properties": {
+              "t": {
+               "type": "number"
+              },
+              "dura": {
+               "type": "number",
+               "exclusiveMinimum": 0
+              },
+              "lado": {
+               "enum": [
+                "izq",
+                "der"
+               ]
+              },
+              "en": {
+               "type": "array",
+               "items": {
+                "type": "number"
+               },
+               "minItems": 3,
+               "maxItems": 3
+              },
+              "dedos": {
+               "type": "array",
+               "items": {
+                "type": "number"
+               },
+               "minItems": 3,
+               "maxItems": 3
+              },
+              "palma": {
+               "type": "array",
+               "items": {
+                "type": "number"
+               },
+               "minItems": 3,
+               "maxItems": 3
+              },
+              "forma": {
+               "oneOf": [
+                {
+                 "enum": [
+                  "relajada",
+                  "abierta",
+                  "suave",
+                  "coger",
+                  "puno",
+                  "uno",
+                  "dos",
+                  "tres",
+                  "cuatro",
+                  "cinco",
+                  "indice"
+                 ]
+                },
+                {
+                 "type": "array",
+                 "items": {
+                  "type": "number"
+                 },
+                 "minItems": 5,
+                 "maxItems": 5
+                }
+               ]
+              }
+             }
+            },
+            "description": "Manos llevadas a un punto exacto del decorado"
            }
           }
          }
@@ -619,10 +926,120 @@
         },
         "punto": {
          "type": "boolean"
+        },
+        "foco": {
+         "type": "number",
+         "exclusiveMinimum": 0,
+         "maximum": 170,
+         "description": "Foco de tantos grados, con sombras nítidas"
+        },
+        "corta": {
+         "type": "number",
+         "exclusiveMinimum": 0,
+         "description": "Metros a los que deja de llegar"
+        },
+        "borde": {
+         "type": "number",
+         "minimum": 0,
+         "description": "Suavidad del borde de la sombra"
+        },
+        "sombra": {
+         "type": "boolean"
+        },
+        "rejilla": {
+         "type": "boolean",
+         "description": "Foco que atraviesa las piezas dan_sombra del decorado y deja sus rayas sobre la gente"
         }
        }
       },
       "description": "Luces de más para las caras de este plano"
+     },
+     "camara": {
+      "type": "array",
+      "minItems": 1,
+      "description": "Plano \"libre\": recorrido de la cámara. Vale para la primera persona. \"mira\" y \"foco\": un personaje, un detalle o un punto",
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "t"
+       ],
+       "properties": {
+        "t": {
+         "type": "number",
+         "minimum": 0
+        },
+        "pos": {
+         "type": "array",
+         "items": {
+          "type": "number"
+         },
+         "minItems": 3,
+         "maxItems": 3
+        },
+        "mira": {
+         "oneOf": [
+          {
+           "type": "string"
+          },
+          {
+           "type": "array",
+           "items": {
+            "type": "number"
+           },
+           "minItems": 3,
+           "maxItems": 3
+          }
+         ]
+        },
+        "mueve": {
+         "type": "array",
+         "items": {
+          "type": "number"
+         },
+         "minItems": 3,
+         "maxItems": 3,
+         "description": "Desplaza el punto al que mira"
+        },
+        "fov": {
+         "type": "number"
+        },
+        "foco": {
+         "oneOf": [
+          {
+           "type": "number"
+          },
+          {
+           "type": "string"
+          },
+          {
+           "type": "array",
+           "items": {
+            "type": "number"
+           },
+           "minItems": 3,
+           "maxItems": 3
+          }
+         ]
+        },
+        "inclina": {
+         "type": "number"
+        }
+       },
+       "dependentRequired": {
+        "pos": [
+         "mira"
+        ],
+        "mira": [
+         "pos"
+        ]
+       }
+      }
+     },
+     "estela": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Estela al girar rápido la cámara en un plano libre: 0 nada, 1 la de una cámara de cine"
      }
     }
    }
@@ -644,6 +1061,35 @@
     },
     "t": {
      "type": "number"
+    }
+   }
+  },
+  "subtitulos": {
+   "type": "object",
+   "additionalProperties": false,
+   "description": "Letra de los subtítulos de este vídeo; lo que falte sale de config.json",
+   "properties": {
+    "fuente": {
+     "type": "string"
+    },
+    "altura": {
+     "type": "number"
+    },
+    "tamano": {
+     "type": "number"
+    },
+    "max_letras_linea": {
+     "type": "integer"
+    },
+    "margen_lateral": {
+     "type": "number"
+    },
+    "borde": {
+     "type": "number"
+    },
+    "progresivo": {
+     "type": "boolean",
+     "description": "Cada palabra aparece cuando se dice"
     }
    }
   }

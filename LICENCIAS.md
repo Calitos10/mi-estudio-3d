@@ -35,3 +35,7 @@
 | `biblioteca/escenarios/comedor` y su foto de Navidad | Creados por código; la foto es una imagen del propio motor | Propio |
 | Muestras de `proyectos/cuatro-platos/muestras-voz` | ElevenLabs, plan Starter, voces de España de su biblioteca: Rosa, Tete, Alegría Sana, Mateo, Álvaro y Diego | 429 caracteres |
 | Voces de `proyectos/cuatro-platos/audio` | ElevenLabs, plan Starter: Marina (Nora), Diego (Leo), Tete (Amparo) y Ricky (Tomás) | Unos 665 caracteres, con dos tomas repetidas |
+| `biblioteca/personajes/ines` y `teo` | Creados por código: `fabricas/personajes/` | Propios |
+| `biblioteca/escenarios/escondite`, su papel pintado, alfombras y dibujos infantiles | Creados por código: `fabricas/escenarios/` | Propio |
+| `motor/fuentes/Baloo2-ExtraBold.ttf` | [Baloo 2](https://github.com/EkType/Baloo2), paquete `@fontsource/baloo-2` 6.0.2 convertido a TTF y con el nombre de su grosor | SIL OFL 1.1 (`OFL-Baloo2.txt`): permite uso comercial |
+| Muestras de `proyectos/dentro-o-fuera/muestras-voz` | ElevenLabs, plan Starter, voces de España de su biblioteca: Candela, Carlota, Leo (Kid), Kaito Renji y Efrayn | 693 caracteres |

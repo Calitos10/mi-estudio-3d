@@ -44,6 +44,7 @@ export function hayDeTodo(p) {
 }
 
 const boca = (v, inicio, dur, cfg) => ({ inicio, ...habla({ tiempos: v.tiempos, palabras: v.mp3 && completarPalabras(v, cfg.voz), volumen: v.mp3 && energia(v.mp3), dur }) });
+const seVe = d => !d.por || d.por === 'cuarto' || d.por === 'detras'; // voces que salen de la boca de quien está ahí, no de un aparato
 const conActores = (q, p, bocas) => q.actores ? { ...q, actores: q.actores.map(a => ({ ...a, modelo: p.personajes[a.personaje].modelo, habla: bocas[a.personaje] ?? [] })) } : q;
 
 export async function crear(nombre, op = {}) {
@@ -52,7 +53,7 @@ export async function crear(nombre, op = {}) {
   const di = op.aviso ?? console.log;
   if (fs.existsSync(path.join(dir, 'guion.json'))) { planificar(nombre); if (!fs.existsSync(path.join(dir, 'camaras.json'))) di(`AVISO: cámaras sin revisar. Antes conviene: node estudio.mjs revisar ${nombre}`); } // manda el guion: nunca se dibuja un plan viejo
   if (!fs.existsSync(f)) throw new ErrorEstudio(`No existe proyectos/${nombre}/guion.json ni proyecto.json`);
-  const p = validar(leerJSON(f)), cfg = leerJSON(path.join(RAIZ, 'config/config.json')), tam = cfg.formato[p.formato], fps = cfg.fps; hayDeTodo(p); // antes de gastar voz
+  const p = validar(leerJSON(f)), cfg = leerJSON(path.join(RAIZ, 'config/config.json')), tam = op.tam ?? cfg.formato[p.formato], fps = cfg.fps; hayDeTodo(p); Object.assign(cfg.subtitulos, p.subtitulos); // antes de gastar voz
   for (const x of Object.values(p.personajes)) x.voz ??= cfg.voz.voz_por_defecto;
   const lineas = p.planos.flatMap(q => q.dialogos ?? []), audioDir = path.join(dir, 'audio');
   if (!op.sinVoz) {
@@ -69,9 +70,9 @@ export async function crear(nombre, op = {}) {
       const pj = p.personajes[d.personaje], v = op.sinVoz ? { tiempos: tiemposEstimados(d.texto) } : generarVoz(audioDir, d, pj.voz, cfg.voz, di);
       const largo = v.mp3 ? duracionDe(v.mp3) : v.tiempos.fin.at(-1);
       dur = Math.max(dur, d.inicio + largo + (q.corte ?? .4));
-      if (!d.por && q.actores?.some(a => a.personaje === d.personaje)) (bocas[d.personaje] ??= []).push(boca(v, d.inicio, largo, cfg));
+      if (seVe(d) && q.actores?.some(a => a.personaje === d.personaje)) (bocas[d.personaje] ??= []).push(boca(v, d.inicio, largo, cfg));
       if (v.mp3) voces.push({ mp3: v.mp3, inicio: t0 + d.inicio, dur: largo, por: d.por });
-      for (const s of afinar(trocear(sinEtiquetas(v.tiempos), cfg.subtitulos.max_letras_linea), v.mp3 && completarPalabras(v, cfg.voz))) subs.push({ ...s, inicio: s.inicio + t0 + d.inicio, fin: s.fin + t0 + d.inicio, color: pj.color, altura: q.altura_subtitulos });
+      for (const s of afinar(trocear(sinEtiquetas(v.tiempos), cfg.subtitulos.max_letras_linea), v.mp3 && completarPalabras(v, cfg.voz))) subs.push({ ...s, inicio: s.inicio + t0 + d.inicio, fin: s.fin + t0 + d.inicio, color: pj.color, ...(pj.cursiva && { cursiva: true }), altura: q.altura_subtitulos, ...(s.palabras && { palabras: s.palabras.map(x => x + t0 + d.inicio) }) });
     }
     dur = Math.ceil(dur * fps - 1e-6) / fps; rotulos.push(...(q.rotulos ?? []).map(x => ({ ...x, inicio: t0 + x.inicio, fin: t0 + x.fin }))); planos.push({ ...conActores(q, p, bocas), duracion: dur }); sonidos.push(...sonidosDe({ ...q, duracion: dur }, t0, voces.filter(v => v.inicio >= t0))); t0 += dur;
   }
@@ -135,7 +136,7 @@ export async function mirar(nombre, tiempos) {
   const p = validar(leerJSON(f)), cfg = leerJSON(path.join(RAIZ, 'config/config.json')), carpeta = path.join(dir, '.temporal'); fs.mkdirSync(carpeta, { recursive: true });
   for (const q of p.planos) {
     const bocas = {}; // solo con voces ya grabadas: mirar no gasta
-    for (const d of q.dialogos ?? []) { const v = rutaVoz(path.join(dir, 'audio'), d, p.personajes[d.personaje].voz ?? cfg.voz.voz_por_defecto, cfg.voz); if (!d.por && q.actores?.some(a => a.personaje === d.personaje) && fs.existsSync(v.json)) (bocas[d.personaje] ??= []).push(boca({ ...v, tiempos: leerJSON(v.json) }, d.inicio, duracionDe(v.mp3), { voz: {} })); }
+    for (const d of q.dialogos ?? []) { const v = rutaVoz(path.join(dir, 'audio'), d, p.personajes[d.personaje].voz ?? cfg.voz.voz_por_defecto, cfg.voz); if (seVe(d) && q.actores?.some(a => a.personaje === d.personaje) && fs.existsSync(v.json)) (bocas[d.personaje] ??= []).push(boca({ ...v, tiempos: leerJSON(v.json) }, d.inicio, duracionDe(v.mp3), { voz: {} })); }
     for (const r of await muestras({ plano: conActores(q, p, bocas), tam: cfg.formato[p.formato], semilla: p.semilla, tiempos: tiempos?.length ? tiempos : [.1, .5, .95].map(x => x * q.duracion), carpeta })) console.log(path.relative(RAIZ, r));
   }
 }

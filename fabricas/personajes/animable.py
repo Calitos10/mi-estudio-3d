@@ -10,12 +10,14 @@ def zona(v):
     x = np.abs(v[:, 0]) / (ANB * .88); s = v[:, 1] - MEDIO
     W = 1 - rampa(s, -2.6, 2.6); W *= 1 - rampa(np.abs(v[:, 0]), 4.2, 7.6) * rampa(s, -5, 0)
     p = np.sqrt(np.clip(1 - x * x, 0, 1)) * rampa(v[:, 2], ZB - 3.6, ZB - 1.4)
+    if P.get('nino'): p = p * (1 - rampa(np.abs(s), .85, 1.9))                     # sin pliegue recto bajo la comisura
     w = np.where(s < 0, 1 - (1 - W) * (1 - p), W * (1 - p)); w = w * rampa(v[:, 2], -3.5, 2.0) * rampa(v[:, 1], -13.0, -9.5); return w, s, p
 def mandibula(v): w, _, _ = zona(v); return rot_x(v, (0, -.6, -1.8), w * .235)
 def cerrar(v):
     """Lleva cada labio entero hasta la línea de unión: el hueco es un elipsoide y se conoce su altura en cada punto."""
     q = 1 - (v[:, 0] / (ANB * .86))**2 - np.clip((v[:, 2] - ZB + 1.0) / 3.2, 0, 1)**2; h = ABRE_H * np.sqrt(np.clip(q, 0, 1)); s = v[:, 1] - MEDIO; a = np.abs(s)
-    d = np.where(a < h, s, np.sign(s) * h * np.exp(-(np.maximum(a - h - .55, 0) / 1.1)**2)); o = v.copy(); o[:, 1] -= d * rampa(v[:, 2], ZB - 3.6, ZB - 1.6); return o
+    fuera = h if not P.get('nino') else h + (ABRE_H * np.clip(q, 0, 1) - h) * rampa(a - h, .15, .9)
+    d = np.where(a < h, s, np.sign(s) * fuera * np.exp(-(np.maximum(a - h - .55, 0) / 1.1)**2)); o = v.copy(); o[:, 1] -= d * rampa(v[:, 2], ZB - 3.6, ZB - 1.6); return o
 def cerca_boca(v, rx=2.6, ry=2.3): return np.exp(-(np.maximum(np.abs(v[:, 0]) - ANB * .8, 0) / (rx * .6))**2 - ((v[:, 1] - MEDIO) / ry)**2) * rampa(v[:, 2], 1.5, 4.5)
 def redondo(v): k = cerca_boca(v); o = v.copy(); o[:, 0] *= 1 - .36 * k; o[:, 2] += .75 * k * np.exp(-(v[:, 0] / 2.2)**2) - .1 * k; return o
 def ancho(v):
@@ -28,15 +30,15 @@ def parpado(v, f):
     o = v.copy()
     for s in (-1, 1):
         q = v - V(s * OX, OY, OZ); r = L(q); lado = np.clip(s * q[:, 0] / OR, -1.1, 1.1); ang = np.arctan2(q[:, 1], q[:, 2])
-        ar = .72 - G['parpado'] * 1.05 - .30 * lado**2 + .06 * lado; ab = -.50 + .22 * lado**2 + .10 * G['parpado']; fin = ar + (ab + .035 - ar) * f; tope = 1.95
+        ar = .72 - G['parpado'] * 1.05 - .30 * lado**2 + .06 * lado; ab = -.50 + .22 * lado**2 + .10 * G['parpado']; fin = ar + (ab + (-.05 if P.get('nino') else .035) - ar) * f; tope = 1.95
         a2 = np.where(ang > ar, fin + (ang - ar) / (tope - ar) * (tope - fin), np.where(ang > ab, ab + (ang - ab) / np.maximum(ar - ab, .05) * (fin - ab), ang)); a2 = np.where((ang > tope) | (ang < -1.6), ang, a2)
         # el borde inferior sube un poco para encontrarse con el de arriba
         peso = rampa(r, OR + 1.5, OR + .36) * rampa(r, OR - .45, OR - .2) * rampa(np.abs(q[:, 0]), OR * 1.22, OR * .96) * rampa(q[:, 2], -.6, .2); d = (a2 - ang) * peso
         w = rot_x(v, (0, OY, OZ), -d); m = np.abs(d) > 1e-4; o[m] = w[m]
     return o
 def frente(v, dy_in, dy_out):
-    q = np.abs(v[:, 0]); t = np.clip((q - 1.0) / 3.9, 0, 1); k = np.exp(-(np.maximum(np.abs(v[:, 1] - 3.6) - .5, 0) / 1.15)**2) * rampa(v[:, 2], 2.5, 5) * np.exp(-(np.maximum(q - 4.6, 0) / 1.2)**2)
-    o = v.copy(); dy = (dy_in * (1 - t)**1.3 + dy_out * t) * k; o[:, 1] += dy; o[:, 2] -= .16 * dy * np.maximum(v[:, 1] - 2.4, 0) * .5; return o
+    q = np.abs(v[:, 0]); t = np.clip((q - 1.0) / 3.9, 0, 1); y_ = v[:, 1] - CEJAY + 3.05; k = np.exp(-(np.maximum(np.abs(y_ - 3.6) - .5, 0) / 1.15)**2) * rampa(v[:, 2], 2.5, 5) * np.exp(-(np.maximum(q - 4.6, 0) / 1.2)**2)
+    o = v.copy(); dy = (dy_in * (1 - t)**1.3 + dy_out * t) * k; o[:, 1] += dy; o[:, 2] -= .16 * dy * np.maximum(y_ - 2.4, 0) * .5; return o
 DEF = {'mandibula': mandibula, 'cerrar': cerrar, 'redondo': redondo, 'ancho': ancho, 'sonrisa': sonrisa, 'parpado50': lambda v: parpado(v, .5), 'parpado100': lambda v: parpado(v, 1.), 'cejas': lambda v: frente(v, .75, .75), 'pena': lambda v: frente(v, 1.0, -.22)}
 
 def simplificar(v, c, meta):
@@ -55,6 +57,13 @@ def nor_malla(v, f):
     a, b, c = v[f[:, 0]], v[f[:, 1]], v[f[:, 2]]; k = np.cross(b - a, c - a); n = np.zeros_like(v)
     for i in range(3): np.add.at(n, f[:, i], k)
     return n / np.maximum(L(n), 1e-9)[:, None]
+def alisar(v, f, veces):
+    """Suaviza la malla sin encogerla (Taubin) y saca las normales de ella."""
+    e = np.concatenate([f[:, [0, 1]], f[:, [1, 2]], f[:, [2, 0]]]); g = np.maximum(np.bincount(e[:, 0], minlength=len(v)) + np.bincount(e[:, 1], minlength=len(v)), 1)[:, None]
+    def media(x): return np.stack([np.bincount(e[:, 0], x[e[:, 1], i], len(v)) + np.bincount(e[:, 1], x[e[:, 0], i], len(v)) for i in range(3)], -1) / g
+    for _ in range(veces):
+        for k in (.55, -.57): v = v + (media(v) - v) * k
+    n = nor_malla(v, f); n = n + media(n); return v, n / np.maximum(L(n), 1e-9)[:, None]
 def oclusion(v, n):
     o = np.zeros(len(v)); s = 1.
     for d in (.35, .8, 1.6, 3.0):
@@ -119,12 +128,14 @@ def pesos_pantalon(v):
     for f, i in ((m, 9), (1 - m, 12)): w[:, i] = f * a * (1 - c); w[:, i + 1] = f * a * c
     w[:, 8] = 1 - a; return w
 def cuatro(w): i = np.argsort(-w, 1)[:, :4]; x = np.take_along_axis(w, i, 1); x = np.round(x / x.sum(1, keepdims=True) * 255); x[:, 0] += 255 - x.sum(1); return i, x
+if P.get('nino'): exec(compile(open(os.path.join(os.path.dirname(os.path.abspath(sys.argv[0])), 'infantil.py')).read(), 'infantil.py', 'exec'))
 VEC = [piel, jersey, pelo] + (([barba] if BARBA else []) + ([camisa2] if CHAQUETA else []))
-binario, partes = [], []
+binario, partes, EXTRA = [], [], {}
 def mete(a, t): b = np.ascontiguousarray(a).astype(t).tobytes(); b += b'\0' * (-len(b) % 4); i = sum(map(len, binario)); binario.append(b); return i
-def parte(nombre, v, f, n, col, hueso, mat, defs=(), pesos=None):
+def parte(nombre, v, f, n, col, hueso, mat, defs=(), pesos=None, dib=None):
     p = dict(nombre=nombre, n=len(v), i=len(f) * 3, hueso=hueso, **mat, pos=mete(v / 100, '<f4'), nor=mete(np.round(n * 127), 'i1') , col=mete(np.clip(np.sqrt(np.clip(np.broadcast_to(col, v.shape), 0, 1)) * 255, 0, 255), 'u1'), ind=mete(f, '<u4'), defs=[])
     if pesos is not None: i, x = cuatro(pesos(v)); p['hue'] = mete(i, 'u1'); p['pes'] = mete(x, 'u1')
+    if dib is not None: p['dib'] = mete(np.clip(dib(v) / 2 * 255, 0, 255), 'u1')                              # distancia al lunar más cercano, en cm: el motor lo pinta nítido
     b0 = nor_malla(v, f)
     for d in defs:
         w = DEF[d](v); dv = w - v; m = np.abs(dv).max()
@@ -132,20 +143,31 @@ def parte(nombre, v, f, n, col, hueso, mat, defs=(), pesos=None):
         n2 = n + nor_malla(w, f) - b0; n2 /= np.maximum(L(n2), 1e-6)[:, None]; e = m / 100 / 32000
         p['defs'].append(dict(nombre=d, escala=e, pos=mete(np.round(dv / 100 / e), '<i2'), nor=mete(np.round((n2 - n) * 63), 'i1')))
     partes.append(p); print(nombre, len(v), 'puntos', [d['nombre'] for d in p['defs']], flush=True)
-def pieza(nombre, f, lo, hi, paso, meta, col, hueso, mat, defs=(), ao=True, tapa=None, pesos=None):
-    v, c = malla(f, lo, hi, paso); v, c = quitar(v, c, tapa(v)) if tapa else (v, c); v, c = simplificar(v, c, meta); v = pulir(f, v); n = normales(f, v); k = col(v) if callable(col) else np.broadcast_to(np.array(col), v.shape)
+def escribir():
+    os.makedirs(SAL, exist_ok=True); datos = b''.join(binario); open(SAL + '/modelo.bin', 'wb').write(datos)
+    json.dump(dict(nombre=dict(ines='Inés', tomas='Tomás').get(QUIEN, QUIEN.capitalize()), origen='Creado por código: fabricas/personajes/personaje.py', licencia='Propio', modelo='modelo.bin', ojos=[[-OX / 100, OY / 100, OZ / 100], [OX / 100, OY / 100, OZ / 100]], cuello=[0, -.085, -.02], reposo=dict(parpado=P.get('parpado', .26)), altura=ALT / 100, tobillo=(TOB[1] + ALT) / 100, **EXTRA,
+        huesos=dict(orden=HUES, cuello=[0, -.085, -.02], columna=[0, (CAD[1] + 4) / 100, -.03], cadera=[0, CAD[1] / 100, CAD[2] / 100], hombro=(HOM / 100).tolist(), abre=ABRE, brazo=[B1 / 100, B2 / 100], muslo=[CAD[0] / 100, 0, 0], pierna=[float(-(ROD - CAD)[1]) / 100, float(-(TOB - ROD)[1]) / 100]), partes=partes), open(SAL + '/personaje.json', 'w'), ensure_ascii=False, indent=1)
+    print('total', round(len(datos) / 1e6, 1), 'MB')
+def pieza(nombre, f, lo, hi, paso, meta, col, hueso, mat, defs=(), ao=True, tapa=None, pesos=None, dib=None, alisa=0):
+    v, c = malla(f, lo, hi, paso); v, c = quitar(v, c, tapa(v)) if tapa else (v, c); v, c = simplificar(v, c, meta); v = pulir(f, v)
+    if alisa: v, n = alisar(v, c, alisa)                                                             # mechones con surcos: sin picaduras
+    else: n = normales(f, v)
+    k = col(v) if callable(col) else np.broadcast_to(np.array(col), v.shape)
     if ao: k = k * oclusion(v, n)[:, None] ** np.array([.8, 1.05, 1.15])
-    parte(nombre, v, c, n, k, hueso, mat, defs, pesos)
+    parte(nombre, v, c, n, k, hueso, mat, defs, pesos, dib)
+if P.get('solo_brazos'): exportar_nino(); sys.exit()
 T_ = list(DEF); PEL = np.array(P['pelo'])
 pieza('piel', piel, (-10.5, -16, -11), (10.5, 12.5, 12), PASO, 10**9, color_piel, 'cuello', dict(rug=.48, piel=1), T_, tapa=lambda v: (pelo(v) < -.35) | (jersey(v) < -.5) | ((v[:, 2] < 0) & (L(v - V(0, 1, 0)) < 5.5)))
-pieza('pelo', pelo, (-13, -9, -14), (13, 14, 10) if PEINADO in ('rizos', 'calva') else (13, 16, 12), .16, 42000, PEL, 'cabeza', dict(rug=dict(rizos=.40, flequillo=.42).get(PEINADO, .6)))
-pieza('cejas', cejas, (-6, 1, 3), (6, 7, 9.5), .10, 5000, PEL * (.75 if QUIEN == 'tomas' else 1), 'cabeza', dict(rug=.6), ('cejas', 'pena'), False)
+pieza('pelo', pelo, (-13, -9, -14), (13, 14, 10) if PEINADO in ('rizos', 'calva') else (13, 16, 12), .16 if PEINADO != 'trenzas' else .11, 42000 if PEINADO != 'trenzas' else 110000, PEL, 'cabeza', dict(rug=dict(rizos=.40, flequillo=.42, trenzas=.46).get(PEINADO, .6)), alisa=5 if PEINADO == 'trenzas' else 0)
+pieza('cejas', cejas, (-6, 1, 3), (6, 7, 9.5), .10 if not P.get('nino') else .06, 5000 if not P.get('nino') else 9000, PEL * (.75 if QUIEN == 'tomas' else 1), 'cabeza', dict(rug=.6), ('cejas', 'pena'), False)
 if BARBA: pieza('barba', barba, (-9.8, -14.5, -5), (9.8, 5, 11), .14, 40000, PEL, 'cabeza', dict(rug=.65), ('mandibula', 'cerrar', 'redondo', 'ancho', 'sonrisa'))
+if P.get('nino'): exportar_nino()
 if CHAQUETA: pieza('camisa', camisa2, (-14, -80, -14), (14, -8, 9), .30, 9000, P['ropa2'], 'columna', dict(rug=.85, velo=.4))
-pieza('ropa', jersey, (-48, -84, -14), (48, -8, 12), .33, 46000, P['ropa'], 'piel', dict(rug=.92, velo=.5, punto=.0085 if N_ else .0065), pesos=pesos_jersey)
-pieza('pantalon', pantalon, (-20, -ALT + 5, -14), (20, CAD[1] + 12, 12), .42, 16000, P.get('pantalon', (.030, .036, .058) if N_ else (.075, .055, .042)), 'piel', dict(rug=.9, velo=.3), pesos=pesos_pantalon, ao=False)
-pieza('zapato', zapato, (-6, -9.5, -8), (6, 6, 19), .22, 9000, P.get('zapato', (.20, .022, .018) if N_ else (.11, .05, .028)), 'pie', dict(rug=.35 if N_ else .8, barniz=.4 if N_ else 0, velo=0 if N_ else .5), ao=False)
-for f_ in ('relajada', 'abierta'): pieza('mano-' + f_, mano(f_), (-9, -19, -7), (4, 3.5, 11), .15, 14000, color_mano, 'muneca', dict(rug=.5, piel=1), ao=False)
+if not P.get('nino'):
+    pieza('ropa', jersey, (-48, -84, -14), (48, -8, 12), .33, 46000, P['ropa'], 'piel', dict(rug=.92, velo=.5, punto=.0085 if N_ else .0065), pesos=pesos_jersey)
+    pieza('pantalon', pantalon, (-20, -ALT + 5, -14), (20, CAD[1] + 12, 12), .42, 16000, P.get('pantalon', (.030, .036, .058) if N_ else (.075, .055, .042)), 'piel', dict(rug=.9, velo=.3), pesos=pesos_pantalon, ao=False)
+    pieza('zapato', zapato, (-6, -9.5, -8), (6, 6, 19), .22, 9000, P.get('zapato', (.20, .022, .018) if N_ else (.11, .05, .028)), 'pie', dict(rug=.35 if N_ else .8, barniz=.4 if N_ else 0, velo=0 if N_ else .5), ao=False)
+    for f_ in ('relajada', 'abierta'): pieza('mano-' + f_, mano(f_), (-9, -19, -7), (4, 3.5, 11), .15, 14000, color_mano, 'muneca', dict(rug=.5, piel=1), ao=False)
 if not N_ or 'falda' in P: pieza('manta', manta, (-26, -46, -14), (26, 12, 60), .5, 18000, P.get('falda', (.085, .028, .036)), 'cadera', dict(rug=.95, velo=.6, punto=.012), ao=False)
 if QUIEN == 'amparo':                                                                                  # pendientes de perla y botones
     per = lambda p: np.minimum(L(par(p) - V(P['ancho'] + 1.05, -2.35, -.2)) - .52, L(par(p) - V(P['ancho'] + .85, -1.75, -.35)) - .24); pieza('pendientes', per, (-9, -4, -2), (9, 0, 2), .10, 3000, (.80, .74, .64), 'cabeza', dict(rug=.18, barniz=1), ao=False)
@@ -157,7 +179,4 @@ a = np.r_[np.linspace(0, .9, 46), np.linspace(.95, math.pi, 30)]; b = np.linspac
 F = np.array([t for i in range(len(a) - 1) for j in range(N) for t in ((i * N + j, (i + 1) * N + j, (i + 1) * N + (j + 1) % N), (i * N + j, (i + 1) * N + (j + 1) % N, i * N + (j + 1) % N))]); an = A.ravel(); ii = np.array(P['iris'])
 ray = (.75 + .5 * (np.sin(B.ravel() * 16) * .5 + .5))[:, None]; co = np.where((an < .235)[:, None], V(.004, .004, .005), np.where((an < .50)[:, None], ii * ray * (.55 + 1.7 * (np.maximum(an - .235, 0) / .27)[:, None]), np.where((an < .555)[:, None], ii * .22, V(.66, .63, .60))))
 parte('ojo', u * OR * .985, F, u, co, 'ojo', dict(rug=.06, barniz=1))
-os.makedirs(SAL, exist_ok=True); datos = b''.join(binario); open(SAL + '/modelo.bin', 'wb').write(datos)
-json.dump(dict(nombre=QUIEN.capitalize().replace('Tomas', 'Tomás'), origen='Creado por código: fabricas/personajes/personaje.py', licencia='Propio', modelo='modelo.bin', ojos=[[-OX / 100, OY / 100, OZ / 100], [OX / 100, OY / 100, OZ / 100]], cuello=[0, -.085, -.02], reposo=dict(parpado=P.get('parpado', .26)), altura=ALT / 100, tobillo=.085,
-    huesos=dict(orden=HUES, cuello=[0, -.085, -.02], columna=[0, (CAD[1] + 4) / 100, -.03], cadera=[0, CAD[1] / 100, CAD[2] / 100], hombro=(HOM / 100).tolist(), abre=ABRE, brazo=[B1 / 100, B2 / 100], muslo=[CAD[0] / 100, 0, 0], pierna=[float(-(ROD - CAD)[1]) / 100, float(-(TOB - ROD)[1]) / 100]), partes=partes), open(SAL + '/personaje.json', 'w'), ensure_ascii=False, indent=1)
-print('total', round(len(datos) / 1e6, 1), 'MB')
+escribir()

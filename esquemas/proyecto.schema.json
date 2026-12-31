@@ -81,6 +81,10 @@
      "color": {
       "type": "string",
       "pattern": "^#[0-9a-fA-F]{6}$"
+     },
+     "cursiva": {
+      "type": "boolean",
+      "description": "Sus subtítulos van algo inclinados"
      }
     }
    }
@@ -209,6 +213,14 @@
           ]
          }
         }
+       },
+       "sin_rebote": {
+        "type": "boolean"
+       },
+       "estela": {
+        "type": "number",
+        "minimum": 0,
+        "description": "Estela al girar rápido la cámara en un plano libre: 0 nada, 1 la de una cámara de cine"
        }
       }
      },
@@ -312,7 +324,14 @@
           "cubierto",
           "reloj",
           "grave",
-          "lampara"
+          "lampara",
+          "casa",
+          "cruje",
+          "tela",
+          "impacto",
+          "giro",
+          "paso",
+          "pomo"
          ]
         },
         "t": {
@@ -356,7 +375,8 @@
        "cafeteria",
        "azotea",
        "nevera",
-       "lluvia"
+       "lluvia",
+       "casa"
       ],
       "description": "Ambiente propio del lugar"
      },
@@ -781,9 +801,30 @@
             "$ref": "#/$defs/v3"
            },
            "forma": {
-            "enum": [
-             "relajada",
-             "abierta"
+            "oneOf": [
+             {
+              "enum": [
+               "relajada",
+               "abierta",
+               "suave",
+               "coger",
+               "puno",
+               "uno",
+               "dos",
+               "tres",
+               "cuatro",
+               "cinco",
+               "indice"
+              ]
+             },
+             {
+              "type": "array",
+              "items": {
+               "type": "number"
+              },
+              "minItems": 5,
+              "maxItems": 5
+             }
             ]
            }
           }
@@ -850,6 +891,7 @@
              "tristeza",
              "enfado",
              "alegria",
+             "ilusion",
              "sospecha",
              "dormido"
             ]
@@ -940,6 +982,10 @@
         "sin_reflejo": {
          "type": "boolean",
          "description": "No sale en espejos ni cristales"
+        },
+        "quieto": {
+         "type": "boolean",
+         "description": "Se mueve menos que los demás: inquietante"
         }
        }
       }
@@ -985,6 +1031,26 @@
         "punto": {
          "type": "boolean",
          "description": "Bombilla: ilumina en todas direcciones desde su sitio"
+        },
+        "foco": {
+         "type": "number",
+         "exclusiveMinimum": 0,
+         "maximum": 170,
+         "description": "Foco de tantos grados, con sombras nítidas"
+        },
+        "corta": {
+         "type": "number",
+         "exclusiveMinimum": 0,
+         "description": "Metros a los que deja de llegar"
+        },
+        "borde": {
+         "type": "number",
+         "minimum": 0,
+         "description": "Suavidad del borde de la sombra"
+        },
+        "rejilla": {
+         "type": "boolean",
+         "description": "Foco que atraviesa las piezas dan_sombra del decorado y deja sus rayas sobre la gente"
         }
        }
       }
@@ -1171,7 +1237,9 @@
           "pensamiento",
           "interfono",
           "movil",
-          "pasillo"
+          "pasillo",
+          "cuarto",
+          "detras"
          ],
          "description": "La voz se oye por un aparato"
         },
@@ -1212,6 +1280,22 @@
         "tam": {
          "type": "number",
          "minimum": 0
+        },
+        "color": {
+         "type": "string",
+         "pattern": "^#[0-9a-fA-F]{6}$"
+        },
+        "colores": {
+         "type": "object",
+         "description": "Palabras de otro color",
+         "additionalProperties": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$"
+         }
+        },
+        "salta": {
+         "type": "boolean",
+         "description": "Entra con un pequeño salto"
         }
        }
       }
@@ -1230,6 +1314,10 @@
      "negro": {
       "type": "boolean",
       "description": "Pantalla en negro"
+     },
+     "libre": {
+      "type": "boolean",
+      "description": "Cámara llevada por el guion: el revisor no la juzga"
      }
     }
    }
@@ -1251,6 +1339,35 @@
     "t": {
      "type": "number",
      "minimum": 0
+    }
+   }
+  },
+  "subtitulos": {
+   "type": "object",
+   "additionalProperties": false,
+   "description": "Letra de los subtítulos de este vídeo; lo que falte sale de config.json",
+   "properties": {
+    "fuente": {
+     "type": "string"
+    },
+    "altura": {
+     "type": "number"
+    },
+    "tamano": {
+     "type": "number"
+    },
+    "max_letras_linea": {
+     "type": "integer"
+    },
+    "margen_lateral": {
+     "type": "number"
+    },
+    "borde": {
+     "type": "number"
+    },
+    "progresivo": {
+     "type": "boolean",
+     "description": "Cada palabra aparece cuando se dice"
     }
    }
   }

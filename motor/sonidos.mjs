@@ -53,6 +53,16 @@ const recetas = {
   reloj: (r, d) => { let b = 0; return [d, t => { b += (r() - b) * .3; const n = Math.floor(t), u = t - n; return (Math.sin(2 * Math.PI * (n % 2 ? 1150 : 1480) * u) * .45 + Math.sin(2 * Math.PI * 310 * u) * .35 + b * .5) * Math.exp(-u * 75); }]; },
   // Música grave casi imperceptible: entra despacio y se deshace.
   grave: (r, d) => { let b = 0; return [d, t => { b += (r() - b) * .008; const e = Math.min(1, t / (d * .35), (d - t) / (d * .3)); return (Math.sin(2 * Math.PI * 55 * t) * .5 + Math.sin(2 * Math.PI * 58.3 * t) * .32 + Math.sin(2 * Math.PI * 82.4 * t + Math.sin(t * .6)) * .28 + Math.sin(2 * Math.PI * 110.4 * t) * .22 + Math.sin(2 * Math.PI * 233 * t + 1.5 * Math.sin(t * .9)) * .07 + b * 3) * e * e; }]; },
+  // Casa de noche: una nevera lejana, aire en las rendijas y madera que se asienta.
+  casa: (r, d) => { let b = 0, c = 0, e = 0; const g = Array.from({ length: Math.ceil(d / 5) }, (_, i) => [i * 5 + 1 + Math.abs(r()) * 3.4, 170 + Math.abs(r()) * 160]); return [d, t => { b += (r() - b) * .025; c += (b - c) * .004; let q = 0; for (const [a, f] of g) { const u = t - a; if (u > 0 && u < .5) q += Math.sin(2 * Math.PI * f * u) * Math.exp(-u * 30) * .5 + (u < .012 ? (b * 6) : 0); } e = (b - c) * (1.5 + .8 * Math.sin(t * .53) * Math.sin(t * .21 + 1)); return (Math.sin(2 * Math.PI * 50 * t) * .22 + Math.sin(2 * Math.PI * 100.3 * t) * .10 + e + q) * Math.min(1, t * 5, (d - t) * 5); }]; },
+  // Madera vieja que cruje bajo un pie: tirones cortos que suben de tono.
+  cruje: (r, d) => { const n = 9 + Math.floor(Math.abs(r()) * 6), f0 = 210 + 130 * Math.abs(r()), g = Array.from({ length: n }, (_, i) => [d * (i / n) ** 1.15 + Math.abs(r()) * .015, f0 * (1 + .35 * i / n) * (1 + .05 * r())]); let b = 0; return [d + .1, t => { b += (r() - b) * .4; let s = 0; for (const [a, f] of g) { const u = t - a; if (u > 0 && u < .09) s += (Math.sin(2 * Math.PI * f * u) + .5 * Math.sin(2 * Math.PI * f * 2.7 * u) + b * .5) * Math.exp(-u * 75); } return s * Math.sin(Math.PI * Math.min(1, (t + .02) / (d + .1))) ** .5 * .8; }]; },
+  // Roce de tela de pijama.
+  tela: (r, d) => { let a = 0, b = 0; return [d, t => { a += (r() - a) * .42; b += (a - b) * .12; const u = t / d; return (a - b) * Math.sin(Math.PI * Math.min(1, u)) ** 1.5 * (.55 + .45 * Math.sin(t * 47 + 3 * Math.sin(t * 13))) * .8; }]; },
+  // Golpe grave y sordo para un descubrimiento, sin estridencias.
+  impacto: r => { let b = 0; return [2.2, t => { b += (r() - b) * .02; return (Math.sin(2 * Math.PI * (38 * t + 1.9 * (1 - Math.exp(-t * 18)))) * Math.exp(-t * 2.6) + b * 3.5 * Math.exp(-t * 5) + Math.sin(2 * Math.PI * 311 * t + 2 * Math.sin(t * 9)) * .05 * Math.exp(-t * 1.6)) * Math.min(1, t * 90); }]; },
+  // Aire que corta un giro rápido de cabeza.
+  giro: (r, d) => { let a = 0, b = 0; return [d, t => { const u = t / d, k = .06 + .22 * Math.sin(Math.PI * u); a += (r() - a) * k; b += (a - b) * .05; return (a - b) * Math.sin(Math.PI * Math.min(1, u)) ** 2 * 1.3; }]; },
   plop: () => [.2, t => Math.sin(2 * Math.PI * (260 * t + 900 * t * t)) * Math.exp(-t * 26) * .8],
   // Muelle que cede, con chirrido metálico, y golpe del pestillo al final.
   pomo: (r, d) => { let b = 0; return [d + .3, t => {

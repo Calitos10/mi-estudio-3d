@@ -21,6 +21,17 @@ Para el usuario: escribe la idea en el chat («una comedia de 25 s en una cocina
 - `piezas` y `cambios`: objetos que aparecen o desaparecen. `ruidos`: sonidos sueltos. `silencio`: sin música en ese plano, para que respire un chiste o un susto.
 - `distancia`: más de 1 aleja la cámara.
 
+### Primera persona y cámara libre (ejemplo: `proyectos/dentro-o-fuera`)
+- `plano: "libre"` con `camara`: claves `{t, pos, mira, mueve, fov, foco, inclina}`. `mira` y `foco` admiten un personaje, un detalle o un punto. La cámara no coge carrerilla antes de un giro y deja estela si gira rápido (`estela`: 0 la quita). El revisor no juzga estos planos: míralos tú.
+- `anda` en `actuan`: `{"a": "sitio", "dura": 1.2}`. El personaje camina y el plano siguiente empieza donde llegó. Mientras anda, mejor con `gesto: "libre"`.
+- Gestos con dedos (solo personajes con manos articuladas, como `ines`): `asustar`, `pecho`, `apartar`, `contar` (con `dedos`, de 1 a 5) y `silencio`. `inquieto`: segundos sin parar de mover los dedos. `manos`: lleva una mano a un punto exacto, con su `forma`.
+- `solo_ojos`: miran los ojos y la cabeza no acompaña. `quieto` (en el personaje): se mueve menos.
+- Brazos de quien lleva la cámara: personaje `teo` con `fondo: true`. Se esconden con `"ver": {"teo": []}`.
+- `subtitulos` en el guion: letra propia de ese vídeo. `progresivo` saca cada palabra cuando se dice; `cursiva` va en el personaje. Rótulos con `colores` por palabra y `salta`.
+- Voz `por`: `cuarto` (al otro lado de una puerta) y `detras` (quien lleva la cámara). Con estas dos la boca sí se mueve si se ve.
+- Ruidos: `cruje`, `tela`, `impacto`, `giro`, `paso`, `pomo`. Ambiente: `casa`.
+- Decorado: `luz_actores.fijas` son lámparas que no se mueven con la cámara; con `foco` dan sombra nítida, y `dan_sombra` dice qué piezas la proyectan (las rayas de la puerta de lamas).
+
 ## Decorados nuevos
 Primero `bash fabricas/preparar.sh` (menos de un minuto): instala Blender para Python en `.cache/blender` y dice qué `python` usar abajo.
 
@@ -49,4 +60,4 @@ En la lista van también los `sitios` (dónde se sienta o está cada personaje),
 Los trozos dibujados se guardan en `.cache/planos` (máximo 3 GB; se borra lo más antiguo). Cambiar un guion redibuja solo los planos tocados; cambiar el motor o un decorado, todo lo que lo use. La caché no va al repositorio: en una sesión nueva se dibuja todo otra vez.
 
 ## Lo que todavía no hace solo
-Personajes nuevos sin tocar código (hoy: sus medidas van en `fabricas/personajes/personaje.py` y se exportan con `--paso .08`), y que el director ponga a andar a alguien (el motor sí sabe: `pasos` en `proyecto.json`).
+Personajes nuevos sin tocar código (hoy: sus medidas van en `fabricas/personajes/personaje.py` y se exportan con `--paso .08`; los niños, `nino=True`, usan además `infantil.py` y `--paso .12`).

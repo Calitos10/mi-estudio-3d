@@ -90,6 +90,14 @@ export function entorno(r, s, desde) {
   const tono = r.toneMapping; r.toneMapping = T.NoToneMapping; k.update(r, s); const g = new T.PMREMGenerator(r), e = g.fromCubemap(o.texture).texture; r.toneMapping = tono; return e;
 }
 
+// Estela de un giro brusco de cámara: arrastra la imagen ya terminada en la dirección del movimiento.
+export function crearEstela(r, w, h) {
+  const tex = new T.FramebufferTexture(w, h), u = { t: { value: tex }, d: { value: new T.Vector2() } }; tex.minFilter = tex.magFilter = T.LinearFilter;
+  const s = new T.Scene(), c = new T.OrthographicCamera(-1, 1, 1, -1, 0, 1); s.add(new T.Mesh(new T.PlaneGeometry(2, 2), new T.ShaderMaterial({ uniforms: u, depthTest: false, depthWrite: false, toneMapped: false, vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0., 1.); }',
+    fragmentShader: `uniform sampler2D t; uniform vec2 d; varying vec2 vUv; void main(){ float g = fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(.06711056, .00583715)))); vec3 x = vec3(0.); float n = 0.;
+      for (int i = 0; i < 48; i++) { vec2 q = vUv + d * ((float(i) + g) / 48. - .5); float k = step(0., q.x) * step(q.x, 1.) * step(0., q.y) * step(q.y, 1.) + .0001; x += pow(texture2D(t, q).rgb, vec3(2.2)) * k; n += k; } gl_FragColor = vec4(pow(x / n, vec3(1. / 2.2)), 1.); }` }))); s.children[0].frustumCulled = false;
+  return { dibujar([x, y]) { if (Math.hypot(x * w, y * h) < 5) return; u.d.value.set(x, y); r.setRenderTarget(null); r.copyFramebufferToTexture(tex); const a = r.autoClear, m = r.shadowMap.needsUpdate; r.autoClear = false; r.shadowMap.needsUpdate = false; r.render(s, c); r.autoClear = a; r.shadowMap.needsUpdate = m; } };
+}
 export function crearAcabado(r, s, c, a, w, h, lente) {
   r.toneMappingExposure = a.exposicion ?? 1;
   const e = new EffectComposer(r, new T.WebGLRenderTarget(w, h, { type: T.HalfFloatType, samples: 4 }));
