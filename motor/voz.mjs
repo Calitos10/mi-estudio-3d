@@ -79,6 +79,14 @@ export function aRitmo(v, ritmo, dir) {
   if (!v.mp3) return { ...v, tiempos }; fs.mkdirSync(dir, { recursive: true }); const wav = path.join(dir, `${path.basename(v.mp3, '.mp3')}-${ritmo}.wav`);
   if (!fs.existsSync(wav)) ejecutar('ffmpeg', ['-v', 'error', '-y', '-i', v.mp3, '-af', `atempo=${ritmo}`, '-c:a', 'pcm_s16le', wav]); return { ...v, mp3: wav, tiempos };
 }
+// Solo unos trozos de la toma, uno tras otro: [[desde, hasta], ...]. Repetir el primero hace un tartamudeo, sin volver a pagar.
+export function enTrozos(v, trozos, dir) {
+  if (!trozos) return v; const t = v.tiempos, r = { ...t, letras: [], inicio: [], fin: [], palabras: undefined }; let e = 0;
+  for (const [a, b] of trozos) { t.letras.forEach((c, i) => { if (t.inicio[i] >= a - 1e-6 && t.inicio[i] < b) { r.letras.push(c); r.inicio.push(t.inicio[i] - a + e); r.fin.push(Math.min(b, t.fin[i]) - a + e); } }); e += b - a; }
+  if (!v.mp3) return { ...v, tiempos: r }; fs.mkdirSync(dir, { recursive: true }); const wav = path.join(dir, `${path.basename(v.mp3).replace(/\.\w+$/, '')}-${huella(trozos)}.wav`), n = trozos.length;
+  if (!fs.existsSync(wav)) ejecutar('ffmpeg', ['-v', 'error', '-y', '-i', v.mp3, '-filter_complex', trozos.map(([a, b], i) => `[0]atrim=${a}:${b},asetpts=PTS-STARTPTS,afade=t=in:d=0.006,afade=t=out:st=${(b - a - .02).toFixed(3)}:d=0.02[t${i}]`).join(';') + `;${trozos.map((_, i) => `[t${i}]`).join('')}concat=n=${n}:v=0:a=1[s]`, '-map', '[s]', '-c:a', 'pcm_s16le', wav]);
+  return { ...v, mp3: wav, tiempos: r, cortada: true };
+}
 // Para grabaciones anteriores a guardar las palabras: las pide una vez y las deja junto al audio.
 export function completarPalabras(r, cfg) {
   if (r.tiempos.palabras || !cfg.revision) return r.tiempos.palabras;

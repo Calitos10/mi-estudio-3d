@@ -92,19 +92,19 @@
  "escenas": [
   {
    "plano": "libre",
-   "dura": 3.2,
+   "dura": 3.1,
    "fov": 37,
    "claves": [
     {
      "t": 0,
      "pos": [
-      0.62,
+      0.5,
       1.42,
-      2.5
+      2.35
      ],
      "mira": [
-      -0.25,
-      1.12,
+      -0.62,
+      1.2,
       0
      ]
     },
@@ -122,7 +122,7 @@
      ]
     },
     {
-     "t": 3.2,
+     "t": 3.1,
      "pos": [
       -0.08,
       1.44,
@@ -201,11 +201,20 @@
      "inicio": 0.1,
      "sigue": true
     }
-   ]
+   ],
+   "ruidos": [
+    {
+     "tipo": "corazones",
+     "t": 0.3,
+     "volumen": 0.1,
+     "dura": 2.5
+    }
+   ],
+   "sonido": "terciopelo"
   },
   {
    "plano": "libre",
-   "dura": 1.6,
+   "dura": 2.15,
    "fov": 34,
    "claves": [
     {
@@ -222,7 +231,7 @@
      ]
     },
     {
-     "t": 1.6,
+     "t": 2.15,
      "pos": [
       0.22,
       1.47,
@@ -260,7 +269,7 @@
     {
      "personaje": "ascensor",
      "texto": "[deep velvety seductive voice, very slow, smiling] Planta doce... Qué bien te sienta el azul, Vega.",
-     "por": "interfono",
+     "por": "altavoz",
      "inicio": 0.4,
      "sigue": true,
      "bocadillo": {
@@ -274,15 +283,16 @@
        0.12
       ],
       "texto": "Planta doce...",
-      "fin": 1.6,
+      "fin": 2.12,
       "forma": "onda"
      }
     }
-   ]
+   ],
+   "sonido": "terciopelo"
   },
   {
    "plano": "libre",
-   "dura": 2.2,
+   "dura": 2.7,
    "fov": 33,
    "claves": [
     {
@@ -299,7 +309,7 @@
      ]
     },
     {
-     "t": 2.2,
+     "t": 2.7,
      "pos": [
       0.34,
       1.42,
@@ -379,13 +389,22 @@
       0.3
      ],
      "inicio": 0,
-     "fin": 2.2
+     "fin": 2.6
     }
-   ]
+   ],
+   "ruidos": [
+    {
+     "tipo": "corazones",
+     "t": 0.8,
+     "volumen": 0.12,
+     "dura": 1.6
+    }
+   ],
+   "sonido": "terciopelo"
   },
   {
    "plano": "libre",
-   "dura": 2.0,
+   "dura": 2.45,
    "fov": 34,
    "claves": [
     {
@@ -431,7 +450,7 @@
      "fov": 37
     },
     {
-     "t": 2.0,
+     "t": 2.45,
      "pos": [
       0.1,
       3.822,
@@ -509,11 +528,26 @@
      "inicio": 0.2,
      "sigue": true
     }
-   ]
+   ],
+   "ruidos": [
+    {
+     "tipo": "barrido",
+     "t": 0.45,
+     "volumen": 0.45,
+     "dura": 0.75
+    },
+    {
+     "tipo": "raya",
+     "t": 0.88,
+     "volumen": 0.3,
+     "dura": 0.3
+    }
+   ],
+   "sonido": "maquinas"
   },
   {
    "plano": "libre",
-   "dura": 1.4,
+   "dura": 1.5,
    "fov": 35,
    "claves": [
     {
@@ -530,7 +564,7 @@
      ]
     },
     {
-     "t": 1.4,
+     "t": 1.5,
      "pos": [
       0.11,
       4.122,
@@ -591,11 +625,20 @@
       "vuelta": true
      }
     }
-   ]
+   ],
+   "ruidos": [
+    {
+     "tipo": "traga",
+     "t": 0.95,
+     "volumen": 0.35,
+     "dura": 0.3
+    }
+   ],
+   "sonido": "maquinas"
   },
   {
    "plano": "libre",
-   "dura": 2.6,
+   "dura": 1.85,
    "fov": 36,
    "claves": [
     {
@@ -625,7 +668,7 @@
      ]
     },
     {
-     "t": 2.6,
+     "t": 1.85,
      "pos": [
       0.18,
       1.49,
@@ -721,11 +764,38 @@
      "inicio": 0.15,
      "sigue": true
     }
-   ]
+   ],
+   "ruidos": [
+    {
+     "tipo": "plantado",
+     "t": 0.08,
+     "volumen": 0.45,
+     "dura": 0.3
+    },
+    {
+     "tipo": "chispazo",
+     "t": 0.55,
+     "volumen": 0.3,
+     "dura": 0.3
+    },
+    {
+     "tipo": "chispazo",
+     "t": 0.95,
+     "volumen": 0.22,
+     "dura": 0.3
+    },
+    {
+     "tipo": "chispazo",
+     "t": 1.5,
+     "volumen": 0.26,
+     "dura": 0.3
+    }
+   ],
+   "sonido": "terciopelo"
   },
   {
    "plano": "libre",
-   "dura": 1.5,
+   "dura": 2.45,
    "fov": 36,
    "claves": [
     {
@@ -742,7 +812,7 @@
      ]
     },
     {
-     "t": 1.5,
+     "t": 2.45,
      "pos": [
       0.38,
       3.982,
@@ -790,11 +860,12 @@
       "vuelta": true
      }
     }
-   ]
+   ],
+   "sonido": "maquinas"
   },
   {
    "plano": "libre",
-   "dura": 1.7,
+   "dura": 1.85,
    "fov": 36,
    "claves": [
     {
@@ -811,7 +882,7 @@
      ]
     },
     {
-     "t": 1.7,
+     "t": 1.85,
      "pos": [
       0.38,
       3.982,
@@ -896,19 +967,34 @@
       "texto": "336 horas\ndespués",
       "inicio": 0.1,
       "pos": [
-       0.27,
-       0.17
+       0.25,
+       0.085
       ],
       "tam": 74,
       "giro": -5,
       "color": "#ffffff"
      }
     ]
-   }
+   },
+   "ruidos": [
+    {
+     "tipo": "barrido",
+     "t": 0,
+     "volumen": 0.3,
+     "dura": 0.25
+    },
+    {
+     "tipo": "plantado",
+     "t": 0.1,
+     "volumen": 0.35,
+     "dura": 0.3
+    }
+   ],
+   "sonido": "maquinas"
   },
   {
    "plano": "libre",
-   "dura": 3.9,
+   "dura": 4.1,
    "fov": 33,
    "claves": [
     {
@@ -925,7 +1011,7 @@
      ]
     },
     {
-     "t": 3.9,
+     "t": 4.1,
      "pos": [
       0.42,
       1.46,
@@ -1007,11 +1093,12 @@
       "cola": "vega"
      }
     }
-   ]
+   ],
+   "sonido": "terciopelo"
   },
   {
    "plano": "libre",
-   "dura": 1.1,
+   "dura": 1.2,
    "fov": 46,
    "claves": [
     {
@@ -1028,7 +1115,7 @@
      ]
     },
     {
-     "t": 1.1,
+     "t": 1.2,
      "pos": [
       -0.96,
       4.042,
@@ -1102,7 +1189,16 @@
    ],
    "vinetas": {
     "tubo": true
-   }
+   },
+   "ruidos": [
+    {
+     "tipo": "escupe",
+     "t": 0.28,
+     "volumen": 0.75,
+     "dura": 0.3
+    }
+   ],
+   "sonido": "maquinas"
   },
   {
    "plano": "libre",
@@ -1163,11 +1259,55 @@
      "inicio": 0.1,
      "sigue": true
     }
-   ]
+   ],
+   "ruidos": [
+    {
+     "tipo": "barrido",
+     "t": 0,
+     "volumen": 0.25,
+     "dura": 0.35
+    },
+    {
+     "tipo": "pop",
+     "t": 0.55,
+     "volumen": 0.28,
+     "dura": 0.3,
+     "hz": 420
+    },
+    {
+     "tipo": "pop",
+     "t": 0.81,
+     "volumen": 0.28,
+     "dura": 0.3,
+     "hz": 510
+    },
+    {
+     "tipo": "pop",
+     "t": 1.07,
+     "volumen": 0.28,
+     "dura": 0.3,
+     "hz": 600
+    },
+    {
+     "tipo": "pop",
+     "t": 1.33,
+     "volumen": 0.28,
+     "dura": 0.3,
+     "hz": 690
+    },
+    {
+     "tipo": "pop",
+     "t": 1.59,
+     "volumen": 0.28,
+     "dura": 0.3,
+     "hz": 780
+    }
+   ],
+   "sonido": "maquinas"
   },
   {
    "plano": "libre",
-   "dura": 1.7,
+   "dura": 2.2,
    "fov": 36,
    "claves": [
     {
@@ -1197,7 +1337,7 @@
      ]
     },
     {
-     "t": 1.7,
+     "t": 2.2,
      "pos": [
       0,
       20.1,
@@ -1443,7 +1583,22 @@
      "inicio": 0.1,
      "sigue": true
     }
-   ]
+   ],
+   "ruidos": [
+    {
+     "tipo": "tiza",
+     "t": 0,
+     "volumen": 0.22,
+     "dura": 0.75
+    },
+    {
+     "tipo": "brillo",
+     "t": 0.95,
+     "volumen": 0.14,
+     "dura": 0.3
+    }
+   ],
+   "sonido": "maquinas"
   },
   {
    "plano": "libre",
@@ -1453,12 +1608,12 @@
     {
      "t": 0,
      "pos": [
-      0.06,
+      -0.05,
       3.5620000000000003,
-      3.05
+      3.1
      ],
      "mira": [
-      0.05,
+      -0.07,
       3.442,
       -0.25
      ]
@@ -1466,12 +1621,12 @@
     {
      "t": 1.5,
      "pos": [
-      0.06,
+      -0.05,
       3.5620000000000003,
-      3.05
+      3.1
      ],
      "mira": [
-      0.05,
+      -0.07,
       3.442,
       -0.25
      ]
@@ -1533,7 +1688,16 @@
      ]
     }
    ],
-   "marcadores": true
+   "marcadores": true,
+   "ruidos": [
+    {
+     "tipo": "remate",
+     "t": 0.82,
+     "volumen": 0.42,
+     "dura": 0.3
+    }
+   ],
+   "sonido": "maquinas"
   },
   {
    "plano": "libre",
@@ -1643,15 +1807,24 @@
     {
      "personaje": "narrador",
      "texto": "[fast, amused list] Duerme entre cables, cena en un casco y su único amigo es un cactus. [short, mock-solemn] Muerto.",
-     "inicio": 0.05,
+     "inicio": 0.25,
      "sigue": true
     }
    ],
-   "marcadores": true
+   "marcadores": true,
+   "ruidos": [
+    {
+     "tipo": "ronquido",
+     "t": 0.02,
+     "volumen": 0.55,
+     "dura": 1.45
+    }
+   ],
+   "sonido": "maquinas"
   },
   {
    "plano": "libre",
-   "dura": 1.5,
+   "dura": 1.1,
    "fov": 36,
    "claves": [
     {
@@ -1681,7 +1854,7 @@
      ]
     },
     {
-     "t": 1.5,
+     "t": 1.1,
      "pos": [
       0.83,
       3.982,
@@ -1769,11 +1942,20 @@
      "fuerza": 0.16
     }
    ],
-   "marcadores": true
+   "marcadores": true,
+   "ruidos": [
+    {
+     "tipo": "sorbo",
+     "t": 0.05,
+     "volumen": 0.42,
+     "dura": 1.0
+    }
+   ],
+   "sonido": "maquinas"
   },
   {
    "plano": "libre",
-   "dura": 2.8,
+   "dura": 2.9,
    "fov": 30,
    "claves": [
     {
@@ -1790,7 +1972,7 @@
      ]
     },
     {
-     "t": 2.8,
+     "t": 2.9,
      "pos": [
       1.34,
       3.362,
@@ -1825,7 +2007,7 @@
        ]
       },
       {
-       "t": 1.9,
+       "t": 1.5,
        "pos": [
         1.6,
         3.424,
@@ -1838,7 +2020,7 @@
        ]
       },
       {
-       "t": 2.02,
+       "t": 1.62,
        "pos": [
         1.6,
         3.412,
@@ -1851,7 +2033,7 @@
        ]
       },
       {
-       "t": 2.3,
+       "t": 1.94,
        "pos": [
         1.6,
         3.08,
@@ -1867,11 +2049,20 @@
      ]
     }
    ],
-   "marcadores": true
+   "marcadores": true,
+   "ruidos": [
+    {
+     "tipo": "puntita",
+     "t": 1.94,
+     "volumen": 0.35,
+     "dura": 0.3
+    }
+   ],
+   "sonido": "maquinas"
   },
   {
    "plano": "libre",
-   "dura": 2.0,
+   "dura": 2.5,
    "fov": 36,
    "claves": [
     {
@@ -1888,7 +2079,7 @@
      ]
     },
     {
-     "t": 2.0,
+     "t": 2.5,
      "pos": [
       0.42,
       4.082000000000001,
@@ -1962,11 +2153,20 @@
      "sigue": true
     }
    ],
-   "marcadores": true
+   "marcadores": true,
+   "ruidos": [
+    {
+     "tipo": "redoble",
+     "t": 0.15,
+     "volumen": 0.34,
+     "dura": 2.3
+    }
+   ],
+   "sonido": "maquinas"
   },
   {
    "plano": "libre",
-   "dura": 1.8,
+   "dura": 1.9,
    "fov": 36,
    "claves": [
     {
@@ -1983,7 +2183,7 @@
      ]
     },
     {
-     "t": 1.8,
+     "t": 1.9,
      "pos": [
       0.1,
       4.122,
@@ -2042,8 +2242,23 @@
     {
      "personaje": "oscar",
      "texto": "[very high thin squeaky voice, terrified, trembling] Hola.",
-     "inicio": 0.35,
+     "inicio": 0.45,
      "sigue": true,
+     "trozos": [
+      [
+       0.36,
+       0.53
+      ],
+      [
+       0,
+       0.11
+      ],
+      [
+       0.36,
+       1.45
+      ]
+     ],
+     "escrito": "H-hola.",
      "bocadillo": {
       "pos": [
        0.7,
@@ -2056,11 +2271,20 @@
      }
     }
    ],
-   "marcadores": true
+   "marcadores": true,
+   "ruidos": [
+    {
+     "tipo": "grillos",
+     "t": 1.25,
+     "volumen": 0.22,
+     "dura": 0.6
+    }
+   ],
+   "sonido": "maquinas"
   },
   {
    "plano": "libre",
-   "dura": 2.4,
+   "dura": 2.75,
    "fov": 38,
    "claves": [
     {
@@ -2103,7 +2327,7 @@
      ]
     },
     {
-     "t": 2.4,
+     "t": 2.75,
      "pos": [
       0.14,
       4.082000000000001,
@@ -2327,29 +2551,81 @@
      "abre": 0.09
     }
    ],
-   "bocadillos": [
+   "dialogos": [
     {
-     "texto": "Plblanta dobloce.",
-     "color": "azul",
-     "forma": "onda",
-     "pos": [
-      0.6,
-      0.7
+     "personaje": "ascensor",
+     "texto": "[deep velvety seductive voice, very slow, smiling] Planta doce... Qué bien te sienta el azul, Vega.",
+     "por": "sopa",
+     "boca": "oscar",
+     "inicio": 1.42,
+     "sigue": true,
+     "trozos": [
+      [
+       0.1,
+       0.32
+      ],
+      [
+       0.1,
+       0.69
+      ],
+      [
+       0.7,
+       0.88
+      ],
+      [
+       0.7,
+       1.32
+      ]
      ],
-     "cola": [
-      0.1,
-      0.47
-     ],
-     "inicio": 1.4,
-     "fin": 2.4,
-     "tiembla": true
+     "escrito": "Plblanta dobloce.",
+     "bocadillo": {
+      "texto": "Plblanta dobloce.",
+      "forma": "onda",
+      "pos": [
+       0.6,
+       0.7
+      ],
+      "cola": [
+       0.1,
+       0.47
+      ],
+      "fin": 2.68,
+      "tiembla": true
+     }
     }
    ],
-   "marcadores": true
+   "marcadores": true,
+   "ruidos": [
+    {
+     "tipo": "casco",
+     "t": 0.42,
+     "volumen": 0.35,
+     "dura": 0.3
+    },
+    {
+     "tipo": "chapoteo",
+     "t": 0.5,
+     "volumen": 0.6,
+     "dura": 0.3
+    },
+    {
+     "tipo": "casco",
+     "t": 1.12,
+     "volumen": 0.28,
+     "dura": 0.3
+    },
+    {
+     "tipo": "borboteo",
+     "t": 1.4,
+     "volumen": 0.24,
+     "dura": 1.25
+    }
+   ],
+   "sonido": "maquinas"
   },
   {
    "plano": "libre",
-   "dura": 3.0,
+   "dura": 3.55,
    "fov": 33,
    "claves": [
     {
@@ -2366,7 +2642,7 @@
      ]
     },
     {
-     "t": 3.0,
+     "t": 3.55,
      "pos": [
       0.26,
       1.44,
@@ -2422,7 +2698,7 @@
    "marcadores": {
     "cambios": [
      {
-      "t": 2.2,
+      "t": 3.1,
       "id": "sospecha",
       "valor": "25 %"
      }
@@ -2443,11 +2719,20 @@
       "cola": "vega"
      }
     }
-   ]
+   ],
+   "ruidos": [
+    {
+     "tipo": "sospecha",
+     "t": 3.1,
+     "volumen": 0.4,
+     "dura": 0.3
+    }
+   ],
+   "sonido": "terciopelo"
   },
   {
    "plano": "libre",
-   "dura": 1.6,
+   "dura": 1.7,
    "fov": 38,
    "claves": [
     {
@@ -2464,7 +2749,7 @@
      ]
     },
     {
-     "t": 1.6,
+     "t": 1.7,
      "pos": [
       0.2,
       1.0,
@@ -2497,7 +2782,7 @@
         "der": {
          "en": [
           0.03,
-          0.8,
+          0.74,
           0.3
          ],
          "palma": [
@@ -2520,9 +2805,9 @@
        "manos": {
         "der": {
          "en": [
-          0.03,
-          0.655,
-          0.385
+          -0.022,
+          0.512,
+          0.425
          ],
          "palma": [
           0,
@@ -2568,11 +2853,26 @@
      "sigue": true
     }
    ],
-   "marcadores": true
+   "marcadores": true,
+   "ruidos": [
+    {
+     "tipo": "boton",
+     "t": 0.5,
+     "volumen": 0.6,
+     "dura": 0.3
+    },
+    {
+     "tipo": "alarma",
+     "t": 0.58,
+     "volumen": 0.17,
+     "dura": 1.0
+    }
+   ],
+   "sonido": "terciopelo"
   },
   {
    "plano": "libre",
-   "dura": 2.0,
+   "dura": 2.1,
    "fov": 38,
    "claves": [
     {
@@ -2615,7 +2915,7 @@
      ]
     },
     {
-     "t": 2.0,
+     "t": 2.1,
      "pos": [
       0.06,
       4.122,
@@ -2726,11 +3026,32 @@
      ]
     }
    ],
-   "marcadores": true
+   "marcadores": true,
+   "ruidos": [
+    {
+     "tipo": "movil",
+     "t": 0,
+     "volumen": 0.42,
+     "dura": 1.05
+    },
+    {
+     "tipo": "barrido",
+     "t": 0.82,
+     "volumen": 0.35,
+     "dura": 0.35
+    },
+    {
+     "tipo": "latido",
+     "t": 1.25,
+     "volumen": 0.35,
+     "dura": 0.3
+    }
+   ],
+   "sonido": "maquinas"
   },
   {
    "plano": "libre",
-   "dura": 2.0,
+   "dura": 1.9,
    "fov": 46,
    "claves": [
     {
@@ -2747,7 +3068,7 @@
      ]
     },
     {
-     "t": 2.0,
+     "t": 1.9,
      "pos": [
       0.52,
       2.802,
@@ -2815,15 +3136,24 @@
       "valor": "40 %"
      }
     ]
-   }
+   },
+   "ruidos": [
+    {
+     "tipo": "sospecha",
+     "t": 1.3,
+     "volumen": 0.4,
+     "dura": 0.3
+    }
+   ],
+   "sonido": "maquinas"
   },
   {
    "plano": "libre",
-   "dura": 6.2,
+   "dura": 4.9,
    "fov": 34,
    "claves": [
     {
-     "t": 0,
+     "t": 4.9,
      "pos": [
       0,
       3.862,
@@ -2889,7 +3219,7 @@
        ]
       },
       {
-       "t": 5.0,
+       "t": 4.6,
        "dura": 0.15,
        "cabeza": [
         0,
@@ -2950,25 +3280,25 @@
        {
         "t": 0,
         "pos": [
-         -0.02,
+         -0.06,
          4.062,
-         1.45
+         1.6
         ],
         "mira": [
-         -0.17,
+         -0.23,
          3.982,
          -1.2
         ]
        },
        {
-        "t": 6.2,
+        "t": 4.9,
         "pos": [
-         -0.05,
+         -0.09,
          4.062,
-         1.05
+         1.3
         ],
         "mira": [
-         -0.17,
+         -0.24,
          4.002000000000001,
          -1.2
         ]
@@ -2976,7 +3306,7 @@
       ]
      },
      {
-      "entra": 0.4,
+      "entra": 0.05,
       "baja": 0.25,
       "fov": 34,
       "claves": [
@@ -2994,7 +3324,7 @@
         ]
        },
        {
-        "t": 6.2,
+        "t": 4.9,
         "pos": [
          0.26,
          1.36,
@@ -3014,7 +3344,7 @@
     "rotulos": [
      {
       "texto": "CONTESTA",
-      "inicio": 2.7,
+      "inicio": 0.5,
       "pos": [
        0.775,
        0.452
@@ -3027,7 +3357,7 @@
      },
      {
       "texto": "CORTA LA LUZ",
-      "inicio": 3.05,
+      "inicio": 1.25,
       "pos": [
        0.275,
        0.488
@@ -3049,11 +3379,32 @@
      "sigue": true
     }
    ],
-   "marcadores": true
+   "marcadores": true,
+   "ruidos": [
+    {
+     "tipo": "movil",
+     "t": 0.0,
+     "volumen": 0.13,
+     "dura": 4.85
+    },
+    {
+     "tipo": "plantado",
+     "t": 0.5,
+     "volumen": 0.4,
+     "dura": 0.3
+    },
+    {
+     "tipo": "plantado",
+     "t": 1.25,
+     "volumen": 0.4,
+     "dura": 0.3
+    }
+   ],
+   "sonido": "maquinas"
   },
   {
    "plano": "libre",
-   "dura": 3.4,
+   "dura": 3.2,
    "fov": 40,
    "claves": [
     {
@@ -3071,7 +3422,7 @@
      "fov": 40
     },
     {
-     "t": 3.4,
+     "t": 3.2,
      "pos": [
       0.24,
       2.36,
@@ -3173,7 +3524,256 @@
      ]
     }
    ],
-   "marcadores": true
+   "marcadores": true,
+   "ruidos": [
+    {
+     "tipo": "movil",
+     "t": 0.1,
+     "volumen": 0.09,
+     "dura": 3.0
+    },
+    {
+     "tipo": "golpe",
+     "t": 1.55,
+     "volumen": 0.24,
+     "dura": 0.3
+    }
+   ],
+   "sonido": "maquinas"
   }
- ]
+ ],
+ "musica": {
+  "volumen": 0.28,
+  "pistas": [
+   {
+    "pieza": "balada",
+    "de": "p01",
+    "a": "p04",
+    "hasta": 0.9,
+    "corta": true
+   },
+   {
+    "pieza": "trastada",
+    "de": "p06",
+    "a": "p08",
+    "volumen": 0.55
+   },
+   {
+    "pieza": "balada",
+    "de": "p09",
+    "corta": true
+   },
+   {
+    "pieza": "trastada",
+    "de": "p11",
+    "volumen": 0.6
+   },
+   {
+    "pieza": "ensueno",
+    "de": "p12",
+    "hasta": 1.95,
+    "corta": true
+   },
+   {
+    "pieza": "trastada",
+    "de": "p14",
+    "a": "p16",
+    "hasta": 1.5,
+    "volumen": 0.6
+   },
+   {
+    "pieza": "trastada",
+    "de": "p20",
+    "a": "p21",
+    "volumen": 0.4
+   },
+   {
+    "pieza": "tension",
+    "de": "p22",
+    "a": "p23",
+    "volumen": 0.55
+   },
+   {
+    "pieza": "tension",
+    "de": "p24",
+    "volumen": 0.8
+   },
+   {
+    "pieza": "colgado",
+    "de": "p25"
+   }
+  ]
+ },
+ "portada": {
+  "t": 1.2,
+  "escena": {
+   "plano": "libre",
+   "sala": "cuarto",
+   "espejos": [
+    "pared"
+   ],
+   "luz": [
+    "cabina",
+    "cuarto"
+   ],
+   "dura": 2,
+   "fov": 34,
+   "claves": [
+    {
+     "t": 0,
+     "pos": [
+      0,
+      3.862,
+      2
+     ],
+     "mira": [
+      0,
+      3.862,
+      0
+     ]
+    }
+   ],
+   "gente": [
+    {
+     "personaje": "oscar",
+     "puesto": "vigilando",
+     "actua": [
+      {
+       "t": 0,
+       "emocion": "pillado",
+       "cabeza": [
+        2,
+        48,
+        0
+       ],
+       "mira": "camara",
+       "pose": "locutor",
+       "manos": {
+        "izq": {}
+       }
+      }
+     ]
+    },
+    {
+     "personaje": "vega",
+     "puesto": "centro-cabina",
+     "actua": [
+      {
+       "t": 0,
+       "emocion": "enamorada",
+       "pose": "manos-al-pecho",
+       "cabeza": [
+        -8,
+        8,
+        10
+       ],
+       "mira": [
+        0.4,
+        2.0,
+        0.3
+       ]
+      }
+     ]
+    }
+   ],
+   "utileria": [
+    {
+     "objeto": "tubo",
+     "sala": "cuarto",
+     "mano": {
+      "actor": "oscar",
+      "lado": "der",
+      "vuelta": true
+     }
+    },
+    {
+     "objeto": "corazones",
+     "sala": "cabina",
+     "en": [
+      -0.02,
+      1.6,
+      0.05
+     ],
+     "inicio": -1,
+     "fin": 2,
+     "n": 14,
+     "abre": 0.36,
+     "tam": 0.032,
+     "sube": 0.35
+    }
+   ],
+   "partida": {
+    "corte": 0.5,
+    "mitades": [
+     {
+      "entra": -1,
+      "baja": -0.24,
+      "fov": 34,
+      "claves": [
+       {
+        "t": 0,
+        "pos": [
+         0.12,
+         4.122,
+         1.75
+        ],
+        "mira": [
+         -0.36,
+         4.062,
+         -0.1
+        ]
+       }
+      ]
+     },
+     {
+      "entra": -1,
+      "baja": 0.25,
+      "fov": 34,
+      "claves": [
+       {
+        "t": 0,
+        "pos": [
+         0.3,
+         1.36,
+         1.75
+        ],
+        "mira": [
+         -0.03,
+         1.36,
+         0.05
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "vinetas": {
+    "rotulos": [
+     {
+      "texto": "ENAMORADA\nDEL ASCENSOR",
+      "inicio": -1,
+      "pos": [
+       0.5,
+       0.875
+      ],
+      "tam": 118,
+      "giro": -3,
+      "color": "#ffd34d"
+     },
+     {
+      "texto": "ÉL ES EL ASCENSOR",
+      "inicio": -1,
+      "pos": [
+       0.5,
+       0.075
+      ],
+      "tam": 78,
+      "giro": 2,
+      "fondo": "#1f56b8"
+     }
+    ]
+   }
+  }
+ },
+ "publicacion": "Vega se ha enamorado del ascensor de su oficina. El problema es que el ascensor se llama Óscar, vive en el cuarto de máquinas y cena fideos en un casco.\nQuedan 12 días de obra. ¿Contesta o corta la luz? Lo más votado se hace en el día 2.\n\n#comediaromantica #animacion3d #humor #oficina #miniserie\n\nCOMENTARIO PARA FIJAR:\nCONTESTA o CORTA LA LUZ. Mañana se hace lo que digáis."
 }

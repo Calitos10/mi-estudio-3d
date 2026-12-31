@@ -334,7 +334,31 @@
           "tren",
           "zumbido",
           "amanecer",
-          "viento"
+          "viento",
+          "pop",
+          "corazones",
+          "raya",
+          "barrido",
+          "plantado",
+          "marcador",
+          "sospecha",
+          "sorbo",
+          "escupe",
+          "chapoteo",
+          "casco",
+          "borboteo",
+          "movil",
+          "alarma",
+          "boton",
+          "ronquido",
+          "redoble",
+          "remate",
+          "tiza",
+          "grillos",
+          "puntita",
+          "traga",
+          "terciopelo",
+          "maquinas"
          ]
         },
         "t": {
@@ -353,6 +377,10 @@
         "cae": {
          "type": "boolean",
          "description": "Solo oleada: false si sube en vez de caer"
+        },
+        "hz": {
+         "type": "number",
+         "description": "Tono de \"pop\""
         }
        }
       }
@@ -385,7 +413,9 @@
        "nave",
        "desierto",
        "lluvia",
-       "viento"
+       "viento",
+       "terciopelo",
+       "maquinas"
       ],
       "description": "Ambiente propio del lugar"
      },
@@ -1264,7 +1294,9 @@
           "pensamiento",
           "interfono",
           "movil",
-          "pasillo"
+          "pasillo",
+          "altavoz",
+          "sopa"
          ],
          "description": "La voz se oye por un aparato"
         },
@@ -1285,6 +1317,28 @@
         },
         "bocadillo": {
          "type": "boolean"
+        },
+        "trozos": {
+         "type": "array",
+         "minItems": 1,
+         "items": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+           "type": "number",
+           "minimum": 0
+          }
+         },
+         "description": "Solo esos segundos de la toma, en ese orden; repetir uno hace un tartamudeo"
+        },
+        "boca": {
+         "type": "string",
+         "description": "Quién mueve la boca, si no es el que habla"
+        },
+        "escrito": {
+         "type": "string",
+         "description": "Lo que se lee en el SRT, si no es lo que se dice"
         }
        }
       }
@@ -1389,7 +1443,6 @@
    "type": "object",
    "additionalProperties": false,
    "required": [
-    "plano",
     "t"
    ],
    "properties": {
@@ -1399,6 +1452,10 @@
     "t": {
      "type": "number",
      "minimum": 0
+    },
+    "dibujo": {
+     "type": "object",
+     "description": "Plano hecho solo para la portada"
     }
    }
   },

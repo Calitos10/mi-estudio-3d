@@ -12,7 +12,7 @@ export function medir(f) {
 // Altavoz pequeño: sin graves ni agudos, comprimido y algo saturado.
 const INTERFONO = 'highpass=f=420,highpass=f=420,lowpass=f=3000,lowpass=f=3000,acompressor=threshold=.08:ratio=5:makeup=2.5,asoftclip=type=tanh,volume=1.25,';
 // Altavoz de un móvil: más claro que el interfono. Pasillo: la voz llega de lejos, apagada y con eco.
-const POR = { interfono: INTERFONO, movil: 'highpass=f=330,highpass=f=330,lowpass=f=3800,acompressor=threshold=.05:ratio=4:makeup=3,volume=1.1,', pasillo: 'highpass=f=140,lowpass=f=4200,aecho=.85:.75:37|61|97|143:.34|.27|.20|.13,volume=1.7,' };
+const POR = { interfono: INTERFONO, movil: 'highpass=f=330,highpass=f=330,lowpass=f=3800,acompressor=threshold=.05:ratio=4:makeup=3,volume=1.1,', altavoz: 'highpass=f=150,lowpass=f=7000,acompressor=threshold=.08:ratio=3:makeup=1.6,aecho=.9:.6:23|41:.18|.12,', sopa: 'aresample=48000,asetrate=44600,aresample=48000,vibrato=f=8:d=.55,tremolo=f=13:d=.55,highpass=f=170,lowpass=f=1900,volume=1.9,', pasillo: 'highpass=f=140,lowpass=f=4200,aecho=.85:.75:37|61|97|143:.34|.27|.20|.13,volume=1.7,' };
 // "agacha": la música y los efectos bajan cuando hay voz, y las frases se acercan al mismo volumen.
 // Ambiente hecho por código (ruido grave y zumbido); baja solo cuando hay voz.
 export function mezclar({ voces, efectos, dur, semilla, vol, dir, fondo = 'tenso', calla = [], bucle, agacha }) {

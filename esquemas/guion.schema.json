@@ -420,6 +420,28 @@
          "required": [
           "pos"
          ]
+        },
+        "trozos": {
+         "type": "array",
+         "minItems": 1,
+         "items": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+           "type": "number",
+           "minimum": 0
+          }
+         },
+         "description": "Solo esos segundos de la toma, en ese orden; repetir uno hace un tartamudeo"
+        },
+        "boca": {
+         "type": "string",
+         "description": "Quién mueve la boca, si no es el que habla"
+        },
+        "escrito": {
+         "type": "string",
+         "description": "Lo que se lee en el SRT, si no es lo que se dice"
         }
        }
       }
@@ -860,17 +882,20 @@
   },
   "portada": {
    "type": "object",
+   "additionalProperties": false,
    "required": [
-    "plano",
     "t"
    ],
-   "additionalProperties": false,
    "properties": {
     "plano": {
      "type": "string"
     },
     "t": {
      "type": "number"
+    },
+    "escena": {
+     "type": "object",
+     "description": "Plano hecho solo para la portada; se escribe como una escena"
     }
    }
   },
@@ -933,6 +958,50 @@
     "calla": {
      "type": "string",
      "description": "Plano en el que la música se corta en seco y no suena"
+    },
+    "volumen": {
+     "type": "number"
+    },
+    "pistas": {
+     "type": "array",
+     "description": "Estilo romcom: qué pieza suena en cada tramo",
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "pieza",
+       "de"
+      ],
+      "properties": {
+       "pieza": {
+        "enum": [
+         "balada",
+         "trastada",
+         "tension",
+         "ensueno",
+         "colgado"
+        ]
+       },
+       "de": {
+        "type": "string"
+       },
+       "a": {
+        "type": "string"
+       },
+       "t": {
+        "type": "number"
+       },
+       "hasta": {
+        "type": "number"
+       },
+       "corta": {
+        "type": "boolean"
+       },
+       "volumen": {
+        "type": "number"
+       }
+      }
+     }
     }
    }
   },

@@ -1,9 +1,12 @@
 // Efectos de sonido hechos por código: pasos tras la puerta y pomo. Siempre salen iguales.
 import fs from 'node:fs';
+import { GAGS } from './gags.mjs';
 const HZ = 48000;
 const azar = z => () => { z = (z + 0x6d2b79f5) >>> 0; let t = Math.imul(z ^ z >>> 15, 1 | z); t ^= t + Math.imul(t ^ t >>> 7, 61 | t); return ((t ^ t >>> 14) >>> 0) / 2147483648 - 1; };
 const suaviza = x => { x = Math.min(1, Math.max(0, x)); return x * x * (3 - 2 * x); };
 const recetas = {
+  ...GAGS,
+  muestra: (r, d, s) => [d, t => s.datos[Math.round(t * HZ)] ?? 0], // música ya calculada
   // Golpe grave y roce apagado: se oye a través de la madera.
   paso: r => { let b = 0; return [.38, t => { b += (r() - b) * .045; return Math.sin(2 * Math.PI * (52 * t + 1.1 * (1 - Math.exp(-t * 40)))) * Math.exp(-t * 17) * .8 + b * 1.6 * Math.exp(-t * 13); }]; },
   // Zapato sobre tarima, en la misma habitación.

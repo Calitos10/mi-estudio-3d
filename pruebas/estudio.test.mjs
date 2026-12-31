@@ -279,3 +279,17 @@ test('subtítulos de comedia: las palabras destacadas van en su color, nada se s
   assert.equal(l.length, 6); assert.ok(l[3].includes('&H4dd3ff&') && !l[0].includes('&H4dd3ff&')); const ys = l.map(x => Number(x.match(/pos\((\d+),(\d+)\)/)[2])); assert.ok(ys[5] > ys[3]);
   for (const x of l) { const c = Number(x.match(/pos\((\d+)/)[1]), px = Number(x.match(/\\fs(\d+)/)[1]) / 1.2, a = medirTexto(x.split('}').at(-1), px); assert.ok(c - a / 2 > 20 && c + a / 2 < 1060, x); }
 });
+
+test('gags: cada sonido suena sin saturar y está permitido en los guiones', async () => {
+  const { GAGS } = await import('../motor/gags.mjs'), { escribirSonidos } = await import('../motor/sonidos.mjs'), q = JSON.parse(fs.readFileSync(path.join(raiz, 'esquemas/proyecto.schema.json'))).properties.planos.items.properties, dir = fs.mkdtempSync(path.join(os.tmpdir(), 'gag-'));
+  for (const tipo of Object.keys(GAGS)) { assert.ok(q.ruidos.items.properties.tipo.enum.includes(tipo), tipo); const f = path.join(dir, tipo + '.wav'); escribirSonidos([{ tipo, inicio: 0, dur: 1.2, vol: 1 }], 2, 5, f); const b = fs.readFileSync(f), x = new Float32Array(b.buffer.slice(b.byteOffset + 44, b.byteOffset + b.length)); let p = 0; for (const v of x) { assert.ok(Number.isFinite(v), tipo); p = Math.max(p, Math.abs(v)); } assert.ok(p > .05 && p < 3, `${tipo}: ${p}`); }
+  fs.rmSync(dir, { recursive: true });
+});
+test('música por piezas: cada una suena en su tramo y la que corta deja silencio', async () => {
+  const { musicaPorPiezas, piezasMusica } = await import('../motor/gags.mjs'), hz = 48000, pico = (x, a, b) => { let p = 0; for (let i = Math.round(a * hz); i < b * hz; i++) p = Math.max(p, Math.abs(x[i])); return p; };
+  for (const pieza of piezasMusica) { const x = musicaPorPiezas([{ pieza, de: .5, a: 3, corta: true }], 4); assert.equal(pico(x, 0, .49), 0); assert.ok(pico(x, .5, 3) > .05 && pico(x, .5, 3) < 1.6, pieza); assert.equal(pico(x, 3.001, 4), 0); }
+});
+test('trozos de una toma: repetir uno hace un tartamudeo y los tiempos siguen al sonido', async () => {
+  const { enTrozos } = await import('../motor/voz.mjs'), dir = fs.mkdtempSync(path.join(os.tmpdir(), 'tro-')), mp3 = path.join(dir, 'toma.mp3'); ejecutar('ffmpeg', ['-v', 'error', '-f', 'lavfi', '-i', 'sine=f=300:d=1', mp3]);
+  const v = { mp3, tiempos: { texto: 'Hola', letras: [...'Hola'], inicio: [.2, .3, .4, .5], fin: [.3, .4, .5, .6] } }, r = enTrozos(v, [[.2, .4], [.2, .8]], dir); assert.equal(r.tiempos.letras.join(''), 'HoHola'); assert.ok(Math.abs(r.tiempos.inicio[2] - .2) < 1e-6); assert.ok(Math.abs(duracionDe(r.mp3) - .8) < .02); assert.equal(enTrozos(v, undefined, dir), v); fs.rmSync(dir, { recursive: true });
+});

@@ -40,5 +40,5 @@ export function balada(s, t0) {
 }
 // Trastada: pizzicato de puntillas y tuba.
 export function trastada(s, t0, compases = 2) {
-  const p = 60 / 126, M = [[69, null, 72, 71, 69, null, 64, null], [65, null, 68, 69, 68, null, 63, 64]]; for (let c = 0; c < compases; c++) { M[c % 2].forEach((n, i) => { if (n) { pellizco(s, t0 + (c * 4 + i / 2) * p, n, .17); if (i % 4 === 0) pellizco(s, t0 + (c * 4 + i / 2) * p, n - 12, .10); } }); [45, 40, 41, 40].forEach((n, i) => tuba(s, t0 + (c * 4 + i) * p, n - (c % 2 && i === 2 ? 1 : 0), p * .32, .17)); [1, 3].forEach(i => escobilla(s, t0 + (c * 4 + i) * p, .05, .05)); }
+  const p = 60 / 126, M = [[69, null, 72, 71, 69, null, 64, null], [65, null, 68, 69, 68, null, 63, 64]]; for (let c = 0; c < compases; c++) { const sube = c % 4 >= 2 ? 5 : 0; M[c % 2].forEach((n, i) => { if (n) { n += sube; pellizco(s, t0 + (c * 4 + i / 2) * p, n, .17); if (i % 4 === 0) pellizco(s, t0 + (c * 4 + i / 2) * p, n - 12, .10); } }); [45, 40, 41, 40].forEach((n, i) => tuba(s, t0 + (c * 4 + i) * p, n - (c % 2 && i === 2 ? 1 : 0) + (sube ? -7 : 0), p * .32, .17)); [1, 3].forEach(i => escobilla(s, t0 + (c * 4 + i) * p, .05, .05)); }
 }
