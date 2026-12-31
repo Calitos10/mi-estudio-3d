@@ -70,3 +70,6 @@ Página aparte con el acabado del motor, 1080 x 1920, tres procesos a la vez. Po
 - Resuelto: la trama del fondo desenfocado (`lente.liso`) y los 10.000 leones nuevos juntos.
 - Límites: la barriga de Nugget queda lisa vista de lado; en el primer plano del pío el pelo de los párpados cerrados se junta en rayitas; en la vista aérea quedan claros de hierba entre grupos de leones. El movimiento seguido aún no se ha revisado, solo instantes sueltos.
 - Paso 4: música épica y cómica que se para en el pío (p05) y en «la lombriz» (p22), y efectos de sonido. Portada: p04.
+
+## Paso 4: terminado
+- Voz, música, efectos, dibujo completo (45,07 s) y entrega: MP4, SRT, portada (p04) y texto de publicación. Los resultados están en `PROGRESO.md`. El vídeo no va al repositorio: `node estudio.mjs crear nugget` lo rehace sin gastar voz.

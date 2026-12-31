@@ -12,7 +12,10 @@
 - **Rama:** `claude/confident-hypatia-a7hn9d` parte de `claude/happy-franklin-7pi6on`, que ya reunía todas las demás. `main` sigue en «3:07»; no tocarla sin permiso.
 
 ## Siguiente paso
-Vídeo `nugget` (pollito contra 10.000 leones, 44 s): pasos 1 y 2 aprobados (voz C, «amigo indignado»; se mantiene «FALTAN 4 DÍAS»). **Paso 3 entregado, a la espera de aprobación**: todos los personajes y un fotograma de cada plano con subtítulos (`proyectos/nugget/diseno/planos`). Voz gastada: 868 caracteres; grabar el guion son 1.251 más si no se repite ninguna toma. 42 pruebas bien. Después, paso 4: voz, música, dibujo completo y entrega. Encargo y límites en `proyectos/nugget/prompt.md`.
+Vídeo `nugget` (pollito contra 10.000 leones, 45,07 s, 23 planos): **terminado y entregado**, a la espera de la opinión del usuario. Ricky, voz C («amigo indignado»). Voz gastada: 2.119 caracteres (868 de muestras y 1.251 del guion, sin repetir tomas). 46 pruebas bien; control de calidad bien; transcripción del sonido final igual al guion y subtítulos a menos de 0,07 s. Sonido medido, no escuchado.
+- Nuevo: estilo `epica`, música por partes con cortes en seco, sonidos de pradera, `pausas` dentro de una frase.
+- Límites: barriga de Nugget lisa de lado; claros de hierba entre leones en la vista aérea; el león, el ninja y los globos pasan un instante por detrás del subtítulo (se lee).
+- Aprendido: revisar todo el movimiento en pequeño (270 x 480, 8 imágenes por segundo, 3 min) antes del dibujo largo; ahí se vieron los ojos en sombra. Dibujo completo: unos 50 minutos.
 - Ojo: `planificar` reescribe `proyecto.json`; en algunos vídeos antiguos cambia tiempos `0` por `-1` (ya pasaba antes de `nugget`). No subir esos cambios sin querer.
 
 En pausa, también a la espera de aprobación:
