@@ -4,7 +4,7 @@ Encargo: vídeo nuevo, capítulo 1 de una comedia romántica por capítulos. Ver
 
 Idea: Vega se ha enamorado del ascensor de su oficina. Cree que es una inteligencia artificial, pero es Óscar, escondido en el cuarto de máquinas, justo encima.
 
-Estado: **paso 1 entregado, pendiente de aprobación** (guion por planos, caracteres y piezas que faltan). Voz gastada: 0. Rama: `claude/confident-cerf-zi32re` (sale de `main` y añade `claude/happy-franklin-7pi6on`).
+Estado: paso 1 aprobado, con las cinco propuestas: «Planta doce» deformada en el 10a con la misma grabación, diálogos solo en bocadillo (Óscar, verde), Ricky de narrador con voces nuevas para los demás, y se mantiene «Mañana se hace lo que digáis». **Paso 2 entregado, pendiente de aprobación** (hojas en `diseno/`, voces y música en `muestras-voz/`). Voz gastada: 1.040 caracteres. Rama: `claude/confident-cerf-zi32re` (sale de `main` y añade `claude/happy-franklin-7pi6on`).
 
 ## Guion por planos (57 s, 25 cortes; tiempos calculados a 14,5 letras por segundo, se ajustan al grabar)
 Frases exactas del usuario; con interpretación en `voz.json`. N = narrador, A = ascensor, V = Vega, O = Óscar.
@@ -43,6 +43,16 @@ El corte del edificio aparece también, un instante, en el barrido del 3a: se ve
 13 frases, 580 letras habladas, **1.132 caracteres** con las etiquetas (narrador 798, Vega 177, ascensor 99, Óscar 58). «H-hola» se graba como «Hola» con tartamudeo en la etiqueta: si no, el control de tomas la rechazaría. En el bocadillo sale «H-hola.»
 Previsión total con muestras y tomas repetidas: unos 2.100. Tope sin pedir permiso: 3.000.
 Narrador: Ricky (regla del estudio). Vega, ascensor y Óscar: voces nuevas; dos candidatas de cada una, leyendo frases del guion para no pagarlas dos veces.
+
+### Candidatas (paso 2; todas de España, frases del guion)
+| Papel | A | B |
+|---|---|---|
+| Narrador | Ricky (`yv3vt90rgveHul7WsJb3`) | |
+| Ascensor | Juanjo (`xDBQcgkcIkVTnR4ef6Cy`) | Hernán (`sDuUJMeNJR828mXTRrDh`) |
+| Vega | Marisa (`d8aHlmmbQSAUuIGdJwl5`) | Conchi (`1977zvkkuQjcJMN1nknJ`) |
+| Óscar | Mateo (`oxlXwH38Wog7guFTiUVS`) | Pepe (`VS8EG6AwAt596OVil44L`) |
+
+Las tomas buenas ya están en `audio/` y no se vuelven a pagar: quedan por grabar 9 frases, 776 caracteres. Ojo: «Es este tío.» y «Hola.» se repiten («Hola. Hola»); salieron bien a la tercera. El tartamudeo de «H-hola» se hará cortando la toma, sin gastar.
 
 ## Marcadores (editables en cada capítulo)
 Arriba a la izquierda, pequeños: DÍA 1 · 12 DÍAS · SOSPECHA 0 % · ♥ ASCENSOR 100 · ♥ ÓSCAR 0. Entran en el 6; SOSPECHA pasa a 25 (10b) y a 40 (11c), con golpe de sonido. Irán en `guion.json` como datos.

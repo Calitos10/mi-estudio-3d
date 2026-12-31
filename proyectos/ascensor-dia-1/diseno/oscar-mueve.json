@@ -1,0 +1,105 @@
+{
+ "modelo": "oscar",
+ "tam": [
+  540,
+  960
+ ],
+ "fondo": [
+  "#bfe8a8",
+  "#2f6a4a"
+ ],
+ "vistas": [
+  {
+   "n": "mueve",
+   "dura": 4.2,
+   "voz": 1.35,
+   "audio": "proyectos/ascensor-dia-1/audio/49a1c9cfb653a07a6382.mp3",
+   "camara": {
+    "pos": [
+     0.2,
+     1.7,
+     1.85
+    ],
+    "mira": [
+     0,
+     1.6,
+     0
+    ]
+   },
+   "actor": {
+    "emociones": [
+     {
+      "t": 0,
+      "emocion": "agotado"
+     },
+     {
+      "t": 0.45,
+      "emocion": "digno"
+     },
+     {
+      "t": 1.65,
+      "emocion": "verguenza"
+     },
+     {
+      "t": 2.7,
+      "emocion": "pillado"
+     },
+     {
+      "t": 3.2,
+      "emocion": "grito"
+     }
+    ],
+    "cabeza": [
+     {
+      "t": 0,
+      "giro": [
+       6,
+       0,
+       0
+      ]
+     },
+     {
+      "t": 0.45,
+      "giro": [
+       -8,
+       8,
+       0
+      ],
+      "dura": 0.4
+     },
+     {
+      "t": 1.65,
+      "giro": [
+       9,
+       0,
+       -7
+      ],
+      "dura": 0.25
+     },
+     {
+      "t": 2.7,
+      "giro": [
+       0,
+       0,
+       0
+      ],
+      "dura": 0.2
+     }
+    ],
+    "mira": [
+     {
+      "t": 0,
+      "a": [
+       0,
+       -4
+      ]
+     },
+     {
+      "t": 1.5,
+      "a": "camara"
+     }
+    ]
+   }
+  }
+ ]
+}

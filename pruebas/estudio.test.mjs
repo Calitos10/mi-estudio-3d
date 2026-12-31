@@ -249,3 +249,16 @@ test('viento, interruptor, farola, oleada, tren, zumbido y amanecer suenan sin s
   const { escribirSonidos } = await import('../motor/sonidos.mjs'), dir = fs.mkdtempSync(path.join(os.tmpdir(), 'ciu-'));
   for (const tipo of ['viento', 'clic', 'farola', 'oleada', 'tren', 'zumbido', 'amanecer']) { const f = path.join(dir, tipo + '.wav'); escribirSonidos([{ tipo, inicio: 0, dur: 3, vol: 1 }], 3.5, 5, f); const b = fs.readFileSync(f), x = new Float32Array(b.buffer.slice(b.byteOffset + 44, b.byteOffset + b.length)); let p = 0; for (const v of x) { assert.ok(Number.isFinite(v), tipo); p = Math.max(p, Math.abs(v)); } assert.ok(p > .05 && p < 2.5, `${tipo}: ${p}`); }
 });
+
+test('cara elástica: cada gesto usa deformaciones que Vega y Óscar tienen, y los demás personajes no las necesitan', async () => {
+  const { EMOCIONES } = await import('../motor/actores.js'), sueltas = ['parpado', 'abre', 'pupila', 'estira', 'temblor'], lee = n => JSON.parse(fs.readFileSync(new URL(`../biblioteca/personajes/${n}/personaje.json`, import.meta.url)));
+  for (const n of ['vega', 'oscar']) {
+    const p = lee(n), piel = p.partes.find(x => x.nombre === 'piel').defs.map(d => d.nombre); assert.ok(p.elastico);
+    for (const [e, g] of Object.entries(EMOCIONES)) for (const k of Object.keys(g)) assert.ok(sueltas.includes(k) || piel.includes(k), `${n}: a "${e}" le falta la deformación "${k}"`);
+    assert.ok(p.partes.find(x => x.nombre === 'ojo').defs.some(d => d.nombre === 'pupila')); for (const f of ['relajada', 'abierta', 'agarre', 'tubo', 'puntero']) assert.ok(p.partes.some(x => x.nombre === 'mano-' + f), `${n} no tiene la mano "${f}"`);
+  }
+  assert.ok(!lee('leo').elastico);
+});
+test('música de comedia: el saxo suena, no satura y la trastada también', async () => {
+  const m = await import('../motor/comedia.mjs'); for (const f of [m.balada, m.trastada]) { const x = new Float32Array(3 * m.FM); f(x, .1); const y = m.sala(x), pico = y.reduce((a, b) => Math.max(a, Math.abs(b)), 0); assert.ok(pico > .1 && pico < 1, `pico ${pico}`); assert.ok(y.every(Number.isFinite)); }
+});

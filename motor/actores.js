@@ -5,14 +5,20 @@ const G = Math.PI / 180, RITMO = 60, lim = (x, a, b) => Math.min(b, Math.max(a, 
 export const EMOCIONES = {
   neutro: {}, dormido: { parpado: .78, cejas: -.1, pena: .15, sonrisa: -.1, abre: .06 }, calma: { parpado: .10, sonrisa: .15 }, cansancio: { parpado: .24, cejas: -.12, pena: .3, sonrisa: -.15 },
   miedo: { parpado: -.17, cejas: .55, pena: .95, sonrisa: -.45, ancho: .25, abre: .07 }, sorpresa: { parpado: -.2, cejas: 1, pena: .2, abre: .2 },
-  tristeza: { parpado: .14, cejas: -.05, pena: 1, sonrisa: -.6 }, enfado: { parpado: .10, cejas: -.55, pena: -.7, sonrisa: -.45 }, alegria: { parpado: .08, cejas: .3, sonrisa: 1, ancho: .3 }, sospecha: { parpado: .2, cejas: -.25, pena: -.3, sonrisa: -.2 }
+  tristeza: { parpado: .14, cejas: -.05, pena: 1, sonrisa: -.6 }, enfado: { parpado: .10, cejas: -.55, pena: -.7, sonrisa: -.45 }, alegria: { parpado: .08, cejas: .3, sonrisa: 1, ancho: .3 }, sospecha: { parpado: .2, cejas: -.25, pena: -.3, sonrisa: -.2 },
+  // Cara elástica (solo personajes con "elastico"): exageradas, de dibujo animado.
+  enamorada: { ojazo: .55, pupila: 1, parpado: .16, cejas: .9, pena: .9, sonrisa: 1.15, ancho: .2, mofletes: .3, achina: .35 }, coqueta: { parpado: .32, cejas: .3, cejaI: .9, sonrisa: .9, mueca: .55, achina: .45, pupila: .5, mofletes: .2 },
+  panico: { ojazo: 1.15, pupila: -1, parpado: -.2, cejas: 1.5, pena: 1.1, ancho: .8, ondas: 1, abre: .28, estira: .10 }, pillado: { ojazo: .75, pupila: -.75, parpado: -.12, cejas: 1.1, pena: .9, sonrisa: -.5, ancho: .75, ondas: .55, estira: -.05 },
+  grito: { ojazo: 1.3, pupila: -1, parpado: -.2, cejas: 1.9, pena: .7, abre: 1, bocaza: 1.1, estira: .17 }, recelo: { parpado: .22, achina: .75, cejaI: 1.35, cejas: -.35, pena: -.35, sonrisa: -.25, mueca: -.8, pupila: -.25 },
+  digno: { parpado: .48, cejas: .95, sonrisa: .2, mueca: .15, ancho: -.25, estira: .08 }, llena: { mofletes: 1.35, redondo: .9, ojazo: .5, cejas: 1, pupila: -.4, parpado: -.05, estira: -.06 }, verguenza: { parpado: .12, cejas: .5, pena: 1.2, sonrisa: .55, ancho: .8, ondas: .45, achina: .4, pupila: -.35, estira: -.09 },
+  seguridad: { parpado: .20, cejas: .15, cejaI: .5, sonrisa: .75, mueca: .3, achina: .15 }, agotado: { parpado: .42, cejas: -.1, pena: .75, sonrisa: -.55, estira: .05, pupila: -.15 }
 };
 const ACCESORIOS = { // x, y, z, radio, color, estirado
   glaseado: [[.030, -.052, .088, .0085, '#f26d9b', 1.5, .8], [.041, -.057, .083, .0055, '#f26d9b', 1.2, .9], [-.026, -.082, .089, .008, '#f26d9b', 1.4, .7], [-.034, -.078, .087, .005, '#f26d9b'], [.012, -.094, .092, .006, '#f26d9b', .8, 1.4], [.022, -.088, .093, .002, '#ffd23a', 1.8, .7], [-.022, -.060, .093, .002, '#4db6e8', .7, 1.8], [.046, -.076, .078, .002, '#ffffff', 1.6, .8]]
 };
 export async function crearActor(d, datos, semilla) {
   const bin = await (await fetch(`/biblioteca/personajes/${datos.modelo}/${d.modelo}`)).arrayBuffer();
-  const raiz = new T.Group(), H = d.huesos, B = Object.fromEntries(H.orden.map(n => [n, new T.Bone()])), cabeza = new T.Group(), mallas = [], ojos = [], manos = { I: [], D: [] }, mantas = [];
+  const raiz = new T.Group(), H = d.huesos, B = Object.fromEntries(H.orden.map(n => [n, new T.Bone()])), cabeza = new T.Group(), mallas = [], ojos = [], cristales = [], manos = { I: [], D: [] }, mantas = [];
   const V3 = a => new T.Vector3(...a), pon = (n, padre, p) => { padre.add(B[n]); B[n].position.copy(p); }, resta = (a, b) => V3(a).sub(V3(b));
   pon('cadera', raiz, V3(H.cadera)); pon('columna', B.cadera, resta(H.columna, H.cadera)); pon('cuello', B.columna, resta(H.cuello, H.columna)); B.cuello.add(cabeza); cabeza.position.fromArray(H.cuello).negate();
   for (const [L, x] of [['I', 1], ['D', -1]]) {
@@ -25,16 +31,17 @@ export async function crearActor(d, datos, semilla) {
     const g = new T.BufferGeometry(), n = p.n; g.setAttribute('position', new T.BufferAttribute(new Float32Array(bin, p.pos, n * 3), 3)); g.setAttribute('normal', new T.BufferAttribute(Float32Array.from(new Int8Array(bin, p.nor, n * 3), x => x / 127), 3));
     g.setAttribute('color', new T.BufferAttribute(Float32Array.from(new Uint8Array(bin, p.col, n * 3), x => (x / 255) ** 2), 3)); g.setIndex(new T.BufferAttribute(new Uint32Array(bin, p.ind, p.i), 1));
     const m = new T.MeshPhysicalMaterial({ vertexColors: true, roughness: p.rug, sheen: p.velo ? p.velo * .35 : (p.piel ? .15 : 0), sheenRoughness: .5, sheenColor: p.piel ? '#ff8a60' : '#ffffff', clearcoat: p.barniz ?? 0, clearcoatRoughness: .05 });
-    if (datos.oscuro) { const k = 1 - datos.oscuro; m.color.setScalar(k); m.sheen *= k; m.envMapIntensity = k; m.clearcoat *= k; m.specularIntensity = k; } if (p.piel) piel(m); if (p.punto) punto(m, p.punto);
-    if (p.nombre === 'dientes' || p.nombre === 'lengua') { m.color.multiply(new T.Color(.30, .15, .10)); m.envMapIntensity = .25; m.specularIntensity = .35; } // dentro de la boca hay sombra: ninguna luz la atraviesa
+    if (datos.oscuro) { const k = 1 - datos.oscuro; m.color.setScalar(k); m.sheen *= k; m.envMapIntensity = k; m.clearcoat *= k; m.specularIntensity = k; } if (p.vidrio) { Object.assign(m, { transparent: true, opacity: .10, depthWrite: false, side: T.DoubleSide }); m.color.set('#ffffff'); cristales.push(m); } if (p.piel) piel(m); if (p.punto) punto(m, p.punto);
+    if (p.nombre === 'dientes' || p.nombre === 'lengua') { m.color.multiply(d.elastico && p.nombre === 'dientes' ? new T.Color(.95, .84, .74) : new T.Color(.30, .15, .10)); m.envMapIntensity = .25; m.specularIntensity = .35; } // dentro de la boca hay sombra: ninguna luz la atraviesa
     if (p.nombre === 'camisa') { const q = g.attributes.position; for (let i = 0; i < q.count; i++) if (q.getY(i) < -.17) { q.setX(i, Math.max(-.085, Math.min(.085, q.getX(i)))); q.setZ(i, Math.max(-.045, q.getZ(i))); } } // que no asome por las axilas de la chaqueta
     if (p.defs.length) {
       g.morphTargetsRelative = true;
       g.morphAttributes.position = p.defs.map(q => new T.BufferAttribute(Float32Array.from(new Int16Array(bin, q.pos, n * 3), x => x * q.escala), 3));
       g.morphAttributes.normal = p.defs.map(q => new T.BufferAttribute(Float32Array.from(new Int8Array(bin, q.nor, n * 3), x => x / 63), 3));
     }
-    const nueva = X => { const o = new X(g, m); o.castShadow = !p.barniz; o.receiveShadow = true; o.frustumCulled = false; o.userData.parte = p.nombre; return o; };
-    if (p.hueso === 'ojo') { for (const c of d.ojos) { const o = nueva(T.Mesh); o.position.fromArray(c); cabeza.add(o); ojos.push(o); } continue; }
+    const nueva = X => { const o = new X(g, m); o.castShadow = !p.barniz && !p.vidrio; o.receiveShadow = true; o.frustumCulled = false; o.userData.parte = p.nombre; return o; };
+    if (p.hueso === 'ojo') { for (const c of d.ojos) { const o = nueva(T.Mesh); o.position.fromArray(c); cabeza.add(o); ojos.push(o); if (p.defs.length) mallas.push({ o, i: Object.fromEntries(p.defs.map((q, i) => [q.nombre, i])) }); } continue; }
+    if (p.hueso === 'rodilla') { for (const L of p.lado ? [p.lado] : ['I', 'D']) B['rodilla' + L].add(nueva(T.Mesh)); continue; }
     if (p.hueso === 'muneca') { for (const L of ['I', 'D']) { const o = nueva(T.Mesh); if (L === 'D') o.scale.x = -1; o.name = p.nombre.split('-')[1]; B['muneca' + L].add(o); manos[L].push(o); } continue; }
     if (p.hueso === 'pie') { for (const L of ['I', 'D']) B['pie' + L].add(nueva(T.Mesh)); continue; }
     if (p.hueso === 'cadera') { const o = nueva(T.Mesh); o.visible = !!datos.sentado && datos.sentado.manta !== false; B.cadera.add(o); mantas.push(o); continue; }
@@ -76,13 +83,15 @@ export async function crearActor(d, datos, semilla) {
   for (let t = .5 + azar() * 1.5; t < 120; t += azar() < .15 ? .32 : 1.7 + azar() * 2.8) parpadeos.push(t);
   for (let t = .4; t < 120; t += .5 + azar() * 1.3) saltos.push([t, (azar() - .5) * 3.2, (azar() - .5) * 1.8]);
 
-  const clave = (lista, t, dur, valor, mezcla) => { // pasa de un valor a otro en "dur" segundos, desde el instante t de cada clave
-    if (!lista?.length) return null; let v = valor(lista[0]); for (const k of lista.slice(1)) if (t >= k.t) v = mezcla(v, valor(k), suave((t - k.t) / (k.dura ?? dur))); return v; };
+  const rebote = x => { x = lim(x, 0, 1) - 1; return 1 + 2.9 * x ** 3 + 1.9 * x ** 2; }; // llega, se pasa un poco y vuelve
+  const clave = (lista, t, dur, valor, mezcla, paso = suave) => { // pasa de un valor a otro en "dur" segundos, desde el instante t de cada clave
+    if (!lista?.length) return null; let v = valor(lista[0]); for (const k of lista.slice(1)) if (t >= k.t) v = mezcla(v, valor(k), paso((t - k.t) / (k.dura ?? dur))); return v; };
   const mz = (a, b, u) => Object.fromEntries([...new Set([...Object.keys(a), ...Object.keys(b)])].map(k => [k, (a[k] ?? 0) * (1 - u) + (b[k] ?? 0) * u])), mv = (a, b, u) => a.map((x, i) => x + (b[i] - x) * u);
   const pisadas = [new T.Vector3(), new T.Vector3()];
   const animar = (t, camara) => {
     raiz.visible = !(t >= datos.hasta) && (!datos.ver || datos.ver.some(([a, b]) => t >= a && t < b)); if (!raiz.visible) { pisadas.forEach(p => p.set(0, 0, 0)); return; }
-    const e = clave(datos.emociones, t, .35, k => Object.fromEntries(Object.entries(EMOCIONES[k.emocion]).map(([n, x]) => [n, x * (k.fuerza ?? 1)])), mz) ?? {};
+    const e = clave(datos.emociones, t, .35, k => Object.fromEntries(Object.entries(EMOCIONES[k.emocion]).map(([n, x]) => [n, x * (k.fuerza ?? 1)])), mz, d.elastico ? rebote : suave) ?? {};
+    if (d.elastico) { let g = e.estira ?? 0; for (const k of (datos.emociones ?? []).slice(1)) { const q = t - k.t; if (q > 0 && q < 1.2) g += .075 * (k.golpe ?? 1) * Math.sin(q * 17) * Math.exp(-q * 5.5); } const C = d.cabezon ?? 1, a = C / Math.sqrt(1 + g); cuello.scale.set(a, C * (1 + g), a); }
     let abre = 0, redondo = 0, ancho = 0, cierra = 0, voz = 0;
     for (const h of datos.habla ?? []) { const x = (t - h.inicio) * RITMO, i = Math.floor(x), u = x - i; if (i < 0 || i >= h.abre.length - 1) continue; const l = k => h[k][i] * (1 - u) + h[k][i + 1] * u; abre = l('abre'); redondo = l('redondo'); ancho = l('ancho'); cierra = l('cierra'); voz = l('fuerza'); }
     let masca = 0; for (const q of datos.mastica ?? []) if (t >= q.t && t < q.t + q.dura) masca = .5 - .5 * Math.cos((t - q.t) * 13.5);
@@ -107,14 +116,16 @@ export async function crearActor(d, datos, semilla) {
     // Mirada: a la cámara, a un punto o a un ángulo. Los ojos llegan antes que la cabeza y dan saltitos.
     const mira = clave(datos.mira, t, .09, k => { const p = k.a === 'camara' ? camara.clone() : Array.isArray(k.a) && k.a.length === 3 ? new T.Vector3(...k.a) : null; if (!p) return k.a; cabeza.worldToLocal(p).sub(new T.Vector3(0, d.ojos[0][1], d.ojos[0][2])); return [Math.atan2(p.x, p.z) / G, Math.atan2(p.y, Math.hypot(p.x, p.z)) / G]; }, mv) ?? [0, 0];
     let s = saltos[0]; for (const q of saltos) if (q[0] <= t) s = q; else break;
+    if (d.elastico) ojos.forEach(o => o.scale.setScalar(1 + .30 * (e.ojazo ?? 0))); for (const m of cristales) { const n = clave(datos.empana, t, .8, k => [k.a], mv)?.[0] ?? 0; m.opacity = .07 + .80 * n; m.color.setScalar(n); m.envMapIntensity = .5 * (1 - n); m.roughness = .04 + .8 * n; }
     ojos.forEach((o, i) => o.rotation.set(-lim(mira[1] + s[2], -16, 16) * G, (lim(mira[0] + s[1], -27, 27) + (i ? -1 : 1) * 1.2) * G, 0, 'YXZ'));
     let par = 0; for (const p of parpadeos) { const q = t - p; if (q > 0 && q < .24) par = Math.max(par, q < .075 ? suave(q / .075) : 1 - suave((q - .095) / .145)); }
     const pp = lim(d.reposo.parpado + (e.parpado ?? 0) - lim(mira[1], -16, 16) * .008, -.25, .8), cl = pp + (1 - pp) * par, ab = lim(abre * .82 + (e.abre ?? 0) * (1 - cierra), 0, 1);
-    const w = { mandibula: ab, cerrar: lim(1 - suave(ab / .30) * (1 - cierra), 0, 1), redondo: redondo * .85, ancho: ancho * .55 + (e.ancho ?? 0) * (1 - redondo), sonrisa: e.sonrisa ?? 0, cejas: (e.cejas ?? 0) + voz * .16, pena: e.pena ?? 0, parpado50: cl < .5 ? 2 * cl : 2 - 2 * cl, parpado100: cl < .5 ? 0 : 2 * cl - 1 };
+    const w = { mandibula: ab, cerrar: lim(1 - suave(ab / .30) * (1 - cierra), 0, 1), redondo: redondo * .85 + (e.redondo ?? 0), ancho: ancho * .55 + (e.ancho ?? 0) * (1 - redondo), sonrisa: (e.sonrisa ?? 0) + (d.reposo.sonrisa ?? 0), cejas: (e.cejas ?? 0) + voz * .16, pena: e.pena ?? 0, parpado50: cl < .5 ? 2 * cl : 2 - 2 * cl, parpado100: cl < .5 ? 0 : 2 * cl - 1 };
+    if (d.elastico) { for (const k of ['ojazo', 'bocaza', 'mofletes', 'mueca', 'ondas', 'cejaI', 'cejaD', 'achina', 'pupila']) w[k] = (e[k] ?? 0) + (d.reposo[k] ?? 0); w.bocaza += lim(abre - .55, 0, 1) * .5; w.cejas += voz * .25; w.mueca *= 1 - .6 * abre; }
     if (masca) { w.mandibula = Math.max(w.mandibula, .20 * masca); w.cerrar = Math.max(w.cerrar, .9); w.redondo = Math.max(w.redondo, .35 * masca); }
     for (const { o, i } of mallas) for (const [k, j] of Object.entries(i)) o.morphTargetInfluences[j] = w[k];
   };
-  return { raiz, animar, pisadas, cabeza };
+  return { raiz, animar, pisadas, cabeza, huesos: B };
 }
 // Tejido de punto: columnas de puntadas en V dibujadas en relieve. De lejos se desvanece para que no parpadee.
 function punto(m, paso) {

@@ -46,3 +46,6 @@
 | Muestras de `proyectos/cuatro-platos/muestras-voz` | ElevenLabs, plan Starter, voces de España de su biblioteca: Rosa, Tete, Alegría Sana, Mateo, Álvaro y Diego | 429 caracteres |
 | Voces de `proyectos/cuatro-platos/audio` | ElevenLabs, plan Starter: Marina (Nora), Diego (Leo), Tete (Amparo) y Ricky (Tomás) | Unos 665 caracteres, con dos tomas repetidas |
 | Escenario `ciudad`, `motor/ciudad.js` y `biblioteca/objetos/` fachada-*, esquina-*, cornisa, ventana-404, azotea-404, farola, semaforo, viaducto, vagon, estacion y deposito | Creados por código: `fabricas/escenarios/piezas_ciudad.py` y `motor/ciudad.js` | Propio |
+| `biblioteca/personajes/vega` y `oscar` | Creados por código: `fabricas/personajes/` | Propios |
+| Música de `motor/comedia.mjs` (saxo, piano, contrabajo, pizzicato y tuba) | Propia, hecha por código | `ascensor-dia-1` |
+| Muestras y voces de `proyectos/ascensor-dia-1` | ElevenLabs, plan Starter, voces de España de su biblioteca: Ricky, Juanjo, Hernán, Marisa, Conchi, Mateo y Pepe | 1.040 caracteres |

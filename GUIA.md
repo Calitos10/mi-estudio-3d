@@ -61,6 +61,11 @@ Espacio y cámara libre (ejemplo: `proyectos/capsula-666`):
   - `especiales`, hasta 6 ventanas con nombre: `color`, `claves` con `n`, `falla`, `late`, `foco` (luz que echa a la fachada) y `tinte` (0 a 1: cuánto cede el papel de la pared ante el color de la luz; .72 para una habitación amarilla). Los nombres se definen en `ventanas` del escenario, por torre, cara y celda.
   - `siluetas` (personaje, ventana y sus gestos; `oculta` quita partes como la barba, `ojos` los hace brillar y `corta` las corta a la altura de la repisa; con `oscuro: 0` y `luces` por delante se ve a la persona a color, con `emociones`, `mira` y `manos`), `calcas` (texto en el cristal), `farolas` (se encienden calle a calle), `tren`, `estacion` y `charcos` (solo a pie de calle).
 
+## Personajes de comedia (cara elástica)
+Ejemplo: Vega y Óscar. Medidas en `fabricas/personajes/personaje.py`; exportar con `--paso .10` (unos 2 min). Para retocar una pieza: `PIEZAS=pelo,cejas` delante de la orden.
+- Gestos solo para ellos: enamorada, coqueta, seguridad, recelo, panico, pillado, grito, digno, llena, verguenza y agotado. `golpe` en cada uno regula el rebote (0, sin rebote).
+- Hoja de caras: `node fabricas/personajes/hoja.mjs <hoja.json> <salida.jpg>`; con salida `.mp4`, prueba en movimiento con voz. Ejemplos en `proyectos/ascensor-dia-1/diseno`.
+
 ## Caché
 Los trozos dibujados se guardan en `.cache/planos` (máximo 3 GB; se borra lo más antiguo). Cambiar un guion redibuja solo los planos tocados; cambiar el motor o un decorado, todo lo que lo use. La caché no va al repositorio: en una sesión nueva se dibuja todo otra vez.
 

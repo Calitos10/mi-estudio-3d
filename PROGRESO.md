@@ -12,7 +12,10 @@
 - **Rama:** `claude/confident-cerf-zi32re` sale de `main` y añade `claude/happy-franklin-7pi6on` (`ventana-404`, `capsula-666` y `nave-estadio`). `nugget` sigue en su propia rama (`claude/confident-hypatia-a7hn9d`): no tocarla. `main` no se cambia sin permiso.
 
 ## Siguiente paso
-Vídeo `ascensor-dia-1` (comedia romántica por capítulos, 57 s, 13 escenas y 25 cortes): **paso 1 entregado, a la espera de aprobación**. Guion por planos, piezas que faltan y riesgos en `proyectos/ascensor-dia-1/prompt.md`; frases en `voz.json` (13 frases, 1.132 caracteres). Voz gastada: 0. Unión de ramas sin choques, 39 pruebas bien. Después, paso 2: hoja de Vega y Óscar con expresiones y muestras de las cuatro voces.
+Vídeo `ascensor-dia-1` (comedia romántica por capítulos, 57 s, 13 escenas y 25 cortes): paso 1 aprobado. **Paso 2 entregado, a la espera de aprobación y de elegir voces**: hojas de Vega y Óscar (`diseno/*.jpg`), siete muestras de voz y una de música (`muestras-voz/`). Todo en `proyectos/ascensor-dia-1/prompt.md`. Voz gastada: 1.040 caracteres; quedan 776 por grabar si no se repite ninguna toma. 41 pruebas bien. Después, paso 3: decorado doble (ascensor y cuarto de máquinas), objetos y un fotograma por plano.
+- Nuevo: personajes de cara elástica (`elastico` en `personaje.py`), con 9 deformaciones más, pupilas que cambian, 11 gestos exagerados en `motor/actores.js`, rebote al cambiar de gesto, gafas que se empañan (`empana`) y tres manos: `agarre`, `tubo` y `puntero`. Los personajes antiguos salen idénticos.
+- Nuevo: `motor/comedia.mjs` (balada con saxo y trastada de pizzicato y tuba). Medida, sin escuchar. Falta unirla al montaje.
+- Pendiente: sujetar objetos desde el guion (hoy solo en las hojas, con objetos provisionales).
 
 Vídeo `ventana-404` (ciudad de noche, 53,6 s, 11 planos): los tres pasos hechos y entregado; a la espera de la opinión del usuario. Encargo en `prompt.md`; frases en `voz.json`; se rehace con `node estudio.mjs crear ventana-404` (unos 32 min, sin gastar voz).
 - Voz gastada: unos 1.975 caracteres. El guion son 1.233; el resto, tomas descartadas: «Tú.», que `eleven_v4` repetía (se recortó la toma buena, como en `capsula-666`), unos 340 por llamar dos veces al control con esa frase sin arreglar, y una toma en la que decía «mea» por «vea».
