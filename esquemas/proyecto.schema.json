@@ -1308,6 +1308,179 @@
      "negro": {
       "type": "boolean",
       "description": "Pantalla en negro"
+     },
+     "pradera": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Pradera en directo (motor/mundo.js): actores, manada, carteles, hierba y sombra",
+      "properties": {
+       "actores": {
+        "type": "array",
+        "items": {
+         "type": "object",
+         "additionalProperties": false,
+         "required": [
+          "quien"
+         ],
+         "properties": {
+          "quien": {
+           "type": "string"
+          },
+          "id": {
+           "type": "string"
+          },
+          "en": {
+           "type": "array",
+           "minItems": 3,
+           "maxItems": 3,
+           "items": {
+            "type": "number"
+           }
+          },
+          "giro": {
+           "type": "number"
+          },
+          "escala": {
+           "type": "number"
+          },
+          "pelos": {
+           "type": "number"
+          },
+          "vida": {
+           "type": "number"
+          },
+          "camara": {
+           "type": "number"
+          },
+          "despierto": {
+           "type": "boolean"
+          },
+          "nube_alto": {
+           "type": "number"
+          },
+          "sale": {
+           "type": "number"
+          },
+          "corre": {
+           "type": "array",
+           "items": {
+            "type": "number"
+           }
+          },
+          "galope": {
+           "type": "object"
+          },
+          "salto": {
+           "type": "object"
+          },
+          "sube": {
+           "type": "object",
+           "required": [
+            "a"
+           ]
+          },
+          "entra": {
+           "type": "object",
+           "required": [
+            "como"
+           ],
+           "properties": {
+            "como": {
+             "enum": [
+              "cae",
+              "plof",
+              "tierra",
+              "rueda",
+              "globos"
+             ]
+            }
+           }
+          },
+          "claves": {
+           "type": "array",
+           "items": {
+            "type": "object"
+           }
+          }
+         }
+        }
+       },
+       "manada": {
+        "type": "object"
+       },
+       "hierba": {
+        "type": "object"
+       },
+       "sombra": {
+        "type": "object"
+       },
+       "reloj": {
+        "type": "number"
+       },
+       "elenco": {
+        "type": "object"
+       },
+       "letreros": {
+        "type": "array",
+        "items": {
+         "type": "object",
+         "additionalProperties": false,
+         "required": [
+          "tipo",
+          "t"
+         ],
+         "properties": {
+          "tipo": {
+           "enum": [
+            "bocadillo",
+            "aviso",
+            "rotulo",
+            "corazon",
+            "duda",
+            "nombre",
+            "calendario"
+           ]
+          },
+          "texto": {
+           "type": "string"
+          },
+          "t": {
+           "type": "number"
+          },
+          "hasta": {
+           "type": "number"
+          },
+          "en": {
+           "type": "array",
+           "items": {
+            "type": "number"
+           }
+          },
+          "sobre": {
+           "type": "string"
+          },
+          "alto": {
+           "type": "number"
+          },
+          "tam": {
+           "type": "number"
+          },
+          "color": {
+           "type": "string"
+          },
+          "giro": {
+           "type": "number"
+          },
+          "quieto": {
+           "type": "boolean"
+          },
+          "cuenta": {
+           "type": "array"
+          }
+         }
+        }
+       }
+      }
      }
     }
    }

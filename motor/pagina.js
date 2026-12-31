@@ -6,6 +6,7 @@ import { HDRLoader } from 'three/examples/jsm/loaders/HDRLoader.js';
 import { crearActor } from './actores.js';
 import { crearCapas, crearEspejo, crearMarcador } from './capas.js';
 import { crearCielo, crearFotones, crearPrisma } from './luz.js';
+import { crearMundo } from './mundo.js';
 import { crearOrbita, posarEstadio } from './orbita.js';
 import { animarConjuntos, crearBarras, crearBotones, crearCalcas, crearConjuntos, crearFuego, crearNubes, crearUniverso } from './espacio.js';
 import { crearAcabado, crearFijo, crearHumo, crearPantalla, crearPolvo, crearReflejo, entorno } from './cine.js';
@@ -52,8 +53,8 @@ window.preparar = async ({ plano: p, escenario: e, objetos = {}, actores = {}, t
     let z = (semilla ^ 0x9e3779b9) >>> 0; const azar = () => { z = (z + 0x6d2b79f5) >>> 0; let t = Math.imul(z ^ z >>> 15, 1 | z); t ^= t + Math.imul(t ^ t >>> 7, 61 | t); return ((t ^ t >>> 14) >>> 0) / 4294967296; };
   fases = Array.from({ length: 6 }, () => azar() * Math.PI * 2);
   if (!cine) return;
-  if (e.vivo) { cine.mundo = await crearOrbita(r, s, e, p, azar); s.environmentIntensity = e.reflejo ?? .75; if (p.espacio?.fundido) cine.fundido = crearFundido(p.espacio.fundido, w, h); } else await montarEspacio(e, p, objetos, azar, w, h);
-  s.add(c); cine.lente = p.camara.desenfoque ? { fuerza: p.camara.desenfoque, foco: 1, luces: !!p.espacio, cieloNitido: !!e.vivo } : null; cine.acabado = crearAcabado(r, s, c, { ...e.acabado, ...p.acabado }, w, h, cine.lente);
+  if (e.vivo === 'pradera') { r.toneMapping = T.NeutralToneMapping; cine.mundo = await crearMundo(r, s, e, p, azar, { ancho: w, alto: h, vista: encuadre }); } else if (e.vivo) { cine.mundo = await crearOrbita(r, s, e, p, azar); s.environmentIntensity = e.reflejo ?? .75; if (p.espacio?.fundido) cine.fundido = crearFundido(p.espacio.fundido, w, h); } else await montarEspacio(e, p, objetos, azar, w, h);
+  s.add(c); cine.lente = p.camara.desenfoque ? { fuerza: p.camara.desenfoque, foco: 1, luces: !!p.espacio, cieloNitido: !!e.vivo && e.vivo !== 'pradera', liso: e.vivo === 'pradera' } : null; cine.acabado = crearAcabado(r, s, c, { ...e.acabado, ...p.acabado }, w, h, cine.lente);
   cine.humos = (e.humos ?? []).map(crearHumo); cine.humos.forEach(h => s.add(h.o));
   cine.extras = [e.cielo && crearCielo(e.cielo, cine.uni.niveles), e.prisma && crearPrisma(e.prisma, p.rayos), p.fotones && crearFotones(p.fotones, azar)].filter(Boolean); cine.extras.forEach(x => s.add(x.o)); cine.sueltos = cine.extras.slice(e.cielo ? 1 : 0).map(x => x.o);
   if (p.polvo) { cine.polvo = crearPolvo(azar, encuadre(p.duracion / 2).mira); s.add(cine.polvo.o); }

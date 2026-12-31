@@ -43,5 +43,5 @@
 | `biblioteca/escenarios/comedor` y su foto de Navidad | Creados por código; la foto es una imagen del propio motor | Propio |
 | Muestras de `proyectos/cuatro-platos/muestras-voz` | ElevenLabs, plan Starter, voces de España de su biblioteca: Rosa, Tete, Alegría Sana, Mateo, Álvaro y Diego | 429 caracteres |
 | Voces de `proyectos/cuatro-platos/audio` | ElevenLabs, plan Starter: Marina (Nora), Diego (Leo), Tete (Amparo) y Ricky (Tomás) | Unos 665 caracteres, con dos tomas repetidas |
-| `biblioteca/animales/leon` y `pollito`, `motor/animales.js`, `motor/pradera.js` y `motor/accesorios.js` | Creados por código: `fabricas/animales/` | Propios |
+| `biblioteca/animales` (`leon`, `pollito`, `lombriz`, `especial`), `biblioteca/escenarios/pradera` y `motor/` `animales.js`, `pradera.js`, `accesorios.js`, `letreros.js` y `mundo.js` | Creados por código: `fabricas/animales/` | Propios |
 | Muestras de `proyectos/nugget/muestras-voz` | ElevenLabs, plan Starter: Ricky | 868 caracteres, con tres tomas descartadas |

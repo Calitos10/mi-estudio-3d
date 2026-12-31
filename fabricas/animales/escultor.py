@@ -1,5 +1,5 @@
 """Taller de animales: esculpe pieles continuas, les pone esqueleto y peina el pelaje. Diseño propio, sin modelos de fuera.
-Uso: python fabricas/animales/escultor.py <leon|pollito|lombriz> [--borrador]   -> biblioteca/animales/<nombre>/
+Uso: python fabricas/animales/escultor.py <leon|pollito|especial|lombriz> [--borrador]   -> biblioteca/animales/<nombre>/
 Metros. El animal mira hacia +z, arriba es +y, su izquierda es +x (sufijo _i); la derecha lleva _d."""
 import sys, json, os, importlib, time
 import numpy as np
@@ -106,11 +106,17 @@ def exportar(nombre, d, borrador=False):
             if nv == 0 and m.pelo: n_p = int(m.pelos * (.45 if borrador else 1)); pelos.append(peinar(m, v, f, n, ao, n_p, rnd, huesos))
         for k, a in (('p', np.concatenate(P)), ('n', i16(np.concatenate([np.concatenate(N), np.zeros((base, 1))], 1), 32767)), ('c', u8(np.concatenate([np.concatenate(C), np.concatenate(A)[:, None]], 1))), ('h', np.concatenate(H)), ('w', u8(np.concatenate(W))), ('b', u8(np.concatenate(B))), ('i', np.concatenate(I).astype(np.uint32))): mete(f'{nv}.{k}', a)
         niveles.append([base, int(sum(len(x) for x in I))]); print(f'{nombre} nivel {nv}: {base} vértices, {niveles[-1][1]} triángulos ({time.time() - t0:.0f} s)', flush=True)
+    if not pelos: pelos.append(dict(p=np.zeros((0, 3), F), n=np.zeros((0, 3), F), z=np.zeros(0, F), punta=np.zeros((0, 3), F), c=np.zeros((0, 3), F), ao=np.zeros(0, F), ancho=np.zeros(0, F), h=np.zeros((0, 4), np.uint8), w=np.zeros((0, 4), F)))
     q = {k: np.concatenate([x[k] for x in pelos]) for k in pelos[0]}; o = rnd.permutation(len(q['p'])); q = {k: x[o] for k, x in q.items()}; K = 32767 / 1.2
     mete('pelo.p', q['p']); mete('pelo.t', i16(np.concatenate([q['punta'] / 1.2, q['ancho'][:, None] * 100], 1), 32767)); mete('pelo.n', i16(np.concatenate([q['n'], q['z'][:, None]], 1), 32767)); mete('pelo.c', u8(np.concatenate([np.sqrt(np.clip(q['c'], 0, 1)), q['ao'][:, None]], 1))); mete('pelo.h', q['h']); mete('pelo.w', u8(q['w']))
     open(os.path.join(sale, 'modelo.bin'), 'wb').write(b''.join(binario)); json.dump(dict(modelo='modelo.bin', huesos=[[n, p, [round(float(x), 5) for x in c]] for n, p, c in d['huesos']], ojos=d['ojos'], niveles=niveles, pelos=len(o), partes=indice, **d.get('datos', {})), open(os.path.join(sale, 'animal.json'), 'w'), ensure_ascii=False)
     print(f'{nombre}: {len(o)} pelos, {off / 1e6:.1f} MB, {time.time() - t0:.0f} s')
 
+def mover(m, D):                                          # la misma pieza en otro sitio
+    D = V(*D); n = Masa(m.nombre, (V(*m.caja[0]) + D, V(*m.caja[1]) + D), m.paso, lambda p, k: m.pinta(p - D, k), m.pelo and (lambda p, k: m.pelo(p - D, k)), m.blando, m.brillo, m.cerca); n.partes = [(h, (lambda p, f=f: f(p - D)), k, d) for h, f, k, d in m.partes]; n.huecos = [((lambda p, f=f: f(p - D)), k) for f, k in m.huecos]
+    for a in ('pelos', 'pelo_mechones'):
+        if hasattr(m, a): setattr(n, a, getattr(m, a))
+    return n
 def parpados(c, R, k=1.07, corte=.12):
     """Dos casquetes sobre el ojo, esculpidos cerrados; el motor los gira para abrirlos."""
     def f(arriba):

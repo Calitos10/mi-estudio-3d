@@ -1,0 +1,9 @@
+{
+ "vivo": "pradera",
+ "fondo": "#c98f8a",
+ "cerca": 0.08,
+ "lejos": 2000,
+ "luces": [],
+ "texturas": ["animales/leon/modelo.bin", "animales/leon/animal.json", "animales/pollito/modelo.bin", "animales/pollito/animal.json", "animales/especial/modelo.bin", "animales/especial/animal.json", "animales/lombriz/modelo.bin", "animales/lombriz/animal.json"],
+ "acabado": { "exposicion": 0.92, "brillo": 0.08, "umbral": 1.3, "radio": 0.5, "saturacion": 1.02, "contraste": 1.05, "vineta": 0.16 }
+}

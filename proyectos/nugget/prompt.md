@@ -2,7 +2,7 @@
 
 Encargo: versión propia de un vídeo del usuario (grabación de pantalla, no guardada en el repositorio). Mismo ritmo, estructura, encuadres y mecánica, con otros personajes: el gato es un pollito y los velociraptores, leones. Vertical 1080 x 1920, 42-45 s, español de España, comedia tierna y épica, un narrador (Ricky) rápido y con gracia. Sin cuentas, logos ni marcas de agua. Sin sangre ni daño.
 
-Estado: **paso 2 entregado, pendiente de aprobación** (Nugget, león, león jefe y tres muestras de voz). El usuario confirma que el vídeo de partida es suyo; no debe quedar ninguna marca ni referencia de la otra cuenta ni de Instagram. Pidió leones con mucho más detalle. Voz gastada: 868 caracteres.
+Estado: pasos 1 y 2 aprobados. **Paso 3 entregado, pendiente de aprobación** (resto de personajes y un fotograma por plano). Voz elegida: C, «amigo indignado». El usuario confirma que el vídeo de partida es suyo; no debe quedar ninguna marca ni referencia de la otra cuenta ni de Instagram. Pidió leones con mucho más detalle. Voz gastada: 868 caracteres.
 
 ## Guion por planos (texto exacto del usuario en `voz.json`)
 Cortes medidos en el vídeo original: 1,25 / 2,5 / 3,95 / 5,57 / 8,6 / 9,33 / 10,67 / 12,3 / 13,7 / 15,8 / 18 / 20,1 / 21,16 / 22,7 / 24,66 / 28,13 / 30,19 / 33,63 / 37,09 / 38,93 / 40,9 / 41,96 s.
@@ -44,10 +44,10 @@ Vídeo, SRT, portada con Nugget delante de los leones, texto de publicación, 3 
 ## Pasos (cada uno espera aprobación)
 1) guion, caracteres y piezas; 2) Nugget y un león, hoja de caras y poses, tres muestras de voz; 3) el resto y un fotograma por plano; 4) grabar, dibujar y revisar.
 
-## Propuestas pendientes de su visto bueno
+## Propuestas incluidas (avisadas al usuario)
 - Se añaden tres cosas del original que no estaban en el encargo: leones sin inmutarse tras el pío, globo «¡Yo te ayudo!» y rótulo «12 pollitos».
 - El ninja cae en silencio total, sin «pop»: es el chiste.
-- «Faltan 4 días» obliga a publicar cuatro días antes de la batalla y a tener segunda parte.
+- «Faltan 4 días» obliga a publicar cuatro días antes de la batalla y a tener segunda parte. Aprobado: «mantenemos».
 
 ## Prueba de tiempo (`prueba-tiempo/`, figuras provisionales)
 Página aparte con el acabado del motor, 1080 x 1920, tres procesos a la vez. Por fotograma: primer plano de pollito 2,2 s; león 2,6 s; estampida con 12 leones con pelo y 3.000 detrás 2,3 s; aérea con 10.000 leones 2,0 s; ejército de 13 pollitos 2,3 s. Para 1.320 fotogramas, unos 18 min como mínimo; faltan sombras, caras y articulaciones: contar con 25-40.
@@ -62,3 +62,11 @@ Página aparte con el acabado del motor, 1080 x 1920, tres procesos a la vez. Po
 - Muestras de voz en `muestras-voz/`: a) tráiler de broma, b) cuento tierno, c) amigo indignado. Textos en `muestras-voz.json`.
 - Tiempo real medido, tres procesos a la vez: 9,8 s por fotograma en el plano de Nugget con tres leones completos y 900 detrás. El vídeo entero, sin optimizar, hasta 75 min.
 - Pendiente para el paso 3: trama visible en los bordes del fondo desenfocado; probar los 10.000 leones nuevos juntos; unir `pradera.js` y `animales.js` a `guion.json`; lombriz, accesorios, especial, nubecitas, globos y rótulos.
+
+## Paso 3: resto de personajes y los 23 planos
+- El guion entero está en `guion.json` (los 15 planos del encargo son 23 cortes de cámara, 44,0 s). Fotogramas en `diseno/planos/`, con subtítulos de tiempos calculados: cambiarán al grabar la voz.
+- Nuevos animales: `lombriz` y `especial`. El ejército es el pollito con otro color, tamaño y accesorio (`elenco`).
+- Tiempo por fotograma a 1080 x 1920 con tres procesos: planos con leones 10 s; planos de pollitos 3 a 4 s. El vídeo entero, unos 40-50 min.
+- Resuelto: la trama del fondo desenfocado (`lente.liso`) y los 10.000 leones nuevos juntos.
+- Límites: la barriga de Nugget queda lisa vista de lado; en el primer plano del pío el pelo de los párpados cerrados se junta en rayitas; en la vista aérea quedan claros de hierba entre grupos de leones. El movimiento seguido aún no se ha revisado, solo instantes sueltos.
+- Paso 4: música épica y cómica que se para en el pío (p05) y en «la lombriz» (p22), y efectos de sonido. Portada: p04.

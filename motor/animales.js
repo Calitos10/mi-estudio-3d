@@ -45,15 +45,22 @@ export function galope(f, fuerza = 1) {
 // ---- Dibujo ----
 const PIEL = `uniform sampler2D huesos; uniform float nh, fila, filas;
   #ifdef MANADA
-  attribute float fase; uniform float ritmo; uniform float reloj;
+  attribute vec2 fase; uniform float ritmo; uniform float reloj;
   #endif
   mat4 hueso(float i, float f){ int x = int(i + .5) * 3, y = int(f); vec4 a = texelFetch(huesos, ivec2(x, y), 0), b = texelFetch(huesos, ivec2(x + 1, y), 0), c = texelFetch(huesos, ivec2(x + 2, y), 0); return mat4(a.x, b.x, c.x, 0., a.y, b.y, c.y, 0., a.z, b.z, c.z, 0., a.w, b.w, c.w, 1.); }
   mat4 piel(vec4 h, vec4 w, float f){ w /= max(w.x + w.y + w.z + w.w, .001); mat4 m = hueso(h.x, f) * w.x; if (w.y > .004) m += hueso(h.y, f) * w.y; if (w.z > .004) m += hueso(h.z, f) * w.z; if (w.w > .004) m += hueso(h.w, f) * w.w; return m; }
   float cual(){
   #ifdef MANADA
-  return floor(fract(reloj * ritmo + fase) * filas);
+  return floor(fract(reloj * ritmo * (.94 + .12 * fract(fase.x * 7.3)) + fase.x) * filas);
   #else
   return fila;
+  #endif
+  }
+  float tono(){
+  #ifdef MANADA
+  return fase.y;
+  #else
+  return 1.;
   #endif
   }
   mat4 mundo(){
@@ -70,14 +77,14 @@ const VARIA = 'varying vec3 vN, vC, vW; varying vec4 vB; varying float vA;';
 const lista = (at, k, n, norm) => { const a = at[k], b = new T.BufferAttribute(a, n, norm); b.gpuType = undefined; return b; };
 const comunes = (d, tej, v) => ({ ...uni, huesos: { value: tej.t }, nh: { value: d.huesos.length }, fila: { value: 0 }, filas: { value: tej.t.image.height }, ritmo: { value: v.ritmo ?? 1.9 }, tinte: { value: new T.Vector4(0, 0, 0, 0) }, cicatriz: { value: v.cicatriz ? 1 : 0 }, cic1: { value: new T.Vector3(...(v.cicatriz?.[0] ?? [0, 0, 0])) }, cic2: { value: new T.Vector3(...(v.cicatriz?.[1] ?? [0, 1, 0])) } });
 function geoPiel(d, nivel) { const at = d.at, g = new T.BufferGeometry(); g.setIndex(new T.BufferAttribute(at[nivel + '.i'], 1)); for (const [n, k, t, z] of [['position', 'p', 3, false], ['normal', 'n', 4, true], ['aC', 'c', 4, true], ['aH', 'h', 4, false], ['aW', 'w', 4, true], ['aB', 'b', 4, true]]) g.setAttribute(n, new T.BufferAttribute(at[`${nivel}.${k}`], t, z)); return g; }
-const matPiel = (u, manada) => new T.ShaderMaterial({ uniforms: u, defines: manada ? { MANADA: 1 } : {}, vertexShader: `attribute vec4 aC, aH, aW, aB; ${PIEL} ${TINTE} ${VARIA} void main(){ float f = cual(); mat4 P = piel(aH, aW, f), M = mundo(); vec4 w = M * P * vec4(position, 1.); vW = w.xyz; vN = normalize(mat3(M) * mat3(P) * normal.xyz); vC = tenir(aC.rgb * aC.rgb, aB.y); float k = corte(position); vC = mix(vC, vec3(.62, .22, .17), k); vA = aC.a; vB = aB; vB.z = k; gl_Position = projectionMatrix * viewMatrix * w; }`,
+const matPiel = (u, manada) => new T.ShaderMaterial({ uniforms: u, defines: manada ? { MANADA: 1 } : {}, vertexShader: `attribute vec4 aC, aH, aW, aB; ${PIEL} ${TINTE} ${VARIA} void main(){ float f = cual(); mat4 P = piel(aH, aW, f), M = mundo(); vec4 w = M * P * vec4(position, 1.); vW = w.xyz; vN = normalize(mat3(M) * mat3(P) * normal.xyz); vC = tenir(aC.rgb * aC.rgb, aB.y) * tono(); float k = corte(position); vC = mix(vC, vec3(.62, .22, .17), k); vA = aC.a; vB = aB; vB.z = k; gl_Position = projectionMatrix * viewMatrix * w; }`,
   fragmentShader: `${LUZ} ${VARIA} void main(){ gl_FragColor = vec4(alumbra(vC, normalize(vN), vW, vA, vB.x), 1.); }` });
 const TIRA = (() => { const v = [], ix = [], N = 4; for (let i = 0; i < N; i++) v.push(-1, i / N, 0, 1, i / N, 0); v.push(0, 1, 0); for (let i = 0; i < N - 1; i++) { const a = i * 2; ix.push(a, a + 1, a + 2, a + 1, a + 3, a + 2); } ix.push(2 * N - 2, 2 * N - 1, 2 * N); return { p: new T.Float32BufferAttribute(v, 3), i: ix }; })();
 const matPelo = (u, manada) => new T.ShaderMaterial({ uniforms: u, defines: manada ? { MANADA: 1 } : {}, side: T.DoubleSide, vertexShader: `attribute vec3 pP; attribute vec4 pT, pN, pC, pH, pW; ${PIEL} ${TINTE} uniform float tiempo, gordo, largo, gorra; uniform vec3 empuje; ${VARIA} varying vec3 vT; varying float vH;
     void main(){ float f = cual(); mat4 P = piel(pH, pW, f), M = mundo(); mat3 R = mat3(M) * mat3(P); vec3 n = normalize(R * pN.xyz), a = (M * P * vec4(pP, 1.)).xyz, t = R * (pT.xyz * 1.2) * largo; float h = position.y, l = length(t), k = corte(pP); if (pP.y > gorra) k = max(k, .75); l *= 1. - k; t *= 1. - k;
       vec3 v = vec3(sin(tiempo * 2.3 + a.x * 3.1 + a.y * 2.) + .5 * sin(tiempo * 5.1 + a.z * 6. + a.x * 9.), .3 * sin(tiempo * 3.7 + a.x * 5.), .4 * sin(tiempo * 2.9 + a.y * 4.)) * .10 + vec3(.05, 0., 0.); t += (v + empuje) * l * smoothstep(.02, .25, l) ;
       vec3 b = a + n * l * .42, c = a + t, p = mix(mix(a, b, h), mix(b, c, h), h), d = normalize(mix(b - a, c - b, h) + 1e-5); float z = max(0., -(viewMatrix * vec4(p, 1.)).z); vec3 o = normalize(cameraPosition - p), s = normalize(cross(d, o)); float g = max(pT.w * .01 * gordo, z * pixel * .55) * (1. - k * k * k);
-      p += s * position.x * g * (h < .3 ? .75 + h * .8 : 1.) * (1. - h * h * .8) * .5; vW = p; vT = d; vH = h; vN = normalize(mix(n, normalize(n + d * .8), h)); vC = tenir(pC.rgb * pC.rgb, pN.w); vA = pC.a; vB = vec4(min(1., l * 5.), 0., 0., 0.); gl_Position = projectionMatrix * viewMatrix * vec4(p, 1.); }`.replace('uniform float tiempo', 'uniform float tiempo, pixel'),
+      p += s * position.x * g * (h < .3 ? .75 + h * .8 : 1.) * (1. - h * h * .8) * .5; vW = p; vT = d; vH = h; vN = normalize(mix(n, normalize(n + d * .8), h)); vC = tenir(pC.rgb * pC.rgb, pN.w) * tono(); vA = pC.a; vB = vec4(min(1., l * 5.), 0., 0., 0.); gl_Position = projectionMatrix * viewMatrix * vec4(p, 1.); }`.replace('uniform float tiempo', 'uniform float tiempo, pixel'),
   fragmentShader: `${LUZ} ${VARIA} varying vec3 vT; varying float vH; void main(){ gl_FragColor = vec4(alumbraPelo(vC, normalize(vN), normalize(vT), vW, vA, vH, vB.x), 1.); }` });
 function geoPelo(d, n) { const at = d.at, g = new T.InstancedBufferGeometry(); g.setAttribute('position', TIRA.p); g.setIndex(TIRA.i); for (const [k, q, t, z] of [['pP', 'p', 3, false], ['pT', 't', 4, true], ['pN', 'n', 4, true], ['pC', 'c', 4, true], ['pH', 'h', 4, false], ['pW', 'w', 4, true]]) g.setAttribute(k, new T.InstancedBufferAttribute(at['pelo.' + q], t, z)); g.instanceCount = Math.min(n, d.pelos); return g; }
 // Para la manada: pocos mechones gruesos, metidos en una sola malla que se repite. "cada" elige los pelos largos.
@@ -93,15 +100,30 @@ const matOjo = (d, u) => new T.ShaderMaterial({ uniforms: { ...uni, ...u }, vert
 
 // Un animal con todo el detalle.
 export function crearAnimal(d, v = {}) {
-  const raiz = new T.Group(), tej = tejido(d.huesos.length, 1), hue = esqueleto(d), u = comunes(d, tej, v), up = { ...u, gordo: { value: Math.sqrt(d.pelos / Math.min(v.pelos ?? d.pelos, d.pelos)) }, largo: { value: v.largo ?? 1 }, empuje: { value: new T.Vector3() }, gorra: { value: v.gorra ?? 99 } }; if (v.color) { const c = new T.Color(v.color); u.tinte.value.set(c.r, c.g, c.b, v.base ?? d.base ?? .4); }
-  const piel = new T.Mesh(geoPiel(d, v.nivel ?? 0), matPiel(u)), pelo = new T.Mesh(geoPelo(d, v.pelos ?? d.pelos), matPelo(up)); piel.frustumCulled = pelo.frustumCulled = false; raiz.add(piel, pelo);
+  const raiz = new T.Group(), tej = tejido(d.huesos.length, 1), hue = esqueleto(d), u = comunes(d, tej, v), up = { ...u, gordo: { value: Math.sqrt(d.pelos / Math.max(1, Math.min(v.pelos ?? d.pelos, d.pelos))) }, largo: { value: v.largo ?? 1 }, empuje: { value: new T.Vector3() }, gorra: { value: v.gorra ?? 99 } }; if (v.color) { const c = new T.Color(v.color); u.tinte.value.set(c.r, c.g, c.b, v.base ?? d.base ?? .4); }
+  const piel = new T.Mesh(geoPiel(d, v.nivel ?? 0), matPiel(u)), pelo = new T.Mesh(geoPelo(d, v.pelos ?? d.pelos), matPelo(up)); piel.frustumCulled = pelo.frustumCulled = false; pelo.userData.pelo = up; raiz.add(piel, pelo);
   const o = d.ojos, uo = o && { iris: { value: new T.Color(v.iris ?? o.iris) }, iris2: { value: new T.Color(v.iris2 ?? o.iris2) }, blanco: { value: new T.Color(o.blanco) }, tam: { value: o.tam_iris }, pupila: { value: o.pupila }, sombraojo: { value: o.sombra ?? 1 }, mira: { value: new T.Vector2() } }, cab = new T.Group(); cab.matrixAutoUpdate = false; raiz.add(cab);
   const ojos = (o?.lados ?? []).map(c => { const e = new T.Mesh(new T.SphereGeometry(o.radio, 48, 32), matOjo(d, { ...uo, mira: { value: new T.Vector2() } })); e.position.set(...c); e.scale.set(...(o.escala ?? [1, 1, 1])); cab.add(e); return e; });
   return { raiz, piel, pelo, cab, ojos, d, pelaje: up, poner(...ps) { hue.colocar(sumar(...ps), tej.a); tej.t.needsUpdate = true; cab.matrix.copy(hue.M[hue.ix.cabeza]); cab.matrixWorldNeedsUpdate = true; }, mirar(x, y, bizco = 0, pupila) { ojos.forEach((e, i) => { e.material.uniforms.mira.value.set(x + (i ? 1 : -1) * bizco, y); if (pupila) e.material.uniforms.pupila.value = pupila; }); }, hueso: n => hue.M[hue.ix[n]] };
 }
-// La manada: miles repetidos, en dos detalles, cada uno en un momento distinto de la zancada. sitios: [[x, z, giro, escala, fase]].
-export function crearManada(d, sitios, { nivel = 1, mechones = 700, cuadros = 32, ciclo = galope, expresion = {}, ritmo = 1.9, reloj, ...v } = {}) {
-  const tej = tejido(d.huesos.length, cuadros), hue = esqueleto(d); for (let i = 0; i < cuadros; i++) hue.colocar(sumar(ciclo(i / cuadros), expresion), tej.a, i); const u = { ...comunes(d, tej, { ...v, ritmo }), reloj: uni.tiempo }, up = { ...u, gordo: { value: v.gordo ?? 9 }, largo: { value: 1.05 }, empuje: { value: new T.Vector3(0, .1, -.35) }, gorra: { value: 99 } }, g = new T.Group(), m = new T.Matrix4(), q = new T.Quaternion(), y = new T.Vector3(0, 1, 0);
-  const fase = new T.InstancedBufferAttribute(new Float32Array(sitios.map(s => s[4])), 1); for (const [geo, mat] of [[geoPiel(d, nivel), matPiel(u, true)], ...(mechones ? [[geoMechones(d, mechones), matPelo(up, true)]] : [])]) { geo.setAttribute('fase', fase); const o = new T.InstancedMesh(geo, mat, sitios.length); sitios.forEach((s, i) => o.setMatrixAt(i, m.compose(new T.Vector3(s[0], 0, s[1]), q.setFromAxisAngle(y, s[2]), new T.Vector3(s[3], s[3], s[3])))); o.frustumCulled = false; g.add(o); }
-  return g;
+// La manada: miles de ejemplares de verdad, cada uno en un momento distinto de su ciclo. En cada fotograma se dibujan solo los que se ven, con el detalle que pide su tamaño.
+// sitios: [[x, z, giro, escala, fase, tono]]. ciclo: postura para f de 0 a 1. ritmo: ciclos por segundo.
+const DETALLES = [{ px: 230, nivel: 1, mechones: 2600, gordo: 4.6 }, { px: 70, nivel: 1, mechones: 420, gordo: 11 }, { px: 26, nivel: 2, mechones: 90, gordo: 26 }, { px: 0, nivel: 3, mechones: 0 }];
+export function crearManada(d, sitios, { cuadros = 32, ciclo = galope, ritmo = 1.9, ...v } = {}) {
+  const tej = tejido(d.huesos.length, cuadros), hue = esqueleto(d), g = new T.Group(), n = sitios.length, y = new T.Vector3(0, 1, 0), q = new T.Quaternion(), m = new T.Matrix4(); for (let i = 0; i < cuadros; i++) hue.colocar(ciclo(i / cuadros), tej.a, i);
+  const u = { ...comunes(d, tej, { ...v, ritmo }), reloj: uni.tiempo }, todas = sitios.map(s => m.compose(new T.Vector3(s[0], 0, s[1]), q.setFromAxisAngle(y, s[2]), new T.Vector3(s[3], s[3], s[3])).clone());
+  const capas = DETALLES.map(({ px, nivel, mechones, gordo }) => { const fase = new T.InstancedBufferAttribute(new Float32Array(n * 2), 2), mallas = [[geoPiel(d, nivel), matPiel(u, true)], ...(mechones ? [[geoMechones(d, mechones), matPelo({ ...u, gordo: { value: gordo }, largo: { value: 1.05 }, empuje: { value: new T.Vector3(...(v.empuje ?? [0, .1, -.35])) }, gorra: { value: 99 } }, true)]] : [])].map(([geo, mat]) => { geo.setAttribute('fase', fase); const o = new T.InstancedMesh(geo, mat, n); o.frustumCulled = false; if (px < 70) o.userData.sinSombra = true; g.add(o); return o; }); return { px, fase, mallas }; });
+  const pie = new T.InstancedMesh(new T.PlaneGeometry(1.9, 3.6).rotateX(-Math.PI / 2), new T.ShaderMaterial({ transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, vertexShader: 'varying vec2 u; void main(){ u = uv * 2. - 1.; gl_Position = projectionMatrix * viewMatrix * modelMatrix * instanceMatrix * vec4(position, 1.); }', fragmentShader: 'varying vec2 u; void main(){ gl_FragColor = vec4(.045, .035, .012, .62 * smoothstep(1., .15, length(u))); }' }), n); pie.frustumCulled = false; pie.userData.sinSombra = true; g.add(pie);
+  const w = new T.Vector3(), h = new T.Matrix4();
+  return { o: g, cuantos: n, colocar(c, alto) { // la sombra de contacto va un poco hacia el lado contrario al sol
+    g.updateMatrixWorld(true); h.multiplyMatrices(c.projectionMatrix, c.matrixWorldInverse).multiply(g.matrixWorld); const e = h.elements, usa = capas.map(() => 0), px = 2 * Math.tan(c.fov * Math.PI / 360) / alto; let p = 0;
+    sitios.forEach((s, i) => { w.set(s[0], 1, s[1]); const W = e[3] * w.x + e[7] * w.y + e[11] * w.z + e[15], z = Math.max(W, .5), X = (e[0] * w.x + e[4] * w.y + e[8] * w.z + e[12]) / z, Y = (e[1] * w.x + e[5] * w.y + e[9] * w.z + e[13]) / z, mar = 1 + 3.2 * s[3] / z / Math.tan(c.fov * Math.PI / 360) / Math.min(1, c.aspect); if (W < -2.5 || Math.abs(X) > mar || Math.abs(Y) > mar) return;
+      const t = 1.95 * s[3] / (z * px), k = capas.findIndex(x => t >= x.px), a = capas[k], j = usa[k]++; a.mallas.forEach(o => o.setMatrixAt(j, todas[i])); a.fase.setXY(j, s[4], s[5] ?? 1); pie.setMatrixAt(p++, h2.copy(todas[i]).setPosition(s[0] + .35, .035, s[1] - .2)); });
+    capas.forEach((a, k) => { a.fase.needsUpdate = true; a.mallas.forEach(o => { o.count = usa[k]; o.visible = usa[k] > 0; o.instanceMatrix.needsUpdate = true; }); }); pie.count = p; pie.instanceMatrix.needsUpdate = true; return usa; } };
+}
+const h2 = new T.Matrix4();
+// Filas apretadas frente a z = 0 y hacia el fondo. "hueco" deja libre el sitio de los leones con todo el detalle: [[x, z, radio]].
+export function formar(n, azar, { desde = -4, ancho = 15, crece = .9, paso = 2.5, entre = 1.55, hueco = [], centro = 0, giro = .16 } = {}) {
+  const r = []; for (let f = 0; r.length < n; f++) { const k = Math.min(n - r.length, Math.round(ancho + f * crece)), co = (azar() - .5) * entre * 1.6; for (let i = 0; i < k; i++) { const x = centro + (i - (k - 1) / 2 + (azar() - .5) * .8) * entre + co, z = desde - f * paso - azar() * 1.3, a = (azar() - .5) * 2 * giro, e = .9 + azar() * .24, fa = azar(), to = .80 + azar() * .34; if (!hueco.some(h => Math.hypot(x - h[0], (z - h[1]) * .6) < h[2])) r.push([x, z, a, e, fa, to]); } }
+  return r;
 }
