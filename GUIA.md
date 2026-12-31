@@ -13,7 +13,7 @@ Para el usuario: escribe la idea en el chat («una comedia de 25 s en una cocina
 7. Transcribe también el vídeo terminado: el control de cada toma puede pasar por alto un tartamudeo (pasó con «Ca-Café Lunes»). Si ocurre, cambia la etiqueta de esa frase y regraba solo esa. No uses `[clear]` en las etiquetas: la voz carraspea.
 
 ## El guion corto
-- `categoria`: comedia, terror, misterio, romance, aventura, drama, anuncio o explicacion. Decide luz de relleno, ritmo, cámara, color y música (`motor/estilos.json`).
+- `categoria`: comedia, terror, misterio, romance, aventura, drama, anuncio, explicacion o epica. Decide luz de relleno, ritmo, cámara, color y música (`motor/estilos.json`).
 - `plano`: `general` (todos), `primer`, `muycerca`, `hombro` (por encima del otro), `detalle` (un objeto), `cenital` (desde arriba), `ojos` (lo que ve un personaje: `"ojos": "nora", "ver_a": "leo"`) y `negro`.
 - Con más de dos personas, `sobre` elige el hombro o a quién da la cara. `foco` cambia el enfoque: `[{"t": 0, "en": "leo"}, {"t": 1, "en": "nora"}]`. `viene` trae la cámara desde otro sitio, `fija` impide que el revisor la cambie, `luz_caras` aclara solo a los personajes y `sin_reflejo` (en el personaje) lo borra de los cristales. Ejemplo: `proyectos/cuatro-platos/guion.json`.
 - `a`: a quién se ve. `actuan`: emoción, a qué mira, gesto (mesa, senalar, pensar, ofrecer, encoger, taparse, libre) y `mastica`, con `t` para cambiar a mitad de plano. Lo que no se dice sigue igual que en el plano anterior.
@@ -63,6 +63,9 @@ En un vídeo (ejemplo: `proyectos/nugget`): `escenario: "pradera"`, planos `"lib
 - `pradera` (de cada escena): `actores`, `manada` (`n`, `formacion`), `letreros` (`bocadillo`, `aviso`, `rotulo`, `corazon`, `duda`, `nombre`, `calendario`), `hierba` y `sombra`.
 - Un actor lleva `quien`, `en`, `giro`, `entra` (`cae`, `plof`, `tierra`, `rueda`, `globos`), `sale`, `sube` (subirse a la olla de otro), `salto`, `corre` y `claves`: en cada `t`, cómo queda la `cara`, la `cabeza`, la `mira`, la `olla`... y el motor hace el camino con rebote.
 - Izquierda del animal = +x; `camara: 1` hace que mire a cámara. Los carteles nunca suben hasta los subtítulos.
+- Sonidos: entradas, salidas, saltos y carteles suenan solos (`"silencio": true` en la entrada lo quita). En `ruidos` hay además `estampida`, `rugido`, `pio`, `olla`, `grillos`, `redoble`, `choque`, `aire`...
+
+Estilo `epica`: `musica.partes` cambia la música desde un plano (`{"desde": "p02", "modo": "epica", "fuerza": 0.6}`; modos `comica`, `epica`, `tension` y `final`) y `musica.calla` la corta en seco entre dos momentos (`desde`, `t`, `hasta`, `hasta_t`). En una frase, `pausas` (`[{"tras": "pío", "dura": 0.6}]`) mete silencio tras una palabra sin volver a grabar; los subtítulos la siguen.
 
 ## Caché
 Los trozos dibujados se guardan en `.cache/planos` (máximo 3 GB; se borra lo más antiguo). Cambiar un guion redibuja solo los planos tocados; cambiar el motor o un decorado, todo lo que lo use. La caché no va al repositorio: en una sesión nueva se dibuja todo otra vez.

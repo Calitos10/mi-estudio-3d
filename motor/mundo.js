@@ -7,7 +7,7 @@ import { crearLetreros } from './letreros.js';
 const G = Math.PI / 180, S = Math.sin, PI2 = Math.PI * 2, lim = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), suave = x => { x = lim(x); return x * x * (3 - 2 * x); };
 // Respuesta elástica: llega, se pasa un poco y vuelve. Todos los cambios de cara y postura se mueven así.
 const muelle = (x, d) => x <= 0 ? 0 : 1 - Math.exp(-5 * x / d) * (Math.cos(6.2 * x / d) + 5 / 6.2 * S(6.2 * x / d));
-const DEFECTO = k => /^cara\.ojo$/.test(k) ? .85 : /\.s\.|^crece|\.s$/.test(k) ? 1 : 0;
+const DEFECTO = k => /^cara\.(ojo|bolsa)/.test(k) ? .85 : /\.s\.|^crece|\.s$/.test(k) ? 1 : 0;
 function pista(claves = []) { // aplana los números de cada clave: "cara.ojo", "pose.ala_i.r.2"...
   const p = {}, baja = (x, r, t, d) => { for (const [k, v] of Object.entries(x)) { const q = r ? `${r}.${k}` : k; if (typeof v === 'number') (p[q] ??= []).push([t, v, d]); else if (v && typeof v === 'object') baja(v, q, t, d); } };
   for (const { t = 0, dura = .32, ...x } of claves) baja(x, '', t, dura); const l = Object.entries(p).map(([k, v]) => [k.split('.'), v.sort((a, b) => a[0] - b[0]), DEFECTO(k)]);

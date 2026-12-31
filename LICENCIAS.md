@@ -45,3 +45,5 @@
 | Voces de `proyectos/cuatro-platos/audio` | ElevenLabs, plan Starter: Marina (Nora), Diego (Leo), Tete (Amparo) y Ricky (Tomás) | Unos 665 caracteres, con dos tomas repetidas |
 | `biblioteca/animales` (`leon`, `pollito`, `lombriz`, `especial`), `biblioteca/escenarios/pradera` y `motor/` `animales.js`, `pradera.js`, `accesorios.js`, `letreros.js` y `mundo.js` | Creados por código: `fabricas/animales/` | Propios |
 | Muestras de `proyectos/nugget/muestras-voz` | ElevenLabs, plan Starter: Ricky | 868 caracteres, con tres tomas descartadas |
+| Voces de `proyectos/nugget/audio` | ElevenLabs, plan Starter: Ricky | 1.251 caracteres, sin repetir ninguna toma |
+| Música épica y cómica (`motor/musica.mjs`) y efectos de la pradera (`motor/sonidos.mjs`) | Creados por código | Propios |
