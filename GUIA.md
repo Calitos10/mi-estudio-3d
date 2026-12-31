@@ -54,6 +54,11 @@ Espacio y cámara libre (ejemplo: `proyectos/capsula-666`):
 - La persona dormida de `capsula` se prepara antes con `node fabricas/personajes/posar.mjs fabricas/personajes/posturas/durmiente.json .cache/fab/durmiente.json`.
 - `subtitulos: {estilo: "palabras", destaca: [...]}`: arriba, palabra a palabra y con recuadro azul. `cifras` en una frase cambia lo dicho por el número escrito.
 - Móvil con `pantalla.tipo: "compartir"`: fotos de `biblioteca/objetos/movil/fotos`.
+- Ciudad de noche (ejemplo: `proyectos/ventana-404`): escenario `ciudad`, siempre con `plano: "libre"`. Todo va dentro de `ciudad`, con tiempos desde el principio del plano:
+  - `luz`: lista de claves con `dia`, `luna`, `rojo` (0 a 1), `alt` (altura en metros a la que baja el sol), `niebla`, `baja` y `alto` (niebla de los valles; desde el aire, `baja` 3 y `alto` 70-85) y `ambar`.
+  - `encendidas` (parte de ventanas encendidas al empezar) y `cambios`, hasta 6 olas: `inicio`, `centro`, `vel` en m/s, `reparto` en segundos, `parte`, `a` (1 enciende, 0 apaga) y `falla` (parpadea).
+  - `especiales`, hasta 6 ventanas con nombre: `color`, `claves` con `n`, `falla`, `late` y `foco` (luz que echa a la fachada). Los nombres se definen en `ventanas` del escenario, por torre, cara y celda.
+  - `siluetas` (personaje, ventana y sus gestos), `calcas` (texto en el cristal), `farolas` (se encienden calle a calle), `tren`, `estacion` y `charcos` (solo a pie de calle).
 
 ## Caché
 Los trozos dibujados se guardan en `.cache/planos` (máximo 3 GB; se borra lo más antiguo). Cambiar un guion redibuja solo los planos tocados; cambiar el motor o un decorado, todo lo que lo use. La caché no va al repositorio: en una sesión nueva se dibuja todo otra vez.

@@ -12,7 +12,12 @@
 - **Rama:** `claude/happy-franklin-7pi6on` reúne `claude/zealous-hypatia-ah49a5`, `claude/admiring-cray-vhfi7i` y `fase-1-cadena-minima`. `main` sigue en «3:07»; no tocarla sin permiso.
 
 ## Siguiente paso
-Vídeo `ventana-404` (ciudad de noche, 54 s): paso 1 entregado, a la espera de aprobación. Encargo, propuestas y prueba de tiempo en `proyectos/ventana-404/prompt.md`; frases en `voz.json` (14 frases, 1.223 caracteres). Voz gastada: 0. Después, paso 2: `motor/ciudad.js` y un fotograma por plano.
+Vídeo `ventana-404` (ciudad de noche, 54 s): paso 1 aprobado, con sus cuatro propuestas. Paso 2 entregado, a la espera de aprobación: ciudad hecha y un fotograma por plano en `proyectos/ventana-404/diseno/planos.jpg`. Voz gastada: 0. Encargo en `prompt.md`; frases en `voz.json` (1.223 caracteres).
+- Hecho: `motor/ciudad.js`, escenario `ciudad` y 16 piezas en la biblioteca, `guion.json` de 11 planos, botones con iconos nuevos, subtítulos con tamaño ajustable (`tam`, `max`).
+- Paso 3: grabar la voz, ajustar los tiempos de luces y cámara a la voz real, sonidos nuevos (viento, clic, oleada, tren, zumbido, corte), música que se corta en p07, dibujar y revisar.
+- Tiempo medido con el decorado final, 1080 x 1920 y tres procesos: 3 a 3,4 s por fotograma; unos 30 min el vídeo entero.
+- Por mirar en movimiento: parpadeo de fachadas lejanas, paso de ventana cercana a lejana, vuelo de p01 y p06 entre torres, tren al cruzar. Solo se han visto fotogramas sueltos.
+- La silueta de la 404 y la de la última ventana usan el modelo de Tomás a oscuras; la de «TÚ», el de Leo.
 - Unión de ramas: 9 archivos con choques, resueltos conservando lo de las dos partes. 36 pruebas bien y 7 fotogramas de `capsula-666`, `nave-estadio` y `cuatro-platos` idénticos a los de sus ramas.
 - `comprobar` ya no da por incompletos los decorados hechos solo con objetos repetidos.
 

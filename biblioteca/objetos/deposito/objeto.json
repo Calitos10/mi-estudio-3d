@@ -1,0 +1,20 @@
+{
+ "nombre": "deposito",
+ "origen": "Creado por código: fabricas/escenarios/decorado.py deposito.json",
+ "licencia": "Propio",
+ "modelo": "modelo.glb",
+ "capas": [
+  "luna",
+  "ambar",
+  "sol"
+ ],
+ "pases": {
+  "cuerpo": {
+   "luna": "luna-cuerpo.exr",
+   "ambar": "ambar-cuerpo.exr",
+   "sol": "sol-cuerpo.exr"
+  }
+ },
+ "piezas": {},
+ "lejos": "lejos.glb"
+}

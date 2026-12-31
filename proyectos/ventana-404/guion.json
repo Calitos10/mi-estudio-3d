@@ -1,0 +1,1720 @@
+{
+ "titulo": "Ventana 404",
+ "categoria": "misterio",
+ "semilla": 404,
+ "ritmo_voz": 1.08,
+ "musica": {
+  "inquieta": "p07"
+ },
+ "portada": {
+  "plano": "p08",
+  "t": 7.2
+ },
+ "subtitulos": {
+  "estilo": "palabras",
+  "altura": 0.165,
+  "tam": 0.033,
+  "max": 17,
+  "destaca": [
+   "encendida",
+   "tú",
+   "nombre",
+   "apagado",
+   "amanece",
+   "404",
+   "tres",
+   "vea"
+  ]
+ },
+ "publicacion": "100.000 ventanas. Todas apagadas. Bueno... todas no.\n\nSígueme y enciende la tuya antes de que te vea.\n\n#historiasdemiedo #misterio #animacion3d #ciudad\n\nComentario para fijar:\n¿Ático, estación o frente a la 404?",
+ "personajes": {
+  "narrador": {
+   "nombre": "Narrador",
+   "color": "#ffffff"
+  }
+ },
+ "escenas": [
+  {
+   "plano": "libre",
+   "escenario": "ciudad",
+   "dura": 5,
+   "fov": 54,
+   "pulso": 0.25,
+   "desenfoque": 0,
+   "claves": [
+    {
+     "t": 0,
+     "pos": [
+      -12.5,
+      25.4,
+      37
+     ],
+     "mira": [
+      -20.2,
+      25.3,
+      27.8
+     ],
+     "fov": 54
+    },
+    {
+     "t": 1.0,
+     "pos": [
+      -6,
+      38,
+      50
+     ],
+     "mira": [
+      -7,
+      36,
+      0
+     ]
+    },
+    {
+     "t": 2.8,
+     "pos": [
+      2,
+      170,
+      110
+     ],
+     "mira": [
+      -6,
+      120,
+      -160
+     ]
+    },
+    {
+     "t": 5,
+     "pos": [
+      4,
+      330,
+      235
+     ],
+     "mira": [
+      -62,
+      238,
+      -200
+     ]
+    }
+   ],
+   "ciudad": {
+    "luz": [
+     {
+      "t": 0,
+      "niebla": 0.0021,
+      "baja": 1,
+      "alto": 30,
+      "luna": 1
+     },
+     {
+      "t": 1.2,
+      "baja": 1.5,
+      "alto": 30
+     },
+     {
+      "t": 4,
+      "niebla": 0.0028,
+      "baja": 3.4,
+      "alto": 85,
+      "luna": 0.62
+     }
+    ]
+   },
+   "dialogos": [
+    {
+     "personaje": "narrador",
+     "texto": "[hushed wonder, intriguing, steady pace] Esta ciudad tiene cien mil ventanas y no hay ni una encendida.",
+     "inicio": 0,
+     "sigue": true,
+     "cifras": {
+      "cien mil": "100.000"
+     }
+    }
+   ]
+  },
+  {
+   "plano": "libre",
+   "escenario": "ciudad",
+   "dura": 5,
+   "fov": 56,
+   "pulso": 0.25,
+   "desenfoque": 0,
+   "claves": [
+    {
+     "t": 0,
+     "pos": [
+      4.6,
+      1.0,
+      64
+     ],
+     "mira": [
+      7.6,
+      7.6,
+      30
+     ]
+    },
+    {
+     "t": 5,
+     "pos": [
+      0.2,
+      2.3,
+      50
+     ],
+     "mira": [
+      6.2,
+      8.3,
+      14
+     ]
+    }
+   ],
+   "ciudad": {
+    "farolas": {
+     "base": 0
+    },
+    "charcos": true,
+    "tren": {
+     "z": 50,
+     "sentido": 1,
+     "luz": 0
+    },
+    "luz": [
+     {
+      "t": 0,
+      "niebla": 0.0032,
+      "luna": 1.3
+     }
+    ]
+   },
+   "dialogos": [
+    {
+     "personaje": "narrador",
+     "texto": "[quiet, melancholic, then firm on the condition] Lleva años a oscuras, y no amanecerá hasta que se enciendan todas.",
+     "inicio": 0,
+     "sigue": true
+    }
+   ]
+  },
+  {
+   "plano": "libre",
+   "escenario": "ciudad",
+   "dura": 3,
+   "fov": 42,
+   "pulso": 0.25,
+   "desenfoque": 0,
+   "claves": [
+    {
+     "t": 0,
+     "pos": [
+      -9.2,
+      41,
+      17
+     ],
+     "mira": [
+      -12.6,
+      38.7,
+      -3
+     ]
+    },
+    {
+     "t": 3,
+     "pos": [
+      -11.2,
+      39.4,
+      11.5
+     ],
+     "mira": [
+      -12.7,
+      38.5,
+      -3
+     ]
+    }
+   ],
+   "ciudad": {
+    "especiales": [
+     {
+      "ventana": "tu",
+      "color": "#ffb45e",
+      "claves": [
+       {
+        "t": 0,
+        "n": 0
+       },
+       {
+        "t": 1.75,
+        "n": 0
+       },
+       {
+        "t": 1.83,
+        "n": 1.25
+       }
+      ],
+      "falla": [
+       [
+        1.8,
+        2.15
+       ]
+      ]
+     }
+    ],
+    "siluetas": [
+     {
+      "modelo": "leo",
+      "ventana": "tu",
+      "color": "#ffb45e",
+      "en": [
+       0.08,
+       0.36,
+       -0.8
+      ]
+     }
+    ]
+   },
+   "dialogos": [
+    {
+     "personaje": "narrador",
+     "texto": "[playful curiosity, leaning in, ending with a soft, certain answer] ¿Y quién enciende la primera?... Tú.",
+     "inicio": 0,
+     "sigue": true
+    }
+   ]
+  },
+  {
+   "plano": "libre",
+   "escenario": "ciudad",
+   "dura": 5,
+   "fov": 42,
+   "pulso": 0.25,
+   "desenfoque": 0,
+   "claves": [
+    {
+     "t": 0,
+     "pos": [
+      -11.2,
+      39.4,
+      11.5
+     ],
+     "mira": [
+      -12.7,
+      38.5,
+      -3
+     ]
+    },
+    {
+     "t": 1.7,
+     "pos": [
+      -12.35,
+      38.35,
+      0.2
+     ],
+     "mira": [
+      -12.68,
+      38.1,
+      -3.3
+     ]
+    },
+    {
+     "t": 3.0,
+     "pos": [
+      -12.5,
+      38.3,
+      -0.15
+     ],
+     "mira": [
+      -12.66,
+      38.05,
+      -3.3
+     ]
+    },
+    {
+     "t": 5,
+     "pos": [
+      -7.5,
+      42,
+      17
+     ],
+     "mira": [
+      -13,
+      40,
+      -3
+     ]
+    }
+   ],
+   "ciudad": {
+    "especiales": [
+     {
+      "ventana": "tu",
+      "color": "#ffb45e",
+      "claves": [
+       {
+        "t": 0,
+        "n": 1.25
+       }
+      ]
+     }
+    ],
+    "cambios": [
+     {
+      "inicio": 2.9,
+      "reparto": 1.5,
+      "vel": 9,
+      "centro": "tu",
+      "parte": 0.55,
+      "a": 1,
+      "falla": true
+     }
+    ],
+    "siluetas": [
+     {
+      "modelo": "leo",
+      "ventana": "tu",
+      "color": "#ffb45e",
+      "en": [
+       0.08,
+       0.36,
+       -0.8
+      ]
+     }
+    ],
+    "calcas": [
+     {
+      "ventana": "tu",
+      "tipo": "texto",
+      "texto": "TÚ",
+      "tam": [
+       0.78,
+       0.52
+      ],
+      "en": [
+       0,
+       1.42,
+       -0.17
+      ],
+      "color": "#fff1d8",
+      "brillo": 1.1,
+      "graba": true,
+      "inicio": 0.9,
+      "dura": 1.0
+     }
+    ]
+   },
+   "dialogos": [
+    {
+     "personaje": "narrador",
+     "texto": "[inviting, sincere, growing excitement] Cada persona que me sigue enciende una ventana, con su nombre en el cristal.",
+     "inicio": 0,
+     "sigue": true
+    }
+   ]
+  },
+  {
+   "plano": "libre",
+   "escenario": "ciudad",
+   "dura": 3,
+   "fov": 48,
+   "pulso": 0.25,
+   "desenfoque": 0,
+   "claves": [
+    {
+     "t": 0,
+     "pos": [
+      -7.5,
+      42,
+      17
+     ],
+     "mira": [
+      -13,
+      40,
+      -3
+     ]
+    },
+    {
+     "t": 1.2,
+     "pos": [
+      2,
+      78,
+      74
+     ],
+     "mira": [
+      -6,
+      40,
+      -20
+     ]
+    },
+    {
+     "t": 3,
+     "pos": [
+      6,
+      180,
+      190
+     ],
+     "mira": [
+      -10,
+      90,
+      -120
+     ]
+    }
+   ],
+   "ciudad": {
+    "encendidas": 0.6,
+    "especiales": [
+     {
+      "ventana": "tu",
+      "color": "#ffb45e",
+      "claves": [
+       {
+        "t": 0,
+        "n": 1.25
+       },
+       {
+        "t": 2.5,
+        "n": 1.25
+       },
+       {
+        "t": 2.56,
+        "n": 0
+       }
+      ]
+     }
+    ],
+    "cambios": [
+     {
+      "inicio": 0.55,
+      "reparto": 0.25,
+      "vel": 150,
+      "centro": "tu",
+      "parte": 1,
+      "a": 0,
+      "falla": true
+     }
+    ],
+    "luz": [
+     {
+      "t": 0,
+      "niebla": 0.0021,
+      "baja": 1,
+      "alto": 30,
+      "luna": 1
+     },
+     {
+      "t": 2,
+      "niebla": 0.0024,
+      "baja": 2.6,
+      "alto": 70,
+      "luna": 0.7
+     }
+    ]
+   },
+   "dialogos": [
+    {
+     "personaje": "narrador",
+     "texto": "[quiet, wistful, slower] Y ahora mismo está todo apagado.",
+     "inicio": 0,
+     "sigue": true
+    }
+   ]
+  },
+  {
+   "plano": "libre",
+   "escenario": "ciudad",
+   "dura": 8,
+   "fov": 54,
+   "pulso": 0.25,
+   "desenfoque": 0,
+   "claves": [
+    {
+     "t": 0,
+     "pos": [
+      10,
+      140,
+      210
+     ],
+     "mira": [
+      0,
+      20,
+      20
+     ]
+    },
+    {
+     "t": 1.7,
+     "pos": [
+      2,
+      62,
+      136
+     ],
+     "mira": [
+      0,
+      6,
+      40
+     ]
+    },
+    {
+     "t": 2.9,
+     "pos": [
+      -5,
+      12.4,
+      80
+     ],
+     "mira": [
+      5,
+      9,
+      30
+     ]
+    },
+    {
+     "t": 4.7,
+     "pos": [
+      -2.4,
+      10.9,
+      74
+     ],
+     "mira": [
+      7.2,
+      9.3,
+      24
+     ]
+    },
+    {
+     "t": 6.4,
+     "pos": [
+      -4,
+      130,
+      130
+     ],
+     "mira": [
+      20,
+      100,
+      -60
+     ]
+    },
+    {
+     "t": 8,
+     "pos": [
+      6,
+      310,
+      240
+     ],
+     "mira": [
+      24,
+      262,
+      -60
+     ]
+    }
+   ],
+   "ciudad": {
+    "farolas": {
+     "base": 0,
+     "inicio": 0.25,
+     "vel": 130,
+     "centro": [
+      0,
+      130
+     ],
+     "fuerza": 1
+    },
+    "encendidas": 0,
+    "cambios": [
+     {
+      "inicio": 0.6,
+      "reparto": 2,
+      "vel": 120,
+      "centro": [
+       0,
+       20,
+       60
+      ],
+      "parte": 0.12,
+      "a": 1
+     },
+     {
+      "inicio": 2.6,
+      "reparto": 2.4,
+      "vel": 120,
+      "centro": [
+       0,
+       20,
+       60
+      ],
+      "parte": 0.35,
+      "a": 1
+     },
+     {
+      "inicio": 5.2,
+      "reparto": 1.0,
+      "vel": 420,
+      "centro": [
+       0,
+       20,
+       60
+      ],
+      "parte": 0.93,
+      "a": 1
+     }
+    ],
+    "tren": {
+     "sentido": 1,
+     "claves": [
+      {
+       "t": 0,
+       "z": -10,
+       "luz": 0
+      },
+      {
+       "t": 2.5,
+       "z": -10,
+       "luz": 0
+      },
+      {
+       "t": 2.62,
+       "luz": 1.15
+      },
+      {
+       "t": 2.9,
+       "z": -8
+      },
+      {
+       "t": 6.4,
+       "z": 170,
+       "ritmo": "acelera"
+      }
+     ],
+     "falla": [
+      2.5,
+      2.95
+     ]
+    },
+    "luz": [
+     {
+      "t": 0,
+      "dia": 0,
+      "alt": 260,
+      "niebla": 0.0021,
+      "baja": 2,
+      "alto": 45,
+      "luna": 0.8
+     },
+     {
+      "t": 5.1,
+      "dia": 0,
+      "ambar": 1,
+      "alt": 260,
+      "luna": 0.8,
+      "baja": 1.4,
+      "alto": 40
+     },
+     {
+      "t": 7.2,
+      "dia": 1,
+      "alt": 90,
+      "luna": 0.12,
+      "niebla": 0.0009,
+      "baja": 4.5,
+      "alto": 60,
+      "ambar": 0.9
+     },
+     {
+      "t": 8,
+      "dia": 1,
+      "alt": 30,
+      "luna": 0.1,
+      "ambar": 0.55
+     }
+    ]
+   },
+   "dialogos": [
+    {
+     "personaje": "narrador",
+     "texto": "[hopeful, energy rising] Con mil, vuelven las farolas.",
+     "inicio": 0,
+     "sigue": true
+    },
+    {
+     "personaje": "narrador",
+     "texto": "[bold, moved, building up] Con diez mil, arranca el último tren.",
+     "inicio": 2.5,
+     "sigue": true,
+     "cifras": {
+      "diez mil": "10.000"
+     }
+    },
+    {
+     "personaje": "narrador",
+     "texto": "[awed, soaring, softening at the end] Y con cien mil, amanece.",
+     "inicio": 5.5,
+     "sigue": true,
+     "cifras": {
+      "cien mil": "100.000"
+     }
+    }
+   ]
+  },
+  {
+   "plano": "libre",
+   "escenario": "ciudad",
+   "dura": 2,
+   "fov": 46,
+   "pulso": 0.25,
+   "desenfoque": 0,
+   "claves": [
+    {
+     "t": 0,
+     "pos": [
+      14,
+      96,
+      205
+     ],
+     "mira": [
+      0,
+      30,
+      -10
+     ]
+    },
+    {
+     "t": 2,
+     "pos": [
+      8,
+      80,
+      176
+     ],
+     "mira": [
+      0,
+      26,
+      -10
+     ]
+    }
+   ],
+   "ciudad": {
+    "especiales": [
+     {
+      "ventana": "cuatro",
+      "color": "#ff1608",
+      "late": true,
+      "foco": 60,
+      "claves": [
+       {
+        "t": 0,
+        "n": 3
+       }
+      ]
+     }
+    ],
+    "luz": [
+     {
+      "t": 0,
+      "niebla": 0.0022,
+      "baja": 2.2,
+      "alto": 60,
+      "luna": 0.45
+     }
+    ]
+   },
+   "dialogos": [
+    {
+     "personaje": "narrador",
+     "texto": "[suddenly low, confidential, ominous] Bueno... todo apagado no.",
+     "inicio": 0,
+     "sigue": true
+    }
+   ]
+  },
+  {
+   "plano": "libre",
+   "escenario": "ciudad",
+   "dura": 8,
+   "fov": 50,
+   "pulso": 0.25,
+   "desenfoque": 0,
+   "claves": [
+    {
+     "t": 0,
+     "pos": [
+      0.75,
+      14.4,
+      -1.7
+     ],
+     "mira": [
+      0,
+      14.05,
+      -4.6
+     ]
+    },
+    {
+     "t": 3.0,
+     "pos": [
+      0.35,
+      14.3,
+      -2.1
+     ],
+     "mira": [
+      0,
+      14.0,
+      -4.6
+     ]
+    },
+    {
+     "t": 4.2,
+     "pos": [
+      1.9,
+      11.2,
+      6
+     ],
+     "mira": [
+      0,
+      12.9,
+      -5
+     ]
+    },
+    {
+     "t": 5.6,
+     "pos": [
+      3.4,
+      6.8,
+      13
+     ],
+     "mira": [
+      0,
+      11.0,
+      -5
+     ]
+    },
+    {
+     "t": 8,
+     "pos": [
+      3.8,
+      1.7,
+      23.5
+     ],
+     "mira": [
+      0,
+      10.2,
+      -6
+     ]
+    }
+   ],
+   "ciudad": {
+    "especiales": [
+     {
+      "ventana": "cuatro",
+      "color": "#ff1608",
+      "late": true,
+      "foco": 16,
+      "claves": [
+       {
+        "t": 0,
+        "n": 1.05
+       }
+      ]
+     }
+    ],
+    "calcas": [
+     {
+      "ventana": "cuatro",
+      "con": "cuatro",
+      "tipo": "texto",
+      "texto": "404",
+      "tam": [
+       0.62,
+       0.34
+      ],
+      "en": [
+       0,
+       1.42,
+       -0.17
+      ],
+      "color": "#ffd9c8",
+      "brillo": 0.9
+     }
+    ],
+    "siluetas": [
+     {
+      "modelo": "tomas",
+      "ventana": "cuatro",
+      "corta": 0.88,
+      "color": "#ff1608",
+      "en": [
+       0.05,
+       0.36,
+       -0.8
+      ],
+      "luces": [
+       {
+        "en": [
+         0.5,
+         2.5,
+         -1.25
+        ],
+        "color": "#ff1608",
+        "fuerza": 9
+       },
+       {
+        "en": [
+         -0.6,
+         1.3,
+         -1.2
+        ],
+        "color": "#ff3a20",
+        "fuerza": 3
+       }
+      ],
+      "giro": 0
+     }
+    ],
+    "charcos": true,
+    "luz": [
+     {
+      "t": 0,
+      "rojo": 0.55,
+      "luna": 0.75
+     },
+     {
+      "t": 3,
+      "rojo": 1,
+      "luna": 0.62,
+      "niebla": 0.0032
+     },
+     {
+      "t": 8,
+      "niebla": 0.0036,
+      "baja": 2.4,
+      "alto": 50
+     }
+    ]
+   },
+   "dialogos": [
+    {
+     "personaje": "narrador",
+     "texto": "[grave, slow, unsettling storytelling] La cuatrocientos cuatro ya estaba encendida.",
+     "inicio": 0,
+     "sigue": true,
+     "cifras": {
+      "cuatrocientos cuatro": "404"
+     }
+    },
+    {
+     "personaje": "narrador",
+     "texto": "[chilling, hushed, slow, a pause before the last line] Está en la cuarta planta. Y ese edificio solo tiene tres.",
+     "inicio": 3.2,
+     "sigue": true
+    }
+   ]
+  },
+  {
+   "plano": "libre",
+   "escenario": "ciudad",
+   "dura": 7,
+   "fov": 54,
+   "pulso": 0.25,
+   "desenfoque": 0,
+   "claves": [
+    {
+     "t": 0,
+     "pos": [
+      -1,
+      92,
+      74
+     ],
+     "mira": [
+      -10,
+      97,
+      -4
+     ]
+    },
+    {
+     "t": 1.5,
+     "pos": [
+      0,
+      89,
+      72
+     ],
+     "mira": [
+      -9.5,
+      92,
+      -4
+     ]
+    },
+    {
+     "t": 3.6,
+     "pos": [
+      -1.5,
+      24,
+      72
+     ],
+     "mira": [
+      1.5,
+      9.5,
+      0
+     ]
+    },
+    {
+     "t": 4.6,
+     "pos": [
+      -1.2,
+      18,
+      66
+     ],
+     "mira": [
+      1.4,
+      7.4,
+      -2
+     ]
+    },
+    {
+     "t": 7,
+     "pos": [
+      -0.4,
+      15.2,
+      35
+     ],
+     "mira": [
+      0.3,
+      9.8,
+      -4
+     ],
+     "fov": 46
+    }
+   ],
+   "ciudad": {
+    "especiales": [
+     {
+      "ventana": "cuatro",
+      "color": "#ff1608",
+      "late": true,
+      "foco": 16,
+      "claves": [
+       {
+        "t": 0,
+        "n": 1.8
+       }
+      ]
+     },
+     {
+      "ventana": "atico",
+      "radio": 6,
+      "color": "#2f7dff",
+      "claves": [
+       {
+        "t": 0,
+        "n": 0
+       },
+       {
+        "t": 0.9,
+        "n": 0
+       },
+       {
+        "t": 0.98,
+        "n": 2.6
+       }
+      ]
+     }
+    ],
+    "siluetas": [
+     {
+      "modelo": "tomas",
+      "ventana": "cuatro",
+      "corta": 0.88,
+      "color": "#ff1608",
+      "en": [
+       0.05,
+       0.36,
+       -0.8
+      ],
+      "luces": [
+       {
+        "en": [
+         0.5,
+         2.5,
+         -1.25
+        ],
+        "color": "#ff1608",
+        "fuerza": 9
+       },
+       {
+        "en": [
+         -0.6,
+         1.3,
+         -1.2
+        ],
+        "color": "#ff3a20",
+        "fuerza": 3
+       }
+      ],
+      "giro": 0,
+      "tronco": [
+       {
+        "t": 0,
+        "giro": [
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "t": 4.6,
+        "dura": 0.5,
+        "giro": [
+         4,
+         24,
+         7
+        ]
+       }
+      ],
+      "cabeza": [
+       {
+        "t": 0,
+        "giro": [
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "t": 4.7,
+        "dura": 0.6,
+        "giro": [
+         0,
+         18,
+         12
+        ]
+       }
+      ]
+     }
+    ],
+    "estacion": {
+     "color": "#ff7a1c",
+     "claves": [
+      {
+       "t": 0,
+       "n": 0
+      },
+      {
+       "t": 3.0,
+       "n": 0
+      },
+      {
+       "t": 3.1,
+       "n": 3
+      }
+     ]
+    },
+    "luz": [
+     {
+      "t": 0,
+      "rojo": 0.55,
+      "luna": 0.8,
+      "niebla": 0.0024
+     }
+    ]
+   },
+   "espacio": {
+    "botones": {
+     "titulo": "Elige en comentarios",
+     "altura": 0.545,
+     "inicio": 0.3,
+     "lista": [
+      {
+       "texto": "EL ÁTICO",
+       "icono": "atico",
+       "color": [
+        "#3f8dff",
+        "#1747b8"
+       ],
+       "t": 1.0
+      },
+      {
+       "texto": "LA ESTACIÓN",
+       "icono": "tren",
+       "color": [
+        "#ff9a3c",
+        "#d95a08"
+       ],
+       "t": 3.0
+      },
+      {
+       "texto": "FRENTE A LA 404",
+       "icono": "mirilla",
+       "color": [
+        "#ff4a3a",
+        "#a80d0d"
+       ],
+       "t": 4.7
+      }
+     ]
+    }
+   },
+   "dialogos": [
+    {
+     "personaje": "narrador",
+     "texto": "[conspiratorial, inviting, unhurried list] Dime en comentarios dónde vives: en el ático, junto a la estación o enfrente de la cuatrocientos cuatro.",
+     "inicio": 0,
+     "sigue": true,
+     "cifras": {
+      "cuatrocientos cuatro": "404"
+     }
+    }
+   ]
+  },
+  {
+   "plano": "libre",
+   "escenario": "ciudad",
+   "dura": 3.5,
+   "fov": 44,
+   "pulso": 0.25,
+   "desenfoque": 0,
+   "claves": [
+    {
+     "t": 0,
+     "pos": [
+      1.05,
+      14.35,
+      -1.35
+     ],
+     "mira": [
+      0,
+      14.15,
+      -4.9
+     ]
+    },
+    {
+     "t": 2.0,
+     "pos": [
+      0.55,
+      14.4,
+      -2.3
+     ],
+     "mira": [
+      0.02,
+      14.25,
+      -5
+     ]
+    },
+    {
+     "t": 2.5,
+     "pos": [
+      0.42,
+      14.45,
+      -2.6
+     ],
+     "mira": [
+      0.05,
+      14.45,
+      -5.2
+     ],
+     "fov": 38
+    },
+    {
+     "t": 3.5,
+     "pos": [
+      0.26,
+      14.5,
+      -3.0
+     ],
+     "mira": [
+      0.07,
+      14.52,
+      -5.2
+     ],
+     "fov": 29
+    }
+   ],
+   "ciudad": {
+    "especiales": [
+     {
+      "ventana": "cuatro",
+      "color": "#ff1608",
+      "late": true,
+      "foco": 16,
+      "claves": [
+       {
+        "t": 0,
+        "n": 1.0
+       }
+      ]
+     }
+    ],
+    "calcas": [
+     {
+      "ventana": "cuatro",
+      "con": "cuatro",
+      "tipo": "texto",
+      "texto": "404",
+      "tam": [
+       0.5,
+       0.27
+      ],
+      "en": [
+       0,
+       1.12,
+       -0.17
+      ],
+      "color": "#ffd9c8",
+      "brillo": 0.9
+     }
+    ],
+    "siluetas": [
+     {
+      "modelo": "tomas",
+      "ventana": "cuatro",
+      "corta": 0.88,
+      "color": "#ff1608",
+      "en": [
+       0.05,
+       0.36,
+       -0.8
+      ],
+      "luces": [
+       {
+        "en": [
+         0.5,
+         2.5,
+         -1.25
+        ],
+        "color": "#ff1608",
+        "fuerza": 9
+       },
+       {
+        "en": [
+         -0.6,
+         1.3,
+         -1.2
+        ],
+        "color": "#ff3a20",
+        "fuerza": 3
+       },
+       {
+        "en": [
+         0.25,
+         1.75,
+         0.25
+        ],
+        "color": "#ff5a3a",
+        "fuerza": 0.45
+       }
+      ],
+      "giro": 98,
+      "cabeza": [
+       {
+        "t": 0,
+        "giro": [
+         3,
+         6,
+         0
+        ]
+       },
+       {
+        "t": 1.75,
+        "dura": 0.35,
+        "giro": [
+         2,
+         -66,
+         7
+        ]
+       }
+      ],
+      "mira": [
+       {
+        "t": 0,
+        "a": [
+         0,
+         0
+        ]
+       },
+       {
+        "t": 1.8,
+        "a": "camara"
+       }
+      ],
+      "oscuro": 0.9,
+      "ojos": 2.6,
+      "tronco": [
+       {
+        "t": 0,
+        "giro": [
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "t": 1.8,
+        "dura": 0.5,
+        "giro": [
+         0,
+         -22,
+         0
+        ]
+       }
+      ]
+     }
+    ],
+    "luz": [
+     {
+      "t": 0,
+      "rojo": 1,
+      "luna": 0.6
+     }
+    ]
+   },
+   "dialogos": [
+    {
+     "personaje": "narrador",
+     "texto": "[urgent, low, tense] Sígueme y enciende la tuya antes de que te vea.",
+     "inicio": 0,
+     "sigue": true
+    }
+   ]
+  },
+  {
+   "plano": "libre",
+   "escenario": "ciudad",
+   "dura": 4.5,
+   "fov": 50,
+   "pulso": 0.25,
+   "desenfoque": 0,
+   "claves": [
+    {
+     "t": 0,
+     "pos": [
+      1.2,
+      14.5,
+      2.5
+     ],
+     "mira": [
+      0,
+      14.1,
+      -5
+     ],
+     "fov": 44
+    },
+    {
+     "t": 0.9,
+     "pos": [
+      0.5,
+      15.2,
+      9
+     ],
+     "mira": [
+      -1,
+      14.4,
+      -5
+     ]
+    },
+    {
+     "t": 1.7,
+     "pos": [
+      -6.5,
+      22,
+      38
+     ],
+     "mira": [
+      -12,
+      23.4,
+      14
+     ]
+    },
+    {
+     "t": 2.5,
+     "pos": [
+      -10.8,
+      24.6,
+      38.5
+     ],
+     "mira": [
+      -20.4,
+      25.2,
+      30.2
+     ]
+    },
+    {
+     "t": 3.4,
+     "pos": [
+      -12.2,
+      25.2,
+      37.4
+     ],
+     "mira": [
+      -20.6,
+      25.2,
+      28.6
+     ]
+    },
+    {
+     "t": 4.5,
+     "pos": [
+      -12.5,
+      25.4,
+      37
+     ],
+     "mira": [
+      -20.2,
+      25.3,
+      27.8
+     ],
+     "fov": 54
+    }
+   ],
+   "ciudad": {
+    "especiales": [
+     {
+      "ventana": "cuatro",
+      "color": "#ff1608",
+      "late": true,
+      "foco": 16,
+      "claves": [
+       {
+        "t": 0,
+        "n": 1.05
+       },
+       {
+        "t": 0.62,
+        "n": 1.05
+       },
+       {
+        "t": 0.68,
+        "n": 0
+       }
+      ],
+      "falla": [
+       [
+        0.3,
+        0.62
+       ]
+      ]
+     },
+     {
+      "ventana": "ultima",
+      "color": "#ffb45e",
+      "claves": [
+       {
+        "t": 0,
+        "n": 0
+       },
+       {
+        "t": 1.95,
+        "n": 0
+       },
+       {
+        "t": 2.01,
+        "n": 1.6
+       },
+       {
+        "t": 3.95,
+        "n": 1.6
+       },
+       {
+        "t": 4.0,
+        "n": 0
+       }
+      ],
+      "falla": [
+       [
+        2.0,
+        2.25
+       ]
+      ],
+      "foco": 1.6
+     }
+    ],
+    "calcas": [
+     {
+      "ventana": "cuatro",
+      "con": "cuatro",
+      "tipo": "texto",
+      "texto": "404",
+      "tam": [
+       0.62,
+       0.34
+      ],
+      "en": [
+       0,
+       1.42,
+       -0.17
+      ],
+      "color": "#ffd9c8",
+      "brillo": 0.9
+     }
+    ],
+    "siluetas": [
+     {
+      "modelo": "tomas",
+      "ventana": "cuatro",
+      "corta": 0.88,
+      "color": "#ff1608",
+      "en": [
+       0.05,
+       0.36,
+       -0.8
+      ],
+      "luces": [
+       {
+        "en": [
+         0.5,
+         2.5,
+         -1.25
+        ],
+        "color": "#ff1608",
+        "fuerza": 9
+       },
+       {
+        "en": [
+         -0.6,
+         1.3,
+         -1.2
+        ],
+        "color": "#ff3a20",
+        "fuerza": 3
+       }
+      ],
+      "giro": 0
+     },
+     {
+      "modelo": "tomas",
+      "ventana": "ultima",
+      "corta": 0,
+      "color": "#ffb45e",
+      "en": [
+       0.3,
+       0.22,
+       -0.62
+      ],
+      "luces": [
+       {
+        "en": [
+         0.5,
+         2.5,
+         -1.25
+        ],
+        "color": "#ffb45e",
+        "fuerza": 7
+       }
+      ],
+      "giro": -40
+     }
+    ],
+    "luz": [
+     {
+      "t": 0,
+      "rojo": 1,
+      "luna": 0.62
+     },
+     {
+      "t": 0.62,
+      "rojo": 1,
+      "luna": 0.62
+     },
+     {
+      "t": 0.72,
+      "rojo": 0,
+      "luna": 1,
+      "ritmo": "recta"
+     }
+    ]
+   },
+   "dialogos": [
+    {
+     "personaje": "narrador",
+     "texto": "[warm but sly, almost smiling] Y mándaselo a quien quieras tener de vecino.",
+     "inicio": 0.0,
+     "sigue": true
+    }
+   ]
+  }
+ ]
+}

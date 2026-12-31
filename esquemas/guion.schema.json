@@ -680,6 +680,10 @@
        }
       },
       "description": "Luces de más para las caras de este plano"
+     },
+     "ciudad": {
+      "type": "object",
+      "description": "Escenario ciudad (motor/ciudad.js): luz, cambios (olas de ventanas), especiales, siluetas, calcas, farolas, tren, estacion, charcos"
      }
     }
    }
@@ -721,6 +725,14 @@
     },
     "altura": {
      "type": "number"
+    },
+    "tam": {
+     "type": "number",
+     "description": "Alto de la letra respecto al vídeo. Normal: .0285"
+    },
+    "max": {
+     "type": "integer",
+     "description": "Letras por línea. Normal: 19"
     }
    },
    "description": "\"palabras\": arriba, la palabra que se dice en blanco, las anteriores atenuadas y recuadro en las de \"destaca\""

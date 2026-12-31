@@ -1308,6 +1308,10 @@
      "negro": {
       "type": "boolean",
       "description": "Pantalla en negro"
+     },
+     "ciudad": {
+      "type": "object",
+      "description": "Escenario ciudad (motor/ciudad.js): luz, cambios (olas de ventanas), especiales, siluetas, calcas, farolas, tren, estacion, charcos"
      }
     }
    }

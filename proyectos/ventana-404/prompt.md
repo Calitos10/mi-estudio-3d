@@ -35,7 +35,7 @@ Vídeo, SRT, portada con la 404 flotando, texto de publicación, 3 a 5 hashtags 
 ## Pasos (cada uno espera aprobación)
 1) guion, caracteres y piezas; 2) ciudad y un fotograma por plano; 3) grabar, dibujar y revisar.
 
-## Propuestas pendientes de su visto bueno
+## Propuestas (aprobadas)
 - «A oscuras» (planos 5, 7 y 11) = ventanas apagadas con luz de luna, nunca pantalla negra.
 - Tiempos: el plano 6 cede 1 s al 8; el plano 10 pasa a 3,5 s y el 11 a 4,5 s. Total, 54 s.
 - Plano 9: cada botón enciende su sitio en la ciudad (ático azul, estación naranja, 404 roja).

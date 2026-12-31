@@ -230,3 +230,10 @@ test('lluvia, trueno, cubiertos, reloj y música grave suenan sin saturar', asyn
   for (const tipo of ['lluvia', 'trueno', 'cubierto', 'reloj', 'grave']) { const b = fs.readFileSync(escribirSonidos([{ tipo, inicio: 0, dur: 2, vol: 1 }], 2, 3, f)); let p = 0; for (let i = 44; i < b.length; i += 4) p = Math.max(p, Math.abs(b.readFloatLE(i))); assert.ok(p > .05 && p < 2.5, `${tipo}: pico ${p}`); }
   fs.rmSync(f);
 });
+test('ciudad: el plano llega al motor con sus ventanas, sus piezas existen y el bucle vuelve al primer encuadre', async () => {
+  const { leerJSON } = await import('../motor/util.mjs'), { dirigir } = await import('../motor/director.mjs'), RAIZ = path.resolve(import.meta.dirname, '..'), e = leerJSON(path.join(RAIZ, 'biblioteca/escenarios/ciudad/escenario.json')), p = validar(dirigir(leerJSON(path.join(RAIZ, 'proyectos/ventana-404/guion.json')), { duracionVoz: () => 1 }));
+  for (const o of e.objetos) { const d = path.join(RAIZ, 'biblioteca/objetos', o), q = leerJSON(path.join(d, 'objeto.json')); for (const k of ['luna', 'ambar', 'sol']) assert.ok(fs.existsSync(path.join(d, q.pases.cuerpo[k])), `${o}: falta ${k}`); }
+  assert.equal(p.planos.length, 11); assert.equal(Math.round(p.planos.reduce((n, x) => n + x.duracion, 0)), 54); assert.equal(p.subtitulos.tam, .033);
+  for (const x of p.planos) { const c = x.ciudad; assert.ok(c, x.id); for (const n of [...(c.especiales ?? []), ...(c.siluetas ?? []), ...(c.calcas ?? [])].map(q => q.ventana)) assert.ok(e.ciudad.ventanas[n], `${x.id}: ventana ${n}`); assert.ok((c.cambios ?? []).length <= 6 && (c.especiales ?? []).length <= 6); }
+  const a = p.planos[0].camara.claves[0], b = p.planos.at(-1).camara.claves.at(-1); assert.deepEqual([a.pos, a.mira, a.fov], [b.pos, b.mira, b.fov]);
+});
