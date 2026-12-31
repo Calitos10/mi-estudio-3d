@@ -638,6 +638,7 @@
      ]
     }
    ],
+   "altura_subtitulos": 0.13,
    "sala": "cabina",
    "utileria": [
     {
@@ -1148,6 +1149,7 @@
      ]
     }
    ],
+   "altura_subtitulos": 0.13,
    "sala": "cuarto",
    "espejos": [],
    "marcadores": {
@@ -1209,6 +1211,7 @@
     }
    ],
    "marcadores": false,
+   "altura_subtitulos": 0.12,
    "sala": "cuarto",
    "espejos": [],
    "luces": [
@@ -3057,12 +3060,12 @@
      "t": 0,
      "pos": [
       0.12,
-      2.42,
-      6.6
+      2.38,
+      6.8
      ],
      "mira": [
       0.12,
-      2.42,
+      2.38,
       -0.2
      ],
      "fov": 40
@@ -3070,13 +3073,13 @@
     {
      "t": 3.4,
      "pos": [
-      0.26,
-      2.42,
-      5.2
+      0.24,
+      2.36,
+      5.5
      ],
      "mira": [
-      0.26,
-      2.42,
+      0.24,
+      2.36,
       -0.3
      ],
      "fov": 40
@@ -3115,7 +3118,7 @@
       {
        "t": 0.3,
        "dura": 0.8,
-       "puntillas": 1,
+       "puntillas": 0.35,
        "emocion": "escucha",
        "cabeza": [
         -4,

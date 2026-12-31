@@ -1,0 +1,600 @@
+{
+ "origen": "Creado por código: fabricas/escenarios/decorado.py ascensor-cuarto.json",
+ "licencia": "Propio",
+ "modelo": "modelo.glb",
+ "capas": [
+  "cabina",
+  "sala",
+  "pantalla",
+  "alarma"
+ ],
+ "pases": {
+  "sueloC": {
+   "cabina": "cabina-sueloC.exr",
+   "alarma": "alarma-sueloC.exr"
+  },
+  "cabina": {
+   "cabina": "cabina-cabina.exr",
+   "alarma": "alarma-cabina.exr"
+  },
+  "espejo": {
+   "cabina": "cabina-espejo.exr"
+  },
+  "frente": {
+   "cabina": "cabina-frente.exr"
+  },
+  "forjado": {
+   "sala": "sala-forjado.exr"
+  },
+  "hueco": {
+   "cabina": "cabina-hueco.exr"
+  },
+  "cuarto": {
+   "sala": "sala-cuarto.exr",
+   "pantalla": "pantalla-cuarto.exr"
+  },
+  "sueloS": {
+   "sala": "sala-sueloS.exr",
+   "cabina": "cabina-sueloS.exr"
+  },
+  "motor": {
+   "sala": "sala-motor.exr"
+  },
+  "mesa": {
+   "sala": "sala-mesa.exr",
+   "pantalla": "pantalla-mesa.exr"
+  },
+  "trastos": {
+   "sala": "sala-trastos.exr"
+  },
+  "hamaca": {
+   "sala": "sala-hamaca.exr"
+  },
+  "vasos": {
+   "sala": "sala-vasos.exr",
+   "pantalla": "pantalla-vasos.exr"
+  },
+  "bobina": {
+   "sala": "sala-bobina.exr"
+  },
+  "cactus": {
+   "sala": "sala-cactus.exr"
+  },
+  "papeles": {
+   "sala": "sala-papeles.exr"
+  }
+ },
+ "piezas": {
+  "vasos": {
+   "mallas": [
+    "vasos"
+   ],
+   "centro": [
+    0,
+    0,
+    0
+   ]
+  }
+ },
+ "nombre": "Ascensor de latón con el cuarto de máquinas encima",
+ "fondo": "#07080d",
+ "lejos": 60,
+ "salas": {
+  "cabina": {
+   "min": [
+    -0.95,
+    0,
+    -0.85
+   ],
+   "max": [
+    0.95,
+    2.05,
+    0.85
+   ],
+   "centro": [
+    0,
+    1.25,
+    0.15
+   ]
+  },
+  "cuarto": {
+   "min": [
+    -1.95,
+    2.462,
+    -1.6
+   ],
+   "max": [
+    1.95,
+    4.7620000000000005,
+    1.2
+   ],
+   "centro": [
+    0,
+    3.8120000000000003,
+    0.2
+   ]
+  }
+ },
+ "salas_de": {
+  "cabina": "cabina",
+  "sueloC": "cabina",
+  "espejo": "cabina",
+  "frente": "cabina",
+  "hueco": "cabina",
+  "forjado": "cuarto",
+  "cuarto": "cuarto",
+  "sueloS": "cuarto",
+  "motor": "cuarto",
+  "mesa": "cuarto",
+  "trastos": "cuarto",
+  "hamaca": "cuarto",
+  "vasos": "cuarto",
+  "bobina": "cuarto",
+  "cactus": "cuarto",
+  "papeles": "cuarto"
+ },
+ "solo_espejo": [
+  "frente"
+ ],
+ "sin_sombra": [
+  "frente",
+  "hueco",
+  "papeles"
+ ],
+ "sombra": 0.42,
+ "espejos": {
+  "pared": {
+   "mallas": [
+    "espejo"
+   ],
+   "punto": [
+    0,
+    1.43,
+    -0.833
+   ],
+   "normal": [
+    0,
+    0,
+    1
+   ],
+   "limpio": true
+  }
+ },
+ "monitor": {
+  "en": [
+   -1.2355,
+   3.47,
+   -0.4235
+  ],
+  "giro": 52,
+  "ancho": 0.482,
+  "alto": 0.385,
+  "camara": [
+   0.8,
+   1.93,
+   0.74
+  ],
+  "mira": [
+   -0.38,
+   1.02,
+   -0.12
+  ],
+  "fov": 60,
+  "brillo": 1.25
+ },
+ "ambiente": {
+  "cabina": 1,
+  "sala": 1,
+  "pantalla": 0.8,
+  "alarma": 0
+ },
+ "puntos": {
+  "altavoz": [
+   0.9,
+   1.44,
+   0.12
+  ],
+  "boton": [
+   0.88,
+   0.695,
+   0.12
+  ],
+  "monitor": [
+   -1.2355,
+   3.47,
+   -0.4235
+  ],
+  "rejilla": [
+   0.45,
+   2.2,
+   -0.35
+  ],
+  "rejilla-arriba": [
+   0.45,
+   2.462,
+   -0.35
+  ],
+  "movil": [
+   0.92,
+   3.322,
+   -1.12
+  ]
+ },
+ "puestos": {
+  "pared": {
+   "sala": "cabina",
+   "marco": [
+    {
+     "t": 0,
+     "pos": [
+      -0.7,
+      0,
+      0.0
+     ],
+     "giro": [
+      0,
+      40,
+      0
+     ]
+    }
+   ]
+  },
+  "centro-cabina": {
+   "sala": "cabina",
+   "marco": [
+    {
+     "t": 0,
+     "pos": [
+      -0.05,
+      0,
+      0.05
+     ],
+     "giro": [
+      0,
+      10,
+      0
+     ]
+    }
+   ]
+  },
+  "junto-altavoz": {
+   "sala": "cabina",
+   "marco": [
+    {
+     "t": 0,
+     "pos": [
+      0.36,
+      0,
+      0.02
+     ],
+     "giro": [
+      0,
+      46,
+      0
+     ]
+    }
+   ]
+  },
+  "junto-botones": {
+   "sala": "cabina",
+   "marco": [
+    {
+     "t": 0,
+     "pos": [
+      0.4,
+      0,
+      0.1
+     ],
+     "giro": [
+      0,
+      62,
+      0
+     ]
+    }
+   ]
+  },
+  "bajo-rejilla": {
+   "sala": "cabina",
+   "marco": [
+    {
+     "t": 0,
+     "pos": [
+      0.42,
+      0,
+      -0.02
+     ],
+     "giro": [
+      0,
+      180,
+      0
+     ]
+    }
+   ]
+  },
+  "taburete": {
+   "sala": "cabina",
+   "marco": [
+    {
+     "t": 0,
+     "pos": [
+      0.45,
+      0.345,
+      -0.4
+     ],
+     "giro": [
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  "vigilando": {
+   "sala": "cuarto",
+   "marco": [
+    {
+     "t": 0,
+     "pos": [
+      -0.34,
+      2.462,
+      -0.1
+     ],
+     "giro": [
+      0,
+      -48,
+      0
+     ]
+    }
+   ]
+  },
+  "centro-cuarto": {
+   "sala": "cuarto",
+   "marco": [
+    {
+     "t": 0,
+     "pos": [
+      0.05,
+      2.462,
+      -0.25
+     ],
+     "giro": [
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  "junto-rejilla": {
+   "sala": "cuarto",
+   "marco": [
+    {
+     "t": 0,
+     "pos": [
+      0.17,
+      2.462,
+      -0.45
+     ],
+     "giro": [
+      0,
+      24,
+      0
+     ]
+    }
+   ]
+  },
+  "junto-mesa-carrete": {
+   "sala": "cuarto",
+   "marco": [
+    {
+     "t": 0,
+     "pos": [
+      0.4,
+      2.462,
+      0.22
+     ],
+     "giro": [
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  "tras-carrete": {
+   "sala": "cuarto",
+   "marco": [
+    {
+     "t": 0,
+     "pos": [
+      0.98,
+      2.0620000000000003,
+      -0.2
+     ],
+     "giro": [
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  "palanca": {
+   "sala": "cuarto",
+   "marco": [
+    {
+     "t": 0,
+     "pos": [
+      -0.19,
+      2.462,
+      -1.2
+     ],
+     "giro": [
+      0,
+      6,
+      0
+     ]
+    }
+   ]
+  },
+  "hamaca": {
+   "sala": "cuarto",
+   "marco": [
+    {
+     "t": 0,
+     "pos": [
+      1.98,
+      3.992,
+      -1.18
+     ],
+     "giro": [
+      -90,
+      90,
+      0
+     ]
+    }
+   ]
+  }
+ },
+ "luces_sala": {
+  "cabina": [
+   {
+    "color": "#fff0da",
+    "fuerza": 5.2,
+    "desde": [
+     0.45,
+     1.85,
+     1.35
+    ],
+    "sombra": true,
+    "distancia": 3.4,
+    "con": "cabina"
+   },
+   {
+    "color": "#ffdcc0",
+    "fuerza": 1.7,
+    "desde": [
+     -0.9,
+     1.15,
+     1.5
+    ],
+    "distancia": 3.2,
+    "con": "cabina"
+   },
+   {
+    "color": "#ffc27a",
+    "fuerza": 2.6,
+    "desde": [
+     -0.25,
+     1.95,
+     -0.72
+    ],
+    "distancia": 2.6,
+    "con": "cabina"
+   },
+   {
+    "color": "#ff2a18",
+    "fuerza": 3,
+    "desde": [
+     0.8,
+     1.2,
+     0.5
+    ],
+    "distancia": 2.4,
+    "con": "alarma"
+   }
+  ],
+  "cuarto": [
+   {
+    "color": "#ffd2a0",
+    "fuerza": 6.6,
+    "desde": [
+     0.75,
+     4.412,
+     1.35
+    ],
+    "sombra": true,
+    "distancia": 4.4,
+    "con": "sala"
+   },
+   {
+    "color": "#bfeedd",
+    "fuerza": 2.0,
+    "desde": [
+     -1.1,
+     3.5620000000000003,
+     1.6
+    ],
+    "distancia": 4,
+    "con": "sala"
+   },
+   {
+    "color": "#4dffb0",
+    "fuerza": 6,
+    "desde": [
+     1.6,
+     4.2620000000000005,
+     -1.0
+    ],
+    "distancia": 4,
+    "con": "sala"
+   },
+   {
+    "color": "#ff9a40",
+    "fuerza": 4,
+    "desde": [
+     -0.9,
+     4.462,
+     -1.3
+    ],
+    "distancia": 3.6,
+    "con": "sala"
+   },
+   {
+    "color": "#a5e4ff",
+    "fuerza": 0.8,
+    "desde": [
+     -1.05,
+     3.5120000000000005,
+     -0.28
+    ],
+    "distancia": 1.8,
+    "con": "pantalla"
+   }
+  ]
+ },
+ "marcador": {
+  "centro": [
+   0.8995,
+   1.2555,
+   0.12
+  ],
+  "ancho": 0.15,
+  "alto": 0.056,
+  "giro": -90,
+  "brillo": 2.4
+ },
+ "generales": [
+  {
+   "pos": [
+    0,
+    2.2,
+    8.4
+   ],
+   "mira": [
+    0,
+    2.1,
+    0
+   ],
+   "fov": 36
+  }
+ ],
+ "acabado": {
+  "exposicion": 1.0,
+  "brillo": 0.1,
+  "umbral": 1.6,
+  "saturacion": 1.18,
+  "contraste": 1.13,
+  "vineta": 0.16
+ }
+}
