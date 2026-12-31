@@ -24,7 +24,7 @@ Vídeos nuevos a partir de la idea del usuario, según `GUIA.md`. Primero el gui
 - Límite: Nora no puede sostener el móvil; se apoya en una taza.
 
 ## Vídeo «nave-estadio»
-- Pasos 1 y 2 aprobados. Paso 3: vídeo completo montado desde `guion.json` y dibujado (12 planos, 58,3 s). Pendiente de la aprobación final del usuario. Voz: 181 caracteres; el resto se reutiliza de `capsula-666`.
+- Pasos 1 y 2 aprobados. Paso 3: vídeo completo montado desde `guion.json` y dibujado (12 planos, 58,3 s). Aprobado por el usuario el 31-12-2026. Voz: 181 caracteres; el resto se reutiliza de `capsula-666`.
 - Nuevo: escenario `nave-estadio`, que se dibuja en directo, sin Blender (`"vivo": "orbita"`). `motor/estadio.js` (nave, gradas por sector, fila y color, motores, torre) y `motor/orbita.js` (espacio, Tierra, planetas con anillos, estelas).
 - Nuevo en el motor: `orbita`, `nave`, `torre` y `estelas` se escriben en `guion.json`; `fundido` también en escenarios en directo; sin motas al ver la nave de lejos; los subtítulos por palabras no acaban en artículo ni preposición.
 - Aprendido: en planos enormes el desenfoque debe ser muy bajo (.0009 a .002) o la nave parece una maqueta.

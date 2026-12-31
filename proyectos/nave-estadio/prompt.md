@@ -2,7 +2,7 @@
 
 Encargo: rehacer en 3D el vídeo original del usuario, con el mismo guion, orden, ritmo y planos. Vertical 1080 x 1920, unos 56 s, un narrador (Ricky). Calidad mínima: `la-escalera-cine` y `a-las-3-07`.
 
-Estado: **paso 3 entregado, pendiente de aprobación final**. Todo sale de `guion.json`. `encuadres.json` guarda la cámara y la luz de cada fotograma aprobado (`_t` es el momento).
+Estado: **terminado y aprobado**. Todo sale de `guion.json`. `encuadres.json` guarda la cámara y la luz de cada fotograma aprobado (`_t` es el momento).
 
 - **Sin marcas** en ningún plano ni en la portada: ni cuentas, ni arrobas, ni logos, ni marca de agua, ni título de canción. El original lleva varias; no se copian.
 - Texto, tiempos e interpretación: `voz.json`. Los números van en letra para la voz y en cifra en el subtítulo (100.000, 10.000, 666). El revisor de tomas debe dar por iguales «cien mil» y «100.000».
