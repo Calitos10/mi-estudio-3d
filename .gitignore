@@ -5,3 +5,7 @@ __pycache__/
 .cache/
 .temporal/
 proyectos/*/salida/
+# Retratos de personas reales: no se suben mientras el repositorio sea público y el usuario no lo decida
+biblioteca/personajes/galan/
+biblioteca/personajes/rubio/
+biblioteca/personajes/rizos/
