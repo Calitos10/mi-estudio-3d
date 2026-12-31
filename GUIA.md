@@ -75,6 +75,11 @@ Ejemplo: `proyectos/ascensor-dia-1/guion.json`, con el escenario `ascensor-cuart
 - `bocadillo` en una frase la saca en un globo (`pos`, `cola`, `ancho`, `forma: "onda"` para voces por altavoz) y la quita de los subtítulos; sigue en el SRT. `bocadillos` añade globos sin frase nueva.
 - `vinetas`: `rotulos`, `destellos` y `tubo` (vista desde dentro del monitor). `monitor: true` enseña en la pantalla del cuarto lo que ve la cámara de la cabina, en directo. `partida` divide la pantalla en dos tomas.
 - `subtitulos: {estilo: "comedia", destaca: {palabra: "#color"}}`: abajo, grandes. `altura_subtitulos` en un plano los sube o baja para no tapar caras.
+- Música por piezas (estilo `romcom`): `musica: {volumen, pistas: [{pieza, de, a, t, hasta, corta, volumen}]}`. `de` y `a` son planos; `hasta`, segundos dentro del último; `corta`, en seco. Piezas: `balada`, `trastada`, `tension`, `ensueno` y `colgado`. Donde no hay pista, silencio.
+- `ruidos: [{tipo, t, volumen, dura}]` en un plano pone efectos. Los de comedia están en `motor/gags.mjs`: raya, barrido, plantado, sospecha, sorbo, escupe, chapoteo, casco, borboteo, movil, alarma, boton, ronquido, redoble, remate, tiza, grillos, puntita, traga y pop. Ambientes: `terciopelo` y `maquinas`.
+- En una frase: `trozos: [[a, b], ...]` usa solo esos segundos de la toma (repetir uno hace un tartamudeo, sin gastar), `por: "altavoz"` o `"sopa"` cambia la voz, `boca` dice quién mueve los labios y `escrito`, lo que pone el SRT.
+- `portada: {t, escena}`: un plano solo para la portada, escrito como una escena (admite `partida` y rótulos).
+- `node estudio.mjs sonido <proyecto>` monta solo el audio en unos segundos.
 
 ## Caché
 Los trozos dibujados se guardan en `.cache/planos` (máximo 3 GB; se borra lo más antiguo). Cambiar un guion redibuja solo los planos tocados; cambiar el motor o un decorado, todo lo que lo use. La caché no va al repositorio: en una sesión nueva se dibuja todo otra vez.

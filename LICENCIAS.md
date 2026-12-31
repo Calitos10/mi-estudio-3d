@@ -47,6 +47,6 @@
 | Voces de `proyectos/cuatro-platos/audio` | ElevenLabs, plan Starter: Marina (Nora), Diego (Leo), Tete (Amparo) y Ricky (Tomás) | Unos 665 caracteres, con dos tomas repetidas |
 | Escenario `ciudad`, `motor/ciudad.js` y `biblioteca/objetos/` fachada-*, esquina-*, cornisa, ventana-404, azotea-404, farola, semaforo, viaducto, vagon, estacion y deposito | Creados por código: `fabricas/escenarios/piezas_ciudad.py` y `motor/ciudad.js` | Propio |
 | `biblioteca/personajes/vega` y `oscar` | Creados por código: `fabricas/personajes/` | Propios |
-| Música de `motor/comedia.mjs` (saxo, piano, contrabajo, pizzicato y tuba) | Propia, hecha por código | `ascensor-dia-1` |
+| Música de `motor/comedia.mjs` (saxo, piano, contrabajo, pizzicato y tuba) y efectos de `motor/gags.mjs` | Propia, hecha por código | `ascensor-dia-1` |
 | Escenario `ascensor-cuarto`, objetos de `motor/utileria.js`, bocadillos y marcadores de `motor/vinetas.js` | Propios, hechos por código (Blender y Three.js); letra Figtree, licencia OFL | `ascensor-dia-1` |
-| Muestras y voces de `proyectos/ascensor-dia-1` | ElevenLabs, plan Starter, voces de España de su biblioteca: Ricky, Juanjo, Hernán, Marisa, Conchi, Mateo y Pepe | 1.040 caracteres |
+| Muestras y voces de `proyectos/ascensor-dia-1` | ElevenLabs, plan Starter, voces de España de su biblioteca: Ricky, Juanjo, Hernán, Marisa, Conchi, Mateo y Pepe | 1.816 caracteres (1.040 en las muestras y 776 en el paso 4) |
