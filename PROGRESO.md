@@ -9,9 +9,11 @@
 - **Fase 5:** aprobada (`el-ultimo-donut`, comedia de 32 s).
 - **Fase 6:** aprobada (`anuncio-cafe-lunes` y `por-que-el-cielo-es-azul`).
 - **Fase 7:** aprobada. `PLAN.md` está completo.
-- **Rama:** `claude/happy-franklin-7pi6on` reúne `claude/zealous-hypatia-ah49a5`, `claude/admiring-cray-vhfi7i` y `fase-1-cadena-minima`. `main` sigue en «3:07»; no tocarla sin permiso.
+- **Rama:** `claude/confident-cerf-zi32re` sale de `main` y añade `claude/happy-franklin-7pi6on` (`ventana-404`, `capsula-666` y `nave-estadio`). `nugget` sigue en su propia rama (`claude/confident-hypatia-a7hn9d`): no tocarla. `main` no se cambia sin permiso.
 
 ## Siguiente paso
+Vídeo `ascensor-dia-1` (comedia romántica por capítulos, 57 s, 13 escenas y 25 cortes): **paso 1 entregado, a la espera de aprobación**. Guion por planos, piezas que faltan y riesgos en `proyectos/ascensor-dia-1/prompt.md`; frases en `voz.json` (13 frases, 1.132 caracteres). Voz gastada: 0. Unión de ramas sin choques, 39 pruebas bien. Después, paso 2: hoja de Vega y Óscar con expresiones y muestras de las cuatro voces.
+
 Vídeo `ventana-404` (ciudad de noche, 53,6 s, 11 planos): los tres pasos hechos y entregado; a la espera de la opinión del usuario. Encargo en `prompt.md`; frases en `voz.json`; se rehace con `node estudio.mjs crear ventana-404` (unos 32 min, sin gastar voz).
 - Voz gastada: unos 1.975 caracteres. El guion son 1.233; el resto, tomas descartadas: «Tú.», que `eleven_v4` repetía (se recortó la toma buena, como en `capsula-666`), unos 340 por llamar dos veces al control con esa frase sin arreglar, y una toma en la que decía «mea» por «vea».
 - Hecho: `motor/ciudad.js`, escenario `ciudad` y 16 piezas en la biblioteca, botones con iconos nuevos, subtítulos con tamaño ajustable (`tam`, `max`), torres escalonadas, siluetas anónimas (`oculta` quita partes, `ojos` brillan, `corta` las corta en la repisa), estilo `ciudad` con música que se corta en seco (`musica.calla`) y siete sonidos nuevos (medidos, sin escuchar).

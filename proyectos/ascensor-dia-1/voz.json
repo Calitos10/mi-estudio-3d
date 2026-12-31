@@ -1,0 +1,15 @@
+[
+ {"planos": "1", "quien": "narrador", "texto": "[fast, wry gossip, mock-romantic] Vega se ha enamorado del ascensor de su oficina."},
+ {"planos": "2", "quien": "ascensor", "texto": "[deep velvety seductive voice, very slow, smiling] Planta doce... Qué bien te sienta el azul, Vega."},
+ {"planos": "3", "quien": "narrador", "texto": "[fast, dry irony] Cree que es inteligencia artificial. [flat, deadpan, unimpressed] Es este tío."},
+ {"planos": "4", "quien": "narrador", "texto": "[brisk storytelling] Se rompió la voz del ascensor y él la sustituyó diez minutos. [dry, resigned] De eso hace dos semanas."},
+ {"planos": "5", "quien": "vega", "texto": "[tender, confident, flirting, dreamy sigh] Cuando acabe la reforma, quiero conocer a quien te programó."},
+ {"planos": "6", "quien": "narrador", "texto": "[urgent, enjoying the disaster] La reforma acaba en doce días."},
+ {"planos": "7", "quien": "narrador", "texto": "[dreamy, admiring] Ella se lo imagina así. [abruptly flat, deadpan] Es así."},
+ {"planos": "8", "quien": "narrador", "texto": "[fast, amused list] Duerme entre cables, cena en un casco y su único amigo es un cactus. [short, mock-solemn] Muerto."},
+ {"planos": "9", "quien": "narrador", "texto": "[conspiratorial, building up] Y su voz de verdad es esta."},
+ {"planos": "9", "quien": "oscar", "texto": "[very high thin squeaky voice, terrified, trembling] Hola.", "escrito": "H-hola."},
+ {"planos": "10", "quien": "vega", "texto": "[puzzled, worried] ¿Ascensor? [suspicious, slower] ¿Por qué suenas a sopa?"},
+ {"planos": "11", "quien": "narrador", "texto": "[brisk, matter-of-fact] Vega llama al técnico. [dry, savouring the disaster] El técnico es él."},
+ {"planos": "12", "quien": "narrador", "texto": "[breathless, tense] ¿Contesta o corta la luz? [firm, playful challenge] Lo más votado, gana."}
+]
