@@ -1,0 +1,61 @@
+[
+ {
+  "plano": "1",
+  "texto": "[proud, breathless, big news] Ya somos mil... y la nave acaba de encender los motores."
+ },
+ {
+  "plano": "2",
+  "texto": "[hushed wonder, warm] Mira las gradas: mil cápsulas encendidas. Antes no había nadie en ninguna."
+ },
+ {
+  "plano": "3",
+  "texto": "[adventurous, then firm on the condition] Pero sigue atada a la torre. Para despegar, hay que llegar a diez mil."
+ },
+ {
+  "plano": "4",
+  "texto": "[playful curiosity, leaning in, ending with a soft, certain answer] ¿Ves esa luz de ahí?... Eres tú."
+ },
+ {
+  "plano": "5",
+  "texto": "[sincere, grateful, warm] Si ya me sigues, tu nombre está grabado en el cristal."
+ },
+ {
+  "plano": "6",
+  "texto": "[quiet, inviting, slower] Y si no, la tuya sigue vacía. Esperándote."
+ },
+ {
+  "plano": "7a",
+  "texto": "[bold, epic, triumphant] A los diez mil se suelta la torre y despegamos."
+ },
+ {
+  "plano": "7b",
+  "texto": "[awed, soaring, softening at the end] Y a los cien mil aterrizamos en un planeta que nunca ha pisado nadie.",
+  "reutiliza": "nave-estadio"
+ },
+ {
+  "plano": "8",
+  "texto": "[suddenly low, confidential, ominous] Pero al encender los motores... ha pasado algo."
+ },
+ {
+  "plano": "9a",
+  "texto": "[grave, slow, unsettling storytelling] La cápsula seiscientos sesenta y seis tenía tres barras. Con el temblor, se ha soltado una."
+ },
+ {
+  "plano": "9b",
+  "texto": "[chilling whisper, very slow] Desde dentro.",
+  "reutiliza": "nave-estadio"
+ },
+ {
+  "plano": "10",
+  "texto": "[conspiratorial, inviting, unhurried list] Dime en comentarios qué hacemos: abrirla, vigilarla o soltarla al espacio."
+ },
+ {
+  "plano": "11",
+  "texto": "[urgent, low, tense] Sígueme y coge tu cápsula antes de que se suelte la segunda."
+ },
+ {
+  "plano": "12",
+  "texto": "[warm again, friendly, smiling] Y mándaselo a un amigo para que se suba a bordo contigo.",
+  "reutiliza": "nave-estadio"
+ }
+]
