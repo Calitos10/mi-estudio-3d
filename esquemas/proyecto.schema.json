@@ -208,6 +208,29 @@
        "cenida": {
         "type": "boolean",
         "description": "La curva nunca se pasa de los puntos marcados"
+       },
+       "sacudidas": {
+        "type": "array",
+        "description": "Golpes o temblores de cámara",
+        "items": {
+         "type": "object",
+         "additionalProperties": false,
+         "required": [
+          "t"
+         ],
+         "properties": {
+          "t": {
+           "type": "number",
+           "minimum": 0
+          },
+          "dura": {
+           "type": "number"
+          },
+          "fuerza": {
+           "type": "number"
+          }
+         }
+        }
        }
       }
      },

@@ -109,11 +109,13 @@ function mano(x, W, H, espejo) {
   x.globalAlpha = .5; for (const [a, b, l] of [[41, 82, 12], [55, 83, 9], [63, 74, 14]]) { x.lineWidth = 3; x.beginPath(); x.moveTo(a, b); x.lineTo(a + 1, b + l); x.stroke(); } x.globalAlpha = 1; x.filter = 'none';
   x.globalCompositeOperation = 'destination-out'; for (let i = 0; i < 900; i++) { x.globalAlpha = .5 * azarDe(i, 3); x.beginPath(); x.arc(azarDe(i, 1) * 100, azarDe(i, 2) * 100, .25 + .5 * azarDe(i, 4), 0, 7); x.fill(); } x.restore();
 }
-// Barras que caen de golpe delante de una cápsula.
+// Barras que caen de golpe delante de una cápsula. "salta" ({ barra, t }): una se suelta y sale despedida; "golpes" ({ barra, t, fuerza }): recibe un empujón y vibra.
 export async function crearBarras(d, cj, com, objetos, mapa) {
   const r = cj.repetidos.find(x => x.nombre === 'capsulas'), c = r.celdas.find(k => k.c === d.celda[0] && k.f === d.celda[1]), o = objetos['barra-cierre'], b = '/biblioteca/objetos/barra-cierre/', m = (await new GLTFLoader().loadAsync(b + o.modelo)).scene; const g = new T.Group(); g.applyMatrix4(c.m); const barras = [];
   for (const [k, f] of Object.entries(o.pases)) { const maps = {}; for (const [n, x] of Object.entries(f)) maps[n] = await mapa(b, x); let geo; m.updateMatrixWorld(true); m.traverse(x => { if (x.isMesh) geo = x.geometry; }); const mat = crearCapas(maps, com, null); for (const x of d.en ?? [-.80, -.16, .47]) { const q = new T.Mesh(geo, mat); q.frustumCulled = false; q.position.set(x, 0, 0); g.add(q); barras.push(q); } }
-  return { o: g, animar: t => barras.forEach((q, i) => { const u = (t - (d.inicio ?? -9) - i * (d.cada ?? .13)) / .13; q.visible = u > 0; const k = lim(u), rebote = u > 1 ? Math.exp(-(u - 1) * 2.2) * Math.abs(Math.sin((u - 1) * 3.4)) * .045 : 0; q.position.y = (1 - k * k) * 2.1 + rebote; }) };
+  return { o: g, animar: t => barras.forEach((q, i) => { const u = (t - (d.inicio ?? -9) - i * (d.cada ?? .13)) / .13; q.visible = u > 0; const k = lim(u), rebote = u > 1 ? Math.exp(-(u - 1) * 2.2) * Math.abs(Math.sin((u - 1) * 3.4)) * .045 : 0; q.position.set((d.en ?? [-.80, -.16, .47])[i], (1 - k * k) * 2.1 + rebote, 0); q.rotation.set(0, 0, 0);
+    for (const x of d.golpes ?? []) if (x.barra === i && t > x.t) { const v = t - x.t, a = (x.fuerza ?? 1) * Math.exp(-v * 7); q.position.z += .035 * a * Math.abs(Math.sin(v * 34)); q.rotation.z += .035 * a * Math.sin(v * 41); q.rotation.y += .05 * a * Math.sin(v * 29); }
+    const s = (d.salta ?? []).find(x => x.barra === i); if (s && t > s.t) { const v = t - s.t; q.position.x -= .9 * v; q.position.y += 1.1 * v - 4.2 * v * v; q.position.z += 2.6 * v; q.rotation.z += 1.5 * v; q.rotation.x += 2.3 * v; q.rotation.y -= .8 * v; if (v > 1.6) q.visible = false; } }) };
 }
 
 // ---- Cielo ----
@@ -169,7 +171,7 @@ export function crearNubes(d, azar) {
 }
 
 // ---- Rótulo y botones, dibujados encima de la imagen ----
-const ICONOS = { ventana: '<circle cx="12" cy="12" r="8"/><circle cx="9.5" cy="10" r=".6"/><circle cx="14" cy="9" r=".6"/><circle cx="13.5" cy="14" r=".6"/><circle cx="9.5" cy="15" r=".6"/>', motor: '<path d="M12 3c3.2 4 5.2 6.4 5.2 10a5.2 5.2 0 0 1-10.4 0c0-1.9 1-3.3 2.2-4.6.3 1.3.9 2 1.7 2.4C10.5 8 11 5.500 12 3z" fill="#fff"/>', ojo: '<path d="M2.500 12s3.600-6.200 9.500-6.200S21.500 12 21.500 12s-3.600 6.200-9.500 6.200S2.500 12 2.500 12z"/><circle cx="12" cy="12" r="2.600" fill="#fff"/>' };
+const ICONOS = { abrir: '<rect x="5.500" y="11" width="13" height="9" rx="2" fill="#fff"/><path d="M8.500 11V7.500a3.700 3.700 0 0 1 7.200-1.200"/>', soltar: '<path d="M5 19L18 6M10 5.500h8.500V14"/>', ventana: '<circle cx="12" cy="12" r="8"/><circle cx="9.5" cy="10" r=".6"/><circle cx="14" cy="9" r=".6"/><circle cx="13.5" cy="14" r=".6"/><circle cx="9.5" cy="15" r=".6"/>', motor: '<path d="M12 3c3.2 4 5.2 6.4 5.2 10a5.2 5.2 0 0 1-10.4 0c0-1.9 1-3.3 2.2-4.6.3 1.3.9 2 1.7 2.4C10.5 8 11 5.500 12 3z" fill="#fff"/>', ojo: '<path d="M2.500 12s3.600-6.200 9.500-6.200S21.500 12 21.500 12s-3.600 6.200-9.500 6.200S2.500 12 2.500 12z"/><circle cx="12" cy="12" r="2.600" fill="#fff"/>' };
 export function crearBotones(d, W, H) {
   const caja = document.createElement('div'), k = W / 1080; caja.style.cssText = `position:absolute;left:0;top:${(d.altura ?? .56) * H}px;width:${W}px;font-family:Figtree;font-weight:800;color:#fff;text-align:center`; document.body.style.position = 'relative'; document.body.append(caja);
   const ti = document.createElement('div'); ti.style.cssText = `font-size:${46 * k}px;text-shadow:0 ${3 * k}px ${14 * k}px #000c;margin-bottom:${10 * k}px`; ti.textContent = d.titulo; const fl = document.createElement('div'); fl.style.cssText = `width:0;height:0;margin:0 auto ${20 * k}px;border-left:${17 * k}px solid transparent;border-right:${17 * k}px solid transparent;border-top:${17 * k}px solid #ffc640`; caja.append(ti, fl);

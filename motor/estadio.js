@@ -16,9 +16,11 @@ export const totalCapsulas = () => Array.from({ length: FILAS }, (_, f) => capsu
 export function sitioCapsula(f, k) { const n = capsulasEn(f), a = (k + .5) / n * Math.PI * 2 - Math.PI, r = radioFila(f + .5); return { pos: [Math.cos(a) * r, alturaFila(f + .5), Math.sin(a) * r], angulo: a }; }
 
 export const COLORES = { azul: [.10, .62, 1.55], dorado: [1.75, .86, .10], rojo: [.40, .0015, .0015], blanco: [1, 1, 1], apagado: [0, 0, 0] };
-// Cuánto manda cada orden de luz en un sector y una fila. "sectores": por gajos; "centro": del césped hacia fuera en espiral; "borde": al revés; "todo": a la vez.
-function manda(x, s, f, t) {
-  const u = (t - x.inicio) / Math.max(.01, x.fin - x.inicio); if (u <= 0) return 0; if (u >= 1) return 1; const a = s / SECTORES, q = f / FILAS;
+// Cápsulas que hay antes de cada fila, contando desde el césped.
+const ANTES = []; for (let f = 0, n = 0; f < FILAS; f++) { ANTES.push(n); n += capsulasEn(f); }
+// Cuánto manda cada orden de luz en un sector y una fila. "cuenta": un número exacto de cápsulas desde el césped (de, hasta); "sectores": por gajos; "centro": del césped hacia fuera en espiral; "borde": al revés; "todo": a la vez.
+export function manda(x, s, f, t) {
+  const u = (t - x.inicio) / Math.max(.01, x.fin - x.inicio); if (u <= 0) return 0; const a = s / SECTORES, q = f / FILAS; if (x.modo === 'cuenta') { const n = capsulasEn(f), k = suave(u); return Math.min(1, Math.max(0, ((x.de ?? 0) + ((x.hasta ?? 1000) - (x.de ?? 0)) * k - ANTES[f] - a * n) / (n / SECTORES))); } if (u >= 1) return 1;
   if (x.modo === 'sectores') { const n = x.gajos ?? 8, orden = ((Math.floor(((a + (x.desde ?? 0)) % 1) * n) * 5) % n) / n; return suave((u - orden * .8) / .2 * 1.2 - q * .25); }
   if (x.modo === 'centro') return suave((u * 1.1 - q - .05 * a) / .05); if (x.modo === 'borde') return suave((u * 1.1 - (1 - q) - .03 * a) / .06); return suave(u);
 }
@@ -76,6 +78,7 @@ export function crearEstadio(r, { espacio, azar, luces = [], base = 'apagado', c
       float orilla = length(p / vec2(76., 60.)); k = mix(k, vec3(.8, .86, .82), L * .85); k = mix(k, vec3(.35, .75, .8), smoothstep(.978, .985, orilla)); diffuseColor.rgb = k * mix(.12, 1., clamp(cesped * 2., 0., 1.));`).replace('#include <emissivemap_fragment>', 'totalEmissiveRadiance += diffuseColor.rgb * (cesped * 1.05 + smoothstep(.978, .985, orilla) * cesped * .55) + (dot(diffuseColor.rgb, vec3(.33)) * .9 + .03) * media * mix(2.2, .35, cesped);'); };
   pon(cg, cm).position.y = .15;
   pon(new T.CircleGeometry(R0 + .2, 180).rotateX(-Math.PI / 2), metal({ color: '#1a2136', metalness: .1, roughness: .85 }));
+  pon(new T.CylinderGeometry(R0 + .15, R0 + .15, 1.3, 360, 1, true).translate(0, .35, 0), metal({ color: '#1d2436', metalness: .3, roughness: .6, side: T.DoubleSide })); // zócalo: cierra la rendija entre el suelo y la primera fila
   // --- Casco: banda con cubiertas de ventanillas, franja naranja, surco y panza con costillas.
   const conPlacas = (o, franja) => { const m = metal(o); m.onBeforeCompile = s => { s.uniforms.ventanas = u.ventanas; s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vL;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvL = position;');
     s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>\n#define OCT 4\nuniform float ventanas; varying vec3 vL; float gR; vec3 gE; ${RUIDO} float az(vec2 p){ p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); } float caja(vec2 p, vec2 b, float r){ vec2 q = abs(p) - b + r; return length(max(q, 0.)) + min(max(q.x, q.y), 0.) - r; }`).replace('#include <color_fragment>', `
@@ -129,14 +132,15 @@ export function crearEstadio(r, { espacio, azar, luces = [], base = 'apagado', c
 // Normales suaves alrededor del eje, aristas vivas en el perfil: así las cubiertas y juntas se ven cortadas.
 function suavizarAnillo(g) { const p = g.attributes.position, n = g.attributes.normal; for (let i = 0; i < p.count; i += 3) { let nr = 0, ny = 0; for (let j = 0; j < 3; j++) { const r = Math.hypot(p.getX(i + j), p.getZ(i + j)) || 1; nr += (n.getX(i + j) * p.getX(i + j) + n.getZ(i + j) * p.getZ(i + j)) / r; ny += n.getY(i + j); } const l = Math.hypot(nr, ny) || 1; for (let j = 0; j < 3; j++) { const x = p.getX(i + j), z = p.getZ(i + j), r = Math.hypot(x, z) || 1; n.setXYZ(i + j, x / r * nr / l, ny / l, z / r * nr / l); } } return g; }
 
-// Torre de amarre: celosía cuadrada con dos brazos que sujetan la nave.
-export function crearTorre({ x = -470, alto = 620, base = -330, brazos = [80, 44], hasta = -331, doble = false }) {
-  if (doble) { const g = new T.Group(), a = crearTorre({ x, alto, base, brazos, hasta }), b = crearTorre({ x, alto, base, brazos, hasta }); b.rotation.y = Math.PI; g.add(a, b); return g; }
+// Torre de amarre: celosía cuadrada con dos brazos que sujetan la nave. "suelta" (inicio, dura): los brazos se retiran y caen hacia la torre.
+export function crearTorre({ x = -470, alto = 620, base = -330, brazos = [80, 44], hasta = -331, doble = false, suelta }) {
+  if (doble) { const g = new T.Group(), a = crearTorre({ x, alto, base, brazos, hasta, suelta }), b = crearTorre({ x, alto, base, brazos, hasta, suelta }); b.rotation.y = Math.PI; g.add(a, b); g.userData.animar = t => { a.userData.animar(t); b.userData.animar(t); }; return g; }
   const g = new T.Group(), acero = new T.MeshStandardMaterial({ color: '#8d94a8', metalness: .75, roughness: .42 }), piezas = [], barra = (a, b, r) => { const A = new T.Vector3(...a), B = new T.Vector3(...b), d = B.clone().sub(A), q = new T.CylinderGeometry(r, r, d.length(), 6); q.applyQuaternion(new T.Quaternion().setFromUnitVectors(new T.Vector3(0, 1, 0), d.normalize())); q.translate(...A.add(B).multiplyScalar(.5).toArray()); piezas.push(q); };
   const h = 17, C = [[-h, -h], [h, -h], [h, h], [-h, h]], paso = 28; for (const [a, b] of C) barra([x + a, base, b], [x + a, base + alto, b], 2);
   for (let y = base; y < base + alto - 1; y += paso) C.forEach(([a, b], i) => { const [c, d] = C[(i + 1) % 4]; barra([x + a, y, b], [x + c, y, d], .9); barra([x + a, y, b], [x + c, y + paso, d], .8); barra([x + c, y, d], [x + a, y + paso, b], .8); });
   const o = new T.Mesh(mergeGeometries(piezas), acero); o.castShadow = o.receiveShadow = true; g.add(o);
-  for (const [i, y] of brazos.entries()) { const fin = hasta + i * 6, L = fin - (x + h), t = new T.Mesh(new T.CylinderGeometry(5.5, 5.5, L, 20), acero); t.rotation.z = Math.PI / 2; t.position.set(x + h + L / 2, y, 0); const e = []; for (let k = 1; k < L / 9 - 1; k++) { const q = new T.TorusGeometry(5.7, .8, 6, 20); q.rotateY(Math.PI / 2 - .5); q.translate(x + h + k * 9 + 5, y, 0); e.push(q); } const an = new T.Mesh(mergeGeometries(e), acero), z = new T.Mesh(new T.CylinderGeometry(8.5, 8.5, 26, 24), new T.MeshStandardMaterial({ color: '#e8691c', metalness: .35, roughness: .42 })); z.rotation.z = Math.PI / 2; z.position.set(fin - 10, y, 0); for (const k of [t, an, z]) { k.castShadow = k.receiveShadow = true; g.add(k); } }
+  const ejes = []; for (const [i, y] of brazos.entries()) { const eje = new T.Group(); eje.position.set(x + h, y, 0); g.add(eje); ejes.push(eje); const fin = hasta + i * 6, L = fin - (x + h), t = new T.Mesh(new T.CylinderGeometry(5.5, 5.5, L, 20), acero); t.rotation.z = Math.PI / 2; t.position.set(x + h + L / 2, y, 0); const e = []; for (let k = 1; k < L / 9 - 1; k++) { const q = new T.TorusGeometry(5.7, .8, 6, 20); q.rotateY(Math.PI / 2 - .5); q.translate(x + h + k * 9 + 5, y, 0); e.push(q); } const an = new T.Mesh(mergeGeometries(e), acero), z = new T.Mesh(new T.CylinderGeometry(8.5, 8.5, 26, 24), new T.MeshStandardMaterial({ color: '#e8691c', metalness: .35, roughness: .42 })); z.rotation.z = Math.PI / 2; z.position.set(fin - 10, y, 0); for (const k of [t, an, z]) { k.castShadow = k.receiveShadow = true; k.position.x -= x + h; k.position.y -= y; eje.add(k); } }
+  g.userData.animar = t => { if (!suelta) return; const u = (t - suelta.inicio) / (suelta.dura ?? 1); ejes.forEach((e, i) => { e.position.x = x + h - 26 * suave(u * 4); const c = Math.min(1, Math.max(0, (u - .18 - i * .06) / .8)); e.rotation.z = -1.15 * (c < .7 ? (c / .7) ** 2 : 1 - .05 * Math.sin((c - .7) / .3 * Math.PI)); }); };
   for (let y = base + 40; y < base + alto; y += 112) { const l = new T.Mesh(new T.SphereGeometry(2.2, 10, 8), new T.MeshBasicMaterial({ color: new T.Color(4, .5, .3) })); l.position.set(x + h + 1, y, h + 1); g.add(l); }
   return g;
 }

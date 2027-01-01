@@ -216,3 +216,7 @@ test('música espacial: cambia de carácter en el plano elegido y la tensión ac
   assert.ok(n.filter(x => x.tipo === 'colchon').every(x => x.inicio < 10)); assert.ok(n.filter(x => x.tipo === 'bruma').every(x => x.inicio >= 9.7)); assert.ok(n.some(x => x.tipo === 'latido')); const s = n.find(x => x.tipo === 'subida'); assert.ok(s.inicio + s.dur <= 22);
 });
 test('"?..." es una pausa para la voz y no se escribe', () => { const letras = [...'¿Quién?... Tú.'], t = { letras, inicio: letras.map((_, i) => i * .1), fin: letras.map((_, i) => i * .1 + .1) }; assert.deepEqual(palabrasDe(t, null, {}).map(w => w.texto), ['¿Quién?', 'Tú.']); });
+test('nave-estadio: la luz por cuenta enciende el número exacto de cápsulas, desde el césped', async () => {
+  const { manda, capsulasEn, FILAS, SECTORES } = await import('../motor/estadio.js'); const suma = (hasta, t) => { let n = 0; for (let f = 0; f < FILAS; f++) for (let k = 0; k < SECTORES; k++) n += manda({ modo: 'cuenta', hasta, inicio: 0, fin: 1 }, k, f, t) * capsulasEn(f) / SECTORES; return n; };
+  assert.ok(Math.abs(suma(1000, 1) - 1000) < 3); assert.ok(Math.abs(suma(10000, 2) - 10000) < 3); assert.equal(suma(1000, 0), 0); assert.ok(suma(1000, .5) < 600);
+});

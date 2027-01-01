@@ -1,0 +1,2388 @@
+{
+ "titulo": "Ya somos mil",
+ "formato": "9:16",
+ "semilla": 11,
+ "uso": "personal",
+ "categoria": "espacial",
+ "publicacion": "Ya somos 1.000 y la nave ha encendido los motores. 🚀\n\nSi me sigues, tu cápsula ya tiene luz. Si no, sigue vacía… esperándote.\n\nPróxima parada: 10.000. Se suelta la torre y despegamos.\n\nY en la 666 se ha soltado una barra. Desde dentro. 👁️ ¿Qué hacemos?\n🔵 Abrirla\n🟠 Vigilarla\n🔴 Soltarla al espacio\n\n#cienciaficcion #espacio #animacion3d #misterio #historiasdemiedo\n\nComentario para fijar:\n¿La abrimos, la vigilamos o la soltamos al espacio? 👇",
+ "portada": {
+  "plano": "p01",
+  "t": 3.6
+ },
+ "subtitulos": {
+  "estilo": "palabras",
+  "altura": 0.165,
+  "destaca": [
+   "1.000",
+   "10.000",
+   "100.000",
+   "tú",
+   "vacía",
+   "666",
+   "dentro",
+   "segunda"
+  ]
+ },
+ "ritmo_voz": 1.08,
+ "musica": {
+  "inquieta": "p08",
+  "golpe": {
+   "plano": "p10",
+   "t": 14.7
+  },
+  "fuerza": {
+   "p01": 1.2,
+   "p02": 0.95,
+   "p03": 1.1,
+   "p04": 0.85,
+   "p05": 1.4,
+   "p06": 1.35,
+   "p07": 1.3,
+   "p11": 1.2,
+   "p12": 1.7
+  }
+ },
+ "personajes": {
+  "narrador": {
+   "nombre": "Narrador",
+   "color": "#ffffff"
+  }
+ },
+ "planos": [
+  {
+   "id": "p01",
+   "escenario": "nave-estadio",
+   "duracion": 3.9,
+   "sonido": "nave",
+   "acabado": {},
+   "altura_subtitulos": 0.17,
+   "corte": 0,
+   "camara": {
+    "fov": 44,
+    "pulso": 0,
+    "desenfoque": 0.0015,
+    "claves": [
+     {
+      "t": 0,
+      "pos": [
+       -210,
+       -205,
+       440
+      ],
+      "mira": [
+       -4,
+       -100,
+       0
+      ],
+      "fov": 52
+     },
+     {
+      "t": 1.45,
+      "pos": [
+       -185,
+       -195,
+       405
+      ],
+      "mira": [
+       -2,
+       -108,
+       0
+      ],
+      "fov": 52
+     },
+     {
+      "t": 2.7,
+      "pos": [
+       0,
+       -70,
+       1500
+      ],
+      "mira": [
+       0,
+       -22,
+       0
+      ],
+      "fov": 44
+     },
+     {
+      "t": 3.9,
+      "pos": [
+       0,
+       -45,
+       1560
+      ],
+      "mira": [
+       0,
+       -18,
+       0
+      ],
+      "fov": 44
+     }
+    ],
+    "cenida": true,
+    "sacudidas": [
+     {
+      "t": 0.28,
+      "dura": 0.3,
+      "fuerza": 0.6
+     },
+     {
+      "t": 1.35,
+      "dura": 1.6,
+      "fuerza": 2
+     }
+    ]
+   },
+   "luces": [],
+   "ambiente": {},
+   "ruidos": [
+    {
+     "tipo": "chispazo",
+     "t": 0.28,
+     "volumen": 0.1
+    },
+    {
+     "tipo": "chispazo",
+     "t": 0.84,
+     "volumen": 0.1
+    },
+    {
+     "tipo": "motores",
+     "t": 1.35,
+     "dura": 2.5,
+     "volumen": 0.24
+    }
+   ],
+   "orbita": {
+    "sol": [
+     -0.22,
+     0.24,
+     -1
+    ],
+    "tierra": {
+     "pos": [
+      0,
+      -4900,
+      -1500
+     ],
+     "radio": 4200,
+     "giro": [
+      1,
+      1.45,
+      0
+     ]
+    }
+   },
+   "nave": {
+    "motores": [
+     {
+      "inicio": 0.28,
+      "fin": 0.36,
+      "a": 0.3
+     },
+     {
+      "inicio": 0.5,
+      "fin": 0.62,
+      "a": 0
+     },
+     {
+      "inicio": 0.84,
+      "fin": 0.9,
+      "a": 0.35
+     },
+     {
+      "inicio": 1.02,
+      "fin": 1.12,
+      "a": 0.05
+     },
+     {
+      "inicio": 1.35,
+      "fin": 1.7,
+      "a": 1
+     }
+    ],
+    "tiembla": [
+     {
+      "inicio": 1.35,
+      "fuerza": 1.1
+     }
+    ]
+   },
+   "torre": {
+    "doble": true,
+    "brazos": [
+     -4
+    ],
+    "hasta": -309
+   },
+   "dialogos": [
+    {
+     "personaje": "narrador",
+     "texto": "[proud, breathless, big news] Ya somos mil... y la nave acaba de encender los motores.",
+     "inicio": 0,
+     "sigue": true,
+     "cifras": {
+      "mil": "1.000"
+     }
+    }
+   ]
+  },
+  {
+   "id": "p02",
+   "escenario": "nave-estadio",
+   "duracion": 5.45,
+   "sonido": "nave",
+   "acabado": {},
+   "altura_subtitulos": 0.17,
+   "corte": 0,
+   "camara": {
+    "fov": 64,
+    "pulso": 0,
+    "desenfoque": 0.0011,
+    "claves": [
+     {
+      "t": 0,
+      "pos": [
+       -6.5,
+       12,
+       -74
+      ],
+      "mira": [
+       -10,
+       1.6,
+       -90
+      ],
+      "fov": 50
+     },
+     {
+      "t": 1.5,
+      "pos": [
+       -10,
+       14.5,
+       -71
+      ],
+      "mira": [
+       -11.5,
+       1.6,
+       -90
+      ],
+      "fov": 50
+     },
+     {
+      "t": 3,
+      "pos": [
+       8,
+       86,
+       70
+      ],
+      "mira": [
+       0,
+       18,
+       -40
+      ],
+      "fov": 58
+     },
+     {
+      "t": 4.2,
+      "pos": [
+       14,
+       150,
+       212
+      ],
+      "mira": [
+       2,
+       46,
+       0
+      ],
+      "fov": 66
+     },
+     {
+      "t": 5.45,
+      "pos": [
+       14,
+       154,
+       218
+      ],
+      "mira": [
+       2,
+       46,
+       0
+      ],
+      "fov": 66
+     }
+    ],
+    "cenida": true
+   },
+   "luces": [],
+   "ambiente": {},
+   "ruidos": [
+    {
+     "tipo": "estadio",
+     "t": 0,
+     "dura": 5.2,
+     "volumen": 0.08
+    },
+    {
+     "tipo": "gradas",
+     "t": 0.35,
+     "dura": 2,
+     "volumen": 0.15
+    }
+   ],
+   "nave": {
+    "dentro": true,
+    "motores": [
+     {
+      "inicio": -1,
+      "fin": -0.5
+     }
+    ],
+    "luces": [
+     {
+      "modo": "cuenta",
+      "hasta": 1000,
+      "color": "dorado",
+      "inicio": 0.35,
+      "fin": 2.5
+     }
+    ]
+   },
+   "dialogos": [
+    {
+     "personaje": "narrador",
+     "texto": "[hushed wonder, warm] Mira las gradas: mil cápsulas encendidas. Antes no había nadie en ninguna.",
+     "inicio": 0,
+     "sigue": true,
+     "cifras": {
+      "mil": "1.000"
+     }
+    }
+   ]
+  },
+  {
+   "id": "p03",
+   "escenario": "nave-estadio",
+   "duracion": 4.25,
+   "sonido": "nave",
+   "acabado": {},
+   "altura_subtitulos": 0.17,
+   "corte": 0,
+   "camara": {
+    "fov": 46,
+    "pulso": 0,
+    "desenfoque": 0.0015,
+    "claves": [
+     {
+      "t": 0,
+      "pos": [
+       -560,
+       760,
+       1560
+      ],
+      "mira": [
+       -185,
+       70,
+       0
+      ]
+     },
+     {
+      "t": 4.25,
+      "pos": [
+       -500,
+       600,
+       1480
+      ],
+      "mira": [
+       -180,
+       70,
+       0
+      ]
+     }
+    ],
+    "cenida": true
+   },
+   "luces": [],
+   "ambiente": {},
+   "ruidos": [
+    {
+     "tipo": "motores",
+     "t": 0,
+     "dura": 4.1,
+     "volumen": 0.11
+    }
+   ],
+   "orbita": {
+    "sol": [
+     -0.42,
+     0.55,
+     -1
+    ],
+    "tierra": {
+     "pos": [
+      0,
+      -4900,
+      -1500
+     ],
+     "radio": 4200,
+     "giro": [
+      1,
+      1.45,
+      0
+     ]
+    },
+    "planetas": [
+     {
+      "pos": [
+       7600,
+       7000,
+       -26000
+      ],
+      "radio": 2500,
+      "giro": [
+       0.55,
+       0,
+       -0.32
+      ],
+      "tipo": "manchas",
+      "colores": [
+       "#06282c",
+       "#1c6f6c",
+       "#59b3a2"
+      ],
+      "anillos": {
+       "de": 1.45,
+       "a": 2.1
+      },
+      "luz": 0.9,
+      "sol": [
+       -0.6,
+       0.5,
+       0.55
+      ]
+     }
+    ]
+   },
+   "nave": {
+    "motores": [
+     {
+      "inicio": -1,
+      "fin": -0.5
+     }
+    ],
+    "luces": [
+     {
+      "modo": "cuenta",
+      "hasta": 1000,
+      "color": "dorado",
+      "inicio": -2,
+      "fin": -1
+     }
+    ],
+    "tiembla": [
+     {
+      "inicio": -1,
+      "fuerza": 0.9
+     }
+    ]
+   },
+   "torre": true,
+   "dialogos": [
+    {
+     "personaje": "narrador",
+     "texto": "[adventurous, then firm on the condition] Pero sigue atada a la torre. Para despegar, hay que llegar a diez mil.",
+     "inicio": 0,
+     "sigue": true,
+     "cifras": {
+      "diez mil": "10.000"
+     }
+    }
+   ]
+  },
+  {
+   "id": "p04",
+   "escenario": "pared-capsulas",
+   "duracion": 10.4,
+   "sala": "pared",
+   "sonido": "nave",
+   "acabado": {
+    "saturacion": 1.05,
+    "contraste": 1.1,
+    "vineta": 0.3,
+    "brillo": 0.32,
+    "radio": 0.5
+   },
+   "altura_subtitulos": 0.17,
+   "corte": 0,
+   "camara": {
+    "fov": 36,
+    "pulso": 0.0012,
+    "desenfoque": 0.008,
+    "claves": [
+     {
+      "t": 0,
+      "pos": [
+       2.6,
+       1.8,
+       40
+      ],
+      "mira": [
+       0.3,
+       0,
+       0
+      ],
+      "foco": [
+       0,
+       0,
+       0.1
+      ]
+     },
+     {
+      "t": 1.7,
+      "pos": [
+       0.95,
+       0.45,
+       9
+      ],
+      "mira": [
+       -0.15,
+       -0.1,
+       0
+      ],
+      "foco": [
+       0,
+       0,
+       0.1
+      ]
+     },
+     {
+      "t": 2.7,
+      "pos": [
+       0.85,
+       0.42,
+       8.3
+      ],
+      "mira": [
+       -0.18,
+       -0.1,
+       0
+      ],
+      "foco": [
+       0,
+       0,
+       0.1
+      ]
+     },
+     {
+      "t": 4.1,
+      "pos": [
+       0.97,
+       0.26,
+       5.9
+      ],
+      "mira": [
+       0.54,
+       -0.03,
+       0
+      ],
+      "foco": [
+       0.2,
+       0,
+       0.1
+      ]
+     },
+     {
+      "t": 6.1,
+      "pos": [
+       0.9,
+       0.24,
+       5.5
+      ],
+      "mira": [
+       0.55,
+       -0.03,
+       0
+      ],
+      "foco": [
+       0.2,
+       0,
+       0.1
+      ]
+     },
+     {
+      "t": 7.6,
+      "pos": [
+       3.45,
+       0.3,
+       5.9
+      ],
+      "mira": [
+       2.86,
+       -0.03,
+       0
+      ],
+      "foco": [
+       2.6,
+       0,
+       0.1
+      ]
+     },
+     {
+      "t": 9.1,
+      "pos": [
+       3.35,
+       0.26,
+       5.4
+      ],
+      "mira": [
+       2.84,
+       -0.03,
+       0
+      ],
+      "foco": [
+       2.6,
+       0,
+       0.1
+      ]
+     },
+     {
+      "t": 10.4,
+      "pos": [
+       4.4,
+       2,
+       34
+      ],
+      "mira": [
+       2.2,
+       0,
+       0
+      ],
+      "foco": [
+       2.6,
+       0,
+       0
+      ]
+     }
+    ],
+    "cenida": true
+   },
+   "luces": [],
+   "ambiente": {
+    "frio": 1.5,
+    "ambar": 1.3,
+    "rojo": 0
+   },
+   "efectos": [
+    {
+     "tipo": "luz",
+     "capa": "frio",
+     "a": 2,
+     "inicio": 6.3,
+     "fin": 7.6,
+     "mudo": true
+    }
+   ],
+   "ruidos": [
+    {
+     "tipo": "encendido",
+     "t": 0.05,
+     "volumen": 0.12
+    },
+    {
+     "tipo": "grabado",
+     "t": 4.15,
+     "dura": 0.9,
+     "volumen": 0.1
+    }
+   ],
+   "espacio": {
+    "celdas": {
+     "capsulas": {
+      "personas": [
+       [
+        0,
+        0
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        -1,
+        -1
+       ],
+       [
+        0,
+        2
+       ],
+       [
+        -1,
+        1
+       ],
+       [
+        2,
+        -2
+       ],
+       [
+        1,
+        -2
+       ],
+       [
+        -2,
+        1
+       ],
+       [
+        2,
+        2
+       ]
+      ]
+     }
+    },
+    "cambios": [
+     {
+      "capa": "ambar",
+      "cuales": [
+       [
+        0,
+        0
+       ]
+      ],
+      "inicio": 0.02,
+      "dura": 0.3,
+      "falla": true
+     },
+     {
+      "capa": "ambar",
+      "cuales": {
+       "azar": 0.26,
+       "semilla": 5,
+       "cols": [
+        -6,
+        8
+       ],
+       "filas": [
+        -10,
+        10
+       ],
+       "menos": [
+        [
+         0,
+         0
+        ],
+        [
+         1,
+         0
+        ]
+       ]
+      },
+      "inicio": 3,
+      "reparto": 1.6,
+      "dura": 0.22
+     }
+    ],
+    "calcas": [
+     {
+      "celda": [
+       0,
+       0
+      ],
+      "tipo": "texto",
+      "texto": "TÚ",
+      "graba": true,
+      "inicio": 4.15,
+      "dura": 0.9,
+      "color": "#fffaf0",
+      "brillo": 1.6,
+      "en": [
+       0.22,
+       0.03,
+       0.056
+      ],
+      "tam": [
+       0.5,
+       0.36
+      ]
+     }
+    ],
+    "tintes": {
+     "ambar": "#ffd0dc"
+    }
+   },
+   "dialogos": [
+    {
+     "personaje": "narrador",
+     "texto": "[playful curiosity, leaning in, ending with a soft, certain answer] ¿Ves esa luz de ahí?... Eres tú.",
+     "inicio": 0.05,
+     "sigue": true
+    },
+    {
+     "personaje": "narrador",
+     "texto": "[sincere, grateful, warm] Si ya me sigues, tu nombre está grabado en el cristal.",
+     "inicio": 2.75,
+     "sigue": true
+    },
+    {
+     "personaje": "narrador",
+     "texto": "[quiet, inviting, slower] Y si no, la tuya sigue vacía. Esperándote.",
+     "inicio": 6.35,
+     "sigue": true
+    }
+   ]
+  },
+  {
+   "id": "p05",
+   "escenario": "nave-estadio",
+   "duracion": 3.3,
+   "sonido": "nave",
+   "acabado": {},
+   "altura_subtitulos": 0.17,
+   "corte": 0,
+   "camara": {
+    "fov": 42,
+    "pulso": 0,
+    "desenfoque": 0.002,
+    "claves": [
+     {
+      "t": 0,
+      "pos": [
+       -80,
+       860,
+       2010
+      ],
+      "mira": [
+       -92,
+       40,
+       0
+      ]
+     },
+     {
+      "t": 1.9,
+      "pos": [
+       -76,
+       820,
+       1940
+      ],
+      "mira": [
+       -92,
+       35,
+       0
+      ]
+     },
+     {
+      "t": 3.3,
+      "pos": [
+       -60,
+       840,
+       2000
+      ],
+      "mira": [
+       -80,
+       140,
+       0
+      ]
+     }
+    ],
+    "cenida": true
+   },
+   "luces": [],
+   "ambiente": {},
+   "ruidos": [
+    {
+     "tipo": "cierre",
+     "t": 0.97,
+     "volumen": 0.3
+    },
+    {
+     "tipo": "motores",
+     "t": 1.75,
+     "dura": 1.5,
+     "volumen": 0.18
+    }
+   ],
+   "nave": {
+    "motores": [
+     {
+      "inicio": -1,
+      "fin": -0.5,
+      "a": 0.55
+     },
+     {
+      "inicio": 1.8,
+      "fin": 2.2,
+      "a": 1
+     }
+    ],
+    "luces": [
+     {
+      "modo": "cuenta",
+      "hasta": 1000,
+      "color": "dorado",
+      "inicio": -2,
+      "fin": -1
+     },
+     {
+      "modo": "cuenta",
+      "de": 1000,
+      "hasta": 10000,
+      "color": "dorado",
+      "inicio": 0.15,
+      "fin": 1.15
+     }
+    ],
+    "claves": [
+     {
+      "t": 0,
+      "pos": [
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "t": 1.9,
+      "pos": [
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "t": 3.3,
+      "pos": [
+       0,
+       190,
+       0
+      ]
+     }
+    ],
+    "tiembla": [
+     {
+      "inicio": 1.7,
+      "fin": 3.2,
+      "fuerza": 1.2
+     }
+    ]
+   },
+   "torre": {
+    "suelta": {
+     "inicio": 0.95,
+     "dura": 1
+    }
+   },
+   "estelas": {
+    "inicio": 1.9,
+    "fin": 4.2
+   },
+   "dialogos": [
+    {
+     "personaje": "narrador",
+     "texto": "[bold, epic, triumphant] A los diez mil se suelta la torre y despegamos.",
+     "inicio": 0,
+     "sigue": true,
+     "cifras": {
+      "diez mil": "10.000"
+     }
+    }
+   ]
+  },
+  {
+   "id": "p06",
+   "escenario": "nave-estadio",
+   "duracion": 2.25,
+   "sonido": "nave",
+   "acabado": {},
+   "altura_subtitulos": 0.17,
+   "corte": 0,
+   "camara": {
+    "fov": 42,
+    "pulso": 0,
+    "desenfoque": 0.002,
+    "claves": [
+     {
+      "t": 0,
+      "pos": [
+       0,
+       640,
+       1240
+      ],
+      "mira": [
+       0,
+       40,
+       0
+      ]
+     },
+     {
+      "t": 2.25,
+      "pos": [
+       0,
+       545,
+       1060
+      ],
+      "mira": [
+       0,
+       40,
+       0
+      ]
+     }
+    ],
+    "cenida": true
+   },
+   "luces": [],
+   "ambiente": {},
+   "ruidos": [
+    {
+     "tipo": "motores",
+     "t": 0,
+     "dura": 2.2,
+     "volumen": 0.07
+    }
+   ],
+   "orbita": {
+    "sol": [
+     -0.24,
+     0.02,
+     -1
+    ],
+    "tierra": null,
+    "rebote": [
+     0.1,
+     0.55,
+     0.6
+    ],
+    "color_abajo": "#3fd0d8",
+    "planetas": [
+     {
+      "pos": [
+       0,
+       -2300,
+       -5600
+      ],
+      "radio": 1750,
+      "giro": [
+       0.3,
+       0,
+       -0.16
+      ],
+      "anillos": {
+       "de": 1.3,
+       "a": 2
+      }
+     }
+    ]
+   },
+   "nave": {
+    "motores": [
+     {
+      "inicio": -1,
+      "fin": -0.5,
+      "a": 0.45
+     }
+    ],
+    "luces": [
+     {
+      "modo": "centro",
+      "color": "dorado",
+      "inicio": -3,
+      "fin": 0
+     }
+    ]
+   },
+   "dialogos": [
+    {
+     "personaje": "narrador",
+     "texto": "[awed, soaring, softening at the end] Y a los cien mil aterrizamos en un planeta que nunca ha pisado nadie.",
+     "inicio": 0,
+     "sigue": true,
+     "cifras": {
+      "cien mil": "100.000"
+     }
+    }
+   ]
+  },
+  {
+   "id": "p07",
+   "escenario": "desierto-cristales",
+   "duracion": 2.65,
+   "sala": "llano",
+   "sonido": "desierto",
+   "acabado": {
+    "saturacion": 1.3,
+    "contraste": 1.22,
+    "vineta": 0.1,
+    "brillo": 0.14,
+    "radio": 0.5
+   },
+   "altura_subtitulos": 0.17,
+   "corte": 0,
+   "camara": {
+    "fov": 50,
+    "pulso": 0.0012,
+    "desenfoque": 0.0009,
+    "claves": [
+     {
+      "t": 0,
+      "pos": [
+       1.6,
+       2.9,
+       9.2
+      ],
+      "mira": [
+       0.4,
+       5.4,
+       -30
+      ],
+      "foco": [
+       -8,
+       8,
+       -120
+      ]
+     },
+     {
+      "t": 1.4,
+      "pos": [
+       0.9,
+       2.7,
+       8.7
+      ],
+      "mira": [
+       0.25,
+       3.7,
+       -30
+      ],
+      "foco": [
+       -8,
+       8,
+       -120
+      ]
+     },
+     {
+      "t": 2.65,
+      "pos": [
+       0.4,
+       2.6,
+       8.2
+      ],
+      "mira": [
+       0.2,
+       3.4,
+       -30
+      ],
+      "foco": [
+       -8,
+       8,
+       -120
+      ]
+     }
+    ],
+    "cenida": true
+   },
+   "luces": [],
+   "ambiente": {
+    "dia": 1.05,
+    "sol": 1.05,
+    "azul": 0.4,
+    "fuego": 0,
+    "luces": 0.05
+   },
+   "ruidos": [
+    {
+     "tipo": "motores",
+     "t": 0,
+     "dura": 1.6,
+     "volumen": 0.1
+    }
+   ],
+   "espacio": {
+    "conjuntos": {
+     "nave": {
+      "ver": false
+     }
+    },
+    "estadio": {
+     "escala": 0.07,
+     "claves": [
+      {
+       "t": 0,
+       "pos": [
+        -12,
+        34,
+        -138
+       ]
+      },
+      {
+       "t": 1.5,
+       "pos": [
+        -12,
+        0,
+        -138
+       ]
+      }
+     ],
+     "luces": [
+      {
+       "modo": "todo",
+       "color": "dorado",
+       "inicio": -2,
+       "fin": -1
+      }
+     ],
+     "bruma": {
+      "color": "#c98d98",
+      "densidad": 0.002
+     },
+     "luz": {
+      "principal": 3,
+      "relleno": 0.8,
+      "suelo": 0.7
+     },
+     "reflejo": 0.8,
+     "motores": [
+      {
+       "inicio": -1,
+       "fin": -0.5,
+       "a": 0.8
+      },
+      {
+       "inicio": 1.35,
+       "fin": 1.75,
+       "a": 0
+      }
+     ]
+    },
+    "universo": {
+     "sol": [
+      0.16,
+      0.33,
+      -1
+     ],
+     "fuerza": 0.66,
+     "disco": 1.3,
+     "a": "#0f6f86"
+    },
+    "nubes": [
+     {
+      "en": [
+       -12,
+       0.2,
+       -134
+      ],
+      "inicio": 0.6,
+      "dura": 1.1,
+      "radio": 20,
+      "tam": 7,
+      "cuantas": 44,
+      "vida": 2.6,
+      "claro": "#f6d3c2",
+      "oscuro": "#c08a8c",
+      "alfa": 0.42,
+      "fuego": 0.15
+     }
+    ]
+   }
+  },
+  {
+   "id": "p08",
+   "escenario": "nave-estadio",
+   "duracion": 3.3,
+   "sonido": "nave",
+   "acabado": {},
+   "altura_subtitulos": 0.17,
+   "corte": 0,
+   "camara": {
+    "fov": 64,
+    "pulso": 0,
+    "desenfoque": 0.0009,
+    "claves": [
+     {
+      "t": 0,
+      "pos": [
+       -20,
+       112,
+       160
+      ],
+      "mira": [
+       -22,
+       26,
+       0
+      ]
+     },
+     {
+      "t": 3.3,
+      "pos": [
+       -26,
+       98,
+       138
+      ],
+      "mira": [
+       -28,
+       22,
+       0
+      ]
+     }
+    ],
+    "cenida": true,
+    "sacudidas": [
+     {
+      "t": 1.15,
+      "dura": 1.3,
+      "fuerza": 1.6
+     }
+    ]
+   },
+   "luces": [],
+   "ambiente": {},
+   "ruidos": [
+    {
+     "tipo": "estadio",
+     "t": 0,
+     "dura": 3.2,
+     "volumen": 0.08
+    },
+    {
+     "tipo": "chispazo",
+     "t": 1.2,
+     "volumen": 0.12
+    },
+    {
+     "tipo": "chispazo",
+     "t": 1.8,
+     "volumen": 0.12
+    },
+    {
+     "tipo": "gradas_fuera",
+     "t": 2.35,
+     "volumen": 0.25
+    }
+   ],
+   "orbita": {
+    "sol": [
+     -0.6,
+     0.6,
+     -1
+    ],
+    "luz": {
+     "principal": 0.2,
+     "relleno": 0.45,
+     "abajo": 0.2
+    }
+   },
+   "nave": {
+    "dentro": true,
+    "motores": [
+     {
+      "inicio": -1,
+      "fin": -0.5
+     }
+    ],
+    "luces": [
+     {
+      "modo": "cuenta",
+      "hasta": 1000,
+      "color": "dorado",
+      "inicio": -2,
+      "fin": -1
+     },
+     {
+      "modo": "todo",
+      "color": "apagado",
+      "inicio": 1.2,
+      "fin": 1.25
+     },
+     {
+      "modo": "cuenta",
+      "hasta": 1000,
+      "color": "dorado",
+      "inicio": 1.32,
+      "fin": 1.33
+     },
+     {
+      "modo": "todo",
+      "color": "apagado",
+      "inicio": 1.48,
+      "fin": 1.53
+     },
+     {
+      "modo": "cuenta",
+      "hasta": 1000,
+      "color": "dorado",
+      "inicio": 1.7,
+      "fin": 1.71
+     },
+     {
+      "modo": "todo",
+      "color": "apagado",
+      "inicio": 1.8,
+      "fin": 1.85
+     },
+     {
+      "modo": "cuenta",
+      "hasta": 1000,
+      "color": "dorado",
+      "inicio": 1.95,
+      "fin": 1.96
+     },
+     {
+      "modo": "todo",
+      "color": "apagado",
+      "inicio": 2.35,
+      "fin": 2.4
+     }
+    ],
+    "tiembla": [
+     {
+      "inicio": 1.1,
+      "fin": 2.5,
+      "fuerza": 0.5
+     }
+    ]
+   },
+   "dialogos": [
+    {
+     "personaje": "narrador",
+     "texto": "[suddenly low, confidential, ominous] Pero al encender los motores... ha pasado algo.",
+     "inicio": 0.02,
+     "sigue": true
+    }
+   ]
+  },
+  {
+   "id": "p09",
+   "escenario": "nave-estadio",
+   "duracion": 1.35,
+   "sonido": "nave",
+   "acabado": {},
+   "altura_subtitulos": 0.17,
+   "corte": 0,
+   "camara": {
+    "fov": 65,
+    "pulso": 0,
+    "desenfoque": 0.0009,
+    "claves": [
+     {
+      "t": 0,
+      "pos": [
+       -26,
+       98,
+       138
+      ],
+      "mira": [
+       -28,
+       22,
+       0
+      ]
+     },
+     {
+      "t": 1.35,
+      "pos": [
+       -20,
+       100,
+       112
+      ],
+      "mira": [
+       -10,
+       44,
+       0
+      ]
+     }
+    ],
+    "cenida": true
+   },
+   "luces": [],
+   "ambiente": {},
+   "ruidos": [
+    {
+     "tipo": "gradas_fuera",
+     "t": 0,
+     "volumen": 0.2
+    }
+   ],
+   "orbita": {
+    "sol": [
+     -0.6,
+     0.6,
+     -1
+    ],
+    "luz": {
+     "principal": 0.06,
+     "relleno": 0.1,
+     "abajo": 0.05
+    }
+   },
+   "nave": {
+    "cesped": 0,
+    "luces": [
+     {
+      "modo": "todo",
+      "color": "rojo",
+      "inicio": -0.05,
+      "fin": 0.12
+     }
+    ],
+    "dentro": true
+   },
+   "dialogos": [
+    {
+     "personaje": "narrador",
+     "texto": "[grave, slow, unsettling storytelling] La cápsula seiscientos sesenta y seis tenía tres barras. Con el temblor, se ha soltado una.",
+     "inicio": 0.05,
+     "sigue": true,
+     "cifras": {
+      "seiscientos sesenta y seis": "666"
+     }
+    }
+   ]
+  },
+  {
+   "id": "p10",
+   "escenario": "pared-capsulas",
+   "duracion": 16.2,
+   "sala": "pared",
+   "sonido": "nave",
+   "acabado": {
+    "saturacion": 1.12,
+    "contraste": 1.1,
+    "vineta": 0.3,
+    "brillo": 0.32,
+    "radio": 0.5
+   },
+   "altura_subtitulos": 0.17,
+   "corte": 0,
+   "camara": {
+    "fov": 36,
+    "pulso": 0.0012,
+    "desenfoque": 0.0035,
+    "reflejos": [
+     36.4,
+     7.32,
+     3.5
+    ],
+    "claves": [
+     {
+      "t": 0,
+      "pos": [
+       34.6,
+       6.3,
+       14
+      ],
+      "mira": [
+       35.3,
+       7,
+       0
+      ],
+      "foco": [
+       36.4,
+       7.32,
+       0.1
+      ]
+     },
+     {
+      "t": 1.1,
+      "pos": [
+       36.95,
+       7.75,
+       8.8
+      ],
+      "mira": [
+       36.3,
+       7.25,
+       0
+      ],
+      "foco": [
+       36.4,
+       7.32,
+       0.1
+      ]
+     },
+     {
+      "t": 2.9,
+      "pos": [
+       36.9,
+       7.65,
+       7.5
+      ],
+      "mira": [
+       36.35,
+       7.28,
+       0
+      ],
+      "foco": [
+       36.4,
+       7.32,
+       0.1
+      ]
+     },
+     {
+      "t": 4.3,
+      "pos": [
+       36.75,
+       7.55,
+       6.8
+      ],
+      "mira": [
+       36.3,
+       7.3,
+       0
+      ],
+      "foco": [
+       36.4,
+       7.32,
+       0.1
+      ]
+     },
+     {
+      "t": 5.2,
+      "pos": [
+       36.7,
+       7.55,
+       6.7
+      ],
+      "mira": [
+       36.28,
+       7.3,
+       0
+      ],
+      "foco": [
+       36.4,
+       7.32,
+       0.1
+      ]
+     },
+     {
+      "t": 6.3,
+      "pos": [
+       36.3,
+       7.48,
+       5.3
+      ],
+      "mira": [
+       36.02,
+       7.32,
+       0
+      ],
+      "foco": [
+       36.4,
+       7.32,
+       0.1
+      ]
+     },
+     {
+      "t": 7.1,
+      "pos": [
+       36.3,
+       7.48,
+       5.3
+      ],
+      "mira": [
+       36.02,
+       7.32,
+       0
+      ],
+      "foco": [
+       36.4,
+       7.32,
+       0.1
+      ]
+     },
+     {
+      "t": 8.5,
+      "pos": [
+       35.2,
+       8.8,
+       28.5
+      ],
+      "mira": [
+       33.1,
+       6.6,
+       0
+      ],
+      "foco": [
+       34,
+       7,
+       0.1
+      ]
+     },
+     {
+      "t": 12.3,
+      "pos": [
+       34.7,
+       8.6,
+       27.5
+      ],
+      "mira": [
+       33.1,
+       6.6,
+       0
+      ],
+      "foco": [
+       34,
+       7,
+       0.1
+      ]
+     },
+     {
+      "t": 14,
+      "pos": [
+       36.95,
+       7.6,
+       7.4
+      ],
+      "mira": [
+       36.35,
+       7.27,
+       0
+      ],
+      "foco": [
+       36.4,
+       7.32,
+       0.1
+      ]
+     },
+     {
+      "t": 16.2,
+      "pos": [
+       36.5,
+       7.45,
+       5
+      ],
+      "mira": [
+       36.15,
+       7.32,
+       0
+      ],
+      "foco": [
+       36.4,
+       7.32,
+       0.1
+      ]
+     }
+    ],
+    "cenida": true,
+    "sacudidas": [
+     {
+      "t": 3.25,
+      "dura": 1.2,
+      "fuerza": 1.2
+     },
+     {
+      "t": 4.45,
+      "dura": 0.7,
+      "fuerza": 2.4
+     },
+     {
+      "t": 6.2,
+      "dura": 0.35,
+      "fuerza": 1.2
+     },
+     {
+      "t": 15.05,
+      "dura": 1,
+      "fuerza": 1.1
+     }
+    ]
+   },
+   "luces": [],
+   "ambiente": {
+    "frio": 0.04,
+    "ambar": 1,
+    "rojo": 1.05
+   },
+   "efectos": [
+    {
+     "tipo": "luz",
+     "capa": "frio",
+     "a": 0.3,
+     "inicio": 7.2,
+     "fin": 8.4,
+     "mudo": true
+    },
+    {
+     "tipo": "luz",
+     "capa": "rojo",
+     "a": 0.95,
+     "inicio": 7.2,
+     "fin": 8.4,
+     "mudo": true
+    },
+    {
+     "tipo": "luz",
+     "capa": "frio",
+     "a": 0.04,
+     "inicio": 12.4,
+     "fin": 13.6,
+     "mudo": true
+    },
+    {
+     "tipo": "luz",
+     "capa": "rojo",
+     "a": 1.05,
+     "inicio": 12.4,
+     "fin": 13.6,
+     "mudo": true
+    }
+   ],
+   "ruidos": [
+    {
+     "tipo": "cierre",
+     "t": 3.25,
+     "volumen": 0.12
+    },
+    {
+     "tipo": "cierre",
+     "t": 3.6,
+     "volumen": 0.15
+    },
+    {
+     "tipo": "cierre",
+     "t": 3.95,
+     "volumen": 0.18
+    },
+    {
+     "tipo": "cierre",
+     "t": 4.45,
+     "volumen": 0.45
+    },
+    {
+     "tipo": "cierre",
+     "t": 15.05,
+     "volumen": 0.25
+    },
+    {
+     "tipo": "cierre",
+     "t": 15.45,
+     "volumen": 0.28
+    },
+    {
+     "tipo": "golpe",
+     "t": 6.2,
+     "volumen": 0.22
+    },
+    {
+     "tipo": "golpe",
+     "t": 14.7,
+     "volumen": 0.5
+    }
+   ],
+   "espacio": {
+    "dentro": [
+     {
+      "celda": [
+       14,
+       6
+      ],
+      "color": "#ff0f08",
+      "nivel": 0.7,
+      "rojo": 1.7,
+      "inicio": -1,
+      "dura": 0.8,
+      "late": true
+     }
+    ],
+    "calcas": [
+     {
+      "celda": [
+       14,
+       6
+      ],
+      "tipo": "texto",
+      "texto": "666",
+      "color": "#ff2a1c",
+      "brillo": 2.6,
+      "en": [
+       0.255,
+       0.03,
+       0.056
+      ],
+      "tam": [
+       0.43,
+       0.225
+      ],
+      "inicio": -1,
+      "dura": 0.5
+     },
+     {
+      "celda": [
+       14,
+       6
+      ],
+      "tipo": "mano",
+      "color": "#140102",
+      "en": [
+       -0.665,
+       0.01,
+       0.056
+      ],
+      "tam": [
+       0.235,
+       0.32
+      ],
+      "inclina": 12,
+      "inicio": -1,
+      "dura": 0.1
+     },
+     {
+      "celda": [
+       14,
+       6
+      ],
+      "tipo": "mano",
+      "color": "#140102",
+      "en": [
+       -0.265,
+       -0.04,
+       0.057
+      ],
+      "tam": [
+       0.235,
+       0.32
+      ],
+      "inclina": -10,
+      "espejo": true,
+      "inicio": -1,
+      "dura": 0.1
+     },
+     {
+      "celda": [
+       14,
+       6
+      ],
+      "tipo": "ojos",
+      "en": [
+       -0.468,
+       0.02,
+       -0.05
+      ],
+      "tam": [
+       0.3,
+       0.2
+      ],
+      "inicio": 14.7,
+      "dura": 0.16,
+      "parpadea": 15.35
+     },
+     {
+      "celda": [
+       14,
+       6
+      ],
+      "tipo": "mano",
+      "color": "#140102",
+      "en": [
+       -0.9,
+       -0.02,
+       0.058
+      ],
+      "tam": [
+       0.235,
+       0.32
+      ],
+      "inclina": -14,
+      "inicio": 6.2,
+      "dura": 0.1
+     }
+    ],
+    "barras": {
+     "celda": [
+      14,
+      6
+     ],
+     "inicio": -5,
+     "cada": 0.14,
+     "en": [
+      -0.86,
+      -0.055,
+      0.56
+     ],
+     "salta": [
+      {
+       "barra": 0,
+       "t": 4.45
+      }
+     ],
+     "golpes": [
+      {
+       "barra": 0,
+       "t": 3.25,
+       "fuerza": 0.6
+      },
+      {
+       "barra": 1,
+       "t": 3.25,
+       "fuerza": 0.6
+      },
+      {
+       "barra": 2,
+       "t": 3.25,
+       "fuerza": 0.6
+      },
+      {
+       "barra": 0,
+       "t": 3.6,
+       "fuerza": 0.8
+      },
+      {
+       "barra": 1,
+       "t": 3.6,
+       "fuerza": 0.8
+      },
+      {
+       "barra": 2,
+       "t": 3.6,
+       "fuerza": 0.8
+      },
+      {
+       "barra": 0,
+       "t": 3.95,
+       "fuerza": 1
+      },
+      {
+       "barra": 1,
+       "t": 3.95,
+       "fuerza": 1
+      },
+      {
+       "barra": 2,
+       "t": 3.95,
+       "fuerza": 1
+      },
+      {
+       "barra": 0,
+       "t": 4.25,
+       "fuerza": 1.3
+      },
+      {
+       "barra": 1,
+       "t": 4.25,
+       "fuerza": 1.3
+      },
+      {
+       "barra": 2,
+       "t": 4.25,
+       "fuerza": 1.3
+      },
+      {
+       "barra": 1,
+       "t": 6.2,
+       "fuerza": 0.9
+      },
+      {
+       "barra": 1,
+       "t": 15.05,
+       "fuerza": 1.6
+      },
+      {
+       "barra": 1,
+       "t": 15.45,
+       "fuerza": 2
+      },
+      {
+       "barra": 1,
+       "t": 15.85,
+       "fuerza": 1.6
+      }
+     ]
+    },
+    "botones": {
+     "titulo": "Elige en comentarios",
+     "altura": 0.52,
+     "inicio": 8.5,
+     "fuera": 12.2,
+     "lista": [
+      {
+       "texto": "ABRIRLA",
+       "icono": "abrir",
+       "color": [
+        "#3f8cf0",
+        "#1b56b4"
+       ],
+       "t": 9
+      },
+      {
+       "texto": "VIGILARLA",
+       "icono": "ojo",
+       "color": [
+        "#f09a35",
+        "#c05f10"
+       ],
+       "t": 9.8
+      },
+      {
+       "texto": "SOLTARLA",
+       "icono": "soltar",
+       "color": [
+        "#e8434a",
+        "#a3161f"
+       ],
+       "t": 10.95
+      }
+     ]
+    }
+   },
+   "dialogos": [
+    {
+     "personaje": "narrador",
+     "texto": "[chilling whisper, very slow] Desde dentro.",
+     "inicio": 5.5,
+     "sigue": true
+    },
+    {
+     "personaje": "narrador",
+     "texto": "[conspiratorial, inviting, unhurried list] Dime en comentarios qué hacemos: abrirla, vigilarla o soltarla al espacio.",
+     "inicio": 7,
+     "sigue": true
+    },
+    {
+     "personaje": "narrador",
+     "texto": "[urgent, low, tense] Sígueme y coge tu cápsula antes de que se suelte la segunda.",
+     "inicio": 12.4,
+     "sigue": true
+    }
+   ]
+  },
+  {
+   "id": "p11",
+   "escenario": "espacio-movil",
+   "duracion": 3.35,
+   "sala": "vacio",
+   "sonido": "nave",
+   "acabado": {
+    "saturacion": 1.12,
+    "contraste": 1.1,
+    "vineta": 0.3,
+    "brillo": 0.32,
+    "radio": 0.5
+   },
+   "altura_subtitulos": 0.17,
+   "corte": 0,
+   "camara": {
+    "fov": 36,
+    "pulso": 0.0012,
+    "desenfoque": 0,
+    "claves": [
+     {
+      "t": 0,
+      "pos": [
+       0.055,
+       0.012,
+       0.36
+      ],
+      "mira": [
+       0.004,
+       0.004,
+       0
+      ],
+      "foco": [
+       0,
+       0,
+       0
+      ],
+      "inclina": -3
+     },
+     {
+      "t": 1.7,
+      "pos": [
+       0.02,
+       0.004,
+       0.345
+      ],
+      "mira": [
+       0,
+       0.004,
+       0
+      ],
+      "foco": [
+       0,
+       0,
+       0
+      ],
+      "inclina": -1
+     },
+     {
+      "t": 3.35,
+      "pos": [
+       -0.035,
+       0,
+       0.335
+      ],
+      "mira": [
+       0,
+       0.004,
+       0
+      ],
+      "foco": [
+       0,
+       0,
+       0
+      ],
+      "inclina": 1
+     }
+    ],
+    "cenida": true
+   },
+   "luces": [],
+   "ambiente": {
+    "sol": 1
+   },
+   "espacio": {
+    "universo": {
+     "sol": [
+      1,
+      0.3,
+      -0.35
+     ],
+     "fuerza": 1.15,
+     "b": "#2450b8",
+     "c": "#6a2f8a"
+    }
+   },
+   "objetos": [
+    {
+     "objeto": "movil",
+     "en": "mundo",
+     "pantalla": {
+      "tipo": "compartir",
+      "fotos": [
+       "nave-estadio.jpg",
+       "capsulas-apagadas.jpg",
+       "capsulas-encendidas.jpg"
+      ],
+      "panel": -0.5,
+      "elige": 0.55,
+      "envia": 1.15,
+      "pasa": [
+       {
+        "t": 1.55,
+        "foto": 1
+       },
+       {
+        "t": 2,
+        "foto": 2,
+        "dura": 0.35
+       }
+      ]
+     },
+     "claves": [
+      {
+       "t": 0,
+       "pos": [
+        0,
+        0,
+        0
+       ],
+       "giro": [
+        0,
+        0,
+        0
+       ]
+      }
+     ]
+    }
+   ],
+   "dialogos": [
+    {
+     "personaje": "narrador",
+     "texto": "[warm again, friendly, smiling] Y mándaselo a un amigo para que se suba a bordo contigo.",
+     "inicio": 0.05,
+     "sigue": true
+    }
+   ]
+  },
+  {
+   "id": "p12",
+   "escenario": "nave-estadio",
+   "duracion": 3.6,
+   "sonido": "nave",
+   "acabado": {},
+   "altura_subtitulos": 0.17,
+   "corte": 0,
+   "camara": {
+    "fov": 42,
+    "pulso": 0,
+    "desenfoque": 0,
+    "claves": [
+     {
+      "t": 0,
+      "pos": [
+       -420,
+       820,
+       1750
+      ],
+      "mira": [
+       -40,
+       90,
+       0
+      ]
+     },
+     {
+      "t": 3.6,
+      "pos": [
+       -760,
+       1420,
+       2950
+      ],
+      "mira": [
+       -60,
+       120,
+       0
+      ]
+     }
+    ],
+    "cenida": true
+   },
+   "luces": [],
+   "ambiente": {},
+   "espacio": {
+    "fundido": {
+     "inicio": 2.95,
+     "dura": 0.6,
+     "color": "#000"
+    }
+   },
+   "orbita": {
+    "sol": [
+     -0.9,
+     0.5,
+     -1
+    ],
+    "tierra": null,
+    "luz": {
+     "principal": 2.2,
+     "abajo": 0.5
+    }
+   },
+   "nave": {
+    "motores": [
+     {
+      "inicio": -1,
+      "fin": -0.5
+     }
+    ],
+    "luces": [
+     {
+      "modo": "cuenta",
+      "hasta": 1000,
+      "color": "dorado",
+      "inicio": -2,
+      "fin": -1
+     }
+    ],
+    "puntos": [
+     {
+      "capsula": [
+       199,
+       585
+      ],
+      "inicio": 1.5,
+      "tam": 130,
+      "periodo": 0.5
+     }
+    ],
+    "tiembla": [
+     {
+      "inicio": -1,
+      "fuerza": 0.8
+     }
+    ]
+   },
+   "torre": true
+  }
+ ]
+}

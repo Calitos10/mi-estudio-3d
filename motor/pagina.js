@@ -76,6 +76,7 @@ window.dibujar = t => {
   const tiembla = i => n * (Math.sin(t * 1.7 + fases[i]) + .5 * Math.sin(t * 3.9 + fases[i + 3]));
   c.position.copy(q0.pos).add(new T.Vector3(tiembla(0), tiembla(1), 0));
   c.lookAt(q0.mira.clone().add(new T.Vector3(tiembla(2) * .5, 0, 0))); if (q0.inclina) c.rotateZ(q0.inclina * Math.PI / 180); if (c.fov !== q0.fov) { c.fov = q0.fov; c.updateProjectionMatrix(); }
+  for (const x of plano.camara.sacudidas ?? []) { const u = t - x.t; if (u < 0 || u > (x.dura ?? .5)) continue; const a = (x.fuerza ?? 1) * .006 * (1 - u / (x.dura ?? .5)) ** 1.5; c.rotateX(a * Math.sin(u * 83 + 1)); c.rotateY(a * Math.sin(u * 71)); c.rotateZ(a * .7 * Math.sin(u * 59 + 2)); } // golpe o temblor: gira la cámara unas décimas de grado
   if (cine?.lente) { const f = q0.foco; c.updateMatrixWorld(); cine.lente.foco = Math.max(.12, f ? (f.length === 3 ? -v(f).applyMatrix4(c.matrixWorldInverse).z : f[0]) : c.position.distanceTo(q0.mira)); }
   for (const q of Object.values(piezas)) { q.g.quaternion.identity(); q.g.position.copy(q.centro); q.g.visible = !q.oculta; }
   for (const a of plano.acciones ?? []) { const q = piezas[a.pieza]; if (a.tipo === 'ocultar' || a.tipo === 'mostrar') { if (t >= a.inicio) q.g.visible = a.tipo === 'mostrar'; continue; } if (a.tipo === 'deslizar') { q.g.position.addScaledVector(v(a.mueve), suave((t - a.inicio) / (a.fin - a.inicio))); continue; } q.g.quaternion.multiply(new T.Quaternion().setFromAxisAngle(q.eje, a.grados * Math.PI / 180 * suave((t - a.inicio) / (a.fin - a.inicio)))); }
