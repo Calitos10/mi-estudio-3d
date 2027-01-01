@@ -55,7 +55,7 @@ window.preparar = async ({ plano: p, escenario: e, objetos = {}, actores = {}, t
   fases = Array.from({ length: 6 }, () => azar() * Math.PI * 2);
   if (!cine) return;
   if (e.vivo) { cine.mundo = await (e.vivo === 'mar' ? crearMar(r, s, e, p, azar) : e.vivo === 'ciudad' ? crearCiudad(r, s, e, p, azar, { objetos, actores, semilla }) : crearOrbita(r, s, e, p, azar)); s.environmentIntensity = e.reflejo ?? .75; if (p.espacio?.fundido) cine.fundido = crearFundido(p.espacio.fundido, w, h); } else await montarEspacio(e, p, objetos, azar, w, h);
-  s.add(c); cine.lente = p.camara.desenfoque ? { fuerza: p.camara.desenfoque, foco: 1, luces: !!p.espacio, cieloNitido: !!e.vivo } : null; cine.acabado = crearAcabado(r, s, c, { ...e.acabado, ...p.acabado }, w, h, cine.lente);
+  s.add(c); cine.lente = p.camara.desenfoque ? { fuerza: p.camara.desenfoque, foco: 1, luces: !!p.espacio, cieloNitido: !!e.vivo, fino: e.vivo === 'mar' } : null; cine.acabado = crearAcabado(r, s, c, { ...e.acabado, ...p.acabado }, w, h, cine.lente);
   cine.humos = (e.humos ?? []).map(crearHumo); cine.humos.forEach(h => s.add(h.o));
   cine.extras = [e.cielo && crearCielo(e.cielo, cine.uni.niveles), e.prisma && crearPrisma(e.prisma, p.rayos), p.fotones && crearFotones(p.fotones, azar)].filter(Boolean); cine.extras.forEach(x => s.add(x.o)); cine.sueltos = cine.extras.slice(e.cielo ? 1 : 0).map(x => x.o);
   if (p.polvo) { cine.polvo = crearPolvo(azar, encuadre(p.duracion / 2).mira); s.add(cine.polvo.o); }

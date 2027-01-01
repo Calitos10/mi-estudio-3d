@@ -5,10 +5,8 @@
  "semilla": 11,
  "ritmo_voz": 1.08,
  "musica": {
-  "calla": "p05",
-  "fuerza": {
-   "p01": 1
-  }
+  "mengua": "p04",
+  "calla": "p05"
  },
  "portada": {
   "plano": "p06",
@@ -46,7 +44,7 @@
    "plano": "libre",
    "escenario": "mar",
    "pulso": 0,
-   "dura": 4.8,
+   "dura": 5.0,
    "fov": 45,
    "desenfoque": 0.0015,
    "claves": [
@@ -90,7 +88,7 @@
      ]
     },
     {
-     "t": 4.8,
+     "t": 5.0,
      "pos": [
       0.55,
       0.72,
@@ -140,13 +138,54 @@
      "inicio": 0,
      "sigue": true
     }
+   ],
+   "ruidos": [
+    {
+     "tipo": "oleaje",
+     "t": 0,
+     "dura": 5.05,
+     "volumen": 0.2
+    },
+    {
+     "tipo": "oleaje",
+     "t": 1.9,
+     "dura": 3.15,
+     "volumen": 0.18
+    },
+    {
+     "tipo": "cruje",
+     "t": 0.02,
+     "dura": 0.5,
+     "volumen": 0.1,
+     "madera": true
+    },
+    {
+     "tipo": "cruje",
+     "t": 2.7,
+     "dura": 0.7,
+     "volumen": 0.1,
+     "madera": true
+    },
+    {
+     "tipo": "goteo",
+     "t": 3.3,
+     "dura": 1.7,
+     "volumen": 0.1,
+     "n": 4
+    },
+    {
+     "tipo": "cruje",
+     "t": 4.25,
+     "dura": 0.5,
+     "volumen": 0.09
+    }
    ]
   },
   {
    "plano": "libre",
    "escenario": "mar",
    "pulso": 0,
-   "dura": 4.6,
+   "dura": 4.4,
    "fov": 42,
    "desenfoque": 0.006,
    "claves": [
@@ -189,7 +228,7 @@
      ]
     },
     {
-     "t": 4.6,
+     "t": 4.4,
      "pos": [
       0.75,
       -4.1,
@@ -256,7 +295,7 @@
        "v": 4.4
       },
       {
-       "t": 4.6,
+       "t": 4.4,
        "v": 11.4
       }
      ],
@@ -337,13 +376,115 @@
      "inicio": 0,
      "sigue": true
     }
+   ],
+   "ruidos": [
+    {
+     "tipo": "zambullida",
+     "t": 0,
+     "dura": 1.5,
+     "volumen": 0.3
+    },
+    {
+     "tipo": "sumergido",
+     "t": 0,
+     "dura": 4.4,
+     "volumen": 0.2
+    },
+    {
+     "tipo": "burbujas",
+     "t": 0.1,
+     "dura": 2.6,
+     "volumen": 0.16,
+     "n": 9
+    },
+    {
+     "tipo": "roce",
+     "t": 0,
+     "dura": 1.0,
+     "volumen": 0.22
+    },
+    {
+     "tipo": "cruje",
+     "t": 0.75,
+     "dura": 0.55,
+     "volumen": 0.26
+    },
+    {
+     "tipo": "chapas",
+     "t": 1.28,
+     "dura": 0.1,
+     "volumen": 0.2,
+     "n": 1
+    },
+    {
+     "tipo": "grabado",
+     "t": 1.35,
+     "dura": 0.72,
+     "volumen": 0.07
+    },
+    {
+     "tipo": "chapas",
+     "t": 2.35,
+     "dura": 0.1,
+     "volumen": 0.13,
+     "n": 1,
+     "hz": 1750
+    },
+    {
+     "tipo": "chapas",
+     "t": 2.75,
+     "dura": 0.1,
+     "volumen": 0.13,
+     "n": 1,
+     "hz": 1860
+    },
+    {
+     "tipo": "chapas",
+     "t": 3.05,
+     "dura": 0.1,
+     "volumen": 0.12,
+     "n": 1,
+     "hz": 1960
+    },
+    {
+     "tipo": "chapas",
+     "t": 3.3,
+     "dura": 0.1,
+     "volumen": 0.12,
+     "n": 1,
+     "hz": 2090
+    },
+    {
+     "tipo": "chapas",
+     "t": 3.5,
+     "dura": 0.1,
+     "volumen": 0.11,
+     "n": 1,
+     "hz": 2210
+    },
+    {
+     "tipo": "chapas",
+     "t": 3.7,
+     "dura": 0.1,
+     "volumen": 0.11,
+     "n": 1,
+     "hz": 2340
+    },
+    {
+     "tipo": "chapas",
+     "t": 3.85,
+     "dura": 0.1,
+     "volumen": 0.1,
+     "n": 1,
+     "hz": 2480
+    }
    ]
   },
   {
    "plano": "libre",
    "escenario": "mar",
    "pulso": 0,
-   "dura": 3.2,
+   "dura": 3.0,
    "fov": 36,
    "desenfoque": 0.01,
    "claves": [
@@ -386,7 +527,7 @@
      ]
     },
     {
-     "t": 3.2,
+     "t": 3.0,
      "pos": [
       0.0,
       -6.09,
@@ -450,16 +591,16 @@
          "v": -205
         },
         {
-         "t": 1.35,
+         "t": 1.15,
          "v": 8
         },
         {
-         "t": 1.9,
+         "t": 1.6,
          "v": 0
         }
        ],
        "graba": [
-        1.95,
+        1.6,
         0.5
        ]
       }
@@ -469,9 +610,58 @@
    "dialogos": [
     {
      "personaje": "narrador",
-     "texto": "[playful curiosity, leaning in] ¿Quién ata el siguiente?... [deep, calm, certain statement, falling tone] Tú.",
+     "texto": "[playful] ¿Quién ata el siguiente? [pause] [deep, serious statement] Tú.",
      "inicio": 0,
      "sigue": true
+    }
+   ],
+   "ruidos": [
+    {
+     "tipo": "sumergido",
+     "t": 0,
+     "dura": 3.0,
+     "volumen": 0.18
+    },
+    {
+     "tipo": "burbujas",
+     "t": 0,
+     "dura": 2.8,
+     "volumen": 0.11,
+     "n": 6
+    },
+    {
+     "tipo": "cruje",
+     "t": 0.1,
+     "dura": 0.9,
+     "volumen": 0.12
+    },
+    {
+     "tipo": "chapas",
+     "t": 0.05,
+     "dura": 0.1,
+     "volumen": 0.12,
+     "n": 1
+    },
+    {
+     "tipo": "chapas",
+     "t": 1.12,
+     "dura": 0.18,
+     "volumen": 0.14,
+     "n": 2
+    },
+    {
+     "tipo": "grabado",
+     "t": 1.6,
+     "dura": 0.5,
+     "volumen": 0.09
+    },
+    {
+     "tipo": "chapas",
+     "t": 2.12,
+     "dura": 0.1,
+     "volumen": 0.12,
+     "n": 1,
+     "hz": 1250
     }
    ]
   },
@@ -481,7 +671,7 @@
    "pulso": 0,
    "dura": 12.4,
    "fov": 52,
-   "desenfoque": 0.0025,
+   "desenfoque": 0.0014,
    "claves": [
     {
      "t": 0,
@@ -522,39 +712,39 @@
     {
      "t": 5.0,
      "pos": [
-      1.5,
+      1.45,
       1.5,
       3.1
      ],
      "mira": [
-      0.66,
-      -0.9,
+      0.36,
+      -0.95,
       -2
      ],
      "fov": 60,
      "foco": [
-      -0.121,
-      -3.133,
-      -6.744
+      0.712,
+      -0.158,
+      -0.352
      ]
     },
     {
      "t": 7.4,
      "pos": [
-      1.2,
+      1.15,
       1.0,
       3.3
      ],
      "mira": [
-      0.72,
-      -0.5,
+      0.42,
+      -0.55,
       -2
      ],
      "fov": 60,
      "foco": [
-      0.071,
-      -2.527,
-      -9.161
+      0.613,
+      -0.141,
+      -0.601
      ]
     },
     {
@@ -738,11 +928,11 @@
       },
       {
        "t": 2.1,
-       "v": 4.4
+       "v": 3.5
       },
       {
        "t": 12.4,
-       "v": 4.4
+       "v": 3.5
       }
      ],
      "lado": 0.6
@@ -786,7 +976,7 @@
     },
     "pecio": {
      "pos": [
-      6.2,
+      3.4,
       -54,
       -21
      ],
@@ -1037,11 +1227,11 @@
        "v": 8
       },
       {
-       "t": 1.2,
-       "v": 300
+       "t": 1.1,
+       "v": 330
       },
       {
-       "t": 3.0,
+       "t": 2.7,
        "v": 1000
       },
       {
@@ -1090,13 +1280,64 @@
       "once mil": "11.000"
      }
     }
+   ],
+   "ruidos": [
+    {
+     "tipo": "sumergido",
+     "t": 0,
+     "dura": 5.2,
+     "volumen": 0.18
+    },
+    {
+     "tipo": "burbujas",
+     "t": 0,
+     "dura": 2.6,
+     "volumen": 0.08,
+     "n": 5
+    },
+    {
+     "tipo": "roce",
+     "t": 0.2,
+     "dura": 11.6,
+     "volumen": 0.05
+    },
+    {
+     "tipo": "clic",
+     "t": 2.0,
+     "dura": 0.3,
+     "volumen": 0.12
+    },
+    {
+     "tipo": "fosa",
+     "t": 2.4,
+     "dura": 10.0,
+     "volumen": 0.13
+    },
+    {
+     "tipo": "casco",
+     "t": 4.6,
+     "dura": 2.3,
+     "volumen": 0.2
+    },
+    {
+     "tipo": "casco",
+     "t": 6.6,
+     "dura": 1.5,
+     "volumen": 0.1
+    },
+    {
+     "tipo": "sumergido",
+     "t": 8.0,
+     "dura": 4.4,
+     "volumen": 0.1
+    }
    ]
   },
   {
    "plano": "libre",
    "escenario": "mar",
    "pulso": 0,
-   "dura": 3.0,
+   "dura": 2.9,
    "fov": 42,
    "desenfoque": 0.004,
    "claves": [
@@ -1249,13 +1490,29 @@
      "inicio": 0.5,
      "sigue": true
     }
+   ],
+   "ruidos": [
+    {
+     "tipo": "arena",
+     "t": 0.45,
+     "dura": 2.2,
+     "volumen": 0.34
+    },
+    {
+     "tipo": "chapas",
+     "t": 0.62,
+     "dura": 0.2,
+     "volumen": 0.05,
+     "n": 2,
+     "hz": 1300
+    }
    ]
   },
   {
    "plano": "libre",
    "escenario": "mar",
    "pulso": 0,
-   "dura": 8.2,
+   "dura": 9.5,
    "fov": 44,
    "desenfoque": 0.0025,
    "claves": [
@@ -1286,11 +1543,11 @@
      ]
     },
     {
-     "t": 8.2,
+     "t": 9.5,
      "pos": [
       0.85,
       2.0,
-      3.3
+      3.25
      ],
      "mira": [
       0,
@@ -1314,11 +1571,11 @@
      "fuerza": [
       {
        "t": 0,
-       "v": 7
+       "v": 4.6
       },
       {
        "t": 3.3,
-       "v": 3.6
+       "v": 2.3
       }
      ],
      "lado": 0.75
@@ -1338,11 +1595,11 @@
        "v": -4.6
       },
       {
-       "t": 3.6,
+       "t": 3.5,
        "v": -1.3
       },
       {
-       "t": 8.2,
+       "t": 9.5,
        "v": -1.3
       }
      ],
@@ -1352,11 +1609,11 @@
        "v": 0.05
       },
       {
-       "t": 3.6,
+       "t": 3.5,
        "v": 0.05
       },
       {
-       "t": 5.3,
+       "t": 5.2,
        "v": 0.012
       }
      ],
@@ -1366,15 +1623,15 @@
      "nombre0": 4,
      "tirones": [
       {
-       "t": 5.7,
+       "t": 7.15,
        "fuerza": 0.3
       },
       {
-       "t": 6.5,
+       "t": 7.9,
        "fuerza": 0.3
       },
       {
-       "t": 7.3,
+       "t": 8.7,
        "fuerza": 0.38
       }
      ]
@@ -1420,7 +1677,7 @@
     },
     "nubes": [
      {
-      "t": 5.72,
+      "t": 7.17,
       "pos": [
        0.9,
        0,
@@ -1431,7 +1688,7 @@
       "fuerza": 0.09
      },
      {
-      "t": 6.52,
+      "t": 7.92,
       "pos": [
        -0.9,
        0,
@@ -1442,7 +1699,7 @@
       "fuerza": 0.09
      },
      {
-      "t": 7.32,
+      "t": 8.72,
       "pos": [
        0.2,
        0,
@@ -1460,7 +1717,7 @@
        "v": 11000
       },
       {
-       "t": 3.6,
+       "t": 3.5,
        "v": 11004
       }
      ],
@@ -1478,8 +1735,103 @@
     {
      "personaje": "narrador",
      "texto": "[chilling whisper, slow, long pause between sentences] Y luego tiraron. Tres veces.",
-     "inicio": 3.75,
+     "inicio": 3.35,
      "sigue": true
+    }
+   ],
+   "ruidos": [
+    {
+     "tipo": "fosa",
+     "t": 0.2,
+     "dura": 7.2,
+     "volumen": 0.1
+    },
+    {
+     "tipo": "roce",
+     "t": 0,
+     "dura": 3.5,
+     "volumen": 0.16
+    },
+    {
+     "tipo": "cruje",
+     "t": 3.15,
+     "dura": 0.45,
+     "volumen": 0.2
+    },
+    {
+     "tipo": "tiron",
+     "t": 7.15,
+     "dura": 1.5,
+     "volumen": 0.5
+    },
+    {
+     "tipo": "chapas",
+     "t": 7.18,
+     "dura": 0.5,
+     "volumen": 0.2,
+     "n": 9
+    },
+    {
+     "tipo": "cruje",
+     "t": 7.17,
+     "dura": 0.22,
+     "volumen": 0.25
+    },
+    {
+     "tipo": "arena",
+     "t": 7.2,
+     "dura": 2.2,
+     "volumen": 0.1
+    },
+    {
+     "tipo": "tiron",
+     "t": 7.9,
+     "dura": 1.5,
+     "volumen": 0.5
+    },
+    {
+     "tipo": "chapas",
+     "t": 7.93,
+     "dura": 0.5,
+     "volumen": 0.2,
+     "n": 9
+    },
+    {
+     "tipo": "cruje",
+     "t": 7.92,
+     "dura": 0.22,
+     "volumen": 0.25
+    },
+    {
+     "tipo": "arena",
+     "t": 7.95,
+     "dura": 2.2,
+     "volumen": 0.1
+    },
+    {
+     "tipo": "tiron",
+     "t": 8.7,
+     "dura": 1.5,
+     "volumen": 0.62
+    },
+    {
+     "tipo": "chapas",
+     "t": 8.73,
+     "dura": 0.5,
+     "volumen": 0.2,
+     "n": 9
+    },
+    {
+     "tipo": "cruje",
+     "t": 8.72,
+     "dura": 0.22,
+     "volumen": 0.25
+    },
+    {
+     "tipo": "arena",
+     "t": 8.75,
+     "dura": 2.2,
+     "volumen": 0.1
     }
    ]
   },
@@ -1487,7 +1839,7 @@
    "plano": "libre",
    "escenario": "mar",
    "pulso": 0,
-   "dura": 5.2,
+   "dura": 4.8,
    "fov": 52,
    "desenfoque": 0.0015,
    "claves": [
@@ -1505,7 +1857,7 @@
      ]
     },
     {
-     "t": 5.2,
+     "t": 4.8,
      "pos": [
       3.05,
       0.62,
@@ -1543,11 +1895,11 @@
        "v": 10
       },
       {
-       "t": 3.2,
+       "t": 3.0,
        "v": 17
       },
       {
-       "t": 5.2,
+       "t": 4.8,
        "v": 18
       }
      ],
@@ -1557,7 +1909,7 @@
        "v": 0.02
       },
       {
-       "t": 3.2,
+       "t": 3.0,
        "v": 0.05
       }
      ]
@@ -1574,7 +1926,7 @@
     "botones": {
      "titulo": "Elige en comentarios",
      "altura": 0.6,
-     "inicio": 2.9,
+     "inicio": 3.0,
      "lista": [
       {
        "texto": "SUBIRLA",
@@ -1583,7 +1935,7 @@
         "#ffb02e",
         "#d97706"
        ],
-       "t": 0.95
+       "t": 1.05
       },
       {
        "texto": "MÁS CUERDA",
@@ -1592,7 +1944,7 @@
         "#3f8dff",
         "#1747b8"
        ],
-       "t": 1.9
+       "t": 2.0
       }
      ]
     }
@@ -1604,13 +1956,59 @@
      "inicio": 0,
      "sigue": true
     }
+   ],
+   "ruidos": [
+    {
+     "tipo": "oleaje",
+     "t": 0,
+     "dura": 4.85,
+     "volumen": 0.27
+    },
+    {
+     "tipo": "cruje",
+     "t": 0.05,
+     "dura": 0.7,
+     "volumen": 0.16
+    },
+    {
+     "tipo": "plop",
+     "t": 1.05,
+     "dura": 0.2,
+     "volumen": 0.12
+    },
+    {
+     "tipo": "plop",
+     "t": 2.0,
+     "dura": 0.2,
+     "volumen": 0.12
+    },
+    {
+     "tipo": "cruje",
+     "t": 2.15,
+     "dura": 1.1,
+     "volumen": 0.24,
+     "madera": true
+    },
+    {
+     "tipo": "cruje",
+     "t": 2.5,
+     "dura": 0.6,
+     "volumen": 0.16
+    },
+    {
+     "tipo": "goteo",
+     "t": 3.0,
+     "dura": 1.7,
+     "volumen": 0.08,
+     "n": 4
+    }
    ]
   },
   {
    "plano": "libre",
    "escenario": "mar",
    "pulso": 0,
-   "dura": 4.6,
+   "dura": 4.4,
    "fov": 40,
    "desenfoque": 0.005,
    "claves": [
@@ -1628,7 +2026,7 @@
      ]
     },
     {
-     "t": 4.6,
+     "t": 4.4,
      "pos": [
       0.25,
       0.6,
@@ -1658,6 +2056,8 @@
      "farol": 0.6,
      "escora": 6
     },
+    "contra": 0.32,
+    "calida": 0.22,
     "gotas": {
      "n": 80
     },
@@ -1699,8 +2099,8 @@
        "v": -5.0
       },
       {
-       "t": 4.6,
-       "v": -6.8
+       "t": 4.4,
+       "v": -6.6
       }
      ],
      "vaiven": 0.02,
@@ -1717,6 +2117,97 @@
      "texto": "[urgent, warm] Sígueme y añade tu metro. [low, grave, unsettled] Necesitamos saber quién tira.",
      "inicio": 0,
      "sigue": true
+    }
+   ],
+   "ruidos": [
+    {
+     "tipo": "oleaje",
+     "t": 0,
+     "dura": 4.45,
+     "volumen": 0.24
+    },
+    {
+     "tipo": "goteo",
+     "t": 0,
+     "dura": 4.3,
+     "volumen": 0.18,
+     "n": 9
+    },
+    {
+     "tipo": "roce",
+     "t": 0,
+     "dura": 0.9,
+     "volumen": 0.2
+    },
+    {
+     "tipo": "cruje",
+     "t": 0,
+     "dura": 0.63,
+     "volumen": 0.17
+    },
+    {
+     "tipo": "chapas",
+     "t": 0.25,
+     "dura": 0.15,
+     "volumen": 0.11,
+     "n": 2
+    },
+    {
+     "tipo": "roce",
+     "t": 1.15,
+     "dura": 0.85,
+     "volumen": 0.2
+    },
+    {
+     "tipo": "cruje",
+     "t": 1.15,
+     "dura": 0.595,
+     "volumen": 0.17
+    },
+    {
+     "tipo": "chapas",
+     "t": 1.4,
+     "dura": 0.15,
+     "volumen": 0.11,
+     "n": 2
+    },
+    {
+     "tipo": "roce",
+     "t": 2.2,
+     "dura": 0.7,
+     "volumen": 0.2
+    },
+    {
+     "tipo": "cruje",
+     "t": 2.2,
+     "dura": 0.49,
+     "volumen": 0.17
+    },
+    {
+     "tipo": "chapas",
+     "t": 2.45,
+     "dura": 0.15,
+     "volumen": 0.11,
+     "n": 2
+    },
+    {
+     "tipo": "roce",
+     "t": 3.1,
+     "dura": 1.25,
+     "volumen": 0.2
+    },
+    {
+     "tipo": "cruje",
+     "t": 3.1,
+     "dura": 0.875,
+     "volumen": 0.17
+    },
+    {
+     "tipo": "chapas",
+     "t": 3.35,
+     "dura": 0.15,
+     "volumen": 0.11,
+     "n": 2
     }
    ]
   },
@@ -1829,7 +2320,58 @@
     "anillo": 0.22,
     "contra": 0.5
    },
-   "dialogos": []
+   "dialogos": [],
+   "ruidos": [
+    {
+     "tipo": "oleaje",
+     "t": 0,
+     "dura": 3.0,
+     "volumen": 0.26
+    },
+    {
+     "tipo": "goteo",
+     "t": 0,
+     "dura": 2.6,
+     "volumen": 0.2,
+     "n": 8
+    },
+    {
+     "tipo": "roce",
+     "t": 0,
+     "dura": 1.2,
+     "volumen": 0.3
+    },
+    {
+     "tipo": "cruje",
+     "t": 0.2,
+     "dura": 0.9,
+     "volumen": 0.34
+    },
+    {
+     "tipo": "cruje",
+     "t": 1.45,
+     "dura": 0.95,
+     "volumen": 0.3
+    },
+    {
+     "tipo": "tiron",
+     "t": 2.45,
+     "dura": 1.5,
+     "volumen": 0.62
+    },
+    {
+     "tipo": "cruje",
+     "t": 2.45,
+     "dura": 0.3,
+     "volumen": 0.3
+    },
+    {
+     "tipo": "zambullida",
+     "t": 2.5,
+     "dura": 1.5,
+     "volumen": 0.3
+    }
+   ]
   }
  ],
  "nombres": [

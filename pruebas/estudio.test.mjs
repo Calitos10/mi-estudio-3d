@@ -262,3 +262,11 @@ test('el nudo se ata sin pliegues en la cuerda', async () => {
   const { punta } = await import('../motor/cabo.js');
   for (const lado of [1, -1]) for (let g = 0; g < .5; g += .05) { const p = punta(g, lado, { fase: .6 }); for (let i = 4; i < p.length - 4; i++) { const a = p[i].p.clone().sub(p[i - 4].p).angleTo(p[i + 4].p.clone().sub(p[i].p)); assert.ok(a < .7, `pliegue de ${a.toFixed(2)} en ${p[i].m.toFixed(2)}, g ${g.toFixed(2)}`); } }
 });
+test('la música del mar pierde notas al bajar y calla en el fondo', async () => {
+  const { musicaMar } = await import('../motor/musica.mjs'), m = JSON.parse(fs.readFileSync(path.join(raiz, 'motor/estilos.json'))).mar.musica, l = musicaMar(m, { de: 12, fin: 25 }, 11), en = (a, b) => l.filter(x => x.tipo === 'nota' && x.inicio >= a && x.inicio < b).length;
+  assert.ok(en(6, 12) > en(12, 18) && en(12, 18) > en(18, 24) && en(18, 24) > 0); assert.ok(l.every(x => x.inicio < 25)); assert.ok(l.filter(x => x.tipo === 'colchon').every(x => x.corta === 25)); assert.deepEqual(l, musicaMar(m, { de: 12, fin: 25 }, 11));
+  assert.ok(musicaMar(m, { de: 30, fin: 30 }, 11).length > 50, 'sin bajada suena entera');
+});
+test('los tres tirones de la-cuerda suenan cuando la cuerda se mueve y después de la voz', () => {
+  const g = JSON.parse(fs.readFileSync(path.join(raiz, 'proyectos/la-cuerda/guion.json'))), e = g.escenas[5], t = e.ruidos.filter(x => x.tipo === 'tiron').map(x => x.t); assert.deepEqual(t, e.mar.cuerda.tirones.map(x => x.t)); assert.equal(t.length, 3);
+});

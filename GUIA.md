@@ -65,6 +65,8 @@ Espacio y cámara libre (ejemplo: `proyectos/capsula-666`):
   - `cuerda`: `ancla` o `de_barca`, `desde` y `hasta` (metros a la vista), `baja`, `vaiven`, `ata` (un nudo que se ata solo), `chapas` por metro (`nombre`, `giro`, `vuelta`, `graba`), `posa` (tumbada en el fondo), `tirones` y `final` (empalme con otra cuerda).
   - `barca` (`mece`, `escora`, `hunde`, `farol`), `linterna` (`m`, `fuerza`, `lado`), `fondo`, `pecio` (con `desde`), `peces`, `nubes` de arena, `burbujas`, `gotas` y `anillo` (ondas donde entra la cuerda).
   - `contador` (`claves`, `raya`, `x`, `altura`) y `botones` (`titulo`, `lista`).
+  - Ruidos: `oleaje`, `sumergido` y `fosa` (de fondo), `zambullida`, `burbujas`, `goteo` y `chapas` (con `n`: cuántas), `cruje` (`madera: true` para la barca), `roce`, `tiron`, `casco` y `arena`.
+  - Música: `mengua` es el plano desde el que pierde notas y `calla` el plano en el que ya no queda ninguna (no vuelve).
 
 ## Caché
 Los trozos dibujados se guardan en `.cache/planos` (máximo 3 GB; se borra lo más antiguo). Cambiar un guion redibuja solo los planos tocados; cambiar el motor o un decorado, todo lo que lo use. La caché no va al repositorio: en una sesión nueva se dibuja todo otra vez.

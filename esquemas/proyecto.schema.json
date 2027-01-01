@@ -334,13 +334,28 @@
           "tren",
           "zumbido",
           "amanecer",
-          "viento"
+          "viento",
+          "oleaje",
+          "sumergido",
+          "fosa",
+          "burbujas",
+          "zambullida",
+          "cruje",
+          "roce",
+          "chapas",
+          "tiron",
+          "casco",
+          "arena",
+          "goteo"
          ]
         },
         "t": {
          "type": "number",
          "minimum": 0
         },
+        "n": { "type": "number", "exclusiveMinimum": 0 },
+        "hz": { "type": "number", "exclusiveMinimum": 0 },
+        "madera": { "type": "boolean" },
         "volumen": {
          "type": "number",
          "minimum": 0,

@@ -767,6 +767,10 @@
      },
      "description": "Volumen de la música por plano; 1 es lo normal"
     },
+    "mengua": {
+     "type": "string",
+     "description": "Solo en mar: plano desde el que la música va perdiendo notas, hasta callar en \"calla\""
+    },
     "calla": {
      "type": "string",
      "description": "Plano en el que la música se corta en seco y no suena"
