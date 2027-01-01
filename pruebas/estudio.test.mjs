@@ -267,3 +267,6 @@ test('marcha submarina: lleva el compás hasta el apagón, calla y vuelve grave,
   assert.ok(de('cuerda').length > 20 && de('timbal').length > 5 && de('trompa').length > 2); for (const t of ['cuerda', 'timbal', 'trompa']) assert.ok(de(t).every(x => x.inicio < 8), t);
   assert.ok(n.filter(x => x.inicio < 8).every(x => x.inicio + x.dur < 8.01 || x.corta === 8 || x.tipo === 'nota' || x.inicio + x.dur + 1.2 < 8 || x.corta === 8)); assert.ok(de('bruma').some(x => x.inicio >= 10)); assert.ok(de('latido').length); assert.ok(n.every(x => x.inicio < 8 || x.inicio >= 10));
 });
+test('subtítulos palabra a palabra: un plano puede subirlos o bajarlos para no tapar nada', () => {
+  const w = (texto, i, altura) => ({ texto, inicio: i, fin: i + .5, ...(altura && { altura }) }), a = assPalabras(agrupar([w('Con', 0, .3), w('1.000.', .6, .3), w('Y', 3), w('ya.', 3.6)], 17), [1000, 1000], { altura: .165 }); assert.match(a, /pos\(\d+,300\)/); assert.match(a, /pos\(\d+,165\)/);
+});
