@@ -29,9 +29,10 @@ export function mezclar({ voces, efectos, dur, semilla, vol, dir, fondo = 'tenso
   // Con voz se lleva al volumen objetivo; sin voz el ambiente queda bajo.
   const g = (voces.length ? vol.objetivo_lufs : -30) - medir(bruto).lufs, prueba = path.join(dir, 'prueba.m4a');
   // Comprimir a AAC puede subir los picos: se mide ya comprimido y, si se pasa, se baja el límite.
-  for (let lim = vol.pico_max_dbtp - .7, i = 0; i < 4; i++) {
+  for (let lim = vol.pico_max_dbtp - .7, i = 0; i < 8; i++) {
     ejecutar('ffmpeg', ['-v', 'error', '-y', '-i', bruto, '-af', `volume=${g.toFixed(2)}dB,aresample=192000,alimiter=limit=${(10 ** (lim / 20)).toFixed(4)}:level=0,aresample=48000`, '-c:a', 'pcm_s24le', sal]);
-    ejecutar('ffmpeg', ['-v', 'error', '-y', '-i', sal, '-c:a', 'aac', '-b:a', '192k', prueba]); const pasa = medir(prueba).pico - vol.pico_max_dbtp; if (pasa <= 0) break; lim -= pasa + .1;
+    ejecutar('ffmpeg', ['-v', 'error', '-y', '-i', sal, '-c:a', 'aac', '-b:a', '192k', '-flags:a', '+bitexact', prueba]); const pasa = medir(prueba).pico - vol.pico_max_dbtp + .1; // igual que en el vídeo final, con una décima de margen
+    if (pasa <= 0) break; lim -= pasa + .1;
   }
   return sal;
 }

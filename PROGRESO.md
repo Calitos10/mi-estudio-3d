@@ -30,6 +30,11 @@ Vídeos nuevos a partir de la idea del usuario, según `GUIA.md`. Primero el gui
 - Aprendido: en planos enormes el desenfoque debe ser muy bajo (.0009 a .002) o la nave parece una maqueta.
 - Comparte cápsulas, 666, ventanal, planetas, desierto, móvil, botones y 13 frases con `capsula-666`, que se hace en otra rama. Buscar allí antes de fabricar nada.
 
+## Vídeo «nave-mil» (segunda parte: 1.000 seguidores)
+- 60 s, 12 planos. Guion y planos nuevos aprobados; vídeo entregado, pendiente de la aprobación final. Voz: 1.027 caracteres nuevos y tres frases de `nave-estadio`.
+- Historia: con 1.000 se encienden los motores; con 10.000 se suelta la torre y despega; con 100.000 aterriza. En la 666 quedan dos barras de tres y hay tres manos en el cristal. Seguir desde ahí.
+- Nuevo en el motor: luz por número exacto de cápsulas, temblor de nave y de cámara, torre que se suelta, barra que salta y botones abrir y soltar. El límite de picos de sonido se comprueba igual que en el vídeo final.
+
 ## Resultado de la fase 7
 - Prueba desde cero: repositorio descargado en una carpeta vacía, `npm ci` (2 s) y vídeo completo `por-que-el-cielo-es-azul` sin gastar voz. Sonido idéntico al aprobado; imagen indistinguible, no idéntica bit a bit (PSNR medio 58 dB, mínimo 50).
 - Averías provocadas durante ese vídeo: con el navegador caído, repite el trozo solo; con el programa cortado, sigue donde estaba al repetir la orden.
