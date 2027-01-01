@@ -1,0 +1,14 @@
+[
+ {"planos": "1", "de": 0, "a": 4.4, "texto": "[hushed wonder, intriguing, brisk] Este submarino tiene cien mil camarotes, y no duerme nadie en ninguno.", "cifras": {"cien mil": "100.000"}},
+ {"planos": "2", "de": 4.4, "a": 7, "texto": "[firm, adventurous, a condition] Y no se sumerge hasta que estén todos llenos."},
+ {"planos": "3", "de": 7, "a": 9.7, "texto": "[playful curiosity, leaning in] ¿Y quién duerme ahí abajo?... [deep, calm, certain statement, falling tone] Tú."},
+ {"planos": "4", "de": 9.7, "a": 13.2, "texto": "[inviting, sincere, lively pace] Cada uno que me sigue se queda un camarote, con nombre en la puerta."},
+ {"planos": "5", "de": 13.2, "a": 15.5, "texto": "[energy rising, decisive] Con mil, se cierran las compuertas.", "cifras": {"mil": "1.000"}},
+ {"planos": "6", "de": 15.5, "a": 18.8, "texto": "[bold, epic, building up] Con diez mil, bajamos más hondo que ningún submarino.", "cifras": {"diez mil": "10.000"}},
+ {"planos": "7", "de": 18.8, "a": 23.3, "texto": "[awed, soaring, softening at the end] Y con cien mil, tocamos fondo de una fosa donde nunca ha llegado nadie.", "cifras": {"cien mil": "100.000"}},
+ {"planos": "8", "de": 23.3, "a": 25.3, "texto": "[suddenly low, confidential, ominous] Pero hay algo que no te he dicho."},
+ {"planos": "9", "de": 25.3, "a": 29.4, "texto": "[grave, unsettling storytelling] Cuando lo sacaron del astillero, el camarote trece tenía la luz encendida.", "cifras": {"trece": "13"}},
+ {"planos": "10", "de": 29.4, "a": 33.5, "texto": "[chilling whisper, tense, slowing at the end] Y a once mil metros, alguien sigue llamando desde dentro.", "cifras": {"once mil": "11.000"}},
+ {"planos": "11", "de": 33.5, "a": 40.2, "texto": "[conspiratorial, inviting, unhurried list] Dime en comentarios dónde duermes: junto a los ojos de buey, al lado de la sala de máquinas... [low, uneasy] o pegado al trece.", "cifras": {"trece": "13"}},
+ {"planos": "12", "de": 40.2, "a": 42, "texto": "[quick, warm but sly] Sígueme para más vídeos así."}
+]
