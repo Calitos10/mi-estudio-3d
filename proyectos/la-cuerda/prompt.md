@@ -2,7 +2,7 @@
 
 Encargo: una cuerda baja al fondo del mar y cada seguidor añade un metro, pero abajo alguien tira. Aventura marina que acaba en intriga. Vertical 1080 x 1920, 45-50 s, español de España, un narrador (Ricky). Sin cuentas, logos ni marcas de agua. Calidad mínima: `ventana-404`.
 
-Estado: pasos 1 y 2 aprobados; paso 3 hecho, a la espera de la opinión del usuario.
+Estado: pasos 1 y 2 aprobados; paso 3 hecho. **Vídeo aprobado por el usuario.**
 
 ## Guion (texto exacto del usuario; en `voz.json`, con tiempos, interpretación y números en letra)
 1. Gancho (0-5). Barquita desde arriba en un mar negro e inmenso. La cámara cae hasta el agua: la cuerda que cuelga es ridículamente corta. «Esta cuerda tiene que llegar al fondo del mar. Y solo mide un metro.»

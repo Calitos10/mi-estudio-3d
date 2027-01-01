@@ -12,7 +12,7 @@
 - **Rama:** `claude/happy-franklin-7pi6on` reúne `claude/zealous-hypatia-ah49a5`, `claude/admiring-cray-vhfi7i` y `fase-1-cadena-minima`. `main` sigue en «3:07»; no tocarla sin permiso.
 
 ## Siguiente paso
-Vídeo `la-cuerda` (mar, 49,4 s, 9 planos): los tres pasos hechos; a la espera de la opinión del usuario. Rama `claude/peaceful-cray-t1k9bx`, que sale de la de `ventana-404` y trae los dos últimos cambios de `main`. Encargo en `prompt.md`; frases en `voz.json`; se rehace con `node estudio.mjs crear la-cuerda` (unos 18 min, sin gastar voz).
+Vídeo `la-cuerda` (mar, 49,4 s, 9 planos): terminado y aprobado por el usuario. Rama `claude/peaceful-cray-t1k9bx`, que sale de la de `ventana-404` y trae los dos últimos cambios de `main`. Encargo en `prompt.md`; frases en `voz.json`; se rehace con `node estudio.mjs crear la-cuerda` (unos 18 min, sin gastar voz).
 - Voz gastada: unos 1.600 caracteres. El guion son 1.021; el resto, tomas del «Tú.», que `eleven_v4` repetía o decía como pregunta. Se eligió por transcripción y por tono (baja de 120 a 75 Hz).
 - Hecho: `motor/mar.js` (superficie, agua por dentro, fosa, contador), `motor/cabo.js` (cuerda de tres cabos, nudo que se ata solo, chapas grabadas), escenario `mar` y 10 objetos en la biblioteca (`fabricas/objetos/piezas_mar.py`), `nombres` en la raíz del guion, música que pierde notas al bajar y calla en la fosa (`musica.mengua` y `calla`) y doce sonidos nuevos (medidos, sin escuchar). Se ilumina en directo, sin hornear.
 - Aprobado en el paso 2 con tres arreglos, ya hechos: cuerda nítida y dentro de cuadro junto al barco, chapas legibles en el agujero y cuerda mojada más clara.
