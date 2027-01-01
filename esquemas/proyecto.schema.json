@@ -54,7 +54,8 @@
     "anuncio",
     "explicacion",
     "espacial",
-    "ciudad"
+    "ciudad",
+    "mar"
    ],
    "description": "Estilo de motor/estilos.json: luz, ritmo, cámara y música"
   },
@@ -1321,6 +1322,10 @@
      "negro": {
       "type": "boolean",
       "description": "Pantalla en negro"
+     },
+     "mar": {
+      "type": "object",
+      "description": "Escenario mar (motor/mar.js y motor/cabo.js): dentro, luz, den, cae, cuerda, nombres, barca, linterna, fondo, pecio, peces, nubes, burbujas, gotas, contador, botones"
      },
      "ciudad": {
       "type": "object",

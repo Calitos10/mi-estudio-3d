@@ -8,6 +8,7 @@ import { crearCapas, crearEspejo, crearMarcador } from './capas.js';
 import { crearCielo, crearFotones, crearPrisma } from './luz.js';
 import { crearOrbita, posarEstadio } from './orbita.js';
 import { crearCiudad } from './ciudad.js';
+import { crearMar } from './mar.js';
 import { animarConjuntos, crearBarras, crearBotones, crearCalcas, crearConjuntos, crearFuego, crearNubes, crearUniverso } from './espacio.js';
 import { crearAcabado, crearFijo, crearHumo, crearPantalla, crearPolvo, crearReflejo, entorno } from './cine.js';
 const suave = x => { x = Math.min(1, Math.max(0, x)); return x * x * x * (x * (6 * x - 15) + 10); };
@@ -49,11 +50,11 @@ window.preparar = async ({ plano: p, escenario: e, objetos = {}, actores = {}, t
     g.visible = !q.oculta; piezas[n] = { g, oculta: !!q.oculta, centro: v(q.centro), eje: q.eje && v(q.eje).normalize() };
   }
   for (const a of p.acciones ?? []) if (!piezas[a.pieza]) throw new Error(`El escenario no tiene la pieza "${a.pieza}"`);
-  c = new T.PerspectiveCamera(p.camara.fov, w / h, e.cerca ?? (e.vivo && e.vivo !== 'ciudad' ? cercaDe(p, e) : .05), e.lejos ?? e.vision?.[1] ?? 50);
+  c = new T.PerspectiveCamera(p.camara.fov, w / h, e.cerca ?? (e.vivo && !['ciudad', 'mar'].includes(e.vivo) ? cercaDe(p, e) : .05), e.lejos ?? e.vision?.[1] ?? 50);
     let z = (semilla ^ 0x9e3779b9) >>> 0; const azar = () => { z = (z + 0x6d2b79f5) >>> 0; let t = Math.imul(z ^ z >>> 15, 1 | z); t ^= t + Math.imul(t ^ t >>> 7, 61 | t); return ((t ^ t >>> 14) >>> 0) / 4294967296; };
   fases = Array.from({ length: 6 }, () => azar() * Math.PI * 2);
   if (!cine) return;
-  if (e.vivo) { cine.mundo = await (e.vivo === 'ciudad' ? crearCiudad(r, s, e, p, azar, { objetos, actores, semilla }) : crearOrbita(r, s, e, p, azar)); s.environmentIntensity = e.reflejo ?? .75; if (p.espacio?.fundido) cine.fundido = crearFundido(p.espacio.fundido, w, h); } else await montarEspacio(e, p, objetos, azar, w, h);
+  if (e.vivo) { cine.mundo = await (e.vivo === 'mar' ? crearMar(r, s, e, p, azar) : e.vivo === 'ciudad' ? crearCiudad(r, s, e, p, azar, { objetos, actores, semilla }) : crearOrbita(r, s, e, p, azar)); s.environmentIntensity = e.reflejo ?? .75; if (p.espacio?.fundido) cine.fundido = crearFundido(p.espacio.fundido, w, h); } else await montarEspacio(e, p, objetos, azar, w, h);
   s.add(c); cine.lente = p.camara.desenfoque ? { fuerza: p.camara.desenfoque, foco: 1, luces: !!p.espacio, cieloNitido: !!e.vivo } : null; cine.acabado = crearAcabado(r, s, c, { ...e.acabado, ...p.acabado }, w, h, cine.lente);
   cine.humos = (e.humos ?? []).map(crearHumo); cine.humos.forEach(h => s.add(h.o));
   cine.extras = [e.cielo && crearCielo(e.cielo, cine.uni.niveles), e.prisma && crearPrisma(e.prisma, p.rayos), p.fotones && crearFotones(p.fotones, azar)].filter(Boolean); cine.extras.forEach(x => s.add(x.o)); cine.sueltos = cine.extras.slice(e.cielo ? 1 : 0).map(x => x.o);

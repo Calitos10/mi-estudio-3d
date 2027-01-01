@@ -249,3 +249,12 @@ test('viento, interruptor, farola, oleada, tren, zumbido y amanecer suenan sin s
   const { escribirSonidos } = await import('../motor/sonidos.mjs'), dir = fs.mkdtempSync(path.join(os.tmpdir(), 'ciu-'));
   for (const tipo of ['viento', 'clic', 'farola', 'oleada', 'tren', 'zumbido', 'amanecer']) { const f = path.join(dir, tipo + '.wav'); escribirSonidos([{ tipo, inicio: 0, dur: 3, vol: 1 }], 3.5, 5, f); const b = fs.readFileSync(f), x = new Float32Array(b.buffer.slice(b.byteOffset + 44, b.byteOffset + b.length)); let p = 0; for (const v of x) { assert.ok(Number.isFinite(v), tipo); p = Math.max(p, Math.abs(v)); } assert.ok(p > .05 && p < 2.5, `${tipo}: ${p}`); }
 });
+test('el nudo de la cuerda queda apretado sin meterse en la cuerda del centro', async () => {
+  const { GROSOR, punta } = await import('../motor/cabo.js');
+  for (const lado of [1, -1]) { const p = punta(1, lado).filter(x => x.m > .30 && x.m < .70); assert.ok(p.length > 50); for (const x of p) { const r = Math.hypot(x.p.x, x.p.z); assert.ok(r > GROSOR * 1.9 && r < GROSOR * 2.3, `radio ${r}`); assert.ok(x.p.y * lado < 0); } }
+  const vuelta = punta(1, 1), alto = a => vuelta.reduce((m, x) => Math.abs(x.m - a) < Math.abs(m.m - a) ? x : m).p.y; assert.ok(alto(.3) - alto(.3 + 2 * Math.PI * .0535) > GROSOR * 2, 'las vueltas no se pisan');
+});
+test('la-cuerda se planifica entera: nueve planos, contador y carteles', async () => {
+  const { dirigir } = await import('../motor/director.mjs'), p = dirigir(JSON.parse(fs.readFileSync(path.join(raiz, 'proyectos/la-cuerda/guion.json'))), { duracionVoz: () => 2 });
+  const pl = p.planos ?? p; assert.equal(pl.length, 9); assert.equal(pl[3].mar.contador.claves.at(-1).v, 11000); assert.equal(pl[5].mar.cuerda.tirones.length, 3); assert.deepEqual(pl[6].mar.botones.lista.map(x => x.texto), ['SUBIRLA', 'MÁS CUERDA']);
+});

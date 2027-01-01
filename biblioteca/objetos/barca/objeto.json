@@ -1,0 +1,17 @@
+{
+ "nombre": "barca",
+ "origen": "Creado por código: fabricas/objetos/piezas_mar.py barca",
+ "licencia": "Propio",
+ "modelo": "modelo.glb",
+ "mar": true,
+ "pescante": [
+  0.35,
+  1.04,
+  1.35
+ ],
+ "farol": [
+  0.35,
+  1.105,
+  0.8
+ ]
+}

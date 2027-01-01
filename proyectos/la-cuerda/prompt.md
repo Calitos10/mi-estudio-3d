@@ -2,7 +2,7 @@
 
 Encargo: una cuerda baja al fondo del mar y cada seguidor añade un metro, pero abajo alguien tira. Aventura marina que acaba en intriga. Vertical 1080 x 1920, 45-50 s, español de España, un narrador (Ricky). Sin cuentas, logos ni marcas de agua. Calidad mínima: `ventana-404`.
 
-Estado: **paso 1 entregado, pendiente de aprobación** (guion por planos, caracteres y piezas que faltan). No se ha gastado voz.
+Estado: paso 1 aprobado, con las cuatro propuestas. **Paso 2 entregado, pendiente de aprobación**: un fotograma por plano en `diseno/planos.jpg` y prueba de la cuerda en movimiento. No se ha gastado voz.
 
 ## Guion (texto exacto del usuario; en `voz.json`, con tiempos, interpretación y números en letra)
 1. Gancho (0-5). Barquita desde arriba en un mar negro e inmenso. La cámara cae hasta el agua: la cuerda que cuelga es ridículamente corta. «Esta cuerda tiene que llegar al fondo del mar. Y solo mide un metro.»
@@ -33,10 +33,10 @@ Vídeo, SRT, portada con la cuerda entrando en el agujero, texto de publicación
 ## Pasos (cada uno espera aprobación)
 1) guion, caracteres y piezas; 2) un fotograma por plano y prueba corta de la cuerda moviéndose; 3) grabar, dibujar y revisar.
 
-## Propuestas (pendientes del visto bueno)
+## Propuestas (aprobadas)
 - Plano 6: los tres tirones suenan después de «Tres veces», sin voz encima.
 - Plano 6: el contador sigue sumando por debajo de 11.000 dentro del agujero y se clava con el primer tirón.
 - Bucle: el tirón del final corta a la barca del principio, todavía balanceándose y con ondas alrededor.
 
 ## Prueba de tiempo (`prueba-tiempo/`)
-Agua provisional con el motor real, 1080 x 1920, tres procesos a la vez, por fotograma: superficie desde arriba 1,53 s; a ras de agua 1,30 s; bajo el agua con haces de luna 1,36 s; cuerda de cerca 1,32 s; fondo con linterna 1,56 s. Sin barca, chapas, barco hundido ni peces. Para repetirla: copiar `mar.js` a `motor/`, `escenario.json` a `biblioteca/escenarios/mar-prueba/` y enlazar `"vivo": "mar"` en `motor/pagina.js`. Fallos vistos: dientes de sierra entre los cabos de la cuerda de cerca, mar demasiado azul y claro para «negro e inmenso» y pared del agujero demasiado plana.
+Agua provisional con el motor real, 1080 x 1920, tres procesos a la vez, por fotograma: superficie desde arriba 1,53 s; a ras de agua 1,30 s; bajo el agua con haces de luna 1,36 s; cuerda de cerca 1,32 s; fondo con linterna 1,56 s. Sin barca, chapas, barco hundido ni peces. Para repetirla: copiar `mar.js` a `motor/`, `escenario.json` a `biblioteca/escenarios/mar-prueba/` y enlazar `"vivo": "mar"` en `motor/pagina.js`. Ya no hace falta: el mar bueno está en `motor/mar.js`. Fallos vistos entonces: dientes de sierra entre los cabos de la cuerda de cerca, mar demasiado azul y claro para «negro e inmenso» y pared del agujero demasiado plana.

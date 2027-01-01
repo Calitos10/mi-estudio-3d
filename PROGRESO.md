@@ -12,7 +12,9 @@
 - **Rama:** `claude/happy-franklin-7pi6on` reúne `claude/zealous-hypatia-ah49a5`, `claude/admiring-cray-vhfi7i` y `fase-1-cadena-minima`. `main` sigue en «3:07»; no tocarla sin permiso.
 
 ## Siguiente paso
-Vídeo `la-cuerda` (mar, unos 49 s, 9 planos): paso 1 entregado, a la espera del visto bueno del usuario. Rama `claude/peaceful-cray-t1k9bx`, que sale de la de `ventana-404` y trae los dos últimos cambios de `main`. Encargo, propuestas y prueba de tiempo del agua en `proyectos/la-cuerda/prompt.md`; frases en `voz.json` (1.058 caracteres, sin grabar).
+Vídeo `la-cuerda` (mar, 49 s, 9 planos): paso 1 aprobado; paso 2 entregado (fotogramas en `diseno/planos.jpg` y prueba de movimiento), a la espera del visto bueno para grabar. Rama `claude/peaceful-cray-t1k9bx`, que sale de la de `ventana-404` y trae los dos últimos cambios de `main`. Encargo y propuestas en `proyectos/la-cuerda/prompt.md`; frases en `voz.json` (1.058 caracteres, sin grabar); planos en `guion.json`.
+- Nuevo: `motor/mar.js` (superficie, agua por dentro, fosa, contador), `motor/cabo.js` (cuerda de tres cabos, nudo que se ata solo, chapas grabadas), escenario `mar` y 10 objetos de `fabricas/objetos/piezas_mar.py` (menos de un minuto todos). Se ilumina en directo, sin hornear.
+- Falta para el paso 3: voz, sonidos (agua, crujido, chapas, tirones), música que pierde notas (el estilo `mar` es provisional), y ajustar tiempos a la voz.
 
 Vídeo `ventana-404` (ciudad de noche, 53,6 s, 11 planos): los tres pasos hechos y entregado; a la espera de la opinión del usuario. Encargo en `prompt.md`; frases en `voz.json`; se rehace con `node estudio.mjs crear ventana-404` (unos 32 min, sin gastar voz).
 - Voz gastada: unos 1.975 caracteres. El guion son 1.233; el resto, tomas descartadas: «Tú.», que `eleven_v4` repetía (se recortó la toma buena, como en `capsula-666`), unos 340 por llamar dos veces al control con esa frase sin arreglar, y una toma en la que decía «mea» por «vea».

@@ -60,6 +60,11 @@ Espacio y cámara libre (ejemplo: `proyectos/capsula-666`):
   - `encendidas` (parte de ventanas encendidas al empezar) y `cambios`, hasta 6 olas: `inicio`, `centro`, `vel` en m/s, `reparto` en segundos, `parte`, `a` (1 enciende, 0 apaga) y `falla` (parpadea).
   - `especiales`, hasta 6 ventanas con nombre: `color`, `claves` con `n`, `falla`, `late`, `foco` (luz que echa a la fachada) y `tinte` (0 a 1: cuánto cede el papel de la pared ante el color de la luz; .72 para una habitación amarilla). Los nombres se definen en `ventanas` del escenario, por torre, cara y celda.
   - `siluetas` (personaje, ventana y sus gestos; `oculta` quita partes como la barba, `ojos` los hace brillar y `corta` las corta a la altura de la repisa; con `oscuro: 0` y `luces` por delante se ve a la persona a color, con `emociones`, `mira` y `manos`), `calcas` (texto en el cristal), `farolas` (se encienden calle a calle), `tren`, `estacion` y `charcos` (solo a pie de calle).
+- Mar (ejemplo: `proyectos/la-cuerda`): escenario `mar`, siempre con `plano: "libre"`. `nombres`, en la raíz del guion, es la lista de las chapas: se cambia ahí y cambia en todos los planos (máximo 9 letras). El resto va dentro de `mar`; casi todos los números admiten claves `{t, v}`:
+  - Agua: `dentro` (bajo el agua), `luna` (dirección), `luz` (lo que llega de arriba, baja con la profundidad), `den` (turbiedad), `contra` (contraluz frío que recorta la cuerda), `calida`, `haces` y `cae` (metros que baja la cámara dejando atrás el decorado).
+  - `cuerda`: `ancla` o `de_barca`, `desde` y `hasta` (metros a la vista), `baja`, `vaiven`, `ata` (un nudo que se ata solo), `chapas` por metro (`nombre`, `giro`, `vuelta`, `graba`), `posa` (tumbada en el fondo), `tirones` y `final` (empalme con otra cuerda).
+  - `barca` (`mece`, `escora`, `hunde`, `farol`), `linterna` (`m`, `fuerza`, `lado`), `fondo`, `pecio` (con `desde`), `peces`, `nubes` de arena, `burbujas`, `gotas` y `anillo` (ondas donde entra la cuerda).
+  - `contador` (`claves`, `raya`, `x`, `altura`) y `botones` (`titulo`, `lista`).
 
 ## Caché
 Los trozos dibujados se guardan en `.cache/planos` (máximo 3 GB; se borra lo más antiguo). Cambiar un guion redibuja solo los planos tocados; cambiar el motor o un decorado, todo lo que lo use. La caché no va al repositorio: en una sesión nueva se dibuja todo otra vez.

@@ -1,0 +1,7 @@
+{
+ "nombre": "pez-abisal",
+ "origen": "Creado por código: fabricas/objetos/piezas_mar.py pez-abisal",
+ "licencia": "Propio",
+ "modelo": "modelo.glb",
+ "mar": true
+}

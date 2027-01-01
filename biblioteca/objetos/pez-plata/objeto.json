@@ -1,0 +1,7 @@
+{
+ "nombre": "pez-plata",
+ "origen": "Creado por código: fabricas/objetos/piezas_mar.py pez-plata",
+ "licencia": "Propio",
+ "modelo": "modelo.glb",
+ "mar": true
+}
