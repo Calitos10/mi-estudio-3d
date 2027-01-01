@@ -12,7 +12,7 @@
 - **Rama:** `claude/confident-cerf-zi32re` sale de `main` y añade `claude/happy-franklin-7pi6on` (`ventana-404`, `capsula-666` y `nave-estadio`). `nugget` sigue en su propia rama (`claude/confident-hypatia-a7hn9d`): no tocarla. `main` no se cambia sin permiso.
 
 ## Siguiente paso
-Vídeo `ascensor-dia-1` (comedia romántica por capítulos, 59,6 s, 25 cortes): los cuatro pasos hechos y entregado; **a la espera de la opinión del usuario**. Voces: ascensor Juanjo, Vega Marisa, Óscar Mateo, narrador Ricky. Se rehace con `node estudio.mjs crear ascensor-dia-1` (unos 45 min, sin gastar voz). Voz gastada: 1.816 caracteres.
+Vídeo `ascensor-dia-1` (comedia romántica por capítulos, 59,6 s, 25 cortes): **aprobado por el usuario**, lo sube a Reels. Voces: ascensor Juanjo, Vega Marisa, Óscar Mateo, narrador Ricky. Se rehace con `node estudio.mjs crear ascensor-dia-1` (unos 45 min, sin gastar voz). Voz gastada: 1.816 caracteres.
 - Paso 4: 9 frases a la primera; cortes ajustados a la voz; `motor/gags.mjs` (20 efectos, 2 ambientes y música por piezas); `trozos` (tartamudeo y voz «a sopa» sin gastar); `portada.escena`; orden `sonido`. 46 pruebas bien. Sonido medido y transcrito, sin escuchar.
 - Corregido al revisar el vídeo a tamaño real: dedos a través del móvil, fideos que no llegaban a la boca, visera dentro de la sopa, ojos entreabiertos al dormir, reflejo azul junto a los labios de Vega y «CONTESTA» sobre los botones del móvil.
 - Siguiente capítulo: lo que gane en los comentarios (CONTESTA o CORTA LA LUZ). Decorado, personajes, voces y marcadores se reutilizan.
