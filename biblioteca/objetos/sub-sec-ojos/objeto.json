@@ -1,0 +1,17 @@
+{
+ "nombre": "Sala de los ojos de buey, en sección",
+ "origen": "Creado por código: fabricas/escenarios/decorado.py sub-sec-ojos.json",
+ "licencia": "Propio",
+ "modelo": "modelo.glb",
+ "capas": [
+  "azul",
+  "ojo"
+ ],
+ "pases": {
+  "cuerpo": {
+   "azul": "azul-cuerpo.exr",
+   "ojo": "ojo-cuerpo.exr"
+  }
+ },
+ "piezas": {}
+}

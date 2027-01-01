@@ -19,5 +19,5 @@ export async function crearPerfil(s, d) {
     tx.needsUpdate = true;
   };
   return { animar(t, c) { const k = d.claves, a = k.at(-1), i = k.findIndex(q => q.t > t), [p, q, u] = i < 0 ? [a, a, 0] : i ? [k[i - 1], k[i], suave((t - k[i - 1].t) / (k[i].t - k[i - 1].t))] : [k[0], k[0], 0], v = p.pos.map((z, j) => z + (q.pos[j] - z) * u), w = p.giro.map((z, j) => z + (q.giro[j] - z) * u); if (raiz.parent !== c) { s.add(c); c.add(raiz); } raiz.position.set(v[0] + Math.sin(t * 1.3) * .0018, v[1] + Math.sin(t * 1.05 + 1) * .0024, v[2]); raiz.rotation.set(...w.map((z, j) => (z + Math.sin(t * (.9 + .1 * j) + j * 2) * .5) * G));
-    const n = dedos.length - 1, ba = d.baja ?? .34, po = t < d.pulsa ? suave((t - d.pulsa + ba) / ba) : 1 - .36 * suave((t - d.pulsa - .16) / .28), m = Math.round(po * n); dedos.forEach((o, j) => o.forEach(z => { z.visible = j === m; })); pinta(t); } };
+    const n = dedos.length - 1, ba = d.baja ?? .34, po = t < d.pulsa ? suave((t - d.pulsa + ba) / ba) : 1 - (d.aparta ?? .85) * suave((t - d.pulsa - .16) / .38), m = Math.round(po * n); dedos.forEach((o, j) => o.forEach(z => { z.visible = j === m; })); pinta(t); } };
 }
