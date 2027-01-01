@@ -47,3 +47,4 @@
 | Voces de `proyectos/cuatro-platos/audio` | ElevenLabs, plan Starter: Marina (Nora), Diego (Leo), Tete (Amparo) y Ricky (Tomás) | Unos 665 caracteres, con dos tomas repetidas |
 | Escenario `ciudad`, `motor/ciudad.js` y `biblioteca/objetos/` fachada-*, esquina-*, cornisa, ventana-404, azotea-404, farola, semaforo, viaducto, vagon, estacion y deposito | Creados por código: `fabricas/escenarios/piezas_ciudad.py` y `motor/ciudad.js` | Propio |
 | Escenario `mar`, `motor/mar.js`, `motor/cabo.js` y `biblioteca/objetos/` barca, farol, linterna, pecio, repisa-mar, pez-abisal, pez-plata y roca-mar-1 a 3 | Creados por código: `fabricas/objetos/piezas_mar.py`. El barco hundido es un diseño aproximado, sin nombre ni marcas | Propio |
+| Voces de `proyectos/la-cuerda/audio` | ElevenLabs, plan Starter: Ricky | Unos 1.600 caracteres, con las tomas repetidas del «Tú.» |
