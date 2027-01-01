@@ -19,7 +19,7 @@ Vídeos nuevos a partir de la idea del usuario, según `GUIA.md`. Primero el gui
 - Paso 1, aprobado: parecido de Leo, Rubio y Rizos (`fabricas/personajes/retratos.py`; el modelador es `retrato.py`).
 - Paso 2, **pendiente de que el usuario lo apruebe**: vídeo completo, 19 planos y 51 s (pidió 45; las pausas de las voces no dan para menos sin cortar frases). 1019 caracteres de voz en total: 496 en uso y 523 de la primera tanda; se regrabaron tres frases más ágiles.
 - Resultado: 1080x1920, 51,2 s, -14,7 LUFS, 35 pruebas bien. Revisado con fotogramas de los 19 planos.
-- Límites: los brazos levantados por encima del hombro dejan ver una mancha en la axila de la ropa brillante (se evitó con los gestos; arreglarlo en `brillante` obliga a redibujar todo). La cachimba tapa poco la caída de Leo. En p11 la risa de las chicas es contenida y no suena. Dibujar todo: unos 38 min; no lanzar dos `crear` a la vez, se acaba la memoria.
+- Límites: los brazos levantados por encima del hombro dejan ver una mancha en la axila de la ropa brillante (se evitó con los gestos; arreglarlo en `brillante` obliga a redibujar todo). En p11 la risa de las chicas es contenida y no suena. Dibujar todo: unos 38 min; no lanzar dos `crear` a la vez, se acaba la memoria.
 - Voces: Leo con Diego; Rizos, Rubio y el duende con Ricky, cambiando la altura con `tono` (duende -5, Rubio +1,2).
 - El repositorio es público: no subir las fotos, ni láminas con ellas, ni los modelos `galan`, `rubio` y `rizos` mientras el usuario no lo decida. Sin esos modelos el vídeo no se puede dibujar. Se rehacen en unos 2 min: `python fabricas/personajes/personaje.py galan exportar --paso .10 biblioteca/personajes/galan`.
 - `leo` es el de «cuatro-platos»; el Leo de este vídeo es `galan`.
