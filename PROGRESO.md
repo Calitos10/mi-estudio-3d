@@ -12,11 +12,13 @@
 - **Rama:** `claude/happy-franklin-7pi6on` reúne `claude/zealous-hypatia-ah49a5`, `claude/admiring-cray-vhfi7i` y `fase-1-cadena-minima`. `main` sigue en «3:07»; no tocarla sin permiso.
 
 ## Siguiente paso
-Vídeo `el-submarino` (rama `claude/el-submarino`, nacida de `claude/happy-franklin-7pi6on`; 45 s, 12 planos en 13 escenas): paso 1 aprobado; paso 2 entregado (submarino y un fotograma por plano, `proyectos/el-submarino/diseno/planos.jpg`), a la espera de aprobación. Encargo y decisiones en `proyectos/el-submarino/prompt.md`. Siguiente, solo con su visto bueno: voz (1.145 caracteres en `voz.json`, sin grabar; con repeticiones, 1.500-2.000), sonidos, música, dibujo completo y revisión en movimiento.
+Vídeo `el-submarino` (rama `claude/el-submarino`, nacida de `claude/happy-franklin-7pi6on`; 45,9 s, 12 planos en 13 escenas): los tres pasos hechos y entregado; a la espera de la opinión del usuario. Encargo y decisiones en `proyectos/el-submarino/prompt.md`. Se rehace con `node estudio.mjs crear el-submarino` (unos 30 min, sin gastar voz).
 - Hecho: `motor/submarino.js` (pasillo, pozo, compuerta, placa, sección, carteles), `motor/mar.js` (casco, dique, fosa, animales), `motor/perfil.js` (mano que pulsa «Seguir»), 14 piezas `sub-*`, 4 animales y `mano-pulgar` en la biblioteca. Escenarios `submarino` y `submarino-mar`. Uso en `GUIA.md`.
 - Aprendido: `desenfoque` va en milésimas (0,002-0,012). `pulso` es en metros: en planos a ras de suelo, 0,01. Las capas transparentes del mar se ordenan con `renderOrder` (el sedimento, antes que esponjas y animales).
 - Tiempo medido por fotograma a 1080 x 1920: pozo unos 4 s (eran 16), fosa y mar 1,7 s, puerta 13 2 s. El pozo se aligeró con `fabricas/objetos/aligerar.py` (versión ligera de un objeto, `lejos.glb`) y dibujando de cerca a lejos. Vídeo entero, estimado: 25-35 min.
-- Visto solo en fotogramas sueltos: falta revisarlo en movimiento. El guion se cambia en `proyectos/el-submarino/guion.json`.
+- Voz: 1.256 caracteres gastados de los 2.000 autorizados. En la frase de «Tú» se recortó un «¿Tú?» repetido. Las tomas descartadas se guardan en `.temporal/descartes` por si basta con recortarlas.
+- Nuevo: estilo de música `submarino` (marcha que calla en el apagón y vuelve grave), 19 sonidos, `altura_subtitulos` por plano también en los subtítulos palabra a palabra, `repite` en `pasillo` (reflejos iguales en un pasillo largo).
+- Visto en movimiento, en tiras de fotogramas. Lo que queda: entre la puerta y la placa del plano 4 cambia un poco el tono; en el plano 3 el número 4.218 pasa un instante por detrás del subtítulo; el sedimento del plano 7 tapa parte del casco. El guion se cambia en `proyectos/el-submarino/guion.json`.
 - Miniaturas del móvil: `biblioteca/objetos/mano-pulgar/fotos/`, sacadas de los fotogramas del vídeo. Si cambia un plano, hay que rehacer la suya.
 
 Vídeo `ventana-404` (ciudad de noche, 53,6 s, 11 planos): los tres pasos hechos y entregado; a la espera de la opinión del usuario. Encargo en `prompt.md`; frases en `voz.json`; se rehace con `node estudio.mjs crear ventana-404` (unos 32 min, sin gastar voz).

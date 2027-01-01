@@ -787,17 +787,17 @@
    "ruidos": [
     {
      "tipo": "soldadura",
-     "t": 0.38,
+     "t": 0.34,
      "volumen": 0.34,
-     "dura": 1.15,
+     "dura": 1,
      "letras": 2
     }
    ],
    "submarino": {
     "placa": {
      "nombre": "TÚ",
-     "inicio": 0.38,
-     "dura": 1.15,
+     "inicio": -0.9,
+     "dura": 3.3,
      "n_ojo": 2.6,
      "disco": 0.85,
      "cobre": 1,
