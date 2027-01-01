@@ -249,3 +249,11 @@ test('viento, interruptor, farola, oleada, tren, zumbido y amanecer suenan sin s
   const { escribirSonidos } = await import('../motor/sonidos.mjs'), dir = fs.mkdtempSync(path.join(os.tmpdir(), 'ciu-'));
   for (const tipo of ['viento', 'clic', 'farola', 'oleada', 'tren', 'zumbido', 'amanecer']) { const f = path.join(dir, tipo + '.wav'); escribirSonidos([{ tipo, inicio: 0, dur: 3, vol: 1 }], 3.5, 5, f); const b = fs.readFileSync(f), x = new Float32Array(b.buffer.slice(b.byteOffset + 44, b.byteOffset + b.length)); let p = 0; for (const v of x) { assert.ok(Number.isFinite(v), tipo); p = Math.max(p, Math.abs(v)); } assert.ok(p > .05 && p < 2.5, `${tipo}: ${p}`); }
 });
+
+test('puente: las tablas caen en orden, los carteles esperan, la cámara no se sale y el bucle enlaza en marcha', async () => {
+  const { leerJSON } = await import('../motor/util.mjs'), { dirigir } = await import('../motor/director.mjs'), RAIZ = path.resolve(import.meta.dirname, '..'), e = leerJSON(path.join(RAIZ, 'biblioteca/escenarios/puente/escenario.json')), p = validar(dirigir(leerJSON(path.join(RAIZ, 'proyectos/el-puente/guion.json')), { duracionVoz: () => 1 }));
+  for (const f of e.texturas) assert.ok(fs.existsSync(path.join(RAIZ, 'biblioteca', f)), f);
+  for (const x of p.planos) { const q = x.puente; assert.ok(q && (q.nuestro || q.suyo), x.id); for (const b of [q.nuestro, q.suyo]) if (b?.caen) assert.deepEqual(b.caen, [...b.caen].sort((a, c) => a - c), x.id); for (const c of q.carteles ?? []) assert.ok(c.inicio > 0 && c.inicio < x.duracion); }
+  const total = p.planos.reduce((a, x) => a + x.duracion, 0); assert.ok(total >= 45 && total <= 50, `dura ${total}`);
+  const a = p.planos[0].camara.claves, z = p.planos.at(-1).camara.claves, v = (k, l) => (l.pos[2] - k.pos[2]) / (l.t - k.t); assert.ok(a[0].corre && z.at(-1).corre); assert.deepEqual(a[0].pos.slice(0, 2), z.at(-1).pos.slice(0, 2)); assert.ok(Math.abs(v(a[0], a[1]) - v(z.at(-2), z.at(-1))) < 2); // misma altura y velocidad en la unión
+});

@@ -59,6 +59,13 @@ Espacio y cámara libre (ejemplo: `proyectos/capsula-666`):
   - `encendidas` (parte de ventanas encendidas al empezar) y `cambios`, hasta 6 olas: `inicio`, `centro`, `vel` en m/s, `reparto` en segundos, `parte`, `a` (1 enciende, 0 apaga) y `falla` (parpadea).
   - `especiales`, hasta 6 ventanas con nombre: `color`, `claves` con `n`, `falla`, `late`, `foco` (luz que echa a la fachada) y `tinte` (0 a 1: cuánto cede el papel de la pared ante el color de la luz; .72 para una habitación amarilla). Los nombres se definen en `ventanas` del escenario, por torre, cara y celda.
   - `siluetas` (personaje, ventana y sus gestos; `oculta` quita partes como la barba, `ojos` los hace brillar y `corta` las corta a la altura de la repisa; con `oscuro: 0` y `luces` por delante se ve a la persona a color, con `emociones`, `mira` y `manos`), `calcas` (texto en el cristal), `farolas` (se encienden calle a calle), `tren`, `estacion` y `charcos` (solo a pie de calle).
+- Puente colgante sobre las nubes (ejemplo: `proyectos/el-puente`): escenario `puente`, siempre con `plano: "libre"`. Todo va dentro de `puente`, con tiempos desde el principio del plano:
+  - `sigue: true`: la cámara se mide desde el tablero (altura 0 = la madera). `tope: 0` cuando vuela más allá de la punta. `estela` (.28): rastro de velocidad en las carreras. `corre: true` en la primera o la última clave: entra o sale en marcha, para unir un bucle.
+  - `luz`: claves con `dia` (1 atardecer, 0 noche), `sol` (altura en grados), `luna`, `niebla`, `nubes` (altura del mar de nubes) y `faroles` (fuerza). `banco`: niebla cercana con `z`, `ancho`, `alto` y `n`.
+  - `nuestro` (crece hacia -z) y `suyo` (gris y mojado, crece hacia +z): `hasta` es la punta; `caen`, el segundo en que encaja cada tabla siguiente (-99: ya está puesta); `avance`, para crecer a toda velocidad (`t`, `z`); `fuerza`, cuánto vibra. `nombres: {"1": "TÚ"}` graba una tabla concreta y `quema` dice cuándo; sin `quema`, ya está grabada.
+  - **Nombres de seguidores:** la lista `nombres` de cada plano, con `conNombres: true` en el puente. Hasta unas 12 letras; los largos se encogen solos.
+  - `faroles` (`base`, `cambios` con `inicio`, `z`, `vel` y `a`; `queda: true` deja encendido el de la punta), `torres`, `torres_suyas`, `carteles` (`texto`, `color` ambar o azul, `lado`, `inicio`), `chispas` y `tierra`.
+  - Las texturas salen de `python3 fabricas/objetos/texturas_puente.py` (6 s, sin Blender).
 
 ## Caché
 Los trozos dibujados se guardan en `.cache/planos` (máximo 3 GB; se borra lo más antiguo). Cambiar un guion redibuja solo los planos tocados; cambiar el motor o un decorado, todo lo que lo use. La caché no va al repositorio: en una sesión nueva se dibuja todo otra vez.

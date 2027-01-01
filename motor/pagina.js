@@ -8,6 +8,7 @@ import { crearCapas, crearEspejo, crearMarcador } from './capas.js';
 import { crearCielo, crearFotones, crearPrisma } from './luz.js';
 import { crearOrbita, posarEstadio } from './orbita.js';
 import { crearCiudad } from './ciudad.js';
+import { crearPuente, eje } from './puente.js';
 import { animarConjuntos, crearBarras, crearBotones, crearCalcas, crearConjuntos, crearFuego, crearNubes, crearUniverso } from './espacio.js';
 import { crearAcabado, crearFijo, crearHumo, crearPantalla, crearPolvo, crearReflejo, entorno } from './cine.js';
 const suave = x => { x = Math.min(1, Math.max(0, x)); return x * x * x * (x * (6 * x - 15) + 10); };
@@ -49,12 +50,12 @@ window.preparar = async ({ plano: p, escenario: e, objetos = {}, actores = {}, t
     g.visible = !q.oculta; piezas[n] = { g, oculta: !!q.oculta, centro: v(q.centro), eje: q.eje && v(q.eje).normalize() };
   }
   for (const a of p.acciones ?? []) if (!piezas[a.pieza]) throw new Error(`El escenario no tiene la pieza "${a.pieza}"`);
-  c = new T.PerspectiveCamera(p.camara.fov, w / h, e.cerca ?? (e.vivo && e.vivo !== 'ciudad' ? cercaDe(p, e) : .05), e.lejos ?? e.vision?.[1] ?? 50);
+  c = new T.PerspectiveCamera(p.camara.fov, w / h, e.cerca ?? (e.vivo && !['ciudad', 'puente'].includes(e.vivo) ? cercaDe(p, e) : .05), e.lejos ?? e.vision?.[1] ?? 50);
     let z = (semilla ^ 0x9e3779b9) >>> 0; const azar = () => { z = (z + 0x6d2b79f5) >>> 0; let t = Math.imul(z ^ z >>> 15, 1 | z); t ^= t + Math.imul(t ^ t >>> 7, 61 | t); return ((t ^ t >>> 14) >>> 0) / 4294967296; };
   fases = Array.from({ length: 6 }, () => azar() * Math.PI * 2);
   if (!cine) return;
-  if (e.vivo) { cine.mundo = await (e.vivo === 'ciudad' ? crearCiudad(r, s, e, p, azar, { objetos, actores, semilla }) : crearOrbita(r, s, e, p, azar)); s.environmentIntensity = e.reflejo ?? .75; if (p.espacio?.fundido) cine.fundido = crearFundido(p.espacio.fundido, w, h); } else await montarEspacio(e, p, objetos, azar, w, h);
-  s.add(c); cine.lente = p.camara.desenfoque ? { fuerza: p.camara.desenfoque, foco: 1, luces: !!p.espacio, cieloNitido: !!e.vivo } : null; cine.acabado = crearAcabado(r, s, c, { ...e.acabado, ...p.acabado }, w, h, cine.lente);
+  if (e.vivo) { cine.mundo = await (e.vivo === 'puente' ? crearPuente(r, s, e, p, azar) : e.vivo === 'ciudad' ? crearCiudad(r, s, e, p, azar, { objetos, actores, semilla }) : crearOrbita(r, s, e, p, azar)); s.environmentIntensity = e.reflejo ?? .75; if (p.espacio?.fundido) cine.fundido = crearFundido(p.espacio.fundido, w, h); } else await montarEspacio(e, p, objetos, azar, w, h);
+  s.add(c); cine.lente = p.camara.desenfoque || cine.mundo?.tras ? { fuerza: p.camara.desenfoque ?? 0, foco: 1, luces: !!p.espacio, cieloNitido: !!e.vivo, ...(cine.mundo?.tras && { tras: cine.mundo.tras }) } : null; cine.acabado = crearAcabado(r, s, c, { ...e.acabado, ...p.acabado }, w, h, cine.lente);
   cine.humos = (e.humos ?? []).map(crearHumo); cine.humos.forEach(h => s.add(h.o));
   cine.extras = [e.cielo && crearCielo(e.cielo, cine.uni.niveles), e.prisma && crearPrisma(e.prisma, p.rayos), p.fotones && crearFotones(p.fotones, azar)].filter(Boolean); cine.extras.forEach(x => s.add(x.o)); cine.sueltos = cine.extras.slice(e.cielo ? 1 : 0).map(x => x.o);
   if (p.polvo) { cine.polvo = crearPolvo(azar, encuadre(p.duracion / 2).mira); s.add(cine.polvo.o); }
@@ -63,26 +64,31 @@ window.preparar = async ({ plano: p, escenario: e, objetos = {}, actores = {}, t
 // Recorrido con varios puntos: curva suave que pasa por todos y sale y llega sin tirones.
 function curva(k, campo, t, defecto, recta, cenida) { // cenida: nunca se pasa de los puntos marcados, aunque los tramos sean muy distintos
   // recta: sin inercia, para que el foco no se adelante
-  const a = k.filter(x => x[campo] != null).map(x => ({ t: x.t, v: [x[campo]].flat() })); if (!a.length) return defecto; if (t <= a[0].t) return a[0].v; if (t >= a.at(-1).t) return a.at(-1).v;
-  const i = a.findIndex(x => x.t > t) - 1, p = a[i], q = a[i + 1], h = q.t - p.t, u = (t - p.t) / h, pend = j => j <= 0 || j >= a.length - 1 ? null : a[j].v.map((_, c) => { if (!cenida) return (a[j + 1].v[c] - a[j - 1].v[c]) / (a[j + 1].t - a[j - 1].t); const d0 = (a[j].v[c] - a[j - 1].v[c]) / (a[j].t - a[j - 1].t), d1 = (a[j + 1].v[c] - a[j].v[c]) / (a[j + 1].t - a[j].t); return d0 * d1 <= 0 ? 0 : 2 * d0 * d1 / (d0 + d1); }), m0 = recta ? null : pend(i), m1 = recta ? null : pend(i + 1), u2 = u * u, u3 = u2 * u;
+  const a = k.filter(x => x[campo] != null).map(x => ({ t: x.t, v: [x[campo]].flat(), corre: x.corre })); if (!a.length) return defecto; if (t <= a[0].t) return a[0].v; if (t >= a.at(-1).t) return a.at(-1).v;
+  const i = a.findIndex(x => x.t > t) - 1, p = a[i], q = a[i + 1], h = q.t - p.t, u = (t - p.t) / h, pend = j => j <= 0 || j >= a.length - 1 ? (a[j].corre ? q.v.map((_, c) => (q.v[c] - p.v[c]) / h) : null) : a[j].v.map((_, c) => { if (!cenida) return (a[j + 1].v[c] - a[j - 1].v[c]) / (a[j + 1].t - a[j - 1].t); const d0 = (a[j].v[c] - a[j - 1].v[c]) / (a[j].t - a[j - 1].t), d1 = (a[j + 1].v[c] - a[j].v[c]) / (a[j + 1].t - a[j].t); return d0 * d1 <= 0 ? 0 : 2 * d0 * d1 / (d0 + d1); }), m0 = recta ? null : pend(i), m1 = recta ? null : pend(i + 1), u2 = u * u, u3 = u2 * u;
   return p.v.map((x, c) => (2 * u3 - 3 * u2 + 1) * x + (u3 - 2 * u2 + u) * h * (m0?.[c] ?? 0) + (3 * u2 - 2 * u3) * q.v[c] + (u3 - u2) * h * (m1?.[c] ?? 0));
 }
 function encuadre(t) {
   const k = plano.camara, u = suave(t / plano.duracion);
-  if (!k.claves) return { pos: v(k.desde).lerp(v(k.hasta ?? k.desde), u), mira: v(k.mira_desde).lerp(v(k.mira_hasta ?? k.mira_desde), u), fov: k.fov, inclina: 0 };
-  return { pos: v(curva(k.claves, 'pos', t, null, false, k.cenida)), mira: v(curva(k.claves, 'mira', t, null, false, k.cenida)), fov: curva(k.claves, 'fov', t, [k.fov], false, k.cenida)[0], inclina: curva(k.claves, 'inclina', t, [0], false, k.cenida)[0], foco: curva(k.claves, 'foco', t, null, true) };
+  if (plano.puente?.sigue) { const q = recorrido(k, t); for (const a of [q.pos, q.mira, ...(q.foco?.length === 3 ? [q.foco] : [])]) { const e = eje(Math.max(plano.puente.tope ?? -1e9, a.isVector3 ? a.z : a[2])); if (a.isVector3) a.add(new T.Vector3(e[0], e[1], 0)); else { a[0] += e[0]; a[1] += e[1]; } } return q; } // medidas sobre el tablero del puente
+  if (k.claves) return recorrido(k, t);
+  return { pos: v(k.desde).lerp(v(k.hasta ?? k.desde), u), mira: v(k.mira_desde).lerp(v(k.mira_hasta ?? k.mira_desde), u), fov: k.fov, inclina: 0 };
+}
+function recorrido(k, t) {
+  return { pos: v(curva(k.claves, 'pos', t, null, false, k.cenida)), mira: v(curva(k.claves, 'mira', t, null, false, k.cenida)), fov: curva(k.claves, 'fov', t, [k.fov], false, k.cenida)[0], inclina: curva(k.claves, 'inclina', t, [0], false, k.cenida)[0], foco: curva(k.claves, 'foco', t, null, true)?.slice() };
 }
 window.dibujar = t => {
   if (plano.negro) { r.setRenderTarget(null); r.setClearColor('#000000', 1); return r.clear(); }
   const n = plano.camara.pulso ?? 0, q0 = encuadre(t);
   const tiembla = i => n * (Math.sin(t * 1.7 + fases[i]) + .5 * Math.sin(t * 3.9 + fases[i + 3]));
+  let antes; if (cine?.mundo?.estela) { const a = encuadre(Math.max(0, t - 1 / 30)), b = encuadre(t), k = c.clone(); k.position.copy(t < 1 / 30 ? a.pos.clone().multiplyScalar(2).sub(encuadre(t + 1 / 30).pos) : a.pos); k.lookAt(t < 1 / 30 ? a.mira.clone().multiplyScalar(2).sub(encuadre(t + 1 / 30).mira) : a.mira); if (a.inclina) k.rotateZ(a.inclina * Math.PI / 180); k.fov = b.fov; k.updateProjectionMatrix(); k.updateMatrixWorld(); antes = new T.Matrix4().multiplyMatrices(k.projectionMatrix, k.matrixWorldInverse); } // dónde estaba la cámara un fotograma antes, para la estela
   c.position.copy(q0.pos).add(new T.Vector3(tiembla(0), tiembla(1), 0));
   c.lookAt(q0.mira.clone().add(new T.Vector3(tiembla(2) * .5, 0, 0))); if (q0.inclina) c.rotateZ(q0.inclina * Math.PI / 180); if (c.fov !== q0.fov) { c.fov = q0.fov; c.updateProjectionMatrix(); }
   if (cine?.lente) { const f = q0.foco; c.updateMatrixWorld(); cine.lente.foco = Math.max(.12, f ? (f.length === 3 ? -v(f).applyMatrix4(c.matrixWorldInverse).z : f[0]) : c.position.distanceTo(q0.mira)); }
   for (const q of Object.values(piezas)) { q.g.quaternion.identity(); q.g.position.copy(q.centro); q.g.visible = !q.oculta; }
   for (const a of plano.acciones ?? []) { const q = piezas[a.pieza]; if (a.tipo === 'ocultar' || a.tipo === 'mostrar') { if (t >= a.inicio) q.g.visible = a.tipo === 'mostrar'; continue; } if (a.tipo === 'deslizar') { q.g.position.addScaledVector(v(a.mueve), suave((t - a.inicio) / (a.fin - a.inicio))); continue; } q.g.quaternion.multiply(new T.Quaternion().setFromAxisAngle(q.eje, a.grados * Math.PI / 180 * suave((t - a.inicio) / (a.fin - a.inicio)))); }
   if (!cine) return r.render(s, c);
-  animarCine(t); if (cine.capas) capasListas(); else cine.reflejo?.dibujar(c);
+  cine.antes = antes; animarCine(t); if (cine.capas) capasListas(); else cine.reflejo?.dibujar(c);
   cine.acabado(t);
 };
 
@@ -223,7 +229,7 @@ function animarCine(t) {
     pan?.dibujar(t);
   }
   cine.polvo?.animar(t, c.position); (cine.humos ?? []).forEach(h => h.animar(t, c.position)); (cine.extras ?? []).forEach(x => x.animar(t, c)); cine.gente.forEach((a, i) => { a.animar(t, c.position); if (i < 2) a.pisadas.forEach((q, j) => u.huella.value[i * 2 + j].copy(q)); });
-  if (cine.vivo) { cine.fundido?.animar(t); return cine.mundo.animar(t, c, tramo); }
+  if (cine.vivo) { cine.fundido?.animar(t); return cine.mundo.animar(t, c, tramo, cine.antes); }
   if (cine.capas) return animarCapas(t);
   const niv = { luna: 1, rendija: 1, lampara: 1, ...plano.ambiente }; let lam = niv.lampara;
   let g = 1; u.pie.value.forEach(p => p.set(9, 0));

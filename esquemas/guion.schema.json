@@ -684,6 +684,10 @@
      "ciudad": {
       "type": "object",
       "description": "Escenario ciudad (motor/ciudad.js): luz, cambios (olas de ventanas), especiales, siluetas, calcas, farolas, tren, estacion, charcos"
+     },
+     "puente": {
+      "type": "object",
+      "description": "Escenario puente (motor/puente.js): luz, banco (niebla), nuestro y suyo (tablas que caen, nombres), nombres, faroles, torres, carteles, tierra, sigue, estela"
      }
     }
    }

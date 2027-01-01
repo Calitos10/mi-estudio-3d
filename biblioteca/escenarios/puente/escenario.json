@@ -1,0 +1,13 @@
+{
+ "vivo": "puente",
+ "origen": "Creado por código: motor/puente.js, con las texturas de fabricas/objetos/texturas_puente.py",
+ "licencia": "Propio",
+ "fondo": "#0b1730",
+ "cerca": 0.06,
+ "lejos": 4200,
+ "reflejo": 0,
+ "luces": [],
+ "texturas": ["texturas/puente/tablas-color.jpg", "texturas/puente/tablas-relieve.jpg", "texturas/puente/piedra-color.jpg", "texturas/puente/piedra-relieve.jpg", "texturas/puente/cuerda-color.jpg", "texturas/puente/cuerda-relieve.jpg"],
+ "acabado": {"exposicion": 1.0, "brillo": 0.3, "umbral": 1.1, "radio": 0.5, "saturacion": 1.2, "contraste": 1.14, "vineta": 0.3},
+ "puente": {"quemado": 0.7}
+}

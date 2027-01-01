@@ -189,6 +189,10 @@
            "type": "number",
            "description": "Cámara ladeada, en grados"
           },
+          "corre": {
+           "type": "boolean",
+           "description": "En la primera o la última clave: la cámara entra o sale ya en marcha, sin frenar"
+          },
           "foco": {
            "oneOf": [
             {
@@ -1321,6 +1325,9 @@
      "negro": {
       "type": "boolean",
       "description": "Pantalla en negro"
+     },
+     "puente": {
+      "type": "object"
      },
      "ciudad": {
       "type": "object",

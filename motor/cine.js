@@ -64,7 +64,7 @@ class Objetivo extends Pass {
     this.p3 = q({ ...this.u, tD: { value: this.m2.texture } }, `uniform sampler2D tC, tD; uniform vec2 px; varying vec2 vUv; void main(){ vec4 b = vec4(0.); for (int i = -1; i <= 1; i++) for (int j = -1; j <= 1; j++) b += texture2D(tD, vUv + px * 2. * vec2(float(i), float(j))) / 9.; vec3 k = texture2D(tC, vUv).rgb; if (any(isnan(k)) || any(isinf(k))) k = b.rgb; gl_FragColor = vec4(mix(k, b.rgb, smoothstep(.35, 1.5, b.a)), 1.); }`);
   }
   render(r, _, leer) {
-    const tono = r.toneMapping; r.toneMapping = T.NoToneMapping; r.setRenderTarget(this.lleno); r.clear(); r.render(this.s, this.c); this.u.foco.value = this.lente.foco; this.u.fuerza.value = this.lente.fuerza * this.m1.height;
+    const tono = r.toneMapping; r.toneMapping = T.NoToneMapping; r.setRenderTarget(this.lleno); r.clear(); r.render(this.s, this.c); const sal = this.lente.tras?.(this.lleno); this.u.tC.value = (sal ?? this.lleno).texture; this.u.foco.value = this.lente.foco; this.u.fuerza.value = this.lente.fuerza * this.m1.height;
     r.setRenderTarget(this.m1); this.p1.render(r); r.setRenderTarget(this.m2); this.p2.render(r); r.setRenderTarget(leer); this.p3.render(r); r.toneMapping = tono;
   }
 }

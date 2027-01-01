@@ -2,7 +2,7 @@
 
 Encargo: vertical 1080 x 1920, 45-50 s, un narrador (Ricky), español de España. Aventura que acaba en intriga. Sin cuentas, logos ni marcas de agua. Calidad mínima: `ventana-404`. Rama `claude/laughing-mendel-cp5l9d`, sacada de `claude/happy-franklin-7pi6on`; no tocar las demás ni `main`.
 
-Estado: **paso 1 entregado, pendiente de aprobación** (guion por planos, caracteres, piezas y prueba de tiempo). No se ha gastado voz.
+Estado: **paso 1 aprobado; paso 2 entregado, pendiente de aprobación** (puente y un fotograma por plano, en `diseno/planos.jpg`). No se ha gastado voz.
 
 Idea: un puente infinito sobre las nubes. Cada seguidor pone una tabla. Pero alguien construye desde el otro lado.
 
@@ -33,7 +33,7 @@ Vídeo, SRT, portada con los dos puentes frente a frente, texto de publicación,
 ## Pasos (cada uno espera aprobación)
 1) guion por planos, caracteres y piezas; 2) puente y un fotograma por plano; 3) grabar, dibujar y revisar. Si algo no llega al nivel, decirlo y proponer alternativa.
 
-## Propuestas (pendientes de aprobar)
+## Propuestas (aprobadas)
 - Bucle: el vídeo acaba de noche en el puente gris y empieza al atardecer en el nuestro. En el último medio segundo la cámara atraviesa a la carrera un banco de niebla iluminado por el sol y sale en el primer fotograma.
 - Plano 5: se apagan todos los faroles menos el de nuestro extremo. Ese queda encendido hasta el final: da el ámbar de la noche y marca cuál es el nuestro. El otro puente no tiene ninguna luz encendida, solo luna.
 - Plano 4: el sol baja durante el plano, para que los faroles se noten; en el 5 solo queda cerrar la noche.
@@ -42,3 +42,5 @@ Vídeo, SRT, portada con los dos puentes frente a frente, texto de publicación,
 
 ## Prueba de tiempo (`prueba-tiempo/`)
 Puente provisional con nubes de volumen, 1080 x 1920, tres procesos a la vez: a ras de tablas 1,31 s por fotograma, vista aérea 1,26 s, los dos puentes de noche 1,43 s. Para 1.440 fotogramas (48 s), unos 11 min; con las piezas buenas habrá que contar más. Es solo un punto de partida, no el decorado bueno.
+
+Con el puente bueno, tres procesos a la vez: entre 2,1 y 2,6 s por fotograma, unos 20 min para 1.440 fotogramas.
