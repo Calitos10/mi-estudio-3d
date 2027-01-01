@@ -1,0 +1,20 @@
+{
+ "nombre": "Submarino infinito por dentro: pasillos de camarotes, pozo, compuerta, sección",
+ "vivo": "submarino",
+ "origen": "Creado por código: motor/submarino.js y motor/mar.js, con las piezas de fabricas/escenarios/piezas_submarino.py",
+ "licencia": "Propio",
+ "fondo": "#02060a",
+ "cerca": 0.04,
+ "lejos": 400,
+ "reflejo": 0,
+ "luces": [],
+ "acabado": {
+  "exposicion": 1.15,
+  "brillo": 0.34,
+  "umbral": 0.95,
+  "radio": 0.5,
+  "saturacion": 1.14,
+  "contraste": 1.12,
+  "vineta": 0.34
+ }
+}

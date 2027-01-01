@@ -1,0 +1,46 @@
+{
+ "objeto": true,
+ "capas": [
+  "azul",
+  "cobre",
+  "rojo",
+  "ojo"
+ ],
+ "mapas": {
+  "cuerpo": 900
+ },
+ "mundo": {
+  "azul": "#0c2029",
+  "cobre": "#050302",
+  "rojo": "#050101"
+ },
+ "vista": {
+  "pos": [
+   1.9,
+   2.2,
+   5.2
+  ],
+  "mira": [
+   0,
+   1.3,
+   0
+  ],
+  "fov": 46,
+  "exposicion": 0.6
+ },
+ "piezas": [
+  {
+   "pieza": "galeria",
+   "grupo": "cuerpo",
+   "sencilla": true
+  }
+ ],
+ "luces": [],
+ "escenario": {
+  "nombre": "Galería del pozo, versión sencilla para verla de lejos",
+  "paso": [
+   2.6,
+   3.2
+  ]
+ }
+}

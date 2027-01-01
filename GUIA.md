@@ -54,6 +54,10 @@ Espacio y cámara libre (ejemplo: `proyectos/capsula-666`):
 - La persona dormida de `capsula` se prepara antes con `node fabricas/personajes/posar.mjs fabricas/personajes/posturas/durmiente.json .cache/fab/durmiente.json`.
 - `subtitulos: {estilo: "palabras", destaca: [...]}`: arriba, palabra a palabra y con recuadro azul. `cifras` en una frase cambia lo dicho por el número escrito.
 - Móvil con `pantalla.tipo: "compartir"`: fotos de `biblioteca/objetos/movil/fotos`.
+- Submarino infinito (ejemplo: `proyectos/el-submarino`): escenario `submarino` (por dentro) o `submarino-mar` (por fuera), siempre con `plano: "libre"`. Todo va dentro de `submarino`:
+  - `pasillo`: `tramos` ([primero, último], de 2,6 m), `primera` (número de la primera puerta; impares a la izquierda y pares a la derecha, o seguidos con `paso: 1`), `numeros` y `nombres` para cambiar una placa concreta (`{"D6": "ANA"}`: lado I o D y tramo), `luz` por claves (`azul`, `cobre`, `rojo`), `ojos` (ventanas encendidas: `celda` [-1 o 1, tramo], `color`, `ola`, `trece: true` para la luz misteriosa), `mano` (golpe en el cristal), `apagon`, `tornillos`, `manometro` (metros por claves), `camarote` (cuarto de verdad tras una puerta) y `pozo` (pisos sin fin al final del pasillo).
+  - `placa` (graba `nombre` con una chispa), `compuerta` (contador, puerta, volante, pernos), `seccion` (submarino cortado, con `zonas`), `carteles` y `movil` (pulsa «Seguir»).
+  - `mar`: `barco` (posición, ventanas, faros), `dique`, `fosa`, `vida` (medusas, peces, calamares, rape, pepinos), `rayos`, `luz` y `motas`.
 - Ciudad de noche (ejemplo: `proyectos/ventana-404`): escenario `ciudad`, siempre con `plano: "libre"`. Todo va dentro de `ciudad`, con tiempos desde el principio del plano:
   - `luz`: lista de claves con `dia`, `luna`, `rojo` (0 a 1), `alt` (altura en metros a la que baja el sol), `niebla`, `baja` y `alto` (niebla de los valles; desde el aire, `baja` 3 y `alto` 70-85) y `ambar`.
   - `encendidas` (parte de ventanas encendidas al empezar) y `cambios`, hasta 6 olas: `inicio`, `centro`, `vel` en m/s, `reparto` en segundos, `parte`, `a` (1 enciende, 0 apaga) y `falla` (parpadea).

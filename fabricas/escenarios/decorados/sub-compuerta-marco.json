@@ -1,0 +1,39 @@
+{
+ "objeto": true,
+ "capas": [
+  "azul",
+  "cobre",
+  "verde",
+  "rojo"
+ ],
+ "mapas": {
+  "cuerpo": 2600
+ },
+ "mundo": {
+  "azul": "#0a1a22"
+ },
+ "vista": {
+  "pos": [
+   0.6,
+   0.5,
+   8.2
+  ],
+  "mira": [
+   0,
+   0.95,
+   0
+  ],
+  "fov": 50,
+  "exposicion": 0.4
+ },
+ "piezas": [
+  {
+   "pieza": "compuerta_marco",
+   "grupo": "cuerpo"
+  }
+ ],
+ "luces": [],
+ "escenario": {
+  "nombre": "Mamparo de la compuerta acorazada"
+ }
+}

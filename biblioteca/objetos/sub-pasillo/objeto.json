@@ -1,0 +1,34 @@
+{
+ "nombre": "Tramo de pasillo del submarino",
+ "paso": [
+  2.6,
+  3.0
+ ],
+ "origen": "Creado por código: fabricas/escenarios/decorado.py sub-pasillo.json",
+ "licencia": "Propio",
+ "modelo": "modelo.glb",
+ "capas": [
+  "azul",
+  "cobre",
+  "rojo",
+  "ojoI",
+  "ojoD"
+ ],
+ "pases": {
+  "cuerpo": {
+   "azul": "azul-cuerpo.exr",
+   "cobre": "cobre-cuerpo.exr",
+   "rojo": "rojo-cuerpo.exr",
+   "ojoI": "ojoI-cuerpo.exr",
+   "ojoD": "ojoD-cuerpo.exr"
+  },
+  "suelo": {
+   "azul": "azul-suelo.exr",
+   "cobre": "cobre-suelo.exr",
+   "rojo": "rojo-suelo.exr",
+   "ojoI": "ojoI-suelo.exr",
+   "ojoD": "ojoD-suelo.exr"
+  }
+ },
+ "piezas": {}
+}

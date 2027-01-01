@@ -1,0 +1,39 @@
+{
+ "objeto": true,
+ "capas": [
+  "azul",
+  "cobre",
+  "verde",
+  "rojo"
+ ],
+ "mapas": {
+  "cuerpo": 1900
+ },
+ "mundo": {
+  "azul": "#0a1a22"
+ },
+ "vista": {
+  "pos": [
+   1.0,
+   0.5,
+   5.2
+  ],
+  "mira": [
+   0,
+   0,
+   0
+  ],
+  "fov": 40,
+  "exposicion": 0.4
+ },
+ "piezas": [
+  {
+   "pieza": "compuerta_hoja",
+   "grupo": "cuerpo"
+  }
+ ],
+ "luces": [],
+ "escenario": {
+  "nombre": "Compuerta acorazada"
+ }
+}

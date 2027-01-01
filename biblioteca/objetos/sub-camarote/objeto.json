@@ -1,0 +1,17 @@
+{
+ "nombre": "Camarote ocupado",
+ "origen": "Creado por código: fabricas/escenarios/decorado.py sub-camarote.json",
+ "licencia": "Propio",
+ "modelo": "modelo.glb",
+ "capas": [
+  "azul",
+  "ambar"
+ ],
+ "pases": {
+  "cuarto": {
+   "azul": "azul-cuarto.exr",
+   "ambar": "ambar-cuarto.exr"
+  }
+ },
+ "piezas": {}
+}

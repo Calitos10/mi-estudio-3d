@@ -27,6 +27,7 @@ export async function renderizar({ planos, tam, fps, semilla, cache, aviso = () 
     }
     for (const objeto of susObjetos(escenario, plano)) { const d = path.join(RAIZ, 'biblioteca/objetos', objeto), q = objetos[objeto] = leerObjeto(objeto); extra.push(q, ...[q.modelo, q.lejos, ...Object.values(q.pases ?? {}).flatMap(x => Object.values(x))].filter(Boolean).map(f => fs.readFileSync(path.join(d, f)))); }
     if (plano.espacio?.ojo_de_buey) extra.push(fs.readFileSync(path.join(RAIZ, 'biblioteca/objetos/nave/fotos', plano.espacio.ojo_de_buey.foto)));
+    for (const f of plano.submarino?.movil?.fotos ?? []) extra.push(fs.readFileSync(path.join(RAIZ, 'biblioteca/objetos/mano-pulgar/fotos', f)));
     const actores = losActores(plano); for (const [n, d] of Object.entries(actores)) extra.push(d, fs.readFileSync(path.join(RAIZ, 'biblioteca/personajes', n, d.modelo)));
     const luces = escenario.vivo ? (escenario.texturas ?? []).map(f => path.relative(dir, path.join(RAIZ, 'biblioteca', f))) : escenario.pases ? Object.values(escenario.pases).flatMap(x => Object.values(x)) : escenario.luz ? [escenario.luz] : [];
     const id = huella(js, plano, escenario, escenario.modelo ? fs.readFileSync(path.join(dir, escenario.modelo)) : '', ...luces.map(f => fs.readFileSync(path.join(dir, f))), ...extra, tam, fps, semilla);
@@ -96,7 +97,9 @@ export async function muestras({ plano, tam, semilla, tiempos, carpeta }) {
 }
 const leerObjeto = n => { const f = path.join(RAIZ, 'biblioteca/objetos', n, 'objeto.json'); if (!fs.existsSync(f)) throw new ErrorEstudio(`No existe el objeto "${n}" en la biblioteca.`); return leerJSON(f); };
 // Objetos que trae puestos el escenario (cápsulas, nave...) y los que añade el plano.
-const susObjetos = (e, p) => [...new Set([...(e.objetos ?? []), ...(e.repetidos ?? []).map(q => q.objeto), ...(e.conjuntos ?? []).map(q => q.objeto), ...(p.espacio?.barras ? ['barra-cierre'] : [])])];
+const susObjetos = (e, p) => [...new Set([...(e.objetos ?? []), ...(e.repetidos ?? []).map(q => q.objeto), ...(e.conjuntos ?? []).map(q => q.objeto), ...(p.espacio?.barras ? ['barra-cierre'] : []), ...delSubmarino(p.submarino)])];
+// Cada plano del submarino carga solo las piezas que usa: así, al cambiar una, no se repiten los demás planos.
+export const delSubmarino = (d = {}) => [d.pasillo && ['sub-pasillo', d.pasillo.camarote && 'sub-camarote', d.pasillo.manometro && 'sub-manometro', ...(d.pasillo.pozo ? ['sub-galeria', 'sub-galeria-lejos', 'sub-escalera', 'sub-balcon'] : [])], d.compuerta && ['marco', 'hoja', 'volante', 'perno'].map(n => 'sub-compuerta-' + n), d.placa && ['sub-placa'], d.seccion && ['sub-sec-camarote', 'sub-sec-ojos', 'sub-sec-maquinas'], d.movil && ['mano-pulgar'], d.mar?.vida && [d.mar.vida.rape && 'rape', d.mar.vida.calamares && 'calamar', d.mar.vida.pepinos && 'pepino-mar', d.mar.vida.peces && 'pez']].flat().filter(Boolean);
 function losActores(plano) {
   return Object.fromEntries([...(plano.actores ?? []), ...(plano.ciudad?.siluetas ?? [])].map(({ modelo }) => {
     const f = path.join(RAIZ, 'biblioteca/personajes', modelo, 'personaje.json'); if (!fs.existsSync(f)) throw new ErrorEstudio(`No existe el personaje "${modelo}" en la biblioteca.`);

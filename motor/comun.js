@@ -1,0 +1,7 @@
+// Lo que comparten el submarino por dentro y por fuera: claves en el tiempo, azar fijo y ruido para los dibujos de la tarjeta.
+const lim = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), suave = x => { x = lim(x); return x * x * (3 - 2 * x); };
+export const azarN = (a, b = 0) => { const x = Math.sin(a * 127.1 + b * 311.7 + 7.3) * 43758.5453; return x - Math.floor(x); };
+export const clave = (l, t, n, x) => { const a = (l ?? []).filter(k => k[n] != null); if (!a.length) return x; let i = a.findIndex(k => k.t > t); if (i < 0) return a.at(-1)[n]; if (!i) return a[0][n]; const q = a[i - 1], w = a[i], k = (t - q.t) / (w.t - q.t), m = w.ritmo === 'recta' ? k : w.ritmo === 'acelera' ? k * k * k : w.ritmo === 'frena' ? 1 - (1 - k) ** 3 : w.ritmo === 'golpe' ? 1 - Math.exp(-k * 7) * Math.cos(k * 20) : suave(k), f = (A, B) => A + (B - A) * m; return Array.isArray(q[n]) ? q[n].map((v, j) => f(v, w[n][j])) : f(q[n], w[n]); };
+export const RUIDO = `float hz(vec3 p){ p = fract(p * .3183 + .1); p *= 17.; return fract(p.x * p.y * p.z * (p.x + p.y + p.z)); }
+ float nz(vec3 x){ vec3 i = floor(x), f = fract(x); f = f*f*(3.-2.*f); return mix(mix(mix(hz(i), hz(i+vec3(1,0,0)), f.x), mix(hz(i+vec3(0,1,0)), hz(i+vec3(1,1,0)), f.x), f.y), mix(mix(hz(i+vec3(0,0,1)), hz(i+vec3(1,0,1)), f.x), mix(hz(i+vec3(0,1,1)), hz(i+vec3(1,1,1)), f.x), f.y), f.z); }
+ float fb(vec3 p){ float s = 0., a = .5; for (int i = 0; i < 4; i++) { s += a * nz(p); p = p * 2.03 + 7.1; a *= .5; } return s; }`;

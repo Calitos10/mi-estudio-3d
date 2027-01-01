@@ -1,0 +1,39 @@
+{
+ "objeto": true,
+ "capas": [
+  "azul",
+  "cobre",
+  "rojo",
+  "ojo"
+ ],
+ "mapas": {
+  "cuerpo": 1100
+ },
+ "mundo": {
+  "azul": "#0a1a22"
+ },
+ "vista": {
+  "pos": [
+   0.1,
+   0.0,
+   1.5
+  ],
+  "mira": [
+   0,
+   -0.1,
+   0
+  ],
+  "fov": 50,
+  "exposicion": 0.4
+ },
+ "piezas": [
+  {
+   "pieza": "manometro",
+   "grupo": "cuerpo"
+  }
+ ],
+ "luces": [],
+ "escenario": {
+  "nombre": "Manómetro de latón"
+ }
+}

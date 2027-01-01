@@ -1,0 +1,37 @@
+{
+ "objeto": true,
+ "capas": [
+  "azul",
+  "ojo"
+ ],
+ "mapas": {
+  "cuerpo": 1100
+ },
+ "mundo": {
+  "azul": "#0a1a22"
+ },
+ "vista": {
+  "pos": [
+   1.2,
+   2,
+   7.5
+  ],
+  "mira": [
+   0,
+   1.5,
+   -1
+  ],
+  "fov": 34,
+  "exposicion": 0.4
+ },
+ "piezas": [
+  {
+   "pieza": "sec_camarote",
+   "grupo": "cuerpo"
+  }
+ ],
+ "luces": [],
+ "escenario": {
+  "nombre": "Camarote en sección"
+ }
+}

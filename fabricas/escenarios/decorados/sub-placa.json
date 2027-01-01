@@ -1,0 +1,39 @@
+{
+ "objeto": true,
+ "capas": [
+  "azul",
+  "cobre",
+  "rojo",
+  "ojo"
+ ],
+ "mapas": {
+  "cuerpo": 1500
+ },
+ "mundo": {
+  "azul": "#0a1a22"
+ },
+ "vista": {
+  "pos": [
+   0.1,
+   0.05,
+   1.5
+  ],
+  "mira": [
+   0,
+   0.2,
+   0
+  ],
+  "fov": 50,
+  "exposicion": 0.4
+ },
+ "piezas": [
+  {
+   "pieza": "placa_grande",
+   "grupo": "cuerpo"
+  }
+ ],
+ "luces": [],
+ "escenario": {
+  "nombre": "Placa de latón para grabar"
+ }
+}

@@ -46,3 +46,5 @@
 | Muestras de `proyectos/cuatro-platos/muestras-voz` | ElevenLabs, plan Starter, voces de España de su biblioteca: Rosa, Tete, Alegría Sana, Mateo, Álvaro y Diego | 429 caracteres |
 | Voces de `proyectos/cuatro-platos/audio` | ElevenLabs, plan Starter: Marina (Nora), Diego (Leo), Tete (Amparo) y Ricky (Tomás) | Unos 665 caracteres, con dos tomas repetidas |
 | Escenario `ciudad`, `motor/ciudad.js` y `biblioteca/objetos/` fachada-*, esquina-*, cornisa, ventana-404, azotea-404, farola, semaforo, viaducto, vagon, estacion y deposito | Creados por código: `fabricas/escenarios/piezas_ciudad.py` y `motor/ciudad.js` | Propio |
+| Escenarios `submarino` y `submarino-mar`, `motor/submarino.js`, `motor/mar.js`, `motor/perfil.js` y `biblioteca/objetos/` sub-* (pasillo, galería, escalera, balcón, camarote, compuerta, manómetro, placa y salas en sección) | Creados por código: `fabricas/escenarios/piezas_submarino.py` y `motor/` | Propio |
+| Animales del mar (`rape`, `calamar`, `pez`, `pepino-mar`) y mano con pulgar que pulsa (`mano-pulgar`) | Creados por código: `fabricas/objetos/animales_mar.py` y `mano_pulgar.py` | Propio |

@@ -1,0 +1,40 @@
+{
+ "objeto": true,
+ "capas": [
+  "azul",
+  "cobre",
+  "rojo"
+ ],
+ "mapas": {
+  "cuerpo": 900
+ },
+ "mundo": {
+  "azul": "#0c2029",
+  "cobre": "#050302",
+  "rojo": "#050101"
+ },
+ "vista": {
+  "pos": [
+   3,
+   3.2,
+   7
+  ],
+  "mira": [
+   0,
+   1.6,
+   0
+  ],
+  "fov": 46,
+  "exposicion": 0.6
+ },
+ "piezas": [
+  {
+   "pieza": "balcon",
+   "grupo": "cuerpo"
+  }
+ ],
+ "luces": [],
+ "escenario": {
+  "nombre": "Salida del pasillo al pozo, con barandilla"
+ }
+}

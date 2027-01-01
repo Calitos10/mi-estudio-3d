@@ -1,0 +1,39 @@
+{
+ "objeto": true,
+ "capas": [
+  "azul",
+  "cobre",
+  "verde",
+  "rojo"
+ ],
+ "mapas": {
+  "cuerpo": 700
+ },
+ "mundo": {
+  "azul": "#0a1a22"
+ },
+ "vista": {
+  "pos": [
+   0.2,
+   0.2,
+   2
+  ],
+  "mira": [
+   0,
+   0,
+   0
+  ],
+  "fov": 40,
+  "exposicion": 0.4
+ },
+ "piezas": [
+  {
+   "pieza": "compuerta_volante",
+   "grupo": "cuerpo"
+  }
+ ],
+ "luces": [],
+ "escenario": {
+  "nombre": "Volante de la compuerta"
+ }
+}

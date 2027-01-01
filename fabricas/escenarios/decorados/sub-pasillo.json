@@ -1,0 +1,47 @@
+{
+ "objeto": true,
+ "capas": [
+  "azul",
+  "cobre",
+  "rojo",
+  "ojoI",
+  "ojoD"
+ ],
+ "mapas": {
+  "cuerpo": 2600,
+  "suelo": 1500
+ },
+ "mundo": {
+  "azul": "#0a1a22",
+  "cobre": "#050302",
+  "rojo": "#050101"
+ },
+ "vista": {
+  "pos": [
+   0.35,
+   1.55,
+   3.2
+  ],
+  "mira": [
+   -0.5,
+   1.35,
+   -1.2
+  ],
+  "fov": 62,
+  "exposicion": 0.6
+ },
+ "piezas": [
+  {
+   "pieza": "pasillo_submarino",
+   "grupo": "cuerpo"
+  }
+ ],
+ "luces": [],
+ "escenario": {
+  "nombre": "Tramo de pasillo del submarino",
+  "paso": [
+   2.6,
+   3.0
+  ]
+ }
+}

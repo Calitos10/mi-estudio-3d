@@ -1,0 +1,20 @@
+{
+ "nombre": "Submarino infinito por fuera: dique de noche, mar abierto y fosa abisal",
+ "vivo": "submarino",
+ "origen": "Creado por código: motor/submarino.js y motor/mar.js, con las piezas de fabricas/escenarios/piezas_submarino.py",
+ "licencia": "Propio",
+ "fondo": "#01050a",
+ "cerca": 0.15,
+ "lejos": 2600,
+ "reflejo": 0,
+ "luces": [],
+ "acabado": {
+  "exposicion": 1.15,
+  "brillo": 0.34,
+  "umbral": 0.95,
+  "radio": 0.55,
+  "saturacion": 1.14,
+  "contraste": 1.12,
+  "vineta": 0.34
+ }
+}

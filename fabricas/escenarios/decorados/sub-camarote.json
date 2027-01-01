@@ -1,0 +1,38 @@
+{
+ "objeto": true,
+ "capas": [
+  "azul",
+  "ambar"
+ ],
+ "mapas": {
+  "cuarto": 2600
+ },
+ "mundo": {
+  "azul": "#06141c",
+  "ambar": "#040201"
+ },
+ "vista": {
+  "pos": [
+   -0.1,
+   1.75,
+   -0.55
+  ],
+  "mira": [
+   0.42,
+   0.62,
+   -2.3
+  ],
+  "fov": 66,
+  "exposicion": 0.3
+ },
+ "piezas": [
+  {
+   "pieza": "camarote",
+   "persona": "../../../.cache/fab/durmiente.json"
+  }
+ ],
+ "luces": [],
+ "escenario": {
+  "nombre": "Camarote ocupado"
+ }
+}

@@ -2,7 +2,7 @@
 
 Encargo: recreación en 3D de un vídeo anterior del usuario (mismos planos, orden, acciones y texto; sin copiar su ilustración 2D). Aventura submarina que acaba en terror. Vertical 1080 x 1920, 42 s, español de España, un narrador (Ricky). Sin cuentas, logos ni marcas de agua. Calidad mínima: `ventana-404`. El vídeo original no venía adjunto.
 
-Estado: **paso 1 entregado, pendiente de aprobación**. No se ha gastado voz.
+Estado: **paso 1 aprobado; paso 2 en marcha** (submarino y un fotograma por plano). No se ha gastado voz.
 
 Rama: solo `claude/el-submarino`, nacida de `claude/happy-franklin-7pi6on`. No tocar las demás ni `main`. `el-puente` se hace a la vez en otra rama: ni tocarla, ni partir de ella, ni mezclarla.
 
@@ -38,10 +38,11 @@ Vídeo, SRT, portada con la puerta 13 encendida y la mano en el cristal, texto d
 ## Pasos (cada uno espera aprobación)
 1) guion, caracteres y piezas; 2) submarino y un fotograma por plano; 3) grabar, dibujar y revisar todos los planos.
 
-## Preguntas al usuario (sin respuesta todavía)
-- Dos frases parecen tener una palabra perdida: «hasta **que** estén todos llenos» y «**se** queda un camarote». `voz.json` lleva la versión corregida; no grabar sin su visto bueno.
-- Duración: al ritmo de siempre (`ritmo_voz` 1.08), el texto ocupa unos 43 s sin pausas. No caben bien el plano 4 (pide 4,5 s, tiene 3,5) ni el 9 (pide 5,1, tiene 4,1). Propuesto: 45 s en total. Alternativa: 42 s con la voz un 11 % más rápida que en los vídeos anteriores.
-- Plano 11: un submarino entero de perfil queda como una tira fina en vertical. Propuesto: sección más corta y alta, con muchos pisos y las puntas saliéndose del cuadro.
+## Decidido por el usuario (aprobado)
+- Frases corregidas: «hasta que estén todos llenos» y «se queda un camarote».
+- Duración: 45 s en total, con la voz al ritmo de siempre (1.08). Los cortes se mueven un poco.
+- Plano 11: sección más corta y alta, con muchos pisos y las puntas fuera del cuadro.
+- Luz piloto de la compuerta (plano 5): verde azulada, para no confundirla con la del 13.
 
 ## Prueba de tiempo (`prueba-tiempo/`)
 Submarino provisional con el motor real, 1080 x 1920, tres procesos a la vez. Por fotograma: pozo 1,73 s, puertas de cerca 1,39 s, casco bajo el agua 1,51 s, costado 1,56 s. Planos ya hechos con luz calculada, reflejos o personas: 2,32 s (`capsula-666` p04) y 2,69 s (`ventana-404` p10). Para 1.260 fotogramas: entre 20 y 30 min. Es un punto de partida, no el decorado bueno: falta la luz calculada en Blender, y las puertas deben tirar más a azul para que el amarillo verdoso sea solo del 13. Para repetirla: copiar `submarino.js` a `motor/`, llamarlo desde `pagina.js` con `"vivo": "submarino"` y poner `escenario.json` en `biblioteca/escenarios/submarino-prueba`.

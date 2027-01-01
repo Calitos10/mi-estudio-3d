@@ -1,0 +1,37 @@
+{
+ "objeto": true,
+ "capas": [
+  "azul",
+  "ojo"
+ ],
+ "mapas": {
+  "cuerpo": 2600
+ },
+ "mundo": {
+  "azul": "#0a1a22"
+ },
+ "vista": {
+  "pos": [
+   3,
+   11,
+   30
+  ],
+  "mira": [
+   0,
+   10.5,
+   -1
+  ],
+  "fov": 44,
+  "exposicion": 0.4
+ },
+ "piezas": [
+  {
+   "pieza": "sec_maquinas",
+   "grupo": "cuerpo"
+  }
+ ],
+ "luces": [],
+ "escenario": {
+  "nombre": "Sala de máquinas, en sección"
+ }
+}
