@@ -27,11 +27,12 @@ Vídeo `capsula-666`: terminado; al usuario le encanta y es la referencia de `ve
 
 Vídeos nuevos a partir de la idea del usuario, según `GUIA.md`. Primero el guion, y esperar su aprobación antes de gastar voz.
 
-## Vídeo «cuatro-platos» (en curso)
+## Vídeo «cuatro-platos» (aprobado)
 - Paso 1, guion de 18 planos y 51 s: aprobado (en `proyectos/cuatro-platos/guion-aprobado.md`). «Amparo, no empieces» en lugar de «Abuela».
 - Paso 2: Amparo, Leo y el decorado `comedor` hechos. Pendiente de que el usuario los apruebe y elija voces en `muestras-voz/`.
 - Paso 2 aprobado: Amparo con la voz de Tete y Leo con la de Diego.
-- Paso 3, a la espera de aprobación: voces grabadas (9 tomas, comprobadas por transcripción), `guion.json` (18 planos, 54,4 s) y un fotograma por plano en `proyectos/cuatro-platos/diseno/planos.jpg`. 31 pruebas bien.
+- Paso 3, aprobado: voces grabadas (9 tomas, comprobadas por transcripción), `guion.json` (18 planos, 54,4 s) y un fotograma por plano en `proyectos/cuatro-platos/diseno/planos.jpg`. 31 pruebas bien.
+- Paso 4, vídeo terminado y aprobado: 54,5 s, 1080x1920, -14,4 LUFS, 31 pruebas bien. Revisado con fotogramas de los 18 planos y con medidas de sonido. Se bajaron lluvia, trueno, zumbido y música, que tapaban las voces, y se eligió otra portada porque Tomás parpadeaba. Personajes y comedor, en la biblioteca. Límites: en el plano 15 la cara de Leo es pequeña; comen con gestos pequeños, sin coger los cubiertos.
 - Para el paso 4: color de la boca por dentro y gesto de Amparo en p12, gotas y paisaje de la ventana en p08, y revisar en movimiento parpadeos, manos, foco de p06 y relámpago. Los sonidos nuevos (lluvia, trueno, cubierto, reloj, grave) están programados pero no mezclados todavía. No pasar `revisar` completo sin necesidad: tarda más de 8 min; mejor `revisar <proyecto> p03`.
 - Corregido en el motor: el primer fotograma de cada tramo salía sin sombras de los personajes. Los vídeos anteriores no se han vuelto a dibujar.
 - `comedor-foto.jpg` es una imagen del motor hecha con la lista `comedor-navidad.json`.

@@ -7,7 +7,7 @@
  "publicacion": "Cuenta los vasos. Luego vuelve a verlo.\n\n#terror #terrorpsicologico #historiasdemiedo #cortodeterror #animacion3d\n\nComentario para fijar:\n¿En qué segundo te diste cuenta?",
  "portada": {
   "plano": "p15",
-  "t": 2
+  "t": 2.7
  },
  "bucle": true,
  "personajes": {
@@ -5305,13 +5305,13 @@
      "tipo": "trueno",
      "t": 0.9,
      "dura": 3.4,
-     "volumen": 0.34
+     "volumen": 0.17
     },
     {
      "tipo": "lluvia",
      "t": 0,
      "dura": 2.2,
-     "volumen": 0.08
+     "volumen": 0.06
     }
    ]
   },
@@ -6021,7 +6021,7 @@
      "tipo": "lampara",
      "t": 0.6,
      "dura": 0.9,
-     "volumen": 0.18
+     "volumen": 0.09
     }
    ],
    "conjunto": true
@@ -7130,7 +7130,7 @@
      "tipo": "grave",
      "t": 0,
      "dura": 8.6,
-     "volumen": 0.1
+     "volumen": 0.025
     },
     {
      "tipo": "cubierto",
