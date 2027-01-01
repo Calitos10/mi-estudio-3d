@@ -25,6 +25,7 @@
 | `biblioteca/escenarios/cocina` y su catálogo de piezas | Creados por código: `fabricas/escenarios/decorado.py` | Propio |
 | Música de `motor/musica.mjs` y sonidos nuevos (cocina, mordisco, arrullo, plop) | Propios, hechos por código | `el-ultimo-donut` |
 | Música espacial de `motor/musica.mjs` y sonidos de nave, motores, barras y golpe | Propios, hechos por código | `capsula-666` |
+| Música de aventura (estilo `aventura`) y sonidos de tablas, cuerdas, fuego, faroles y vuelo | Propios, hechos por código | `el-puente` |
 | Música de ciudad (estilo `ciudad`) y sonidos de viento, interruptor, farola, oleada, tren, zumbido y amanecer | Propios, hechos por código | `ventana-404` |
 | Voces de `proyectos/el-ultimo-donut` | ElevenLabs, plan Starter: Marina (Nora) y Ricky (Tomás) | 376 caracteres |
 | `biblioteca/escenarios/cafeteria` y marca «Café Lunes» | Creados por código; marca inventada para el ejercicio. Antes de usarla en un negocio real habría que comprobar que está libre | Propio |

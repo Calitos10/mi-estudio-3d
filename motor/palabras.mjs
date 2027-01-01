@@ -39,12 +39,13 @@ const FLOJAS = new Set('a al ante con de del desde e el en hasta la las lo los m
 function partir(g, max) { const r = []; let n = 0; for (const w of g) { if (!r.length || n + 1 + w.texto.length > max) { r.push([w]); n = w.texto.length; } else { r.at(-1).push(w); n += 1 + w.texto.length; } } return r; }
 const z = n => String(n).padStart(2, '0'), hora = s => { const c = Math.max(0, Math.round(s * 100)); return `${Math.floor(c / 360000)}:${z(Math.floor(c / 6000) % 60)}:${z(Math.floor(c / 100) % 60)}.${z(c % 100)}`; };
 export function assPalabras(grupos, [W, H], { destaca = [], altura = .165, tam = .0285, max = 19 } = {}) {
-  const px = Math.round(H * tam), fs = Math.round(px * letras().alto), sep = medirTexto(' ', px) * 1.15, alto = px * 1.32, on = new Set(destaca.map(limpia)), ev = [];
+  const px = Math.round(H * tam), fs = Math.round(px * letras().alto), sep = medirTexto(' ', px) * 1.15, alto = px * 1.32, frases = destaca.map(x => x.split(' ').map(limpia)), ev = [];
   const pon = (capa, a, b, t) => b - a > .005 && ev.push(`Dialogue: ${capa},${hora(a)},${hora(b)},P,,0,0,0,,${t}`);
   grupos.forEach((g, n) => {
     const fin = Math.min(g.at(-1).fin + .45, grupos[n + 1]?.[0].inicio ?? Infinity);
+    const on = new Set(); for (const f of frases) for (let i = 0; i + f.length <= g.length; i++) if (f.every((x, k) => x === limpia(g[i + k].texto))) for (let k = 0; k < f.length; k++) on.add(g[i + k]); // «tu nombre» se destaca entero; un «tu» suelto, no
     partir(g, max).forEach((l, j) => {
-      const a = l.map(w => medirTexto(w.texto, px)), caja = l.map(w => on.has(limpia(w.texto)) ? px * .16 : 0), y = Math.round(H * altura + j * alto); let x = W / 2 - (a.reduce((s, q) => s + q, 0) + sep * (l.length - 1) + 2 * caja.reduce((s, q) => s + q, 0)) / 2;
+      const a = l.map(w => medirTexto(w.texto, px)), caja = l.map(w => on.has(w) ? px * .16 : 0), y = Math.round(H * altura + j * alto); let x = W / 2 - (a.reduce((s, q) => s + q, 0) + sep * (l.length - 1) + 2 * caja.reduce((s, q) => s + q, 0)) / 2;
       l.forEach((w, i) => {
         x += caja[i]; const c = Math.round(x + a[i] / 2), k = g.indexOf(w), sig = Math.min(g[k + 1]?.inicio ?? fin, fin), pos = `\\an5\\pos(${c},${y})`, T = w.texto.replace(/[{}\\]/g, ''), sale = '\\fad(60,0)';
         pon(0, w.inicio, fin, `{${pos}${sale}\\1a&HFF&\\3c&H140A04&\\3a&H20&\\bord${Math.round(px * .20)}\\blur${Math.round(px * .15)}}${T}`); // halo oscuro: se lee sobre cualquier fondo

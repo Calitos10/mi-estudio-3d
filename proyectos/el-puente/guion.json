@@ -3,7 +3,14 @@
  "categoria": "aventura",
  "bucle": true,
  "semilla": 1000,
- "ritmo_voz": 1.08,
+ "musica": {
+  "calla": "p05",
+  "inquieta": "p06",
+  "golpe": {
+   "plano": "p08",
+   "t": 5.6
+  }
+ },
  "portada": {
   "plano": "p07",
   "t": 3.9
@@ -12,11 +19,11 @@
   "estilo": "palabras",
   "altura": 0.15,
   "tam": 0.033,
-  "max": 17,
   "destaca": [
    "tú",
    "niebla",
-   "otra"
+   "otra",
+   "tu nombre"
   ]
  },
  "publicacion": "Faltan 100.000 tablas. Y alguien está construyendo desde el otro lado.\n\nSígueme y pon la tuya.\n\n#misterio #aventura #historias #animacion3d\n\nComentario para fijar:\n¿SEGUIR o PARAR?",
@@ -34,6 +41,33 @@
    "pulso": 0.0,
    "sonido": "viento",
    "desenfoque": 0,
+   "ruidos": [
+    {
+     "tipo": "tablas_sueltas",
+     "t": 0,
+     "volumen": 0.16,
+     "dura": 1.5,
+     "ritmo": 10
+    },
+    {
+     "tipo": "cuerdas",
+     "t": 0.5,
+     "volumen": 0.26,
+     "dura": 1.2
+    },
+    {
+     "tipo": "vuelo",
+     "t": 1.2,
+     "volumen": 0.5,
+     "dura": 2.2
+    },
+    {
+     "tipo": "vuelo",
+     "t": 3.0,
+     "volumen": 0.22,
+     "dura": 1.9
+    }
+   ],
    "claves": [
     {
      "t": 0,
@@ -65,11 +99,11 @@
      "fov": 68
     },
     {
-     "t": 2.15,
+     "t": 2.05,
      "pos": [
       -1,
       1.2,
-      -13
+      -12
      ],
      "mira": [
       7,
@@ -79,30 +113,30 @@
      "inclina": -6
     },
     {
-     "t": 2.9,
+     "t": 2.6,
      "pos": [
-      -14,
+      -13,
       5,
-      -26
+      -25
      ],
      "mira": [
-      12,
+      11,
       -3,
-      -22
+      -20
      ],
      "inclina": -8
     },
     {
-     "t": 3.7,
+     "t": 3.25,
      "pos": [
-      -36,
+      -34,
       9,
       -32
      ],
      "mira": [
       0,
       0,
-      4
+      6
      ],
      "inclina": -3
     },
@@ -144,8 +178,17 @@
       "t": 0,
       "z": 40,
       "ancho": 13,
-      "alto": 4,
-      "n": 1.3
+      "alto": 6,
+      "n": 3.2
+     },
+     {
+      "t": 0.16,
+      "n": 1.6,
+      "alto": 4
+     },
+     {
+      "t": 0.45,
+      "n": 0.9
      }
     ]
    },
@@ -169,6 +212,26 @@
    "sonido": "viento",
    "fov": 56,
    "desenfoque": 0.002,
+   "ruidos": [
+    {
+     "tipo": "vuelo",
+     "t": 1.15,
+     "volumen": 0.25,
+     "dura": 0.8
+    },
+    {
+     "tipo": "tabla_seca",
+     "t": 1.85,
+     "volumen": 0.62,
+     "sala": 0.25
+    },
+    {
+     "tipo": "cuerdas",
+     "t": 1.95,
+     "volumen": 0.57,
+     "dura": 1.0
+    }
+   ],
    "claves": [
     {
      "t": 0,
@@ -189,7 +252,7 @@
      ]
     },
     {
-     "t": 1.1,
+     "t": 1.85,
      "pos": [
       -2.7,
       1.2,
@@ -237,7 +300,7 @@
     "nuestro": {
      "hasta": 0,
      "caen": [
-      1.1
+      1.85
      ],
      "caida": 0.8,
      "altura": 4.6,
@@ -264,6 +327,95 @@
    "sonido": "viento",
    "fov": 50,
    "desenfoque": 0.004,
+   "ruidos": [
+    {
+     "tipo": "quema",
+     "t": 0.2,
+     "volumen": 0.3,
+     "dura": 1.4
+    },
+    {
+     "tipo": "tabla_seca",
+     "t": 1.7,
+     "volumen": 0.32
+    },
+    {
+     "tipo": "tabla_seca",
+     "t": 2.0,
+     "volumen": 0.308
+    },
+    {
+     "tipo": "tabla_seca",
+     "t": 2.3,
+     "volumen": 0.296
+    },
+    {
+     "tipo": "tabla_seca",
+     "t": 2.58,
+     "volumen": 0.284
+    },
+    {
+     "tipo": "tabla_seca",
+     "t": 2.85,
+     "volumen": 0.272
+    },
+    {
+     "tipo": "tabla_seca",
+     "t": 3.1,
+     "volumen": 0.26
+    },
+    {
+     "tipo": "tabla_seca",
+     "t": 3.35,
+     "volumen": 0.248
+    },
+    {
+     "tipo": "tabla_seca",
+     "t": 3.58,
+     "volumen": 0.236
+    },
+    {
+     "tipo": "tabla_seca",
+     "t": 3.8,
+     "volumen": 0.224
+    },
+    {
+     "tipo": "tabla_seca",
+     "t": 4.0,
+     "volumen": 0.212
+    },
+    {
+     "tipo": "tabla_seca",
+     "t": 4.2,
+     "volumen": 0.2
+    },
+    {
+     "tipo": "tabla_seca",
+     "t": 4.4,
+     "volumen": 0.188
+    },
+    {
+     "tipo": "tabla_seca",
+     "t": 4.58,
+     "volumen": 0.176
+    },
+    {
+     "tipo": "tabla_seca",
+     "t": 4.75,
+     "volumen": 0.164
+    },
+    {
+     "tipo": "tabla_seca",
+     "t": 4.9,
+     "volumen": 0.152
+    },
+    {
+     "tipo": "quema",
+     "t": 2.0,
+     "volumen": 0.1,
+     "dura": 2.9
+    }
+   ],
    "claves": [
     {
      "t": 0,
@@ -348,6 +500,7 @@
      }
     ],
     "nombres": [
+     "SAÚL",
      "LUCÍA",
      "HUGO",
      "MARTINA",
@@ -366,8 +519,7 @@
      "ÁLEX",
      "JULIA",
      "DANI",
-     "CLARA",
-     "SAÚL"
+     "CLARA"
     ],
     "nuestro": {
      "hasta": 0,
@@ -423,6 +575,34 @@
    "sonido": "viento",
    "fov": 58,
    "desenfoque": 0.0004,
+   "ruidos": [
+    {
+     "tipo": "tablas_sueltas",
+     "t": 0,
+     "volumen": 0.2,
+     "dura": 2.2,
+     "ritmo": 16
+    },
+    {
+     "tipo": "vuelo",
+     "t": 0.9,
+     "volumen": 0.5,
+     "dura": 1.9
+    },
+    {
+     "tipo": "vuelo",
+     "t": 3.2,
+     "volumen": 0.28,
+     "dura": 2.2
+    },
+    {
+     "tipo": "farol_dentro",
+     "t": 3.7,
+     "volumen": 0.2,
+     "dura": 3.2,
+     "golpes": 22
+    }
+   ],
    "claves": [
     {
      "t": 0,
@@ -542,6 +722,7 @@
      }
     ],
     "nombres": [
+     "SAÚL",
      "LUCÍA",
      "HUGO",
      "MARTINA",
@@ -560,8 +741,7 @@
      "ÁLEX",
      "JULIA",
      "DANI",
-     "CLARA",
-     "SAÚL"
+     "CLARA"
     ],
     "nuestro": {
      "hasta": -5.76,
@@ -599,7 +779,7 @@
      "base": 0,
      "cambios": [
       {
-       "inicio": 3.0,
+       "inicio": 3.7,
        "z": -60,
        "vel": 330,
        "reparto": 0.25,
@@ -673,6 +853,44 @@
    "fov": 52,
    "desenfoque": 0.0015,
    "silencio": true,
+   "ruidos": [
+    {
+     "tipo": "farol_fuera",
+     "t": 0.35,
+     "volumen": 0.5
+    },
+    {
+     "tipo": "farol_fuera",
+     "t": 0.7,
+     "volumen": 0.42
+    },
+    {
+     "tipo": "farol_fuera",
+     "t": 1.05,
+     "volumen": 0.44
+    },
+    {
+     "tipo": "farol_fuera",
+     "t": 1.4,
+     "volumen": 0.38
+    },
+    {
+     "tipo": "farol_fuera",
+     "t": 1.75,
+     "volumen": 0.34
+    },
+    {
+     "tipo": "farol_fuera",
+     "t": 2.1,
+     "volumen": 0.3
+    },
+    {
+     "tipo": "cuerdas",
+     "t": 2.0,
+     "volumen": 0.36,
+     "dura": 1.0
+    }
+   ],
    "claves": [
     {
      "t": 0,
@@ -715,6 +933,7 @@
      }
     ],
     "nombres": [
+     "SAÚL",
      "LUCÍA",
      "HUGO",
      "MARTINA",
@@ -733,8 +952,7 @@
      "ÁLEX",
      "JULIA",
      "DANI",
-     "CLARA",
-     "SAÚL"
+     "CLARA"
     ],
     "nuestro": {
      "hasta": 0,
@@ -790,6 +1008,32 @@
    "sonido": "viento",
    "fov": 50,
    "desenfoque": 0.0012,
+   "ruidos": [
+    {
+     "tipo": "cuerdas",
+     "t": 0.6,
+     "volumen": 0.42,
+     "dura": 1.8
+    },
+    {
+     "tipo": "cuerdas",
+     "t": 3.0,
+     "volumen": 0.26,
+     "dura": 1.3
+    },
+    {
+     "tipo": "tabla_seca",
+     "t": 5.3,
+     "volumen": 0.58,
+     "sala": 0.2
+    },
+    {
+     "tipo": "tabla_hueca",
+     "t": 6.4,
+     "volumen": 0.52,
+     "sala": 0.5
+    }
+   ],
    "claves": [
     {
      "t": 0,
@@ -828,6 +1072,7 @@
      }
     ],
     "nombres": [
+     "SAÚL",
      "LUCÍA",
      "HUGO",
      "MARTINA",
@@ -846,8 +1091,7 @@
      "ÁLEX",
      "JULIA",
      "DANI",
-     "CLARA",
-     "SAÚL"
+     "CLARA"
     ],
     "nuestro": {
      "hasta": 0,
@@ -858,7 +1102,7 @@
       -99,
       -99,
       -99,
-      5.0
+      5.3
      ],
      "nombres": {
       "1": "TÚ",
@@ -875,7 +1119,7 @@
      "desde": -420,
      "caen": [
       -99,
-      6.0
+      6.4
      ]
     },
     "faroles": {
@@ -929,6 +1173,42 @@
    "sonido": "viento",
    "fov": 50,
    "desenfoque": 0.0009,
+   "ruidos": [
+    {
+     "tipo": "tabla_seca",
+     "t": 1.12,
+     "volumen": 0.3
+    },
+    {
+     "tipo": "cuerdas",
+     "t": 1.1,
+     "volumen": 0.42,
+     "dura": 0.8
+    },
+    {
+     "tipo": "tabla_seca",
+     "t": 1.77,
+     "volumen": 0.3
+    },
+    {
+     "tipo": "cuerdas",
+     "t": 1.8,
+     "volumen": 0.42,
+     "dura": 0.9
+    },
+    {
+     "tipo": "tabla_hueca",
+     "t": 4.0,
+     "volumen": 0.5,
+     "sala": 0.5
+    },
+    {
+     "tipo": "cuerdas",
+     "t": 4.6,
+     "volumen": 0.26,
+     "dura": 1.3
+    }
+   ],
    "claves": [
     {
      "t": 0,
@@ -977,6 +1257,7 @@
      }
     ],
     "nombres": [
+     "SAÚL",
      "LUCÍA",
      "HUGO",
      "MARTINA",
@@ -995,8 +1276,7 @@
      "ÁLEX",
      "JULIA",
      "DANI",
-     "CLARA",
-     "SAÚL"
+     "CLARA"
     ],
     "nuestro": {
      "hasta": 0,
@@ -1092,6 +1372,25 @@
    "sonido": "viento",
    "fov": 50,
    "desenfoque": 0.003,
+   "ruidos": [
+    {
+     "tipo": "cuerdas",
+     "t": 0.9,
+     "volumen": 0.34,
+     "dura": 1.9
+    },
+    {
+     "tipo": "cuerdas",
+     "t": 3.9,
+     "volumen": 0.26,
+     "dura": 1.4
+    },
+    {
+     "tipo": "golpe",
+     "t": 5.6,
+     "volumen": 0.2
+    }
+   ],
    "claves": [
     {
      "t": 0,
@@ -1185,6 +1484,7 @@
      }
     ],
     "nombres": [
+     "SAÚL",
      "LUCÍA",
      "HUGO",
      "MARTINA",
@@ -1203,8 +1503,7 @@
      "ÁLEX",
      "JULIA",
      "DANI",
-     "CLARA",
-     "SAÚL"
+     "CLARA"
     ],
     "nuestro": {
      "hasta": 0,
@@ -1265,7 +1564,7 @@
     {
      "personaje": "narrador",
      "texto": "[warm, sincere] Sígueme y pon tu tabla. [long pause, then very low, unsettling] Aunque allí ya hay una con tu nombre.",
-     "inicio": 0.3,
+     "inicio": 0.4,
      "sigue": true
     }
    ]
@@ -1277,6 +1576,21 @@
    "pulso": 0.0,
    "sonido": "viento",
    "desenfoque": 0.0015,
+   "ruidos": [
+    {
+     "tipo": "tablas_sueltas",
+     "t": 0.6,
+     "volumen": 0.16,
+     "dura": 1.4,
+     "ritmo": 10
+    },
+    {
+     "tipo": "vuelo",
+     "t": 0.3,
+     "volumen": 0.5,
+     "dura": 2.0
+    }
+   ],
    "claves": [
     {
      "t": 0,
@@ -1339,6 +1653,7 @@
    "puente": {
     "sigue": true,
     "estela": 0.28,
+    "cambia": -28,
     "luz": [
      {
       "t": 0,
@@ -1391,6 +1706,11 @@
       "t": 1.5,
       "n": 1.4,
       "alto": 5
+     },
+     {
+      "t": 2,
+      "n": 3.4,
+      "alto": 6
      }
     ]
    }

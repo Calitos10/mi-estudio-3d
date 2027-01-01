@@ -337,7 +337,15 @@
           "tren",
           "zumbido",
           "amanecer",
-          "viento"
+          "viento",
+          "tabla_seca",
+          "tabla_hueca",
+          "cuerdas",
+          "quema",
+          "farol_fuera",
+          "farol_dentro",
+          "vuelo",
+          "tablas_sueltas"
          ]
         },
         "t": {
@@ -356,6 +364,20 @@
         "cae": {
          "type": "boolean",
          "description": "Solo oleada: false si sube en vez de caer"
+        },
+        "ritmo": {
+         "type": "number",
+         "description": "Solo tablas_sueltas: golpes por segundo"
+        },
+        "golpes": {
+         "type": "integer",
+         "description": "Solo farol_dentro: cuántos faroles prenden"
+        },
+        "sala": {
+         "type": "number",
+         "minimum": 0,
+         "maximum": 1,
+         "description": "Cuánto eco de espacio grande lleva"
         }
        }
       }

@@ -32,7 +32,14 @@ export function enLetra(n) {
   return n === 0 ? 'cero' : n > 999999 ? String(n) : [mil && (mil === 1 ? '' : corto(mil).replace(/uno$/, 'un') + ' ') + 'mil', corto(n % 1000)].filter(Boolean).join(' ');
 }
 const cifras = x => x.replace(/\d{1,3}(?:\.\d{3})+(?!\d)|\d+/g, c => enLetra(Number(c.replace(/\./g, ''))));
-export const normalizar = x => cifras(quitarEtiquetas(x)).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9ñ]+/g, ' ').trim();
+export const normalizar = x => cifras(quitarEtiquetas(x)).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9ñ]+/g, ' ').replace(/\badonde\b/g, 'a donde').trim(); // «adónde» y «a dónde» suenan igual
+
+// Segundo en que cortar si la toma dice la frase entera y luego repite su final tras una pausa; si no es ese caso, null.
+export function colaRepetida(palabras, texto) {
+  const dicho = palabras.map(w => normalizar(w.texto)), debe = normalizar(texto).split(' '), n = debe.length, k = dicho.length - n;
+  if (k < 1 || k > 3 || dicho.slice(0, n).join(' ') !== debe.join(' ') || dicho.slice(n).some(w => w !== debe[n - 1])) return null;
+  const a = palabras[n - 1].fin, b = palabras[n].inicio; return b - a >= .08 ? a + (b - a) * .6 : null;
+}
 
 // Todo entra por la entrada estándar: así la clave no aparece en la lista de procesos.
 function pedir(url, lineas) {
@@ -56,13 +63,17 @@ export function generarVoz(carpeta, linea, voz, cfg, aviso = () => { }) {
       const cuerpo = { text: linea.texto, model_id: cfg.modelo, voice_settings: cfg.ajustes, seed: cfg.semilla + i };
       const d = pedir(`${base}/v1/text-to-speech/${voz}/with-timestamps?output_format=${cfg.formato}`, ['header = "Content-Type: application/json"', `data-raw = ${JSON.stringify(JSON.stringify(cuerpo))}`]);
       if (!d.audio_base64 || !d.alignment) throw new ErrorEstudio('ElevenLabs ha respondido sin audio o sin tiempos.');
-      fs.writeFileSync(prueba, Buffer.from(d.audio_base64, 'base64'));
+      fs.writeFileSync(prueba, Buffer.from(d.audio_base64, 'base64')); let corte = Infinity;
       if (cfg.revision) { // eleven_v4 puede repetir o añadir palabras: se transcribe y se compara
-        const oida = pedir(`${base}/v1/speech-to-text`, [`form-string = "model_id=${cfg.revision}"`, 'form-string = "language_code=es"', 'form-string = "tag_audio_events=false"', `form = ${JSON.stringify(`file=@"${prueba}"`)}`]); oido = oida.text ?? ''; palabras = lasPalabras(oida);
+        const oye = () => { const o = pedir(`${base}/v1/speech-to-text`, [`form-string = "model_id=${cfg.revision}"`, 'form-string = "language_code=es"', 'form-string = "tag_audio_events=false"', `form = ${JSON.stringify(`file=@"${prueba}"`)}`]); oido = o.text ?? ''; palabras = lasPalabras(o); };
+        oye(); const sobra = colaRepetida(palabras, linea.texto);
+        if (sobra) { // dice todo y repite el final tras una pausa: se corta en la pausa y se vuelve a transcribir
+          corte = sobra; const limpia = prueba + '.mp3'; ejecutar('ffmpeg', ['-v', 'error', '-y', '-i', prueba, '-af', `atrim=end=${corte.toFixed(3)},afade=t=out:st=${Math.max(0, corte - .03).toFixed(3)}:d=0.03`, '-c:a', 'libmp3lame', '-b:a', '128k', limpia]); fs.renameSync(limpia, prueba); aviso(`Toma ${i + 1}: se quita el final repetido ("${oido}").`); oye();
+        }
         if (normalizar(oido) !== normalizar(linea.texto)) { aviso(`Toma ${i + 1} descartada: se oye "${oido}".`); continue; }
         aviso(`Toma ${i + 1} correcta: se oye "${oido}".`);
       }
-      const tiempos = { texto: linea.texto, letras: d.alignment.characters, inicio: d.alignment.character_start_times_seconds, fin: d.alignment.character_end_times_seconds, palabras };
+      const tiempos = { texto: linea.texto, letras: d.alignment.characters, inicio: d.alignment.character_start_times_seconds.map(x => Math.min(x, corte)), fin: d.alignment.character_end_times_seconds.map(x => Math.min(x, corte)), palabras };
       fs.writeFileSync(r.json, JSON.stringify(tiempos)); fs.renameSync(prueba, r.mp3);
       return { ...r, tiempos, nuevo: true };
     }

@@ -257,3 +257,19 @@ test('puente: las tablas caen en orden, los carteles esperan, la cámara no se s
   const total = p.planos.reduce((a, x) => a + x.duracion, 0); assert.ok(total >= 45 && total <= 50, `dura ${total}`);
   const a = p.planos[0].camara.claves, z = p.planos.at(-1).camara.claves, v = (k, l) => (l.pos[2] - k.pos[2]) / (l.t - k.t); assert.ok(a[0].corre && z.at(-1).corre); assert.deepEqual(a[0].pos.slice(0, 2), z.at(-1).pos.slice(0, 2)); assert.ok(Math.abs(v(a[0], a[1]) - v(z.at(-2), z.at(-1))) < 2); // misma altura y velocidad en la unión
 });
+
+test('voz: «adónde» y «a dónde» son lo mismo, y un final repetido tras una pausa se corta', async () => {
+  const { colaRepetida, normalizar } = await import('../motor/voz.mjs'), w = l => l.map(([texto, inicio, fin]) => ({ texto, inicio, fin }));
+  assert.equal(normalizar('¿Adónde va?'), normalizar('A dónde va')); const c = colaRepetida(w([['¿Quién', 0, .3], ['va?', .4, .7], ['Tú.', 1, 1.2], ['Tú', 1.6, 1.8]]), '[calm] ¿Quién va? Tú.'); assert.ok(c > 1.2 && c < 1.6);
+  for (const mal of [[['Tú.', 1, 1.2], ['Tú', 1.22, 1.5]], [['Tú.', 1, 1.2], ['no', 1.6, 1.8]], [['Yo', 1, 1.2], ['Yo', 1.6, 1.8]], [['Tú.', 1, 1.2]]]) assert.equal(colaRepetida(w(mal), 'Tú.'), null); // sin pausa, otra palabra, otra frase, nada de más
+});
+test('subtítulos: una frase de dos palabras se destaca entera y sus palabras sueltas no', async () => {
+  const { assPalabras } = await import('../motor/palabras.mjs'), g = [['pon', 'tu', 'tabla.'].map((texto, i) => ({ texto, inicio: i, fin: i + .5 })), ['con', 'tu', 'nombre.'].map((texto, i) => ({ texto, inicio: 5 + i, fin: 5.5 + i }))];
+  const cajas = d => assPalabras(g, [1080, 1920], { destaca: d }).split('\n').filter(l => l.includes('\\p1')).length; assert.equal(cajas(['tu nombre']), 2); assert.equal(cajas(['tabla']), 1); assert.equal(cajas([]), 0);
+});
+test('música de aventura: se corta en seco, calla el silencio y todos los sonidos del puente son audio válido', async () => {
+  const { musicaEpica } = await import('../motor/musica.mjs'), { escribirSonidos } = await import('../motor/sonidos.mjs'), m = JSON.parse(fs.readFileSync('motor/estilos.json')).aventura.musica, d = fs.mkdtempSync(path.join(os.tmpdir(), 'epi-')), lee = f => { const b = fs.readFileSync(f); return new Float32Array(b.buffer.slice(b.byteOffset + 44, b.byteOffset + b.length)); }, fuerza = (x, a, b) => Math.sqrt(x.slice(a * 48000, b * 48000).reduce((s, v) => s + v * v, 0) / ((b - a) * 48000));
+  const x = lee(escribirSonidos(musicaEpica(m, { corte: 7.3, dur: 12, inquieta: 9, enlace: 11 }), 12, 5, path.join(d, 'm.wav'))); assert.ok(x.every(Number.isFinite)); assert.ok(fuerza(x, 6.9, 7.28) > .01); assert.equal(fuerza(x, 7.31, 8.99), 0); assert.ok(fuerza(x, 9.5, 10.5) > .001);
+  for (const tipo of ['tabla_seca', 'tabla_hueca', 'cuerdas', 'quema', 'farol_fuera', 'farol_dentro', 'vuelo', 'tablas_sueltas']) { const y = lee(escribirSonidos([{ tipo, inicio: 0, dur: 1, vol: 1, sala: .3 }], 3, 5, path.join(d, tipo))); assert.ok(y.every(v => Number.isFinite(v) && Math.abs(v) < 4), tipo); assert.ok(fuerza(y, 0, 1) > .003, tipo); }
+  const brillo = t => { const y = lee(path.join(d, t)); let c = 0; for (let i = 1; i < 24000; i++) c += y[i] * y[i - 1] < 0; return c; }; assert.ok(brillo('tabla_seca') > brillo('tabla_hueca')); fs.rmSync(d, { recursive: true });
+});
