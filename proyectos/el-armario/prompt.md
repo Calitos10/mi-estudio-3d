@@ -49,8 +49,8 @@ Vídeo, SRT, portada (intruso sentado en la cama, reproductor en 0:47:28), texto
 ## Pendiente de que decida el usuario
 - Plano 17: de 2:09 a 4:03:51 quedan 1 h 54 min. «Tres horas» no cuadra; propuesta: «dos horas».
 - Plano 2: el vídeo se ve a las 6:59 y se grabó a las 2:55 de esa misma madrugada. «Ayer» no cuadra; propuesta: «Hoy · 2:55».
-- Duración: con el ritmo de `ventana-404` la voz ocupa unos 124 s sin pausas. Propuesta: `ritmo_voz` 1,12 y unos 124 s en total. Para 116 s haría falta un 20 % más rápida.
+- Duración: con las pausas entre planos, `ritmo_voz` 1,12 da unos 128 s (propuesta). Para 116 s haría falta 1,25: una voz un 25 % más rápida que la natural. Es un cálculo con el ritmo medido en `ventana-404`.
 - Voz: 2.842 caracteres (1.715 de texto y el resto de interpretación). Con tomas repetidas pasará de 3.000: pedir permiso hasta 4.500.
 
 ## Prueba de tiempo (`prueba-tiempo/`)
-Motor real, 1080 x 1920, tres procesos a la vez, en `cocina-noche`: cuarto vacío 2,0 s por fotograma, cara de cerca 3,0 s, dos personajes enteros 3,7 s. Para unos 3.700 fotogramas, entre 60 y 90 min. Visto de paso: con la emoción `dormido` los ojos no se cierran del todo.
+Motor real, 1080 x 1920, tres procesos a la vez, en `cocina-noche`: cuarto vacío 2,0 s por fotograma, cara de cerca 3,0 s, dos personajes enteros 3,7 s. Para unos 3.800 fotogramas, entre 60 y 90 min. Visto de paso: con la emoción `dormido` los ojos no se cierran del todo.
