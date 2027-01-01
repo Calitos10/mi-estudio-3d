@@ -42,13 +42,16 @@ export class Cabo {
   }
 }
 // ---- Nudo doble de pescador: cada cabo se enrolla en el otro. g: 0 suelto, 1 atado y apretado. lado 1: el de arriba, que se enrolla hacia abajo; -1: el de abajo. ----
+const SEP = .05; // lo que se apartan las dos cuerdas mientras el nudo está flojo
 export function punta(g, lado, { vueltas = 2.25, cola = .085, sube = .16, fase = 0, t = 0 } = {}) {
   const apr = paso(.40, 1, g), R = .0535 * (1 + 1.5 * (1 - apr)), avance = (.0545 + .05 * (1 - apr)), giro = vueltas * Math.PI * 2 * paso(0, .74, g ** .85), por = Math.hypot(R, avance / (2 * Math.PI)), Lw = giro * por, tot = vueltas * Math.PI * 2 * .054 + .03 + cola, pts = [], ds = .0045; let m = 0;
-  for (let y = sube; y > 0; y -= .006) pts.push({ p: new T.Vector3((1 - apr) * .03 * paso(sube, 0, y) * lado, y * lado, 0), m: -y }); // tramo recto antes de enrollarse
-  const en = s => { const a = s / por, r = R * (1 - Math.exp(-a * 1.9)), f = a * lado * -1 + fase; return new T.Vector3(r * Math.cos(f) + (1 - apr) * .03 * lado * Math.exp(-a * 2), -lado * (a / (2 * Math.PI) * avance + .004), r * Math.sin(f)); };
+  for (let y = sube; y > 0; y -= .006) pts.push({ p: new T.Vector3((1 - apr) * SEP * paso(sube, 0, y) * lado, y * lado, 0), m: -y }); // tramo recto antes de enrollarse
+  const en = s => { const a = s / por, r = R * (1 - Math.exp(-a * 1.9)), f = a * lado * -1 + fase; return new T.Vector3(r * Math.cos(f) + (1 - apr) * SEP * lado * Math.exp(-a * 2), -lado * (a / (2 * Math.PI) * avance + .004), r * Math.sin(f)); };
   for (; m < Math.min(Lw, tot - .02); m += ds) pts.push({ p: en(m), m });
-  const p = m ? en(m) : new T.Vector3(0, 0, 0), d = m > .01 ? en(m).sub(en(m - .006)).normalize() : new T.Vector3(0, -lado, 0), libre = new T.Vector3(p.x, 0, p.z).normalize().multiplyScalar(.55).add(new T.Vector3(.12 * Math.sin(t * 3), -lado * .9, .1 * Math.cos(t * 2.4))).normalize();
+  const p = en(m), d = m > .01 ? en(m).sub(en(m - .006)).normalize() : new T.Vector3(0, -lado, 0), libre = new T.Vector3(p.x, 0, p.z).normalize().multiplyScalar(.55).add(new T.Vector3(.12 * Math.sin(t * 3), -lado * .9, .1 * Math.cos(t * 2.4))).normalize();
   for (const r0 = Math.max(.07, (tot - m) * .45); m < tot; m += ds) { pts.push({ p: p.clone(), m }); d.lerp(libre, ds / r0 * 1.1).normalize(); p.addScaledVector(d, ds); }
+  // Con el nudo flojo, la cuerda dobla en curva: nada de pliegues donde acaba el tramo recto.
+  if (apr < 1) { const w = pts.map(x => (1 - apr) * paso(-sube, -sube + .06, x.m) * (1 - paso(.10, .17, x.m)) * .9); for (let k = 0; k < 70; k++) { const q = pts.map(x => x.p.clone()); for (let i = 1; i < pts.length - 1; i++) if (w[i]) pts[i].p.lerp(q[i - 1].add(q[i + 1]).multiplyScalar(.5), w[i]); } }
   return pts;
 }
 // Recorte por letras: atlas con un nombre por casilla.
