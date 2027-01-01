@@ -26,6 +26,7 @@
 | Música de `motor/musica.mjs` y sonidos nuevos (cocina, mordisco, arrullo, plop) | Propios, hechos por código | `el-ultimo-donut` |
 | Música espacial de `motor/musica.mjs` y sonidos de nave, motores, barras y golpe | Propios, hechos por código | `capsula-666` |
 | Música de ciudad (estilo `ciudad`) y sonidos de viento, interruptor, farola, oleada, tren, zumbido y amanecer | Propios, hechos por código | `ventana-404` |
+| Música submarina (estilo `submarino`) y sonidos de casco, agua, muelle, crujido, sónar, chispa, contador, compuerta, volante, tornillos, tramos, emergencia, aguja, cristal y posarse | Propios, hechos por código | `el-submarino` |
 | Voces de `proyectos/el-ultimo-donut` | ElevenLabs, plan Starter: Marina (Nora) y Ricky (Tomás) | 376 caracteres |
 | `biblioteca/escenarios/cafeteria` y marca «Café Lunes» | Creados por código; marca inventada para el ejercicio. Antes de usarla en un negocio real habría que comprobar que está libre | Propio |
 | Voces de `proyectos/anuncio-cafe-lunes` | ElevenLabs, plan Starter: Marina (Nora) y Ricky (Tomás) | 337 caracteres, más una frase regrabada (unos 100) |
@@ -40,6 +41,7 @@
 | `biblioteca/escenarios/` lanzamiento, orbita, pasillo-capsulas, pared-capsulas, desierto-cristales y espacio-movil; `biblioteca/objetos/` capsula, nave, torre-lanzamiento, modulo-pasillo, puerta-redonda, pasarela, ventanal y barra-cierre | Creados por código: `fabricas/escenarios/` y `motor/espacio.js` | Propio |
 | Voces de `proyectos/capsula-666` | ElevenLabs, plan Starter: Ricky | 1.863 caracteres (1.308 del guion y el resto en tomas descartadas) |
 | Voces de `proyectos/ventana-404` | ElevenLabs, plan Starter: Ricky | Unos 1.975 caracteres (1.233 del guion y el resto en tomas descartadas o repetidas) |
+| Voces de `proyectos/el-submarino` | ElevenLabs, plan Starter: Ricky | 1.256 caracteres (1.145 del guion y 111 de una toma repetida). En la frase de «Tú» se recortó un «¿Tú?» que sobraba |
 | `biblioteca/objetos/movil/fotos/nave-estadio.jpg` | Fotograma propio del escenario `nave-estadio` | Pantalla del móvil |
 | `biblioteca/personajes/amparo` y `leo` | Creados por código: `fabricas/personajes/` | Propios |
 | `biblioteca/escenarios/comedor` y su foto de Navidad | Creados por código; la foto es una imagen del propio motor | Propio |

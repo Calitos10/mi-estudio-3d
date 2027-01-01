@@ -1,11 +1,34 @@
 {
  "titulo": "El submarino",
- "categoria": "ciudad",
+ "musica": {
+  "inquieta": "p10",
+  "calla": "p09",
+  "golpe": {
+   "plano": "p11",
+   "t": 3.52
+  },
+  "fuerza": {
+   "p01": 0.85,
+   "p02": 1.05,
+   "p03": 0.7,
+   "p04": 0.9,
+   "p05": 0.75,
+   "p06": 1.15,
+   "p07": 1.25,
+   "p08": 0.95,
+   "p10": 1.0,
+   "p11": 1.25,
+   "p12": 0.85,
+   "p13": 0.8
+  }
+ },
+ "publicacion": "100.000 camarotes. Y nadie duerme en ninguno. Bueno... en el 13, sí.\n\nCada persona que me sigue se queda uno, con su nombre en la puerta. ¿Dónde duermes tú?\n\n#historiasdemiedo #submarino #misterio #terror #animacion3d\n\nComentario para fijar:\n¿OJOS DE BUEY, SALA DE MÁQUINAS o EL 13?",
+ "categoria": "submarino",
  "semilla": 13,
- "ritmo_voz": 1.08,
+ "ritmo_voz": 1.1,
  "portada": {
   "plano": "p11",
-  "t": 3.9
+  "t": 4.2
  },
  "subtitulos": {
   "estilo": "palabras",
@@ -163,7 +186,28 @@
       "cien mil": "100.000"
      }
     }
-   ]
+   ],
+   "ruidos": [
+    {
+     "tipo": "paso_grande",
+     "t": 2.45,
+     "volumen": 0.34,
+     "dura": 1.7
+    },
+    {
+     "tipo": "oleada",
+     "t": 3.45,
+     "volumen": 0.18,
+     "dura": 0.9
+    },
+    {
+     "tipo": "crujido",
+     "t": 3.3,
+     "volumen": 0.2,
+     "dura": 1.0
+    }
+   ],
+   "sonido": "casco"
   },
   {
    "plano": "libre",
@@ -311,7 +355,23 @@
      "inicio": 0,
      "sigue": true
     }
-   ]
+   ],
+   "ruidos": [
+    {
+     "tipo": "crujido",
+     "t": 0.35,
+     "volumen": 0.14,
+     "dura": 0.9,
+     "tono": 1.5
+    },
+    {
+     "tipo": "paso_grande",
+     "t": 0.7,
+     "volumen": 0.22,
+     "dura": 1.9
+    }
+   ],
+   "sonido": "muelle"
   },
   {
    "plano": "libre",
@@ -421,11 +481,11 @@
         "n": 0
        },
        {
-        "t": 1.98,
+        "t": 1.9,
         "n": 0
        },
        {
-        "t": 2.05,
+        "t": 1.97,
         "n": 1
        }
       ]
@@ -446,7 +506,26 @@
      "inicio": 0,
      "sigue": true
     }
-   ]
+   ],
+   "ruidos": [
+    {
+     "tipo": "paso_grande",
+     "t": 0.55,
+     "volumen": 0.34,
+     "dura": 0.95
+    },
+    {
+     "tipo": "clic",
+     "t": 1.95,
+     "volumen": 0.45
+    },
+    {
+     "tipo": "encendido",
+     "t": 1.97,
+     "volumen": 0.15
+    }
+   ],
+   "sonido": "casco"
   },
   {
    "plano": "libre",
@@ -568,7 +647,50 @@
      "inicio": 0,
      "sigue": true
     }
-   ]
+   ],
+   "ruidos": [
+    {
+     "tipo": "clic",
+     "t": 0.22,
+     "volumen": 0.16
+    },
+    {
+     "tipo": "clic",
+     "t": 0.38,
+     "volumen": 0.2
+    },
+    {
+     "tipo": "clic",
+     "t": 0.54,
+     "volumen": 0.23
+    },
+    {
+     "tipo": "clic",
+     "t": 0.7,
+     "volumen": 0.27
+    },
+    {
+     "tipo": "clic",
+     "t": 0.86,
+     "volumen": 0.3
+    },
+    {
+     "tipo": "clic",
+     "t": 1.02,
+     "volumen": 0.34
+    },
+    {
+     "tipo": "clic",
+     "t": 1.18,
+     "volumen": 0.37
+    },
+    {
+     "tipo": "clic",
+     "t": 1.34,
+     "volumen": 0.41
+    }
+   ],
+   "sonido": "casco"
   },
   {
    "plano": "libre",
@@ -628,7 +750,17 @@
      "cobre": 1.0,
      "azul": 0.52
     }
-   }
+   },
+   "ruidos": [
+    {
+     "tipo": "soldadura",
+     "t": 0.38,
+     "volumen": 0.34,
+     "dura": 1.15,
+     "letras": 2
+    }
+   ],
+   "sonido": "casco"
   },
   {
    "plano": "libre",
@@ -773,12 +905,57 @@
       "mil": "1.000"
      }
     }
-   ]
+   ],
+   "ruidos": [
+    {
+     "tipo": "contador",
+     "t": 0.05,
+     "volumen": 0.42,
+     "golpes": [
+      0.28,
+      0.82
+     ]
+    },
+    {
+     "tipo": "compuerta",
+     "t": 0.45,
+     "volumen": 0.36,
+     "dura": 0.65
+    },
+    {
+     "tipo": "volante",
+     "t": 1.12,
+     "volumen": 0.3,
+     "dura": 0.63
+    },
+    {
+     "tipo": "cierre",
+     "t": 1.56,
+     "volumen": 0.2
+    },
+    {
+     "tipo": "cierre",
+     "t": 1.63,
+     "volumen": 0.2
+    },
+    {
+     "tipo": "cierre",
+     "t": 1.69,
+     "volumen": 0.24
+    },
+    {
+     "tipo": "emergencia",
+     "t": 1.78,
+     "volumen": 0.16,
+     "dura": 0.9
+    }
+   ],
+   "sonido": "casco"
   },
   {
    "plano": "libre",
    "escenario": "submarino-mar",
-   "dura": 3.3,
+   "dura": 3.4,
    "fov": 62,
    "pulso": 0.12,
    "desenfoque": 0,
@@ -823,7 +1000,7 @@
      ]
     },
     {
-     "t": 3.3,
+     "t": 3.4,
      "pos": [
       70,
       26,
@@ -1173,12 +1350,39 @@
       "diez mil": "10.000"
      }
     }
-   ]
+   ],
+   "ruidos": [
+    {
+     "tipo": "oleada",
+     "t": 0.1,
+     "volumen": 0.16,
+     "dura": 1.0,
+     "cae": false
+    },
+    {
+     "tipo": "sonar",
+     "t": 1.35,
+     "volumen": 0.17
+    },
+    {
+     "tipo": "paso_grande",
+     "t": 2.1,
+     "volumen": 0.5,
+     "dura": 1.7
+    },
+    {
+     "tipo": "crujido",
+     "t": 2.4,
+     "volumen": 0.22,
+     "dura": 1.1
+    }
+   ],
+   "sonido": "hondo"
   },
   {
    "plano": "libre",
    "escenario": "submarino-mar",
-   "dura": 4.5,
+   "dura": 4.9,
    "fov": 62,
    "pulso": 0.12,
    "desenfoque": 0,
@@ -1236,7 +1440,7 @@
      ]
     },
     {
-     "t": 4.5,
+     "t": 4.9,
      "pos": [
       -36.45,
       1.0,
@@ -1412,7 +1616,7 @@
           ]
          },
          {
-          "t": 4.5,
+          "t": 4.9,
           "pos": [
            -35.55,
            0,
@@ -1439,7 +1643,7 @@
           ]
          },
          {
-          "t": 4.5,
+          "t": 4.9,
           "pos": [
            -34.3,
            0,
@@ -1484,12 +1688,37 @@
       "cien mil": "100.000"
      }
     }
-   ]
+   ],
+   "ruidos": [
+    {
+     "tipo": "sonar",
+     "t": 0.5,
+     "volumen": 0.13
+    },
+    {
+     "tipo": "crujido",
+     "t": 1.0,
+     "volumen": 0.18,
+     "dura": 1.1,
+     "tono": 0.85
+    },
+    {
+     "tipo": "posar",
+     "t": 2.5,
+     "volumen": 0.55
+    },
+    {
+     "tipo": "sonar",
+     "t": 3.5,
+     "volumen": 0.1
+    }
+   ],
+   "sonido": "hondo"
   },
   {
    "plano": "libre",
    "escenario": "submarino",
-   "dura": 2.5,
+   "dura": 2.7,
    "fov": 58,
    "pulso": 0.01,
    "desenfoque": 0.005,
@@ -1509,7 +1738,7 @@
      "foco": 0.75
     },
     {
-     "t": 2.5,
+     "t": 2.7,
      "pos": [
       0.06,
       0.14,
@@ -1593,19 +1822,19 @@
        "rojo": 0
       },
       {
-       "t": 2.06,
+       "t": 2.21,
        "azul": 0.9,
        "cobre": 0.9,
        "rojo": 0
       },
       {
-       "t": 2.1,
+       "t": 2.25,
        "azul": 0.05,
        "cobre": 0,
        "rojo": 1.1
       },
       {
-       "t": 2.5,
+       "t": 2.7,
        "azul": 0.05,
        "cobre": 0,
        "rojo": 0.9
@@ -1626,12 +1855,42 @@
      "inicio": 0,
      "sigue": true
     }
-   ]
+   ],
+   "ruidos": [
+    {
+     "tipo": "casco",
+     "t": 0,
+     "volumen": 0.12,
+     "dura": 1.74
+    },
+    {
+     "tipo": "tornillos",
+     "t": 0,
+     "volumen": 0.26,
+     "dura": 1.68,
+     "corta": 1.84
+    },
+    {
+     "tipo": "tramos",
+     "t": 0.25,
+     "volumen": 0.42,
+     "dura": 1.42,
+     "golpes": 9,
+     "corta": 1.84
+    },
+    {
+     "tipo": "emergencia",
+     "t": 2.25,
+     "volumen": 0.2,
+     "dura": 1.9
+    }
+   ],
+   "silencio": true
   },
   {
    "plano": "libre",
    "escenario": "submarino",
-   "dura": 4.9,
+   "dura": 4.6,
    "fov": 50,
    "pulso": 0.05,
    "desenfoque": 0.0025,
@@ -1676,7 +1935,7 @@
      ]
     },
     {
-     "t": 4.9,
+     "t": 4.6,
      "pos": [
       0.42,
       1.58,
@@ -1749,12 +2008,28 @@
       "trece": "13"
      }
     }
-   ]
+   ],
+   "ruidos": [
+    {
+     "tipo": "crujido",
+     "t": 1.5,
+     "volumen": 0.2,
+     "dura": 1.4,
+     "tono": 0.8
+    },
+    {
+     "tipo": "zumbido",
+     "t": 2.0,
+     "volumen": 0.045,
+     "dura": 2.6
+    }
+   ],
+   "sonido": "casco"
   },
   {
    "plano": "libre",
    "escenario": "submarino",
-   "dura": 4.0,
+   "dura": 4.3,
    "fov": 50,
    "pulso": 0.05,
    "desenfoque": 0.0025,
@@ -1812,7 +2087,7 @@
      ]
     },
     {
-     "t": 4.0,
+     "t": 4.3,
      "pos": [
       -0.12,
       1.6,
@@ -1853,7 +2128,7 @@
        "color": "#c4f01c",
        "fuerza": 0.85,
        "late": true,
-       "antes": 4.9
+       "antes": 4.6
       }
      ],
      "puntos": [
@@ -1875,7 +2150,7 @@
      "densidad": 0.045,
      "niebla": "#0c0d10",
      "mano": {
-      "inicio": 3.0
+      "inicio": 3.36
      },
      "manometro": {
       "lado": -1,
@@ -1914,12 +2189,55 @@
       "once mil": "11.000"
      }
     }
-   ]
+   ],
+   "ruidos": [
+    {
+     "tipo": "aguja",
+     "t": 0.55,
+     "volumen": 0.26,
+     "dura": 0.5
+    },
+    {
+     "tipo": "crujido",
+     "t": 1.1,
+     "volumen": 0.32,
+     "dura": 1.2,
+     "tono": 0.7
+    },
+    {
+     "tipo": "cristal",
+     "t": 1.85,
+     "volumen": 0.15
+    },
+    {
+     "tipo": "cristal",
+     "t": 2.25,
+     "volumen": 0.17
+    },
+    {
+     "tipo": "zumbido",
+     "t": 2.3,
+     "volumen": 0.05,
+     "dura": 2.0
+    },
+    {
+     "tipo": "cristal",
+     "t": 3.52,
+     "volumen": 0.62,
+     "roce": true
+    },
+    {
+     "tipo": "golpe",
+     "t": 3.53,
+     "volumen": 0.2
+    }
+   ],
+   "sonido": "casco"
   },
   {
    "plano": "libre",
    "escenario": "submarino-mar",
-   "dura": 7.1,
+   "dura": 7.3,
    "fov": 40,
    "pulso": 0.12,
    "desenfoque": 0,
@@ -1964,7 +2282,7 @@
      ]
     },
     {
-     "t": 5.2,
+     "t": 6.0,
      "pos": [
       1.4,
       0,
@@ -1977,7 +2295,7 @@
      ]
     },
     {
-     "t": 7.1,
+     "t": 7.3,
      "pos": [
       1.35,
       -0.2,
@@ -2078,19 +2396,19 @@
         "n": 1.9
        },
        {
-        "t": 1.4,
+        "t": 2.1,
         "n": 1.9
        },
        {
-        "t": 1.7,
+        "t": 2.4,
         "n": 1.1
        },
        {
-        "t": 5.3,
+        "t": 6.2,
         "n": 1.1
        },
        {
-        "t": 5.7,
+        "t": 6.6,
         "n": 0.45
        }
       ],
@@ -2100,27 +2418,27 @@
         "n": 0.1
        },
        {
-        "t": 1.45,
+        "t": 2.3,
         "n": 0.1
        },
        {
-        "t": 1.6,
+        "t": 2.5,
         "n": 1.5
        },
        {
-        "t": 2.9,
+        "t": 3.9,
         "n": 1.5
        },
        {
-        "t": 3.1,
+        "t": 4.2,
         "n": 0.7
        },
        {
-        "t": 5.4,
+        "t": 6.3,
         "n": 0.6
        },
        {
-        "t": 5.7,
+        "t": 6.6,
         "n": 0.14
        }
       ],
@@ -2130,19 +2448,19 @@
         "n": 0.1
        },
        {
-        "t": 3.0,
+        "t": 4.0,
         "n": 0.1
        },
        {
-        "t": 3.15,
+        "t": 4.2,
         "n": 1.5
        },
        {
-        "t": 5.0,
+        "t": 5.9,
         "n": 1.4
        },
        {
-        "t": 5.6,
+        "t": 6.5,
         "n": 0.35
        }
       ],
@@ -2152,19 +2470,19 @@
         "n": 0.0
        },
        {
-        "t": 5.55,
+        "t": 6.38,
         "n": 0
        },
        {
-        "t": 5.62,
+        "t": 6.45,
         "n": 1.6
        },
        {
-        "t": 5.7,
+        "t": 6.53,
         "n": 0.3
        },
        {
-        "t": 5.78,
+        "t": 6.61,
         "n": 1.9
        }
       ]
@@ -2174,23 +2492,23 @@
      {
       "texto": "OJOS DE BUEY",
       "color": "#3aa8ff",
-      "t": 1.55,
-      "baja": 3.1,
+      "t": 2.5,
+      "baja": 4.1,
       "x": 0.7,
       "y": 0.325
      },
      {
       "texto": "SALA DE MÁQUINAS",
       "color": "#ff8a2c",
-      "t": 3.1,
-      "baja": 5.5,
+      "t": 4.2,
+      "baja": 6.35,
       "x": 0.335,
       "y": 0.735
      },
      {
       "texto": "EL 13",
       "color": "#c4f01c",
-      "t": 5.7,
+      "t": 6.55,
       "x": 0.52,
       "y": 0.4,
       "tam": 64
@@ -2207,7 +2525,41 @@
       "trece": "13"
      }
     }
-   ]
+   ],
+   "ruidos": [
+    {
+     "tipo": "encendido",
+     "t": 2.45,
+     "volumen": 0.15
+    },
+    {
+     "tipo": "clic",
+     "t": 2.45,
+     "volumen": 0.3
+    },
+    {
+     "tipo": "encendido",
+     "t": 4.15,
+     "volumen": 0.15
+    },
+    {
+     "tipo": "clic",
+     "t": 4.15,
+     "volumen": 0.3
+    },
+    {
+     "tipo": "cristal",
+     "t": 6.45,
+     "volumen": 0.3
+    },
+    {
+     "tipo": "zumbido",
+     "t": 6.45,
+     "volumen": 0.05,
+     "dura": 0.8
+    }
+   ],
+   "sonido": "hondo"
   },
   {
    "plano": "libre",
@@ -2358,7 +2710,31 @@
      "inicio": 0,
      "sigue": true
     }
-   ]
+   ],
+   "ruidos": [
+    {
+     "tipo": "clic",
+     "t": 0.95,
+     "volumen": 0.45
+    },
+    {
+     "tipo": "plop",
+     "t": 0.97,
+     "volumen": 0.22
+    },
+    {
+     "tipo": "zumbido",
+     "t": 0,
+     "volumen": 0.05,
+     "dura": 2.2
+    },
+    {
+     "tipo": "cristal",
+     "t": 1.72,
+     "volumen": 0.26
+    }
+   ],
+   "sonido": "casco"
   }
  ]
 }

@@ -54,7 +54,8 @@
     "anuncio",
     "explicacion",
     "espacial",
-    "ciudad"
+    "ciudad",
+    "submarino"
    ],
    "description": "Estilo de motor/estilos.json: luz, ritmo, cámara y música"
   },
@@ -333,7 +334,21 @@
           "tren",
           "zumbido",
           "amanecer",
-          "viento"
+          "viento",
+          "crujido",
+          "sonar",
+          "soldadura",
+          "contador",
+          "compuerta",
+          "volante",
+          "tornillos",
+          "tramos",
+          "emergencia",
+          "aguja",
+          "cristal",
+          "paso_grande",
+          "posar",
+          "casco"
          ]
         },
         "t": {
@@ -352,6 +367,31 @@
         "cae": {
          "type": "boolean",
          "description": "Solo oleada: false si sube en vez de caer"
+        },
+        "tono": {
+         "type": "number",
+         "minimum": 0.4,
+         "maximum": 3,
+         "description": "Solo crujido: más grave (menos de 1) o más agudo"
+        },
+        "letras": {
+         "type": "integer",
+         "minimum": 1,
+         "maximum": 20,
+         "description": "Solo soldadura: un repaso de la chispa por letra"
+        },
+        "golpes": {
+         "oneOf": [{ "type": "integer", "minimum": 2, "maximum": 40 }, { "type": "array", "minItems": 1, "items": { "type": "number", "minimum": 0 } }],
+         "description": "tramos: cuántos golpes. contador: en qué segundos cae cada número"
+        },
+        "corta": {
+         "type": "number",
+         "minimum": 0,
+         "description": "Segundo del plano en el que se corta en seco"
+        },
+        "roce": {
+         "type": "boolean",
+         "description": "Solo cristal: los dedos resbalan después del golpe"
         }
        }
       }
@@ -384,7 +424,10 @@
        "nave",
        "desierto",
        "lluvia",
-       "viento"
+       "viento",
+       "casco",
+       "hondo",
+       "muelle"
       ],
       "description": "Ambiente propio del lugar"
      },

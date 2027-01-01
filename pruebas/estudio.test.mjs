@@ -257,3 +257,13 @@ test('submarino: cada plano pide solo piezas que existen, las puertas llevan el 
   const i = p.planos.findIndex(x => x.submarino.pasillo?.manometro), a = p.planos[i - 1].camara.claves.at(-1), b = p.planos[i].camara.claves[0]; assert.deepEqual([a.pos, a.mira], [b.pos, b.mira]);
   assert.deepEqual(delSubmarino({ mar: { vida: { rape: {} } } }), ['rape']); assert.deepEqual(delSubmarino(), []);
 });
+test('sonidos del submarino: suenan sin saturar, y "corta" los calla en seco en el segundo del plano que se pide', async () => {
+  const { escribirSonidos, sonidosDe } = await import('../motor/sonidos.mjs'), dir = fs.mkdtempSync(path.join(os.tmpdir(), 'sub-')), lee = (l, d) => { const f = path.join(dir, 'x.wav'); escribirSonidos(l, d, 5, f); const b = fs.readFileSync(f); return new Float32Array(b.buffer.slice(b.byteOffset + 44, b.byteOffset + b.length)); }, pico = (x, a, z) => { let p = 0; for (let i = Math.round(a * 48000); i < z * 48000 && i < x.length; i++) { assert.ok(Number.isFinite(x[i])); p = Math.max(p, Math.abs(x[i])); } return p; };
+  for (const tipo of ['casco', 'hondo', 'muelle', 'crujido', 'sonar', 'soldadura', 'contador', 'compuerta', 'volante', 'tornillos', 'tramos', 'emergencia', 'aguja', 'cristal', 'paso_grande', 'posar', 'cuerda', 'timbal', 'trompa']) { const p = pico(lee([{ tipo, inicio: 0, dur: 1, vol: 1, hz: 110 }], 2), 0, 2); assert.ok(p > .1 && p < 1.8, `${tipo}: ${p}`); }
+  const s = sonidosDe({ duracion: 3, ruidos: [{ tipo: 'tramos', t: .2, dura: 1.4, golpes: 9, corta: 1.5 }] }, 2), x = lee(s, 6); assert.equal(s[0].corta, 3.5); assert.ok(pico(x, 2.2, 3.5) > .05); assert.equal(pico(x, 3.51, 6), 0);
+});
+test('marcha submarina: lleva el compás hasta el apagón, calla y vuelve grave, sin marcha', () => {
+  const m = JSON.parse(fs.readFileSync(new URL('../motor/estilos.json', import.meta.url))).submarino.musica, n = musicaEspacial(m, [{ de: 0, a: 8, fuerza: 1 }, { de: 8, a: 10, fuerza: 1, calla: true }, { de: 10, a: 16, fuerza: 1, inquieta: true, final: 15 }], 13), de = t => n.filter(x => x.tipo === t);
+  assert.ok(de('cuerda').length > 20 && de('timbal').length > 5 && de('trompa').length > 2); for (const t of ['cuerda', 'timbal', 'trompa']) assert.ok(de(t).every(x => x.inicio < 8), t);
+  assert.ok(n.filter(x => x.inicio < 8).every(x => x.inicio + x.dur < 8.01 || x.corta === 8 || x.tipo === 'nota' || x.inicio + x.dur + 1.2 < 8 || x.corta === 8)); assert.ok(de('bruma').some(x => x.inicio >= 10)); assert.ok(de('latido').length); assert.ok(n.every(x => x.inicio < 8 || x.inicio >= 10));
+});
