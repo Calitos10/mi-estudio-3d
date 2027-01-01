@@ -39,3 +39,4 @@
 | `biblioteca/escenarios/escondite`, su papel pintado, alfombras y dibujos infantiles | Creados por código: `fabricas/escenarios/` | Propio |
 | `motor/fuentes/Baloo2-ExtraBold.ttf` | [Baloo 2](https://github.com/EkType/Baloo2), paquete `@fontsource/baloo-2` 6.0.2 convertido a TTF y con el nombre de su grosor | SIL OFL 1.1 (`OFL-Baloo2.txt`): permite uso comercial |
 | Muestras de `proyectos/dentro-o-fuera/muestras-voz` | ElevenLabs, plan Starter, voces de España de su biblioteca: Candela, Carlota, Leo (Kid), Kaito Renji y Efrayn | 693 caracteres |
+| Voces de `proyectos/dentro-o-fuera` | ElevenLabs, plan Starter, voces de su biblioteca: Carlota (Inés y la otra) y Leo Kid (Teo) | Unos 1.600 caracteres, con tomas descartadas. Elegidas por encargo del usuario |
