@@ -14,14 +14,17 @@
 ## Siguiente paso
 Vídeos nuevos a partir de la idea del usuario, según `GUIA.md`. Primero el guion, y esperar su aprobación antes de gastar voz.
 
-## Vídeo «dentro-o-fuera» (en marcha, encargo del 31-12-2026)
+## Vídeo «dentro-o-fuera» (terminado el 1-1-2027, pendiente de que el usuario lo apruebe)
 - Encargo completo del usuario resumido en `proyectos/dentro-o-fuera/prompt.md`: 58 s, 8 planos, primera persona, dos Inés iguales. El guion lo ha dado él.
-- Paso 1 hecho: Inés, brazos de Teo, decorado `escondite`, `guion.json` completo (58,0 s con tiempos estimados), un fotograma por plano en `diseno/planos.jpg`, hoja de Inés en `diseno/ines.jpg`, prueba de movimiento sin voz de los planos 1 y 5 (`diseno/movimiento-sin-voz.mp4`) y muestras de voz en `muestras-voz/` (693 caracteres). **Pendiente: que el usuario lo apruebe y elija voces para Inés y para Teo.**
+- Paso 1 hecho: Inés, brazos de Teo, decorado `escondite`, `guion.json` completo (58,0 s con tiempos estimados), un fotograma por plano en `diseno/planos.jpg`, hoja de Inés en `diseno/ines.jpg`, prueba de movimiento sin voz de los planos 1 y 5 (`diseno/movimiento-sin-voz.mp4`) y muestras de voz en `muestras-voz/` (693 caracteres).
 - Las dos Inés usan el mismo modelo y la misma voz. No revelar nunca cuál es la verdadera.
-- Paso 2, tras la aprobación: `voz` en los tres personajes, `voces`, volver a cuadrar cada `inicio` con las duraciones reales sin pasar de 58 s, mirar varios fotogramas por plano, `crear`, transcribir el vídeo terminado.
+- Paso 2 hecho: el usuario dejó elegir las voces («la q tú quieras»). Inés y la otra: Carlota (`ODQQw99uvxi7piSglbBJ`). Teo: Leo Kid (`1tDEBGOo8EqEPApM49eJ`). Unos 1.600 caracteres más, unos 2.300 en total.
+- Vídeo: 1080x1920, 58,00 s, 1740 fotogramas, -14,6 LUFS, pico -1 dBTP. Transcrito el audio final: salen las 22 frases («te los saltas» por «te lo saltas», por la ese seguida; la toma suelta se transcribió bien). Sin saltos dentro de los planos.
+- «…ocho…» con puntos delante hace que `eleven_v4` la repita: por eso va «Ocho…».
+- `sigue: true` une un plano al anterior sin salto. En la unión 2→3 queda un centímetro de diferencia que tapa el empujón.
 - Motor nuevo, para todos los vídeos: plano `libre`, `anda`, manos con dedos y sus gestos, trenzas con muelle, tejido de algodón, estela de giro rápido, focos con sombra de lamas, subtítulos por palabras, rótulos de colores, sonidos de casa y voces `cuarto` y `detras`. Los proyectos anteriores dan exactamente el mismo plan que con el motor de antes, y dos fotogramas de `la-escalera-cine` salen idénticos píxel a píxel.
 - Hornear `escondite` a `--tam .9` tarda unos 9 min; a `--tam .4`, menos de 2.
-- Medido: unos 4 s por fotograma a 1080x1920 en un proceso; el vídeo entero, con tres a la vez, entre una hora y hora y media.
+- Medido: el vídeo entero a 1080x1920 tarda unos 43 minutos con tres procesos.
 - Límites: el vídeo sale a 1080x1920; en 2160x3840 tardaría unas cuatro veces más y no se ha probado. No hay luz global en tiempo real: la del decorado va horneada y la de los personajes son lámparas colocadas a mano. Los pliegues del pijama no se mueven.
 
 ## Vídeo «cuatro-platos» (aprobado)
