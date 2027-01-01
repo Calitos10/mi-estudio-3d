@@ -1,0 +1,21 @@
+{
+ "nombre": "Mamparo de la compuerta acorazada",
+ "origen": "Creado por código: fabricas/escenarios/decorado.py sub-compuerta-marco.json",
+ "licencia": "Propio",
+ "modelo": "modelo.glb",
+ "capas": [
+  "azul",
+  "cobre",
+  "verde",
+  "rojo"
+ ],
+ "pases": {
+  "cuerpo": {
+   "azul": "azul-cuerpo.exr",
+   "cobre": "cobre-cuerpo.exr",
+   "verde": "verde-cuerpo.exr",
+   "rojo": "rojo-cuerpo.exr"
+  }
+ },
+ "piezas": {}
+}
