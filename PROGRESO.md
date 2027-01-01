@@ -9,7 +9,7 @@
 - **Fase 5:** aprobada (`el-ultimo-donut`, comedia de 32 s).
 - **Fase 6:** aprobada (`anuncio-cafe-lunes` y `por-que-el-cielo-es-azul`).
 - **Fase 7:** aprobada. `PLAN.md` está completo.
-- **Rama:** lo aprobado está en `main`. «La nave de las 100.000 cápsulas» está aprobada y guardada en `claude/serene-brown-w32ctg`, pendiente de pasar a `main`.
+- **Rama:** todo está en `main`.
 
 ## Vídeo «La nave de las 100.000 cápsulas» (aprobado)
 - `proyectos/la-nave-de-las-capsulas`: 42,0 s, 15 escenas en 20 tomas, narrador Ricky con el guion cerrado del usuario. Dibujar entero desde cero: unos 16 min.
