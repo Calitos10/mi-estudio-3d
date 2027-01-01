@@ -1325,6 +1325,20 @@
      "ciudad": {
       "type": "object",
       "description": "Escenario ciudad (motor/ciudad.js): luz, cambios (olas de ventanas), especiales, siluetas, calcas, farolas, tren, estacion, charcos"
+     },
+     "submarino": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "pasillo": { "type": "object" },
+       "compuerta": { "type": "object" },
+       "placa": { "type": "object" },
+       "seccion": { "type": "object" },
+       "mar": { "type": "object" },
+       "movil": { "type": "object" },
+       "carteles": { "type": "array", "items": { "type": "object" } }
+      },
+      "description": "Escenarios submarino y submarino-mar (motor/submarino.js y motor/mar.js): una de las claves pasillo, compuerta, placa o mar, y además seccion, movil y carteles. Ver GUIA.md"
      }
     }
    }

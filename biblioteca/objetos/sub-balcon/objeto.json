@@ -1,0 +1,19 @@
+{
+ "nombre": "Salida del pasillo al pozo, con barandilla",
+ "origen": "Creado por código: fabricas/escenarios/decorado.py sub-balcon.json",
+ "licencia": "Propio",
+ "modelo": "modelo.glb",
+ "capas": [
+  "azul",
+  "cobre",
+  "rojo"
+ ],
+ "pases": {
+  "cuerpo": {
+   "azul": "azul-cuerpo.exr",
+   "cobre": "cobre-cuerpo.exr",
+   "rojo": "rojo-cuerpo.exr"
+  }
+ },
+ "piezas": {}
+}
