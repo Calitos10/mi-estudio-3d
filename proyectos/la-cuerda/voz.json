@@ -1,0 +1,13 @@
+[
+ {"planos": "1", "de": 0, "a": 4.8, "texto": "[hushed wonder, intriguing, steady pace] Esta cuerda tiene que llegar al fondo del mar. [dry, amused, short pause before] Y solo mide un metro."},
+ {"planos": "2", "de": 4.8, "a": 9.4, "texto": "[inviting, sincere, growing excitement] Cada persona que me sigue añade un metro, con su nombre en una chapa."},
+ {"planos": "3", "de": 9.4, "a": 12.6, "texto": "[playful curiosity, leaning in] ¿Quién ata el siguiente?... [deep, calm, certain statement, falling tone] Tú."},
+ {"planos": "4", "de": 12.6, "a": 16.3, "texto": "[awed, quiet, picking up speed] Con mil metros, desaparece la luz del sol."},
+ {"planos": "4", "de": 16.3, "a": 20.3, "texto": "[bold, moved, building up] Con tres mil ochocientos, pasamos junto al Titanic.", "cifras": {"tres mil ochocientos": "3.800"}},
+ {"planos": "4", "de": 20.3, "a": 25, "texto": "[breathless awe, slowing down at the end] Y con once mil, tocamos el punto más hondo del planeta.", "cifras": {"once mil": "11.000"}},
+ {"planos": "5", "de": 25, "a": 28, "texto": "[very quiet, still, almost relieved] Ahí debería acabarse el viaje."},
+ {"planos": "6", "de": 28, "a": 32, "texto": "[low, confidential, ominous, slow] Pero en la prueba de anoche siguió bajando."},
+ {"planos": "6", "de": 32, "a": 36.2, "texto": "[chilling whisper, slow, long pause between sentences] Y luego tiraron. Tres veces."},
+ {"planos": "7", "de": 36.2, "a": 41.4, "texto": "[tense, urgent, asking for help] ¿Qué hacemos: la subimos o damos más cuerda? [conspiratorial, inviting] Elige en comentarios."},
+ {"planos": "8", "de": 41.4, "a": 46, "texto": "[urgent, warm] Sígueme y añade tu metro. [low, grave, unsettled] Necesitamos saber quién tira."}
+]
