@@ -34,4 +34,9 @@
 | `biblioteca/personajes/amparo` y `leo` | Creados por código: `fabricas/personajes/` | Propios |
 | `biblioteca/escenarios/comedor` y su foto de Navidad | Creados por código; la foto es una imagen del propio motor | Propio |
 | Muestras de `proyectos/cuatro-platos/muestras-voz` | ElevenLabs, plan Starter, voces de España de su biblioteca: Rosa, Tete, Alegría Sana, Mateo, Álvaro y Diego | 429 caracteres |
+| Montserrat ExtraBold | OFL 1.1, texto en motor/fuentes | Subtítulos por palabras y textos grabados o pintados en objetos |
+| `motor/mundo/`, `biblioteca/objetos/` (nave-flecha, capsula, azotea, senales, inspeccion y arcos) y `biblioteca/escenarios/` (nave-ciudad, nave-capsulas, nave-espacio, planeta-agua y planeta-fondo) | Creados por código: `fabricas/objetos/` | Propios |
+| `biblioteca/personajes/alba`, `hugo` y `tecnico` | Creados por código: `fabricas/personajes/` | Propios |
+| Partitura y sonidos de cine (`motor/partitura.mjs`, `motor/sonidos_cine.mjs`) | Propios, hechos por código | `la-nave-de-las-capsulas` |
+| Voz de `proyectos/la-nave-de-las-capsulas/audio` | ElevenLabs, plan Starter: Ricky (narrador) | Unos 1230 caracteres, con tomas repetidas |
 | Voces de `proyectos/cuatro-platos/audio` | ElevenLabs, plan Starter: Marina (Nora), Diego (Leo), Tete (Amparo) y Ricky (Tomás) | Unos 665 caracteres, con dos tomas repetidas |

@@ -1,0 +1,30 @@
+{
+ "nombre": "Fondo del mar del planeta",
+ "origen": "Creado por código: motor/mundo",
+ "licencia": "Propio",
+ "fondo": "#000000",
+ "escala": 1,
+ "archivos": [
+  "objetos/capsula/objeto.json",
+  "objetos/capsula/modelo.bin",
+  "objetos/capsula/lejos.png"
+ ],
+ "camara": {
+  "cerca": 0.05,
+  "lejos": 200
+ },
+ "acabado": {
+  "exposicion": 1.0,
+  "brillo": 0.42,
+  "radio": 0.6,
+  "umbral": 1.0,
+  "saturacion": 1.1,
+  "contraste": 1.08,
+  "vineta": 0.36
+ },
+ "mundo": [
+  {
+   "pieza": "fondo_marino"
+  }
+ ]
+}

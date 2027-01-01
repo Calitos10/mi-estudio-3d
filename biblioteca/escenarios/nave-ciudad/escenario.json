@@ -1,0 +1,374 @@
+{
+ "nombre": "Nave sobre la ciudad",
+ "origen": "Creado por código: motor/mundo",
+ "licencia": "Propio",
+ "fondo": "#000000",
+ "escala": 9,
+ "archivos": [
+  "objetos/nave-flecha/objeto.json",
+  "objetos/nave-flecha/modelo.bin",
+  "objetos/azotea/objeto.json",
+  "objetos/azotea/modelo.bin",
+  "objetos/inspeccion/objeto.json",
+  "objetos/inspeccion/modelo.bin"
+ ],
+ "camara": {
+  "cerca": 0.5,
+  "lejos": 9000
+ },
+ "acabado": {
+  "exposicion": 1.0,
+  "brillo": 0.42,
+  "radio": 0.55,
+  "umbral": 1.1,
+  "saturacion": 1.07,
+  "contraste": 1.08,
+  "vineta": 0.26
+ },
+ "mundo": [
+  {
+   "pieza": "cielo",
+   "horas": [
+    "atardecer",
+    "noche",
+    "dia",
+    "claro"
+   ],
+   "sol": [
+    180,
+    3.2
+   ],
+   "nubes": 0.55,
+   "centro": [
+    0,
+    100,
+    0
+   ],
+   "sombra": 560
+  },
+  {
+   "pieza": "ciudad"
+  },
+  {
+   "pieza": "mar",
+   "escala": 0.55
+  },
+  {
+   "pieza": "nave",
+   "en": [
+    0,
+    165,
+    0
+   ]
+  },
+  {
+   "pieza": "nubes",
+   "cerca": 40,
+   "capas": [
+    {
+     "n": 26,
+     "centro": [
+      0,
+      70,
+      0
+     ],
+     "radio": [
+      900,
+      30,
+      1000
+     ],
+     "hueco": 0.62,
+     "tam": 90,
+     "a": 0.5
+    }
+   ],
+   "emisores": [
+    {
+     "canal": "humo",
+     "nave": true,
+     "en": [
+      -31,
+      -30,
+      -556
+     ],
+     "dir": [
+      0,
+      0.35,
+      -1
+     ],
+     "vel": 26,
+     "tam": 26,
+     "a": 0.42,
+     "abre": 0.5,
+     "vida": 1.5,
+     "n": 22,
+     "tinte": [
+      0.42,
+      0.4,
+      0.42
+     ]
+    },
+    {
+     "canal": "humo",
+     "nave": true,
+     "en": [
+      0,
+      -30,
+      -556
+     ],
+     "dir": [
+      0,
+      0.35,
+      -1
+     ],
+     "vel": 26,
+     "tam": 26,
+     "a": 0.42,
+     "abre": 0.5,
+     "vida": 1.5,
+     "n": 22,
+     "tinte": [
+      0.42,
+      0.4,
+      0.42
+     ]
+    },
+    {
+     "canal": "humo",
+     "nave": true,
+     "en": [
+      31,
+      -30,
+      -556
+     ],
+     "dir": [
+      0,
+      0.35,
+      -1
+     ],
+     "vel": 26,
+     "tam": 26,
+     "a": 0.42,
+     "abre": 0.5,
+     "vida": 1.5,
+     "n": 22,
+     "tinte": [
+      0.42,
+      0.4,
+      0.42
+     ]
+    },
+    {
+     "canal": "humo",
+     "nave": true,
+     "en": [
+      -31,
+      1,
+      -556
+     ],
+     "dir": [
+      0,
+      0.35,
+      -1
+     ],
+     "vel": 26,
+     "tam": 26,
+     "a": 0.42,
+     "abre": 0.5,
+     "vida": 1.5,
+     "n": 22,
+     "tinte": [
+      0.42,
+      0.4,
+      0.42
+     ]
+    },
+    {
+     "canal": "humo",
+     "nave": true,
+     "en": [
+      0,
+      1,
+      -556
+     ],
+     "dir": [
+      0,
+      0.35,
+      -1
+     ],
+     "vel": 26,
+     "tam": 26,
+     "a": 0.42,
+     "abre": 0.5,
+     "vida": 1.5,
+     "n": 22,
+     "tinte": [
+      0.42,
+      0.4,
+      0.42
+     ]
+    },
+    {
+     "canal": "humo",
+     "nave": true,
+     "en": [
+      31,
+      1,
+      -556
+     ],
+     "dir": [
+      0,
+      0.35,
+      -1
+     ],
+     "vel": 26,
+     "tam": 26,
+     "a": 0.42,
+     "abre": 0.5,
+     "vida": 1.5,
+     "n": 22,
+     "tinte": [
+      0.42,
+      0.4,
+      0.42
+     ]
+    },
+    {
+     "canal": "humo",
+     "nave": true,
+     "en": [
+      -31,
+      32,
+      -556
+     ],
+     "dir": [
+      0,
+      0.35,
+      -1
+     ],
+     "vel": 26,
+     "tam": 26,
+     "a": 0.42,
+     "abre": 0.5,
+     "vida": 1.5,
+     "n": 22,
+     "tinte": [
+      0.42,
+      0.4,
+      0.42
+     ]
+    },
+    {
+     "canal": "humo",
+     "nave": true,
+     "en": [
+      0,
+      32,
+      -556
+     ],
+     "dir": [
+      0,
+      0.35,
+      -1
+     ],
+     "vel": 26,
+     "tam": 26,
+     "a": 0.42,
+     "abre": 0.5,
+     "vida": 1.5,
+     "n": 22,
+     "tinte": [
+      0.42,
+      0.4,
+      0.42
+     ]
+    },
+    {
+     "canal": "humo",
+     "nave": true,
+     "en": [
+      31,
+      32,
+      -556
+     ],
+     "dir": [
+      0,
+      0.35,
+      -1
+     ],
+     "vel": 26,
+     "tam": 26,
+     "a": 0.42,
+     "abre": 0.5,
+     "vida": 1.5,
+     "n": 22,
+     "tinte": [
+      0.42,
+      0.4,
+      0.42
+     ]
+    },
+    {
+     "canal": "vapor",
+     "nave": true,
+     "en": [
+      124,
+      2,
+      -250
+     ],
+     "dir": [
+      0.9,
+      0.35,
+      -0.2
+     ],
+     "vel": 46,
+     "tam": 17,
+     "a": 0.8,
+     "caja": [
+      10,
+      6,
+      120
+     ],
+     "abre": 0.8,
+     "vida": 0.9,
+     "n": 90,
+     "tinte": [
+      5,
+      5,
+      5.4
+     ]
+    },
+    {
+     "canal": "vapor",
+     "nave": true,
+     "en": [
+      -124,
+      2,
+      -250
+     ],
+     "dir": [
+      -0.9,
+      0.35,
+      -0.2
+     ],
+     "vel": 46,
+     "tam": 17,
+     "a": 0.8,
+     "caja": [
+      10,
+      6,
+      120
+     ],
+     "abre": 0.8,
+     "vida": 0.9,
+     "n": 90,
+     "tinte": [
+      5,
+      5,
+      5.4
+     ]
+    }
+   ]
+  }
+ ]
+}

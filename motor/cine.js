@@ -50,12 +50,12 @@ export function crearReflejo(r, s, w, h, ocultar) {
 
 // Objetivo de cámara: desenfoca según la distancia al punto enfocado. "lente" = { fuerza, foco }.
 class Objetivo extends Pass {
-  constructor(s, c, w, h, lente) {
-    super(); this.needsSwap = false; Object.assign(this, { s, c, lente });
+  constructor(s, c, w, h, lente, op = {}) {
+    super(); this.needsSwap = false; Object.assign(this, { s, c, lente, pinta: op.pinta });
     const med = { type: T.HalfFloatType, depthBuffer: false }, a = w >> 1, b = h >> 1; this.lleno = new T.WebGLRenderTarget(w, h, { type: T.HalfFloatType, samples: 4, depthTexture: new T.DepthTexture(w, h, T.UnsignedIntType) }); this.m1 = new T.WebGLRenderTarget(a, b, med); this.m2 = new T.WebGLRenderTarget(a, b, med);
     const vs = 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0., 1.); }', q = (u, f) => new FullScreenQuad(new T.ShaderMaterial({ uniforms: u, vertexShader: vs, fragmentShader: f, depthTest: false, depthWrite: false, toneMapped: false }));
-    this.u = { tC: { value: this.lleno.texture }, tZ: { value: this.lleno.depthTexture }, tM: { value: this.m1.texture }, px: { value: new T.Vector2(1 / a, 1 / b) }, nf: { value: new T.Vector2(c.near, c.far) }, foco: { value: 1 }, fuerza: { value: 10 } };
-    const coc = 'uniform sampler2D tZ; uniform vec2 nf, px; uniform float foco, fuerza; float hondo(vec2 u){ float d = texture2D(tZ, u).r; return nf.x * nf.y / (nf.y - d * (nf.y - nf.x)); } float circulo(float z){ return clamp(fuerza * (z - foco) / z, -MAXR, MAXR); }'.replaceAll('MAXR', '24.');
+    this.u = { tC: { value: this.lleno.texture }, tZ: { value: this.lleno.depthTexture }, tM: { value: this.m1.texture }, px: { value: new T.Vector2(1 / a, 1 / b) }, nf: { value: new T.Vector2(c.near, c.far) }, nfc: { value: new T.Vector2(...(op.lejos?.slice(2) ?? [0, 1])) }, foco: { value: 1 }, fuerza: { value: 10 } };
+    const coc = 'uniform sampler2D tZ; uniform vec2 nf, px, nfc; uniform float foco, fuerza; float hondo(vec2 u){ float d = texture2D(tZ, u).r; if (nfc.x > 0.) { if (d < .1) { d *= 10.; return nfc.x * nfc.y / (nfc.y - d * (nfc.y - nfc.x)) / 9.; } d = (d - .1) / .9; } return nf.x * nf.y / (nf.y - d * (nf.y - nf.x)); } float circulo(float z){ return clamp(fuerza * (z - foco) / z, -MAXR, MAXR); }'.replaceAll('MAXR', '24.');
     this.p1 = q(this.u, `uniform sampler2D tC; varying vec2 vUv; ${coc} void main(){ vec2 e = px * .25; float z = min(min(hondo(vUv + e), hondo(vUv - e)), min(hondo(vUv + vec2(e.x, -e.y)), hondo(vUv + vec2(-e.x, e.y)))); vec3 k = texture2D(tC, vUv).rgb; if (any(isnan(k)) || any(isinf(k))) k = texture2D(tC, vUv + px * 1.5).rgb; if (any(isnan(k)) || any(isinf(k))) k = vec3(0.); float b = circulo(z); gl_FragColor = vec4(min(k, vec3(b < -1.5 ? 1.6 : 12.)), b); }`); // delante y borroso: sin manchas claras en los ojos
     this.p2 = q(this.u, `uniform sampler2D tM; varying vec2 vUv; uniform vec2 px; uniform float fuerza; void main(){ vec4 c = texture2D(tM, vUv); float yo = abs(c.a), tot = 1., cerca = 0., n = 0.; vec3 s = c.rgb; float R = min(24., max(fuerza * 1.6, 2.)), r = .8, a = fract(52.98 * fract(dot(gl_FragCoord.xy, vec2(.0671, .00584)))) * 6.283;
       for (int i = 0; i < 110; i++) { if (r > R) break; vec4 q = texture2D(tM, vUv + vec2(cos(a), sin(a)) * r * px); float t = abs(q.a); if (q.a > c.a) t = min(t, yo * 2.); float m = smoothstep(r - .9, r + .9, t); s += mix(s / tot, q.rgb, m); tot += 1.; cerca += m * step(q.a, -1.) * step(q.a, c.a - .8); n += 1.; a += 2.39996; r += 2.3 / r + .02; }
@@ -63,7 +63,7 @@ class Objetivo extends Pass {
     this.p3 = q({ ...this.u, tD: { value: this.m2.texture } }, `uniform sampler2D tC, tD; uniform vec2 px; varying vec2 vUv; void main(){ vec4 b = vec4(0.); for (int i = -1; i <= 1; i++) for (int j = -1; j <= 1; j++) b += texture2D(tD, vUv + px * 2. * vec2(float(i), float(j))) / 9.; vec3 k = texture2D(tC, vUv).rgb; if (any(isnan(k)) || any(isinf(k))) k = b.rgb; gl_FragColor = vec4(mix(k, b.rgb, smoothstep(.35, 1.5, b.a)), 1.); }`);
   }
   render(r, _, leer) {
-    const tono = r.toneMapping; r.toneMapping = T.NoToneMapping; r.setRenderTarget(this.lleno); r.clear(); r.render(this.s, this.c); this.u.foco.value = this.lente.foco; this.u.fuerza.value = this.lente.fuerza * this.m1.height;
+    const tono = r.toneMapping; r.toneMapping = T.NoToneMapping; r.setRenderTarget(this.lleno); r.clear(); if (this.pinta) this.pinta(); else r.render(this.s, this.c); this.u.foco.value = this.lente.foco; this.u.fuerza.value = this.lente.fuerza * this.m1.height;
     r.setRenderTarget(this.m1); this.p1.render(r); r.setRenderTarget(this.m2); this.p2.render(r); r.setRenderTarget(leer); this.p3.render(r); r.toneMapping = tono;
   }
 }
@@ -90,17 +90,17 @@ export function entorno(r, s, desde) {
   const tono = r.toneMapping; r.toneMapping = T.NoToneMapping; k.update(r, s); const g = new T.PMREMGenerator(r), e = g.fromCubemap(o.texture).texture; r.toneMapping = tono; return e;
 }
 
-export function crearAcabado(r, s, c, a, w, h, lente) {
+export function crearAcabado(r, s, c, a, w, h, lente, op) { // op: mundos grandes, con estela de cámara
   r.toneMappingExposure = a.exposicion ?? 1;
   const e = new EffectComposer(r, new T.WebGLRenderTarget(w, h, { type: T.HalfFloatType, samples: 4 }));
-  e.addPass(lente ? new Objetivo(s, c, w, h, lente) : new RenderPass(s, c)); e.addPass(new UnrealBloomPass(new T.Vector2(w / 2, h / 2), a.brillo ?? .25, a.radio ?? .35, a.umbral ?? 1)); e.addPass(new OutputPass());
+  const ob = lente ? new Objetivo(s, c, w, h, lente, op) : new RenderPass(s, c); let es; e.addPass(ob); if (op?.estela) { es = new ShaderPass(op.estela); es.uniforms.tZ.value = ob.lleno.depthTexture; es.uniforms.nf.value.set(...op.lejos); e.addPass(es); } e.addPass(new UnrealBloomPass(new T.Vector2(w / 2, h / 2), a.brillo ?? .25, a.radio ?? .35, a.umbral ?? 1)); e.addPass(new OutputPass());
   const f = new ShaderPass({ uniforms: { tDiffuse: { value: null }, sat: { value: a.saturacion ?? 1.2 }, con: { value: a.contraste ?? 1.08 }, vin: { value: a.vineta ?? .35 } },
     vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }',
     fragmentShader: `uniform sampler2D tDiffuse; uniform float sat, con, vin; varying vec2 vUv;
       void main(){ vec3 x = texture2D(tDiffuse, vUv).rgb; float l = dot(x, vec3(.2126, .7152, .0722)); x = mix(vec3(l), x, sat); x = (x - .4) * con + .4;
         vec2 q = (vUv - .5) * vec2(1.05, .95); x *= 1. - vin * smoothstep(.12, .62, dot(q, q) * 1.6);
         x += (fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(.06711056, .00583715)))) - .5) / 255.; gl_FragColor = vec4(clamp(x, 0., 1.), 1.); }` });
-  e.addPass(f); return () => e.render();
+  e.addPass(f); return Object.assign(() => e.render(), { estela: es?.uniforms, color: f.uniforms });
 }
 
 // Pantalla de llamada: diseño propio, dibujada a partir de los datos del guion.

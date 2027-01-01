@@ -33,7 +33,7 @@ export async function crearActor(d, datos, semilla) {
       g.morphAttributes.position = p.defs.map(q => new T.BufferAttribute(Float32Array.from(new Int16Array(bin, q.pos, n * 3), x => x * q.escala), 3));
       g.morphAttributes.normal = p.defs.map(q => new T.BufferAttribute(Float32Array.from(new Int8Array(bin, q.nor, n * 3), x => x / 63), 3));
     }
-    const nueva = X => { const o = new X(g, m); o.castShadow = !p.barniz; o.receiveShadow = true; o.frustumCulled = false; return o; };
+    const nueva = X => { const o = new X(g, m); o.name = p.nombre; o.castShadow = !p.barniz; o.receiveShadow = true; o.frustumCulled = false; return o; };
     if (p.hueso === 'ojo') { for (const c of d.ojos) { const o = nueva(T.Mesh); o.position.fromArray(c); cabeza.add(o); ojos.push(o); } continue; }
     if (p.hueso === 'muneca') { for (const L of ['I', 'D']) { const o = nueva(T.Mesh); if (L === 'D') o.scale.x = -1; o.name = p.nombre.split('-')[1]; B['muneca' + L].add(o); manos[L].push(o); } continue; }
     if (p.hueso === 'pie') { for (const L of ['I', 'D']) B['pie' + L].add(nueva(T.Mesh)); continue; }
@@ -51,7 +51,7 @@ export async function crearActor(d, datos, semilla) {
     const o = new T.Mesh(new T.SphereGeometry(r, 16, 12), new T.MeshPhysicalMaterial({ color: c, roughness: .3, clearcoat: .6 * (1 - (datos.oscuro ?? 0)) })); o.material.color.multiplyScalar(1 - (datos.oscuro ?? 0)); o.position.set(x, y, z); o.scale.set(sx, sy, .38); o.castShadow = true; cabeza.add(o);
   }
   // Dónde está el cuerpo y dónde pisa cada pie en el instante t. Cada desplazamiento se reparte en pasos.
-  const sit = datos.sentado, altura = sit ? sit.asiento + .10 - H.cadera[1] : (datos.altura ?? d.altura) - (datos.pasos ? .016 : .002);
+  const sit = datos.sentado, altura = sit ? sit.asiento + .10 - H.cadera[1] : (datos.altura ?? d.altura) - (datos.pasos ? .016 : .002) + (datos.cuelga?.alto ?? 0), cu = datos.cuelga; // cuelga: { alto, pies: [[x, y, z], [x, y, z]] } desde el centro del cuerpo
   const andar = t => {
     let x = datos.pos[0], z = datos.pos[1], y = (datos.giro ?? 0) * G, bote = 0; const pies = [0, 1].map(() => ({ x, z, y, alto: 0, cab: 0 }));
     for (const q of datos.pasos ?? []) {
@@ -95,7 +95,7 @@ export async function crearActor(d, datos, semilla) {
     ['I', 'D'].forEach((L, i) => {
       const x = i ? -1 : 1, p = an.pies[i], gp = new T.Quaternion().setFromAxisAngle(new T.Vector3(0, 1, 0), p.y + x * 6 * G);
       const pie = sit ? deCuerpo(x * .13, d.tobillo + (sit.pie ?? 0), sit.avance ?? .46) : new T.Vector3(x * (H.muslo[0] + .022), d.tobillo + p.alto, H.cadera[2] - .01).applyQuaternion(new T.Quaternion().setFromAxisAngle(new T.Vector3(0, 1, 0), p.y)).add(new T.Vector3(p.x, 0, p.z));
-      alcanza(B['muslo' + L], B['rodilla' + L], B['pie' + L], H.pierna[0], H.pierna[1], pie, dir(x * .12, 0, 1), true); fija(B['pie' + L], gp.multiply(new T.Quaternion().setFromAxisAngle(new T.Vector3(1, 0, 0), p.cab * .28))); pisadas[i].set(pie.x, pie.z, sit ? 0 : Math.max(0, 1 - p.alto * 9));
+      if (cu) { const [px, py, pz] = cu.pies[i]; pie.copy(deCuerpo(px, cu.alto + py, pz + Math.sin(t * .9 + i) * .012)); } alcanza(B['muslo' + L], B['rodilla' + L], B['pie' + L], H.pierna[0], H.pierna[1], pie, dir(x * .12, 0, 1), true); fija(B['pie' + L], gp.multiply(new T.Quaternion().setFromAxisAngle(new T.Vector3(1, 0, 0), p.cab * .28 + (cu ? .55 : 0)))); pisadas[i].set(pie.x, pie.z, sit ? 0 : Math.max(0, 1 - p.alto * 9));
       // Brazos: en reposo cuelgan junto al cuerpo (o descansan en el sillón); el guion puede llevar cada mano a un punto.
       const h = B['brazo' + L], tr = q => orienta(null, new T.Vector3(...q.palma).multiplyScalar(-x).normalize(), new T.Vector3(...q.dedos).normalize().negate()), vai = Math.sin(t * .8 + f[i + 1]) * .006, balanceo = (an.pies[1 - i].cab - p.cab) * .05;
       const reposo = sit ? deCuerpo(x * sit.ancho, sit.brazos + .035, sit.alcance ?? .20) : mundo(h).add(dir(x * .045, -(H.brazo[0] + H.brazo[1]) * .955, .075 + vai + balanceo)); let meta = reposo, w = 0, q = null, forma = 'relajada';
@@ -114,7 +114,7 @@ export async function crearActor(d, datos, semilla) {
     if (masca) { w.mandibula = Math.max(w.mandibula, .20 * masca); w.cerrar = Math.max(w.cerrar, .9); w.redondo = Math.max(w.redondo, .35 * masca); }
     for (const { o, i } of mallas) for (const [k, j] of Object.entries(i)) o.morphTargetInfluences[j] = w[k];
   };
-  return { raiz, animar, pisadas, cabeza };
+  return { raiz, animar, pisadas, cabeza, huesos: B };
 }
 // Tejido de punto: columnas de puntadas en V dibujadas en relieve. De lejos se desvanece para que no parpadee.
 function punto(m, paso) {

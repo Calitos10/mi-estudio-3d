@@ -151,10 +151,17 @@
         "minimum": 0
        },
        "desenfoque": {
-        "type": "number",
-        "minimum": 0,
-        "maximum": 0.08,
-        "description": "Fuerza del desenfoque de lo que no está enfocado. 0.02: visible; 0.04: mucho"
+        "description": "Fuerza del desenfoque de lo que no está enfocado. 0.02: visible; 0.04: mucho",
+        "oneOf": [
+         {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 0.08
+         },
+         {
+          "type": "array"
+         }
+        ]
        },
        "reflejos": {
         "$ref": "#/$defs/v3"
@@ -172,7 +179,8 @@
          "properties": {
           "t": {
            "type": "number",
-           "minimum": 0
+           "minimum": -10,
+           "description": "Negativo o más allá del final: la cámara ya venía moviéndose o sigue"
           },
           "pos": {
            "$ref": "#/$defs/v3"
@@ -208,6 +216,22 @@
            "pos"
           ]
          }
+        }
+       },
+       "obturador": {
+        "type": "number",
+        "description": "Mundos: fuerza de la estela al moverse la cámara"
+       },
+       "cerca": {
+        "type": "number"
+       },
+       "lejos": {
+        "type": "number"
+       },
+       "arriba": {
+        "type": "array",
+        "items": {
+         "type": "number"
         }
        }
       }
@@ -312,12 +336,35 @@
           "cubierto",
           "reloj",
           "grave",
-          "lampara"
+          "lampara",
+          "nave_grave",
+          "rafaga",
+          "tecnologia",
+          "motor",
+          "falla",
+          "hidraulica",
+          "vapor",
+          "impacto",
+          "lanzamiento",
+          "sumergir",
+          "bajo_agua",
+          "burbujas",
+          "chispas",
+          "grabado",
+          "metal",
+          "hielo",
+          "tapas",
+          "apagar",
+          "calor",
+          "viento",
+          "noche",
+          "cartel",
+          "tension"
          ]
         },
         "t": {
          "type": "number",
-         "minimum": 0
+         "minimum": -5
         },
         "volumen": {
          "type": "number",
@@ -327,6 +374,30 @@
         "dura": {
          "type": "number",
          "minimum": 0
+        },
+        "hz": {
+         "type": "number"
+        },
+        "pico": {
+         "type": "number"
+        },
+        "golpe": {
+         "type": "number"
+        },
+        "frio": {
+         "type": "boolean"
+        },
+        "lado": {
+         "type": [
+          "number",
+          "array"
+         ],
+         "description": "-1 izquierda, 1 derecha, o recorrido [de, a]"
+        },
+        "eco": {
+         "type": "number",
+         "minimum": 0,
+         "maximum": 1
         }
        }
       }
@@ -940,6 +1011,17 @@
         "sin_reflejo": {
          "type": "boolean",
          "description": "No sale en espejos ni cristales"
+        },
+        "cerca": {
+         "type": "boolean",
+         "description": "Mundos: está en la escena a escala de persona"
+        },
+        "cuelga": {
+         "type": "object",
+         "description": "Colgado: { alto, pies: [[x, y, z], [x, y, z]] }"
+        },
+        "modelo": {
+         "type": "string"
         }
        }
       }
@@ -1230,6 +1312,66 @@
      "negro": {
       "type": "boolean",
       "description": "Pantalla en negro"
+     },
+     "canales": {
+      "type": "object",
+      "description": "Mundos: cómo cambia cada cosa durante el plano",
+      "additionalProperties": {
+       "description": "Número fijo, punto [x, y, z] o claves [[t, valor], ...] con \"recta\", \"acelera\" o \"frena\" como tercer dato",
+       "type": [
+        "number",
+        "array"
+       ]
+      }
+     },
+     "ancla": {
+      "type": "array",
+      "items": {
+       "type": "number"
+      },
+      "minItems": 3,
+      "maxItems": 3,
+      "description": "Mundos: dónde está, en unidades del mundo, lo que se ve a escala de persona"
+     },
+     "mundo": {
+      "type": "array",
+      "description": "Mundos: piezas que se añaden solo en este plano",
+      "items": {
+       "type": "object",
+       "required": [
+        "pieza"
+       ],
+       "properties": {
+        "pieza": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "sin": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "Mundos: piezas que se quitan en este plano"
+     },
+     "protagonista": {
+      "type": "object"
+     },
+     "durmientes": {
+      "type": "object"
+     },
+     "cols": {
+      "type": "array",
+      "items": {
+       "type": "number"
+      }
+     },
+     "baranda": {
+      "type": "boolean"
+     },
+     "reloj0": {
+      "type": "number"
      }
     }
    }
@@ -1251,6 +1393,134 @@
     "t": {
      "type": "number",
      "minimum": 0
+    }
+   }
+  },
+  "narracion": {
+   "type": "array",
+   "description": "Voz en off en segundos del vídeo entero: puede cruzar cortes y no alarga los planos",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "personaje",
+     "texto",
+     "en"
+    ],
+    "properties": {
+     "personaje": {
+      "type": "string"
+     },
+     "texto": {
+      "type": "string",
+      "minLength": 1
+     },
+     "en": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Segundo del vídeo en que empieza la primera palabra"
+     },
+     "ritmo": {
+      "type": "number",
+      "minimum": 0.8,
+      "maximum": 1.35,
+      "description": "1: como se grabó; 1.1: un poco más deprisa"
+     },
+     "pausa": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Pausa más larga permitida dentro de la frase"
+     }
+    }
+   }
+  },
+  "subtitulos": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "estilo"
+   ],
+   "properties": {
+    "estilo": {
+     "enum": [
+      "palabras"
+     ],
+     "description": "Palabra por palabra: blanca la que suena, gris claro las anteriores"
+    },
+    "fuente": {
+     "type": "string"
+    },
+    "altura": {
+     "type": "number"
+    },
+    "tamano": {
+     "type": "number"
+    },
+    "max_letras_linea": {
+     "type": "integer"
+    },
+    "lineas": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 2
+    },
+    "cifras": {
+     "type": "boolean"
+    }
+   }
+  },
+  "partitura": {
+   "type": "object",
+   "additionalProperties": false,
+   "description": "Música de suspense hecha por código",
+   "properties": {
+    "tempo": {
+     "type": "number"
+    },
+    "tono": {
+     "type": "number"
+    },
+    "acordes": {
+     "type": "array",
+     "items": {
+      "type": "array",
+      "items": {
+       "type": "number"
+      }
+     }
+    },
+    "compases": {
+     "type": "number"
+    },
+    "intensidad": {
+     "type": "array",
+     "items": {
+      "type": "array",
+      "items": {
+       "type": "number"
+      }
+     }
+    },
+    "callar": {
+     "type": "array",
+     "items": {
+      "type": "array",
+      "items": {
+       "type": "number"
+      }
+     }
+    },
+    "golpes": {
+     "type": "array"
+    },
+    "volumen": {
+     "type": "number"
+    },
+    "bucle": {
+     "type": "boolean"
+    },
+    "sala": {
+     "type": "object"
     }
    }
   }

@@ -25,7 +25,9 @@ export function rutaVoz(carpeta, linea, voz, cfg) {
 }
 
 // Lo que se dice, sin signos ni mayúsculas, para comparar la toma con el guion.
-export const normalizar = x => quitarEtiquetas(x).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9ñ]+/g, ' ').trim();
+// Las cantidades redondas se comparan igual en cifras que en letras: "100.000" y "cien mil".
+const CIFRAS = { 100000: 'cien mil', 10000: 'diez mil', 1000: 'mil', 7: 'siete' };
+export const normalizar = x => quitarEtiquetas(x).replace(/\d+(?:\.\d{3})*/g, n => CIFRAS[n.replaceAll('.', '')] ?? n).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9ñ]+/g, ' ').trim();
 
 // Todo entra por la entrada estándar: así la clave no aparece en la lista de procesos.
 function pedir(url, lineas) {

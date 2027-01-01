@@ -1,0 +1,32 @@
+{
+ "nombre": "Pasillo de cápsulas",
+ "origen": "Creado por código: motor/mundo",
+ "licencia": "Propio",
+ "fondo": "#000000",
+ "escala": 1,
+ "archivos": [
+  "objetos/capsula/objeto.json",
+  "objetos/capsula/modelo.bin",
+  "objetos/capsula/lejos.png",
+  "objetos/senales/objeto.json",
+  "objetos/senales/modelo.bin"
+ ],
+ "camara": {
+  "cerca": 0.06,
+  "lejos": 700
+ },
+ "acabado": {
+  "exposicion": 0.92,
+  "brillo": 0.24,
+  "radio": 0.55,
+  "umbral": 1.25,
+  "saturacion": 1.12,
+  "contraste": 1.08,
+  "vineta": 0.3
+ },
+ "mundo": [
+  {
+   "pieza": "capsulas"
+  }
+ ]
+}

@@ -26,8 +26,8 @@ export async function renderizar({ planos, tam, fps, semilla, cache, aviso = () 
       objetos[objeto] = leerJSON(path.join(d, 'objeto.json')); extra.push(objetos[objeto], fs.readFileSync(path.join(d, objetos[objeto].modelo)), ...(objetos[objeto].reflejo ? [fs.readFileSync(path.join(d, objetos[objeto].reflejo))] : []));
     }
     const actores = losActores(plano); for (const [n, d] of Object.entries(actores)) extra.push(d, fs.readFileSync(path.join(RAIZ, 'biblioteca/personajes', n, d.modelo)));
-    const luces = escenario.pases ? Object.values(escenario.pases).flatMap(x => Object.values(x)) : [escenario.luz];
-    const id = huella(js, plano, escenario, fs.readFileSync(path.join(dir, escenario.modelo)), ...luces.map(f => fs.readFileSync(path.join(dir, f))), ...extra, tam, fps, semilla);
+    const luces = escenario.mundo ? escenario.archivos ?? [] : escenario.pases ? Object.values(escenario.pases).flatMap(x => Object.values(x)) : [escenario.luz];
+    const id = huella(js, plano, escenario, ...(escenario.mundo ? [] : [fs.readFileSync(path.join(dir, escenario.modelo))]), ...luces.map(f => fs.readFileSync(path.join(escenario.mundo ? path.join(RAIZ, 'biblioteca') : dir, f))), ...extra, tam, fps, semilla);
     const total = Math.round(plano.duracion * fps);
     for (let a = 0; a < total; a += TROZO) {
       const b = Math.min(total, a + TROZO), f = path.join(cache, `${id}-${a}-${b}.mkv`); salidas.push(f);
@@ -107,12 +107,12 @@ export async function medirPlanos({ planos, semilla, tam = [270, 480] }) {
   }));
   return sale;
 }
-async function abrir(nav, js, datos) {
+export async function abrir(nav, js, datos) {
   const p = await nav.newPage({ viewport: { width: datos.tam[0], height: datos.tam[1] } });
   await p.route('**/*', r => {
     const u = new URL(r.request().url());
     if (u.origin !== ORIGEN) return r.abort();
-    if (u.pathname === '/') return r.fulfill({ contentType: 'text/html', body: '<!doctype html><style>@font-face{font-family:Oswald;src:url(/motor/fuentes/Oswald-SemiBold.ttf)}*{margin:0}canvas{display:block}</style><body>' });
+    if (u.pathname === '/') return r.fulfill({ contentType: 'text/html', body: '<!doctype html><style>@font-face{font-family:Oswald;src:url(/motor/fuentes/Oswald-SemiBold.ttf)}@font-face{font-family:Rotulo;font-weight:800;src:url(/motor/fuentes/Montserrat-ExtraBold.ttf)}*{margin:0}canvas{display:block}</style><body>' });
     const f = path.join(RAIZ, decodeURIComponent(u.pathname));
     return ['biblioteca', 'motor/fuentes'].some(x => f.startsWith(path.join(RAIZ, x) + path.sep)) && fs.existsSync(f) ? r.fulfill({ path: f }) : r.fulfill({ status: 404 });
   });

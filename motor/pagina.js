@@ -6,16 +6,18 @@ import { HDRLoader } from 'three/examples/jsm/loaders/HDRLoader.js';
 import { crearActor } from './actores.js';
 import { crearCapas, crearEspejo, crearMarcador } from './capas.js';
 import { crearCielo, crearFotones, crearPrisma } from './luz.js';
+import { crearMundo } from './mundo/base.js';
 import { crearAcabado, crearFijo, crearHumo, crearPantalla, crearPolvo, crearReflejo, entorno } from './cine.js';
 const suave = x => { x = Math.min(1, Math.max(0, x)); return x * x * x * (x * (6 * x - 15) + 10); };
 const v = a => new T.Vector3(...a);
-let r, s, c, plano, piezas, fases, cine;
+let r, s, c, plano, piezas, fases, cine, mundo;
 
 window.preparar = async ({ plano: p, escenario: e, objetos = {}, actores = {}, tam: [w, h], semilla }) => {
   plano = p;
   r = new T.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
   r.setPixelRatio(1); r.setSize(w, h); r.toneMapping = T.AgXToneMapping; r.shadowMap.enabled = true; r.shadowMap.type = T.PCFShadowMap;
   document.body.append(r.domElement);
+  if (e.mundo) { mundo = await crearMundo({ plano: p, escenario: e, objetos, actores, tam: [w, h], semilla }, r, encuadre); return; }
   s = new T.Scene(); s.background = new T.Color(e.fondo);
   const base = `/biblioteca/escenarios/${p.escenario}/`;
   const m = (await new GLTFLoader().loadAsync(base + e.modelo)).scene; s.add(m);
@@ -68,6 +70,7 @@ function encuadre(t) {
   return { pos: v(curva(k.claves, 'pos', t)), mira: v(curva(k.claves, 'mira', t)), fov: curva(k.claves, 'fov', t, [k.fov])[0], inclina: curva(k.claves, 'inclina', t, [0])[0], foco: curva(k.claves, 'foco', t, null, true) };
 }
 window.dibujar = t => {
+  if (mundo) return mundo.dibujar(t);
   if (plano.negro) { r.setRenderTarget(null); r.setClearColor('#000000', 1); return r.clear(); }
   const n = plano.camara.pulso ?? 0, q0 = encuadre(t);
   const tiembla = i => n * (Math.sin(t * 1.7 + fases[i]) + .5 * Math.sin(t * 3.9 + fases[i + 3]));

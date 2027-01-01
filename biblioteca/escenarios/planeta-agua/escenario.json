@@ -1,0 +1,169 @@
+{
+ "nombre": "El planeta que nadie ha pisado",
+ "origen": "Creado por código: motor/mundo",
+ "licencia": "Propio",
+ "fondo": "#000000",
+ "escala": 9,
+ "archivos": [
+  "objetos/nave-flecha/objeto.json",
+  "objetos/nave-flecha/modelo.bin",
+  "objetos/arcos/objeto.json",
+  "objetos/arcos/modelo.bin"
+ ],
+ "camara": {
+  "cerca": 0.5,
+  "lejos": 9000
+ },
+ "acabado": {
+  "exposicion": 1.0,
+  "brillo": 0.45,
+  "radio": 0.6,
+  "umbral": 1.0,
+  "saturacion": 1.12,
+  "contraste": 1.08,
+  "vineta": 0.34
+ },
+ "mundo": [
+  {
+   "pieza": "cielo",
+   "horas": [
+    "extrano"
+   ],
+   "sol": [
+    200,
+    24
+   ],
+   "nubes": 0.72,
+   "sombra": 620,
+   "ajustes": {
+    "extrano": {
+     "fuerza": 3.4,
+     "ambiente": 1.3,
+     "niebla": 0.0013,
+     "horiz": "#a8e6c0",
+     "medio": "#1f7a78"
+    }
+   }
+  },
+  {
+   "pieza": "mar",
+   "isla": false,
+   "escala": 0.8,
+   "hondo": "#053b3c",
+   "claro": "#1f9c8c",
+   "ola": 1.25
+  },
+  {
+   "pieza": "nave",
+   "en": [
+    0,
+    230,
+    200
+   ]
+  },
+  {
+   "pieza": "arcos",
+   "rocas": [
+    {
+     "forma": "a",
+     "en": [
+      -190,
+      -8,
+      120
+     ],
+     "escala": 150,
+     "giro": 20
+    },
+    {
+     "forma": "c",
+     "en": [
+      260,
+      -10,
+      380
+     ],
+     "escala": 190,
+     "giro": -25
+    },
+    {
+     "forma": "b",
+     "en": [
+      90,
+      -6,
+      -60
+     ],
+     "escala": 70,
+     "giro": 60
+    },
+    {
+     "forma": "b",
+     "en": [
+      -420,
+      -10,
+      520
+     ],
+     "escala": 210,
+     "giro": -10
+    },
+    {
+     "forma": "a",
+     "en": [
+      480,
+      -12,
+      820
+     ],
+     "escala": 300,
+     "giro": 30
+    },
+    {
+     "forma": "c",
+     "en": [
+      -260,
+      -12,
+      1100
+     ],
+     "escala": 330,
+     "giro": 5
+    }
+   ]
+  },
+  {
+   "pieza": "nubes",
+   "cerca": 30,
+   "capas": [
+    {
+     "n": 30,
+     "centro": [
+      0,
+      14,
+      500
+     ],
+     "radio": [
+      900,
+      18,
+      900
+     ],
+     "hueco": 0.25,
+     "tam": 120,
+     "a": 0.34
+    },
+    {
+     "n": 18,
+     "centro": [
+      0,
+      330,
+      300
+     ],
+     "radio": [
+      700,
+      40,
+      800
+     ],
+     "hueco": 0.1,
+     "tam": 190,
+     "a": 0.5
+    }
+   ],
+   "piso": -4
+  }
+ ]
+}

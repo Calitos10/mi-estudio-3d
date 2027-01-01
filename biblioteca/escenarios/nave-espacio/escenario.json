@@ -1,0 +1,72 @@
+{
+ "nombre": "La nave en el espacio",
+ "origen": "Creado por código: motor/mundo",
+ "licencia": "Propio",
+ "fondo": "#000000",
+ "escala": 9,
+ "archivos": [
+  "objetos/nave-flecha/objeto.json",
+  "objetos/nave-flecha/modelo.bin"
+ ],
+ "camara": {
+  "cerca": 4,
+  "lejos": 90000
+ },
+ "acabado": {
+  "exposicion": 1.0,
+  "brillo": 0.45,
+  "radio": 0.6,
+  "umbral": 1.1,
+  "saturacion": 1.15,
+  "contraste": 1.1,
+  "vineta": 0.3
+ },
+ "mundo": [
+  {
+   "pieza": "cielo",
+   "horas": [
+    "espacio"
+   ],
+   "sol": [
+    200,
+    25
+   ],
+   "nubes": 0,
+   "suelo": null,
+   "sombra": 560
+  },
+  {
+   "pieza": "nave",
+   "en": [
+    0,
+    0,
+    0
+   ],
+   "sombra": false,
+   "flota": 0
+  },
+  {
+   "pieza": "espacio",
+   "planetas": [
+    {
+     "tipo": "tierra",
+     "en": [
+      0,
+      -21500,
+      -9000
+     ],
+     "radio": 20000
+    },
+    {
+     "tipo": "extrano",
+     "en": [
+      2600,
+      1500,
+      26000
+     ],
+     "radio": 9000
+    }
+   ]
+  }
+ ]
+}

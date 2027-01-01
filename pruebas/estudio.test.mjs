@@ -206,3 +206,29 @@ test('lluvia, trueno, cubiertos, reloj y música grave suenan sin saturar', asyn
   for (const tipo of ['lluvia', 'trueno', 'cubierto', 'reloj', 'grave']) { const b = fs.readFileSync(escribirSonidos([{ tipo, inicio: 0, dur: 2, vol: 1 }], 2, 3, f)); let p = 0; for (let i = 44; i < b.length; i += 4) p = Math.max(p, Math.abs(b.readFloatLE(i))); assert.ok(p > .05 && p < 2.5, `${tipo}: pico ${p}`); }
   fs.rmSync(f);
 });
+test('los planos de mundo llegan al proyecto con su cámara y sus canales, y suman el tiempo justo', async () => {
+  const { dirigir } = await import('../motor/director.mjs'), g = JSON.parse(fs.readFileSync(path.join(raiz, 'proyectos/la-nave-de-las-capsulas/guion.json'))), p = validar(dirigir(g, { duracionVoz: () => 1 }));
+  assert.equal(Math.round(p.planos.reduce((s, x) => s + x.duracion, 0) * 30), 1260, '42 segundos'); assert.equal(p.narracion.length, g.narracion.length); assert.equal(p.subtitulos.estilo, 'palabras'); assert.deepEqual(p.planos[0].camara.claves, g.escenas[0].camara.claves); assert.deepEqual(p.planos.map(x => x.canales), g.escenas.map(x => x.canales));
+  for (const x of p.planos) { const e = JSON.parse(fs.readFileSync(path.join(raiz, 'biblioteca/escenarios', x.escenario, 'escenario.json'))); assert.ok(e.mundo.length); for (const a of e.archivos) assert.ok(fs.existsSync(path.join(raiz, 'biblioteca', a)), a); }
+  const malo = { ...g, escenas: [{ plano: 'mundo', escenario: 'nave-ciudad', dura: 2 }] }; assert.throws(() => dirigir(malo, { duracionVoz: () => 1 }));
+});
+test('la nave tiene ocho sitios para marcas, alineados y a la misma distancia', () => {
+  const d = JSON.parse(fs.readFileSync(path.join(raiz, 'biblioteca/objetos/nave-flecha/objeto.json')));
+  assert.equal(d.marcas.length, 8); const z = d.marcas.map(m => m[2]), paso = z.slice(1).map((x, i) => x - z[i]); for (const x of paso) assert.ok(Math.abs(x - paso[0]) < .01);
+});
+test('la narración une palabras y tiempos, acorta las pausas largas y se coloca donde se pide', async () => {
+  const { palabrasDe, tramos, recolocar } = await import('../motor/narracion.mjs'), oidas = [['Con', 0, .3], ['cien', .3, .6], ['mil,', .6, 1], ['sale.', 3, 3.5]].map(([texto, inicio, fin]) => ({ texto, inicio, fin }));
+  const w = palabrasDe('[low] Con cien mil, sale.', oidas); assert.deepEqual(w.map(x => x.texto), ['Con', 'cien', 'mil,', 'sale.']); assert.equal(palabrasDe('Con 100.000, sale.', oidas)[1].fin, 1); assert.throws(() => palabrasDe('Con cien mil, sale hoy.', oidas), /hoy/);
+  const t = tramos(w, 4, { pausa: .3 }); assert.equal(t.length, 2); const r = recolocar(w, t, 1, 10); assert.ok(Math.abs(r.palabras[0].inicio - 10) < .001); assert.ok(Math.abs(r.palabras[3].inicio - r.palabras[2].fin - .3) < .02); assert.ok(recolocar(w, t, 1.1, 10).dur < r.dur);
+});
+test('los subtítulos por palabras usan cifras, dos líneas como mucho y marcan solo la palabra que suena', async () => {
+  const { assPalabras, rotular } = await import('../motor/palabras.mjs'), w = 'Tiene cien mil cápsulas para dormir, y con diez mil o con mil siempre vuelve vacía.'.split(' ').map((texto, i) => ({ texto, inicio: i * .3, fin: i * .3 + .28 }));
+  const g = rotular(w, { max_letras_linea: 17 }, 10), todo = g.map(x => x.texto).join(' ').replace(/\n/g, ' '); assert.equal(todo, 'Tiene 100.000 cápsulas para dormir, y con 10.000 o con 1.000 siempre vuelve vacía.');
+  for (const [i, x] of g.entries()) { assert.ok(x.lineas.length <= 2 && x.texto.split('\n').every(l => l.length <= 17)); assert.ok(!g[i + 1] || x.fin <= g[i + 1].inicio + .001); }
+  const s = assPalabras(g, [1080, 1920], { fuente: 'X', tamano: .045, altura: .15 }).split('\n').filter(l => l.startsWith('Dialogue: 1')); for (const l of s) assert.ok((l.match(/1c&HFFFFFF&/g) ?? []).length <= 1);
+});
+test('los sonidos de cine y la partitura son estéreo, se repiten igual y no se disparan', async () => {
+  const { escribirSonidos } = await import('../motor/sonidos.mjs'), { CINE } = await import('../motor/sonidos_cine.mjs'), f = path.join(os.tmpdir(), `cine-${process.pid}.wav`), musica = { tempo: 100, tono: 38, acordes: [[0, 3, 7]], compases: 4, intensidad: [[0, .5]], volumen: .85 };
+  const va = l => fs.readFileSync(escribirSonidos(l, 2, 3, f, musica)), lista = [{ tipo: 'rafaga', inicio: 0, dur: 1, vol: .3, lado: [-.5, .5] }], a = va(lista); assert.equal(a.readUInt16LE(22), 2); assert.ok(a.equals(va(lista)));
+  for (const tipo of Object.keys(CINE)) { const b = va([{ tipo, inicio: 0, dur: 1, vol: .2 }]); let p = 0; for (let i = 44; i + 4 <= b.length; i += 4) { const x = b.readFloatLE(i); assert.ok(Number.isFinite(x), tipo); p = Math.max(p, Math.abs(x)); } assert.ok(p > .005 && p < 2, `${tipo}: pico ${p}`); } fs.rmSync(f);
+});

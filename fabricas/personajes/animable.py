@@ -78,7 +78,10 @@ def jersey(p):
     if CHAQUETA:
         v = q[..., 0] - np.clip((p[..., 1] + 31) * .34, .15, 9); a = np.where(p[..., 2] > -4, .55 * rampa(v, 0, .5) * (1 - rampa(v, 1.5, 2.3)), 0)
         return np.maximum(np.where(p[..., 2] > -4, -une(-(d - a), v, .5), d), -(L(np.stack([p[..., 0], p[..., 2] + 2.4], -1)) - 5.2))
-    if P.get('escote'): return cuello_redondo(p, d)
+    if P.get('traje'):                                                                                  # mono de trabajo: pliegues anchos, cinturón, arnés y mochila
+        d = d + .16 * np.sin(p[..., 1] * .75 + np.sin(p[..., 0] * .5)); q = par(p); cin = np.maximum(torso(p) - 1.1, np.abs(p[..., 1] + 58) - 2.1); d = une(d, cin, .25)
+        d = np.minimum(d, np.maximum(torso(p) - .9, np.abs(q[..., 0] - 5.6) - 1.0)); m_ = np.abs(p - V(0, -32, -15.5)) - V(8.4, 12.5, 4.6); return np.minimum(d, L(np.maximum(m_, 0)) + np.minimum(m_.max(-1), 0) - 1.4)
+    if P.get('escote'): d = cuello_redondo(p, d); return capucha(p, d) if P.get('capucha') else d
     t = np.sqrt((L(np.stack([p[..., 0], (p[..., 2] + 2.4) * 1.06], -1)) - 4.6)**2 + (p[..., 1] + 13.2 + .10 * (p[..., 2] + 2.4))**2) - 1.15; a = np.arctan2(p[..., 0], p[..., 2] + 2.4); return une(d, t - .10 * np.cos(a * 34), .35)
 def camisa2(p): return np.maximum(np.minimum(camisa(p), torso(p) + .9), np.abs(p[..., 0]) - 6.6) if N_ else np.minimum(camisa(p), elip(p, (0, -50, -1.8), (14.4, 27, 10.4)))
 def pantalon(p):
@@ -138,15 +141,21 @@ def pieza(nombre, f, lo, hi, paso, meta, col, hueso, mat, defs=(), ao=True, tapa
     parte(nombre, v, c, n, k, hueso, mat, defs, pesos)
 T_ = list(DEF); PEL = np.array(P['pelo'])
 pieza('piel', piel, (-10.5, -16, -11), (10.5, 12.5, 12), PASO, 10**9, color_piel, 'cuello', dict(rug=.48, piel=1), T_, tapa=lambda v: (pelo(v) < -.35) | (jersey(v) < -.5) | ((v[:, 2] < 0) & (L(v - V(0, 1, 0)) < 5.5)))
-pieza('pelo', pelo, (-13, -9, -14), (13, 14, 10) if PEINADO in ('rizos', 'calva') else (13, 16, 12), .16, 42000, PEL, 'cabeza', dict(rug=dict(rizos=.40, flequillo=.42).get(PEINADO, .6)))
+pieza('pelo', pelo, (-15, -12, -14) if PEINADO == 'casco' else (-13, -36, -14) if PEINADO == 'largo' else (-13, -9, -14), (13, 14, 10) if PEINADO in ('rizos', 'calva') else (15, 16, 15) if PEINADO == 'casco' else (13, 16, 12), .16 if PEINADO != 'largo' else .17, 42000 if PEINADO != 'largo' else 60000, PEL, 'cabeza', dict(rug=dict(rizos=.40, flequillo=.42).get(PEINADO, .6)))
 pieza('cejas', cejas, (-6, 1, 3), (6, 7, 9.5), .10, 5000, PEL * (.75 if QUIEN == 'tomas' else 1), 'cabeza', dict(rug=.6), ('cejas', 'pena'), False)
 if BARBA: pieza('barba', barba, (-9.8, -14.5, -5), (9.8, 5, 11), .14, 40000, PEL, 'cabeza', dict(rug=.65), ('mandibula', 'cerrar', 'redondo', 'ancho', 'sonrisa'))
 if CHAQUETA: pieza('camisa', camisa2, (-14, -80, -14), (14, -8, 9), .30, 9000, P['ropa2'], 'columna', dict(rug=.85, velo=.4))
-pieza('ropa', jersey, (-48, -84, -14), (48, -8, 12), .33, 46000, P['ropa'], 'piel', dict(rug=.92, velo=.5, punto=.0085 if N_ else .0065), pesos=pesos_jersey)
+def color_ropa(v):
+    if not P.get('traje'): return np.broadcast_to(np.array(P['ropa']), v.shape)
+    c = np.broadcast_to(np.array(P['ropa']), v.shape).copy(); q = par(v); t = (q - HOM) @ DB; b = jer_brazo(q) < 1.2; gris, negro = V(.72, .74, .76), V(.05, .05, .055)
+    c[(b & (np.abs(t - 15) < 2.0)) | (~b & (np.abs(v[:, 1] + 44) < 1.9))] = gris; c[(v[:, 2] < -11.2) & (q[:, 0] < 10) & (v[:, 1] > -47) & (v[:, 1] < -18)] = V(.16, .17, .19); c[~b & (np.abs(v[:, 1] + 58) < 2.2)] = negro
+    c[~b & (np.abs(q[:, 0] - 5.6) < 1.05) & (torso(v) > .35) & (v[:, 2] > -11)] = negro; return c
+pieza('ropa', jersey, (-48, -84, -21 if P.get('traje') else -16), (48, -8, 12), .33, 46000, color_ropa, 'piel', dict(rug=.92, velo=.5, punto=0 if P.get('liso') else .0085 if N_ else .0065), pesos=pesos_jersey)
 pieza('pantalon', pantalon, (-20, -ALT + 5, -14), (20, CAD[1] + 12, 12), .42, 16000, P.get('pantalon', (.030, .036, .058) if N_ else (.075, .055, .042)), 'piel', dict(rug=.9, velo=.3), pesos=pesos_pantalon, ao=False)
 pieza('zapato', zapato, (-6, -9.5, -8), (6, 6, 19), .22, 9000, P.get('zapato', (.20, .022, .018) if N_ else (.11, .05, .028)), 'pie', dict(rug=.35 if N_ else .8, barniz=.4 if N_ else 0, velo=0 if N_ else .5), ao=False)
 for f_ in ('relajada', 'abierta'): pieza('mano-' + f_, mano(f_), (-9, -19, -7), (4, 3.5, 11), .15, 14000, color_mano, 'muneca', dict(rug=.5, piel=1), ao=False)
 if not N_ or 'falda' in P: pieza('manta', manta, (-26, -46, -14), (26, 12, 60), .5, 18000, P.get('falda', (.085, .028, .036)), 'cadera', dict(rug=.95, velo=.6, punto=.012), ao=False)
+if PEINADO == 'casco': pieza('visera', lambda p: np.maximum(elip(p, (0, .6, -.6), (11.15, 11.75, 11.75)), elip(p, (0, .8, 9.5), (8.9, 7.5, 9.3))), (-10, -8, 0), (10, 10, 13), .2, 9000, (.30, .13, .02), 'cabeza', dict(rug=.10, barniz=1), ao=False)
 if QUIEN == 'amparo':                                                                                  # pendientes de perla y botones
     per = lambda p: np.minimum(L(par(p) - V(P['ancho'] + 1.05, -2.35, -.2)) - .52, L(par(p) - V(P['ancho'] + .85, -1.75, -.35)) - .24); pieza('pendientes', per, (-9, -4, -2), (9, 0, 2), .10, 3000, (.80, .74, .64), 'cabeza', dict(rug=.18, barniz=1), ao=False)
     zt = {y: next(z for z in np.linspace(14, 0, 1401) if jersey(V(1.5, y, z)[None])[0] < 0) for y in (-36, -44, -52, -60)}; bot = lambda p: np.min([elip(p, (1.5, y, z + .05), (.85, .85, .32)) for y, z in zt.items()], 0); pieza('botones', bot, (0, -62, 0), (3, -34, 14), .10, 3000, (.30, .19, .10), 'columna', dict(rug=.35, barniz=.5), ao=False)

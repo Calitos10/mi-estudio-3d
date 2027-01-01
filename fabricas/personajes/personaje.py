@@ -1,6 +1,6 @@
 """Personajes estilizados hechos por código. Diseño propio.
-Uso: python personaje.py <nora|tomas|amparo|leo> <gesto> [--paso cm] salida.png     (hoja de diseño)
-     python personaje.py <nora|tomas|amparo|leo> exportar [--paso cm] carpeta        (modelo animable para el motor; el bueno, con --paso .08)
+Uso: python personaje.py <nora|tomas|amparo|leo|alba|hugo|tecnico> <gesto> [--paso cm] salida.png     (hoja de diseño)
+     python personaje.py <nora|tomas|amparo|leo|alba|hugo|tecnico> exportar [--paso cm] carpeta        (modelo animable para el motor; el bueno, con --paso .08)
 Centímetros. Origen: centro de la cabeza. X derecha, Y arriba, Z hacia delante."""
 import sys, math
 import numpy as np
@@ -40,6 +40,15 @@ P = {
  'leo': dict(piel=(.64, .37, .265), rubor=(.66, .23, .17), labio=(.47, .175, .14), iris=(.115, .055, .025), pelo=(.020, .014, .012), ropa=(.66, .61, .51), ropa2=(.7, .7, .7),
    ancho=6.65, menton=(0, -7.5, 3.5, 2.35), mandibula=(5.1, 6.0, 5.7), pomulo=2.45, nariz=(.52, .98, 8.75), ala=.60, cuello=2.85, hombro=11.1, ojo=1.86, ceja=.36, labios=.46,
    peinado='flequillo', escote=True, an=.86, alto=167, estira=1.12, grueso=1.06, cadera=89, rodilla=47.5, brazos=(28.5, 25), mano=1.05, dedo=1.04, pantalon=(.050, .052, .060), zapato=(.30, .28, .25), parpado=.20),
+ 'alba': dict(piel=(.66, .385, .275), rubor=(.72, .24, .18), labio=(.56, .17, .15), iris=(.17, .085, .035), pelo=(.085, .034, .016), ropa=(.74, .26, .36), ropa2=(.7, .7, .7),
+   ancho=6.75, menton=(0, -6.5, 3.35, 2.1), mandibula=(4.9, 5.3, 5.6), pomulo=2.45, nariz=(.42, .80, 8.25), ala=.48, cuello=2.6, hombro=10.0, ojo=2.0, ceja=.24, labios=.58,
+   peinado='largo', escote=True, capucha=True, liso=True, an=.92, alto=152, grueso=1.02, pantalon=(.05, .07, .12), zapato=(.62, .60, .56), parpado=.24),
+ 'hugo': dict(piel=(.60, .33, .23), rubor=(.66, .21, .15), labio=(.47, .175, .14), iris=(.10, .07, .03), pelo=(.055, .026, .014), ropa=(.055, .27, .105), ropa2=(.7, .7, .7),
+   ancho=6.65, menton=(0, -7.4, 3.5, 2.35), mandibula=(5.1, 6.0, 5.7), pomulo=2.45, nariz=(.52, .98, 8.75), ala=.60, cuello=2.85, hombro=11.3, ojo=1.86, ceja=.36, labios=.46,
+   peinado='flequillo', escote=True, capucha=True, liso=True, an=.98, alto=168, estira=1.10, grueso=1.10, cadera=89, rodilla=47.5, brazos=(28.5, 25), mano=1.05, dedo=1.04, pantalon=(.028, .030, .040), zapato=(.78, .77, .74), parpado=.20),
+ 'tecnico': dict(piel=(.045, .047, .052), rubor=(.05, .05, .055), labio=(.05, .05, .05), iris=(.1, .1, .1), pelo=(.80, .78, .72), ropa=(.90, .70, .03), ropa2=(.7, .7, .7),
+   ancho=6.65, menton=(0, -7.0, 3.5, 2.35), mandibula=(5.1, 5.6, 5.7), pomulo=2.45, nariz=(.5, .9, 8.5), ala=.60, cuello=3.4, hombro=12.0, ojo=1.8, ceja=.2, labios=.4,
+   peinado='casco', liso=True, traje=True, an=1.12, alto=166, estira=1.06, grueso=1.24, cadera=88, rodilla=47, brazos=(28, 24.5), mano=1.18, dedo=1.30, pantalon=(.90, .70, .03), zapato=(.05, .05, .055), parpado=.3),
 }[QUIEN]
 FINO = QUIEN != 'tomas'                                    # familia de proporciones: la de Nora (fina) o la de Tomás (ancha)
 PEINADO, CHAQUETA = P.get('peinado', 'rizos' if FINO else 'calva'), P.get('chaqueta', not FINO)
@@ -139,6 +148,17 @@ if PEINADO == 'flequillo':                                                      
             if fi1 - fi0 < .3: continue
             sube = .055 + .035 * rnd.random() + .05 * max(0, q0[2]) / 8; r = .78 + .22 * rnd.random()
             RIZOS.append(([en(fi0 + (fi1 - fi0) * t, te + giro * (fi0 + (fi1 - fi0) * t), sube * math.sin(math.pi * (.12 + .76 * t))) for t in (0, .22, .45, .68, .86, 1)], [r * .6, r * .95, r, r * .85, r * .55, .12]))
+if PEINADO == 'largo':                                                                           # melena lisa con raya en medio: cada mechón nace en la raya y cae hasta el pecho o la espalda
+    for capa_ in (0, 1):
+        for s_ in (-1, 1):
+            n = 17 - capa_ * 3
+            for k in range(n):
+                u = (k + .5 * capa_) / (n - 1); az = math.radians(60 + 118 * min(1, u) + 2.5 * rnd.normal()); z0 = 5.6 - 11.5 * u; a = 1.03 + .05 * capa_ + .015 * rnd.normal(); alto_ = 11.0 * math.sqrt(max(.1, 1 - ((z0 + 1.2) / 9.6)**2))
+                def el(el_, az_): return V(0, 2.2, -1.2) + V(s_ * math.sin(az_) * math.cos(el_) * 7.55, math.sin(el_) * 8.9, math.cos(az_) * math.cos(el_) * 8.7) * a
+                az1 = az * .55 + math.radians(38 + 62 * u) * .45; delante = math.exp(-(u / .24)**2); fin = -27 - 6 * rnd.random() + 3 * delante; on = .5 * rnd.normal()
+                xs, zs = s_ * (8.1 * math.sin(az) + .5), 8.3 * math.cos(az) - 1.6
+                RIZOS.append(([V(s_ * .35, max(2.2 + 8.9 * a * math.sqrt(max(0, 1 - ((z0 + 1.2) / (8.7 * a))**2)), 6.5), z0), el(.95, az1), el(.42, az), el(.02, az), V(xs, -6.5, zs + .6 * delante), V(xs * (.98 - .03 * delante) + on, -14.5, zs * (1 - delante) + (3.0) * delante - .4), V(xs * .92 - on, -22, (zs - 1.6) * (1 - delante) + 5.6 * delante), V(xs * .84 + .4 * on, fin, (zs - 1.8) * (1 - delante) + 5.8 * delante)],
+                    [.55, 1.15, 1.35, 1.35, 1.35, 1.3, 1.05, .22]))
 MONO = V(0, 11.3, -5.6)
 def pelo(p):
     y, z = p[..., 1], p[..., 2]; ax = np.abs(p[..., 0])
@@ -148,6 +168,19 @@ def pelo(p):
         d = craneo(p) - .30 * rampa(borde, -.05, .5) - .75 * rampa(borde, .2, 4.2) + 1.6 * rampa(-borde, 0, .4) + .075 * surco * rampa(borde, 0, 1)
         q = p - MONO; b = elip(p, MONO, (3.7, 3.2, 3.5)); giro = np.arctan2(q @ w, q @ u); b = b - .17 * np.sin(giro * 2 + (q @ e) * 3.4 + L(q) * .6) - .05 * np.sin(giro * 9 + (q @ e) * 7)
         d = une(d, b, .7); g = MONO - e * 2.7; t = p - g; tt = t @ e; d = np.minimum(d, np.sqrt((np.sqrt(np.maximum(L(t)**2 - tt**2, 0)) - 2.75)**2 + tt**2) - .42)
+        return np.maximum(d, -(craneo(p) + .9))
+    if PEINADO == 'casco':                                                                     # casco de trabajo en el espacio: cáscara con hueco para la visera y aro en el cuello
+        d = elip(p, (0, .6, -.6), (11.4, 12.0, 12.0)); h_ = elip(p, (0, .8, 9.5), (8.6, 7.2, 9.0)); d = quita(np.maximum(d, -(elip(p, (0, .6, -.6), (10.5, 11.1, 11.1)))), h_, .5); d = np.maximum(d, -(y + 9.6))
+        d = une(d, np.maximum(np.abs(h_) - .55, np.abs(elip(p, (0, .6, -.6), (11.4, 12.0, 12.0))) - .5), .3); aro = np.sqrt((np.sqrt(p[..., 0]**2 + (z + 1.6)**2) - 7.6)**2 + ((y + 10.4) * .8)**2) - 1.25; d = np.minimum(d, aro)
+        for s_ in (-1, 1): d = une(d, cap(p, (s_ * 10.6, 1.6, -.6), (s_ * 12.6, 1.6, -.6), 2.3, 2.1), .3); d = une(d, cap(p, (s_ * 11.4, 4.8, -2), (s_ * 11.2, 5.4, 4.5), 1.0, 1.15), .25)
+        return une(d, cap(p, (0, 12.0, -5), (0, 12.2, 3), 1.0, .7), .9)
+    if PEINADO == 'largo':
+        borde = np.minimum(np.minimum(y + 5.2 - 9.6 * rampa(z, -2.6, 1.0) - 2.2 * rampa(z, 2.0, 5.0) - .8 * rampa(z, 1, 4) * (1 - ax / 7), 9 + y * 0), 9 + y * 0)
+        d = craneo(p) - (.55 + .85 * rampa(y, 2, 8)) * rampa(borde, -.1, 1.5) + 1.6 * rampa(-borde, 0, .5) + .45 * np.exp(-(ax / .28)**2) * rampa(y, 5, 8) * 1
+        nuca = elip(p, (0, -13.0, -6.9), (7.0, 16.5, 2.6)); d = une(d, nuca + .10 * np.sin(p[..., 0] * 3.1 + np.sin(y * .25)), 1.2)
+        for pts, r in RIZOS:
+            q_ = np.array(pts); lo_, hi_ = q_.min(0) - 2.2, q_.max(0) + 2.2; m = ((p > lo_) & (p < hi_)).all(-1)
+            if m.any(): x = curva(p[m], pts, r, .3); d[m] = une(d[m], x + .05 * np.sin(p[m][..., 2] * 5 + p[m][..., 0] * 4 + p[m][..., 1] * .3), .16)
         return np.maximum(d, -(craneo(p) + .9))
     if PEINADO == 'flequillo':
         borde = np.minimum(np.minimum(y + 5.2 - 7.4 * rampa(z, -3.6, -1.6) - 5.2 * rampa(z, .9, 3.6), 9 + y * 0), 9 + y * 0)
@@ -208,6 +241,14 @@ def ropa(p):
 def cuello_redondo(p, d):
     e = np.stack([p[..., 0], (p[..., 2] + 2.5) * 1.05], -1); d = np.maximum(d, -np.maximum(L(e) - 4.7, -(p[..., 1] + 19)))
     t = np.sqrt((L(e) - 5.05)**2 + ((p[..., 1] + 13.8 + .30 * (p[..., 2] + 2.5)) * .8)**2) - .85; a = np.arctan2(p[..., 0], p[..., 2] + 2.5); return une(d, t - .06 * np.cos(a * 40), .3)
+def capucha(p, d):
+    """Capucha caída en la espalda y dos cordones."""
+    x, y, z = p[..., 0], p[..., 1], p[..., 2]; a = np.arctan2(x, -(z + 3.2)); atras = .5 + .5 * np.cos(a); rad = np.sqrt((x * .96)**2 + (z + 3.2)**2); cy = -16.6 + .8 * atras
+    t = np.sqrt((rad - (5.9 + 1.5 * atras))**2 + ((y - cy) * (.95 - .22 * atras))**2) - (1.05 + 1.95 * atras**1.5); d = une(d, t + .10 * np.sin(a * 7 + y * .8) * atras, .55)
+    d = une(d, elip(p, (0, -20.5, -11.2), (7.4, 6.2, 2.9)) + .12 * np.sin(x * .9 + y * .6), 1.3)
+    q = par(p)
+    for a_, b_ in (((2.5, -18.3, 3.9), (2.75, -22.5, 4.75)), ((2.75, -22.5, 4.75), (2.6, -27.0, 5.25))): d = np.minimum(d, cap(q, a_, b_, .27, .27))
+    return np.minimum(d, cap(q, (2.6, -27.0, 5.25), (2.6, -28.2, 5.35), .36, .36))
 def camisa(p):
     d = une(elip(p, (0, -27, -3), (P['hombro'] * (.82 if not FINO else .80), 13.0, 7.7 if not FINO else 7.3)), cap(par(p), (3, -15.6, -3), (9 if not FINO else 6.5, -17.5, -3), 3.0 if not FINO else 2.4, 3.4 if not FINO else 2.5), 3)
     if FINO: t = np.sqrt((L(np.stack([p[..., 0], (p[..., 2] + 2.4) * 1.04], -1)) - 3.75)**2 + ((p[..., 1] + 13.0 + .24 * (p[..., 2] + 2.4)) * .42)**2) - .42; return une(d, t, .8)

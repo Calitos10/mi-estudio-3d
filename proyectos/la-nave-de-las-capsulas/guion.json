@@ -1,0 +1,4086 @@
+{
+ "titulo": "La nave de las 100.000 cápsulas",
+ "categoria": "misterio",
+ "formato": "9:16",
+ "semilla": 11,
+ "uso": "personal",
+ "bucle": true,
+ "personajes": {
+  "narrador": {
+   "nombre": "Narrador",
+   "color": "#ffffff"
+  },
+  "hugo": {
+   "nombre": "Chico de la azotea",
+   "color": "#ffffff",
+   "modelo": "hugo"
+  },
+  "tecnico": {
+   "nombre": "Técnico",
+   "color": "#ffffff",
+   "modelo": "tecnico"
+  }
+ },
+ "subtitulos": {
+  "estilo": "palabras",
+  "altura": 0.155,
+  "tamano": 0.045,
+  "max_letras_linea": 17
+ },
+ "partitura": {
+  "tempo": 100,
+  "tono": 38,
+  "acordes": [
+   [
+    0,
+    3,
+    7
+   ],
+   [
+    -4,
+    0,
+    3
+   ],
+   [
+    -7,
+    -4,
+    0
+   ],
+   [
+    -5,
+    -1,
+    2
+   ]
+  ],
+  "compases": 4,
+  "volumen": 0.85,
+  "bucle": true,
+  "intensidad": [
+   [
+    0,
+    0.5
+   ],
+   [
+    2.2,
+    0.6
+   ],
+   [
+    4.5,
+    0.55
+   ],
+   [
+    5.0,
+    0.22
+   ],
+   [
+    6.2,
+    0.35
+   ],
+   [
+    9.6,
+    0.55
+   ],
+   [
+    9.95,
+    0.3
+   ],
+   [
+    11.5,
+    0.3
+   ],
+   [
+    12.05,
+    0.45
+   ],
+   [
+    16.7,
+    0.66
+   ],
+   [
+    18.9,
+    0.72
+   ],
+   [
+    22.3,
+    0.92
+   ],
+   [
+    25.8,
+    1.0
+   ],
+   [
+    26.85,
+    0.85
+   ],
+   [
+    27.0,
+    0.15
+   ],
+   [
+    28.2,
+    0.22
+   ],
+   [
+    30.5,
+    0.42
+   ],
+   [
+    32.1,
+    0.45
+   ],
+   [
+    33.3,
+    0.55
+   ],
+   [
+    34.0,
+    0.22
+   ],
+   [
+    36.0,
+    0.34
+   ],
+   [
+    37.8,
+    0.62
+   ],
+   [
+    39.3,
+    0.52
+   ],
+   [
+    40.4,
+    0.6
+   ],
+   [
+    42.0,
+    0.52
+   ]
+  ],
+  "callar": [
+   [
+    4.98,
+    5.16
+   ],
+   [
+    11.62,
+    11.98
+   ],
+   [
+    22.46,
+    22.58
+   ],
+   [
+    26.92,
+    27.0
+   ],
+   [
+    34.08,
+    34.22
+   ]
+  ],
+  "golpes": [
+   [
+    0,
+    0.8
+   ],
+   [
+    5.2,
+    0.7
+   ],
+   [
+    12.02,
+    1
+   ],
+   [
+    18.7,
+    0.8
+   ],
+   [
+    21.9,
+    0.9
+   ],
+   [
+    23.72,
+    1.1
+   ],
+   [
+    29.75,
+    0.8
+   ],
+   [
+    35.3,
+    1
+   ],
+   [
+    38.8,
+    0.8
+   ],
+   [
+    40.45,
+    0.6
+   ]
+  ]
+ },
+ "narracion": [
+  {
+   "personaje": "narrador",
+   "en": 0.05,
+   "ritmo": 1.08,
+   "pausa": 0.3,
+   "texto": "[low intriguing voice, fast, drawing you in] Esta nave es más grande que una ciudad, tiene cien mil cápsulas para dormir... [pause, uneasy] y siempre vuelve vacía."
+  },
+  {
+   "personaje": "narrador",
+   "en": 6.3,
+   "ritmo": 1.0,
+   "texto": "[fast, fascinated] Es una flecha gigante, y no sale disparada hasta que esté llena."
+  },
+  {
+   "personaje": "narrador",
+   "en": 10.0,
+   "ritmo": 1.0,
+   "texto": "[curious, leaning in] ¿Y quién duerme ahí dentro?"
+  },
+  {
+   "personaje": "narrador",
+   "en": 12.0,
+   "texto": "[direct, firm, close] Tú."
+  },
+  {
+   "personaje": "narrador",
+   "en": 12.72,
+   "ritmo": 1.02,
+   "texto": "[warm, confidential, fast] Cada uno que me sigue se queda una cápsula, con su nombre grabado en el cristal."
+  },
+  {
+   "personaje": "narrador",
+   "en": 16.85,
+   "ritmo": 1.05,
+   "texto": "[excited, building up] Con mil, despliega las alas."
+  },
+  {
+   "personaje": "narrador",
+   "en": 19.05,
+   "ritmo": 1.06,
+   "texto": "[more intense, amazed] Con diez mil, enciende los motores, y se hace de día."
+  },
+  {
+   "personaje": "narrador",
+   "en": 22.6,
+   "ritmo": 1.06,
+   "texto": "[epic, full energy, fast] Y con cien mil, sale disparada hacia un planeta que nunca ha pisado nadie."
+  },
+  {
+   "personaje": "narrador",
+   "en": 26.98,
+   "texto": "[hushed, suspicious] O eso dicen."
+  },
+  {
+   "personaje": "narrador",
+   "en": 28.35,
+   "ritmo": 1.03,
+   "pausa": 0.25,
+   "texto": "[low mysterious voice, brisk] Porque en la punta hay siete marcas."
+  },
+  {
+   "personaje": "narrador",
+   "en": 30.75,
+   "texto": "[hushed, revealing] Una por cada viaje."
+  },
+  {
+   "personaje": "narrador",
+   "en": 32.25,
+   "ritmo": 1.03,
+   "texto": "[dark, tense, brisk] Siete veces se fue llena,"
+  },
+  {
+   "personaje": "narrador",
+   "en": 33.8,
+   "texto": "[quiet, disturbing] y siete veces volvió sin nadie."
+  },
+  {
+   "personaje": "narrador",
+   "en": 36.1,
+   "ritmo": 1.08,
+   "texto": "[intrigued, direct question] ¿Dónde duermes tú, en la punta, o pegado a la salida?"
+  },
+  {
+   "personaje": "narrador",
+   "en": 39.32,
+   "texto": "[friendly, inviting] Elige en comentarios."
+  },
+  {
+   "personaje": "narrador",
+   "en": 40.5,
+   "ritmo": 1.05,
+   "texto": "[friendly, quick] Sígueme para más vídeos así."
+  }
+ ],
+ "escenas": [
+  {
+   "plano": "mundo",
+   "escenario": "nave-ciudad",
+   "dura": 1.1333333333333333,
+   "camara": {
+    "fov": 76,
+    "claves": [
+     {
+      "t": -0.5,
+      "pos": [
+       0,
+       26,
+       535.6
+      ],
+      "mira": [
+       0,
+       64,
+       335.6
+      ]
+     },
+     {
+      "t": 0,
+      "pos": [
+       0,
+       26,
+       300
+      ],
+      "mira": [
+       0,
+       64,
+       100
+      ]
+     },
+     {
+      "t": 0.55,
+      "pos": [
+       0,
+       25,
+       -40
+      ],
+      "mira": [
+       0,
+       62,
+       -260
+      ]
+     },
+     {
+      "t": 1.05,
+      "pos": [
+       0,
+       34,
+       -470
+      ],
+      "mira": [
+       0,
+       58,
+       -760
+      ],
+      "inclina": -5
+     },
+     {
+      "t": 1.5,
+      "pos": [
+       0,
+       40,
+       -900
+      ],
+      "mira": [
+       0,
+       60,
+       -1200
+      ],
+      "inclina": -9
+     }
+    ],
+    "obturador": 0.7
+   },
+   "canales": {
+    "flota": 0
+   },
+   "ruidos": [
+    {
+     "tipo": "nave_grave",
+     "t": 0,
+     "dura": 2.4,
+     "volumen": 0.3
+    },
+    {
+     "tipo": "rafaga",
+     "t": 0,
+     "dura": 1.3,
+     "volumen": 0.42,
+     "hz": 620,
+     "pico": 0.7,
+     "lado": [
+      -0.5,
+      0.5
+     ]
+    },
+    {
+     "tipo": "impacto",
+     "t": 0,
+     "volumen": 0.3
+    }
+   ]
+  },
+  {
+   "plano": "mundo",
+   "escenario": "nave-ciudad",
+   "dura": 1.1333333333333333,
+   "camara": {
+    "fov": 62,
+    "claves": [
+     {
+      "t": -0.25,
+      "pos": [
+       -20,
+       140,
+       -640
+      ],
+      "mira": [
+       0,
+       164,
+       -500
+      ]
+     },
+     {
+      "t": 0,
+      "pos": [
+       -4,
+       150,
+       -668
+      ],
+      "mira": [
+       0,
+       164,
+       -500
+      ]
+     },
+     {
+      "t": 0.35,
+      "pos": [
+       90,
+       205,
+       -800
+      ],
+      "mira": [
+       0,
+       165,
+       -420
+      ]
+     },
+     {
+      "t": 0.85,
+      "pos": [
+       430,
+       470,
+       -980
+      ],
+      "mira": [
+       0,
+       140,
+       -120
+      ],
+      "inclina": 4
+     },
+     {
+      "t": 1.4,
+      "pos": [
+       640,
+       640,
+       -900
+      ],
+      "mira": [
+       0,
+       130,
+       -20
+      ],
+      "inclina": 6
+     }
+    ],
+    "obturador": 0.6
+   },
+   "canales": {
+    "flota": 0,
+    "sol": [
+     180,
+     5
+    ]
+   },
+   "ruidos": [
+    {
+     "tipo": "rafaga",
+     "t": -0.1,
+     "dura": 1.1,
+     "volumen": 0.34,
+     "hz": 900,
+     "pico": 0.35,
+     "lado": [
+      0.5,
+      -0.4
+     ]
+    }
+   ]
+  },
+  {
+   "plano": "mundo",
+   "escenario": "nave-ciudad",
+   "dura": 0.7,
+   "camara": {
+    "fov": 66,
+    "claves": [
+     {
+      "t": -0.3,
+      "pos": [
+       60,
+       560,
+       -900
+      ],
+      "mira": [
+       0,
+       170,
+       -200
+      ]
+     },
+     {
+      "t": 0,
+      "pos": [
+       30,
+       440,
+       -700
+      ],
+      "mira": [
+       0,
+       165,
+       -120
+      ]
+     },
+     {
+      "t": 0.45,
+      "pos": [
+       0,
+       232,
+       -420
+      ],
+      "mira": [
+       0,
+       160,
+       -60
+      ]
+     },
+     {
+      "t": 0.8,
+      "pos": [
+       0,
+       168,
+       -180
+      ],
+      "mira": [
+       0,
+       150,
+       150
+      ]
+     }
+    ],
+    "obturador": 0.7
+   },
+   "canales": {
+    "flota": 0,
+    "brillo_canon": 0.8,
+    "sol": [
+     180,
+     5
+    ]
+   },
+   "ruidos": [
+    {
+     "tipo": "rafaga",
+     "t": -0.1,
+     "dura": 1.0,
+     "volumen": 0.44,
+     "hz": 520,
+     "pico": 0.75
+    }
+   ]
+  },
+  {
+   "plano": "mundo",
+   "escenario": "nave-capsulas",
+   "dura": 1.4333333333333333,
+   "camara": {
+    "fov": 76,
+    "claves": [
+     {
+      "t": -0.3,
+      "pos": [
+       0,
+       2.0,
+       -90
+      ],
+      "mira": [
+       0,
+       2.3,
+       -30
+      ]
+     },
+     {
+      "t": 0,
+      "pos": [
+       0,
+       2.0,
+       -66
+      ],
+      "mira": [
+       0.2,
+       2.2,
+       -10
+      ]
+     },
+     {
+      "t": 0.45,
+      "pos": [
+       1.6,
+       1.8,
+       -28
+      ],
+      "mira": [
+       2.6,
+       1.95,
+       6
+      ],
+      "inclina": -5
+     },
+     {
+      "t": 0.85,
+      "pos": [
+       4.1,
+       1.62,
+       -7.5
+      ],
+      "mira": [
+       7.9,
+       1.62,
+       1.5
+      ],
+      "inclina": -9
+     },
+     {
+      "t": 1.2,
+      "pos": [
+       4.6,
+       1.55,
+       -3.1
+      ],
+      "mira": [
+       8.2,
+       1.52,
+       1.6
+      ],
+      "inclina": -10
+     },
+     {
+      "t": 1.6,
+      "pos": [
+       4.75,
+       1.52,
+       -1.1
+      ],
+      "mira": [
+       8.2,
+       1.48,
+       2.6
+      ],
+      "inclina": -10
+     }
+    ],
+    "obturador": 0.38,
+    "desenfoque": 0.0015
+   },
+   "canales": {
+    "luz_aire": 0.5,
+    "nivel": 0.9
+   },
+   "ruidos": [
+    {
+     "tipo": "tecnologia",
+     "t": 0,
+     "dura": 1.45,
+     "volumen": 0.8
+    },
+    {
+     "tipo": "rafaga",
+     "t": -0.15,
+     "dura": 1.5,
+     "volumen": 0.4,
+     "hz": 800,
+     "pico": 0.4,
+     "lado": [
+      0,
+      0.5
+     ]
+    },
+    {
+     "tipo": "calor",
+     "t": 0,
+     "dura": 1.3,
+     "volumen": 0.22
+    }
+   ]
+  },
+  {
+   "plano": "mundo",
+   "escenario": "nave-capsulas",
+   "dura": 1.8,
+   "camara": {
+    "fov": 52,
+    "claves": [
+     {
+      "t": -0.2,
+      "pos": [
+       4.3,
+       1.32,
+       -10.6
+      ],
+      "mira": [
+       7.5,
+       1.32,
+       -9.2
+      ]
+     },
+     {
+      "t": 0,
+      "pos": [
+       4.3,
+       1.32,
+       -7.1
+      ],
+      "mira": [
+       7.5,
+       1.32,
+       -5.9
+      ]
+     },
+     {
+      "t": 0.5,
+      "pos": [
+       4.4,
+       1.32,
+       1.2
+      ],
+      "mira": [
+       7.5,
+       1.32,
+       1.9
+      ]
+     },
+     {
+      "t": 0.95,
+      "pos": [
+       4.45,
+       1.3,
+       4.25
+      ],
+      "mira": [
+       7.5,
+       1.28,
+       4.5
+      ]
+     },
+     {
+      "t": 1.45,
+      "pos": [
+       4.65,
+       1.28,
+       4.52
+      ],
+      "mira": [
+       7.5,
+       1.24,
+       4.62
+      ]
+     },
+     {
+      "t": 1.62,
+      "pos": [
+       4.0,
+       1.5,
+       4.7
+      ],
+      "mira": [
+       7.5,
+       1.4,
+       4.7
+      ]
+     },
+     {
+      "t": 1.95,
+      "pos": [
+       -4,
+       5.5,
+       7.4
+      ],
+      "mira": [
+       7.5,
+       3.2,
+       4.7
+      ]
+     }
+    ],
+    "obturador": 0.55,
+    "desenfoque": 0.0022
+   },
+   "baranda": false,
+   "canales": {
+    "ocupadas": [
+     [
+      0.6,
+      100000
+     ],
+     [
+      0.605,
+      0,
+      "recta"
+     ]
+    ],
+    "frio": [
+     [
+      0.5,
+      0
+     ],
+     [
+      0.6,
+      1
+     ]
+    ],
+    "nivel": [
+     [
+      0.48,
+      1
+     ],
+     [
+      0.6,
+      0.1
+     ],
+     [
+      0.66,
+      0.1
+     ],
+     [
+      0.86,
+      1.0
+     ]
+    ],
+    "tapas": [
+     [
+      0.62,
+      0
+     ],
+     [
+      1.15,
+      1,
+      "frena"
+     ]
+    ],
+    "ambiente_frio": [
+     [
+      0.5,
+      0
+     ],
+     [
+      0.6,
+      1
+     ]
+    ]
+   },
+   "ruidos": [
+    {
+     "tipo": "tecnologia",
+     "t": 0,
+     "dura": 0.7,
+     "volumen": 0.8
+    },
+    {
+     "tipo": "apagar",
+     "t": 0.36,
+     "dura": 0.3,
+     "volumen": 0.55
+    },
+    {
+     "tipo": "tapas",
+     "t": 0.64,
+     "dura": 0.55,
+     "volumen": 0.6
+    },
+    {
+     "tipo": "tecnologia",
+     "t": 0.6,
+     "dura": 1.25,
+     "volumen": 0.6,
+     "frio": true
+    },
+    {
+     "tipo": "rafaga",
+     "t": 1.42,
+     "dura": 0.55,
+     "volumen": 0.4,
+     "hz": 900,
+     "pico": 0.7
+    }
+   ]
+  },
+  {
+   "plano": "mundo",
+   "escenario": "nave-ciudad",
+   "dura": 3.7,
+   "camara": {
+    "fov": 56,
+    "claves": [
+     {
+      "t": -0.3,
+      "pos": [
+       0,
+       1180,
+       -150
+      ],
+      "mira": [
+       0,
+       0,
+       -40
+      ]
+     },
+     {
+      "t": 0,
+      "pos": [
+       0,
+       1240,
+       -170
+      ],
+      "mira": [
+       0,
+       0,
+       -35
+      ]
+     },
+     {
+      "t": 0.9,
+      "pos": [
+       20,
+       1420,
+       -230
+      ],
+      "mira": [
+       0,
+       0,
+       -30
+      ]
+     },
+     {
+      "t": 1.7,
+      "pos": [
+       210,
+       1150,
+       -760
+      ],
+      "mira": [
+       0,
+       120,
+       -140
+      ]
+     },
+     {
+      "t": 2.6,
+      "pos": [
+       260,
+       420,
+       -1090
+      ],
+      "mira": [
+       0,
+       155,
+       -420
+      ]
+     },
+     {
+      "t": 3.3,
+      "pos": [
+       120,
+       205,
+       -880
+      ],
+      "mira": [
+       0,
+       164,
+       -534
+      ]
+     },
+     {
+      "t": 3.9,
+      "pos": [
+       60,
+       178,
+       -790
+      ],
+      "mira": [
+       0,
+       164,
+       -534
+      ]
+     }
+    ],
+    "cerca": 4,
+    "obturador": 0.5
+   },
+   "canales": {
+    "flota": 0,
+    "hora": 3,
+    "sol": [
+     215,
+     34
+    ],
+    "falla": [
+     [
+      1.5,
+      0
+     ],
+     [
+      1.8,
+      1
+     ],
+     [
+      3.9,
+      1
+     ]
+    ],
+    "humo": [
+     [
+      1.7,
+      0
+     ],
+     [
+      2.3,
+      0.62
+     ]
+    ],
+    "energia": [
+     [
+      0.35,
+      0
+     ],
+     [
+      3.7,
+      0.62,
+      "recta"
+     ]
+    ],
+    "brillo_canon": 0.7
+   },
+   "ruidos": [
+    {
+     "tipo": "viento",
+     "t": 0,
+     "dura": 3.6,
+     "volumen": 0.3
+    },
+    {
+     "tipo": "nave_grave",
+     "t": 0,
+     "dura": 3.7,
+     "volumen": 0.34
+    },
+    {
+     "tipo": "falla",
+     "t": 1.5,
+     "dura": 2.2,
+     "volumen": 0.62,
+     "lado": 0.1
+    },
+    {
+     "tipo": "chispas",
+     "t": 2.0,
+     "dura": 1.5,
+     "volumen": 0.1
+    },
+    {
+     "tipo": "tension",
+     "t": 0.4,
+     "dura": 3.2,
+     "volumen": 0.07
+    }
+   ]
+  },
+  {
+   "plano": "mundo",
+   "escenario": "nave-capsulas",
+   "dura": 2.7,
+   "camara": {
+    "fov": 50,
+    "claves": [
+     {
+      "t": -0.2,
+      "pos": [
+       4.1,
+       1.45,
+       -33.6
+      ],
+      "mira": [
+       7.5,
+       1.45,
+       -31.6
+      ]
+     },
+     {
+      "t": 0,
+      "pos": [
+       4.1,
+       1.45,
+       -26.6
+      ],
+      "mira": [
+       7.5,
+       1.45,
+       -24.9
+      ]
+     },
+     {
+      "t": 0.7,
+      "pos": [
+       4.2,
+       1.45,
+       -3.6
+      ],
+      "mira": [
+       7.5,
+       1.45,
+       -2.4
+      ]
+     },
+     {
+      "t": 1.25,
+      "pos": [
+       4.1,
+       1.5,
+       4.05
+      ],
+      "mira": [
+       7.5,
+       1.48,
+       4.34
+      ]
+     },
+     {
+      "t": 1.7,
+      "pos": [
+       4.15,
+       1.52,
+       4.4
+      ],
+      "mira": [
+       7.5,
+       1.5,
+       4.4
+      ]
+     },
+     {
+      "t": 2.05,
+      "pos": [
+       4.25,
+       1.54,
+       4.4
+      ],
+      "mira": [
+       7.5,
+       1.52,
+       4.4
+      ]
+     },
+     {
+      "t": 2.35,
+      "pos": [
+       5.25,
+       1.66,
+       4.4
+      ],
+      "mira": [
+       7.5,
+       1.63,
+       4.4
+      ]
+     },
+     {
+      "t": 2.9,
+      "pos": [
+       5.45,
+       1.68,
+       4.4
+      ],
+      "mira": [
+       7.5,
+       1.65,
+       4.4
+      ]
+     }
+    ],
+    "obturador": 0.55,
+    "desenfoque": [
+     [
+      1.1,
+      0.0015
+     ],
+     [
+      2.3,
+      0.006
+     ]
+    ]
+   },
+   "baranda": false,
+   "protagonista": {
+    "lado": 1,
+    "fila": 0,
+    "col": 4
+   },
+   "canales": {
+    "ocupadas": 0.05,
+    "ojos": [
+     [
+      1.45,
+      0
+     ],
+     [
+      1.58,
+      1
+     ],
+     [
+      2.28,
+      1
+     ],
+     [
+      2.62,
+      0
+     ]
+    ],
+    "luz_protagonista": [
+     [
+      0,
+      0.62
+     ],
+     [
+      2.0,
+      0.62
+     ],
+     [
+      2.3,
+      1.12
+     ]
+    ],
+    "nivel": 0.85
+   },
+   "ruidos": [
+    {
+     "tipo": "tecnologia",
+     "t": 0,
+     "dura": 2.7,
+     "volumen": 0.55,
+     "frio": true
+    },
+    {
+     "tipo": "rafaga",
+     "t": -0.1,
+     "dura": 1.4,
+     "volumen": 0.38,
+     "hz": 740,
+     "pico": 0.35,
+     "lado": [
+      -0.6,
+      0.2
+     ]
+    },
+    {
+     "tipo": "latido",
+     "t": 1.55,
+     "volumen": 0.3
+    },
+    {
+     "tipo": "impacto",
+     "t": 2.1,
+     "volumen": 0.34,
+     "hz": 46
+    },
+    {
+     "tipo": "calor",
+     "t": 2.08,
+     "dura": 1.4,
+     "volumen": 0.34
+    }
+   ]
+  },
+  {
+   "plano": "mundo",
+   "escenario": "nave-capsulas",
+   "dura": 4.166666666666667,
+   "camara": {
+    "fov": 50,
+    "claves": [
+     {
+      "t": -0.25,
+      "pos": [
+       5.42,
+       1.68,
+       4.4
+      ],
+      "mira": [
+       7.5,
+       1.65,
+       4.4
+      ]
+     },
+     {
+      "t": 0,
+      "pos": [
+       5.0,
+       1.66,
+       4.4
+      ],
+      "mira": [
+       7.5,
+       1.62,
+       4.4
+      ]
+     },
+     {
+      "t": 0.75,
+      "pos": [
+       0.9,
+       2.3,
+       2.8
+      ],
+      "mira": [
+       7.5,
+       2.0,
+       4.5
+      ]
+     },
+     {
+      "t": 1.45,
+      "pos": [
+       -1.9,
+       2.7,
+       2.0
+      ],
+      "mira": [
+       7.5,
+       2.3,
+       4.9
+      ]
+     },
+     {
+      "t": 1.75,
+      "pos": [
+       -0.9,
+       2.4,
+       2.4
+      ],
+      "mira": [
+       7.5,
+       2.0,
+       4.7
+      ]
+     },
+     {
+      "t": 2.25,
+      "pos": [
+       5.3,
+       1.34,
+       3.9
+      ],
+      "mira": [
+       7.45,
+       1.24,
+       4.38
+      ],
+      "inclina": 5
+     },
+     {
+      "t": 3.2,
+      "pos": [
+       5.5,
+       1.3,
+       4.0
+      ],
+      "mira": [
+       7.45,
+       1.22,
+       4.4
+      ],
+      "inclina": 6
+     },
+     {
+      "t": 4.3,
+      "pos": [
+       5.66,
+       1.27,
+       4.1
+      ],
+      "mira": [
+       7.45,
+       1.19,
+       4.42
+      ],
+      "inclina": 6
+     }
+    ],
+    "obturador": 0.5,
+    "desenfoque": [
+     [
+      0,
+      0.004
+     ],
+     [
+      0.7,
+      0.0012
+     ],
+     [
+      1.8,
+      0.0012
+     ],
+     [
+      2.4,
+      0.007
+     ]
+    ]
+   },
+   "baranda": false,
+   "protagonista": {
+    "lado": 1,
+    "fila": 0,
+    "col": 4
+   },
+   "durmientes": {
+    "0,3": "hugo",
+    "0,5": "nora",
+    "1,4": "tomas",
+    "1,5": "amparo",
+    "1,3": "leo",
+    "0,6": "leo2",
+    "0,2": "amparo",
+    "-1,4": "nora2",
+    "2,4": "alba2",
+    "2,5": "hugo2"
+   },
+   "canales": {
+    "luz_aire": 0.35,
+    "nivel": 0.85,
+    "ocupadas": [
+     [
+      0.15,
+      0.05
+     ],
+     [
+      1.9,
+      19,
+      "recta"
+     ],
+     [
+      2.3,
+      40,
+      "recta"
+     ]
+    ],
+    "ambiente_frio": [
+     [
+      0.5,
+      1
+     ],
+     [
+      1.9,
+      0.15
+     ]
+    ],
+    "ojos": 0,
+    "graba": [
+     [
+      2.45,
+      0
+     ],
+     [
+      3.7,
+      1,
+      "recta"
+     ]
+    ],
+    "luz_protagonista": 1.0,
+    "chispas": [
+     [
+      2.43,
+      0
+     ],
+     [
+      2.45,
+      1
+     ],
+     [
+      3.6700000000000004,
+      1
+     ],
+     [
+      3.72,
+      0
+     ]
+    ],
+    "chispa_en": [
+     [
+      2.45,
+      [
+       7.44,
+       1.02,
+       4.03
+      ]
+     ],
+     [
+      3.7,
+      [
+       7.44,
+       1.02,
+       4.77
+      ],
+      "recta"
+     ]
+    ]
+   },
+   "mundo": [
+    {
+     "pieza": "chispas",
+     "n": 150,
+     "vel": 0.55,
+     "grosor": 0.0035,
+     "vida": 0.5,
+     "gravedad": 1.6,
+     "dir": [
+      -1,
+      0.35,
+      0.1
+     ],
+     "color": "#ffb45c"
+    }
+   ],
+   "ruidos": [
+    {
+     "tipo": "tecnologia",
+     "t": 0,
+     "dura": 4.17,
+     "volumen": 0.55
+    },
+    {
+     "tipo": "rafaga",
+     "t": -0.1,
+     "dura": 1.2,
+     "volumen": 0.3,
+     "hz": 560,
+     "pico": 0.4
+    },
+    {
+     "tipo": "calor",
+     "t": 0.25,
+     "dura": 0.9,
+     "volumen": 0.1,
+     "lado": -0.5
+    },
+    {
+     "tipo": "calor",
+     "t": 0.52,
+     "dura": 0.9,
+     "volumen": 0.12000000000000001,
+     "lado": 0.5
+    },
+    {
+     "tipo": "calor",
+     "t": 0.79,
+     "dura": 0.9,
+     "volumen": 0.14,
+     "lado": -0.2
+    },
+    {
+     "tipo": "calor",
+     "t": 1.06,
+     "dura": 0.9,
+     "volumen": 0.16,
+     "lado": 0.4
+    },
+    {
+     "tipo": "calor",
+     "t": 1.33,
+     "dura": 0.9,
+     "volumen": 0.18,
+     "lado": 0
+    },
+    {
+     "tipo": "rafaga",
+     "t": 1.55,
+     "dura": 0.9,
+     "volumen": 0.34,
+     "hz": 820,
+     "pico": 0.6
+    },
+    {
+     "tipo": "grabado",
+     "t": 2.45,
+     "dura": 1.25,
+     "volumen": 0.5,
+     "lado": [
+      -0.25,
+      0.25
+     ]
+    },
+    {
+     "tipo": "chispas",
+     "t": 2.45,
+     "dura": 1.25,
+     "volumen": 0.1,
+     "lado": [
+      -0.25,
+      0.25
+     ]
+    },
+    {
+     "tipo": "metal",
+     "t": 3.7,
+     "volumen": 0.26,
+     "hz": 980,
+     "eco": 0.6
+    }
+   ]
+  },
+  {
+   "plano": "mundo",
+   "escenario": "nave-ciudad",
+   "dura": 2.2,
+   "camara": {
+    "fov": 64,
+    "claves": [
+     {
+      "t": -0.2,
+      "pos": [
+       186,
+       186,
+       -345
+      ],
+      "mira": [
+       118,
+       164,
+       -250
+      ]
+     },
+     {
+      "t": 0,
+      "pos": [
+       185,
+       185,
+       -342
+      ],
+      "mira": [
+       118,
+       164,
+       -250
+      ]
+     },
+     {
+      "t": 0.7,
+      "pos": [
+       200,
+       194,
+       -362
+      ],
+      "mira": [
+       122,
+       164,
+       -250
+      ]
+     },
+     {
+      "t": 1.1,
+      "pos": [
+       300,
+       430,
+       -640
+      ],
+      "mira": [
+       60,
+       160,
+       -200
+      ],
+      "inclina": -3
+     },
+     {
+      "t": 1.75,
+      "pos": [
+       150,
+       930,
+       -850
+      ],
+      "mira": [
+       0,
+       120,
+       -130
+      ],
+      "inclina": 0
+     },
+     {
+      "t": 2.5,
+      "pos": [
+       90,
+       1080,
+       -800
+      ],
+      "mira": [
+       0,
+       110,
+       -110
+      ]
+     }
+    ],
+    "obturador": 0.55,
+    "cerca": 2
+   },
+   "canales": {
+    "flota": 0,
+    "hora": 1,
+    "sol": [
+     118,
+     36
+    ],
+    "alas": [
+     [
+      0.2,
+      0
+     ],
+     [
+      1.95,
+      1
+     ]
+    ],
+    "vapor": [
+     [
+      0.12,
+      0
+     ],
+     [
+      0.3,
+      1
+     ],
+     [
+      1.5,
+      1
+     ],
+     [
+      2.1,
+      0.25
+     ]
+    ],
+    "ambiente": 2.4,
+    "fuerza_sol": 7,
+    "niebla": 0.6
+   },
+   "ruidos": [
+    {
+     "tipo": "noche",
+     "t": 0,
+     "dura": 2.2,
+     "volumen": 0.4
+    },
+    {
+     "tipo": "hidraulica",
+     "t": 0.12,
+     "dura": 1.75,
+     "volumen": 0.62,
+     "lado": [
+      0.35,
+      0
+     ]
+    },
+    {
+     "tipo": "vapor",
+     "t": 0.2,
+     "dura": 1.3,
+     "volumen": 0.3,
+     "lado": 0.3
+    },
+    {
+     "tipo": "rafaga",
+     "t": 0.65,
+     "dura": 1.3,
+     "volumen": 0.3,
+     "hz": 480
+    },
+    {
+     "tipo": "impacto",
+     "t": 1.85,
+     "volumen": 0.4
+    }
+   ]
+  },
+  {
+   "plano": "mundo",
+   "escenario": "nave-ciudad",
+   "dura": 3.533333333333333,
+   "camara": {
+    "fov": 76,
+    "claves": [
+     {
+      "t": -0.2,
+      "pos": [
+       0,
+       14.166666666666666,
+       -300.59444444444443
+      ],
+      "mira": [
+       0,
+       14.283333333333333,
+       -300
+      ]
+     },
+     {
+      "t": 0,
+      "pos": [
+       0,
+       14.166666666666666,
+       -300.5888888888889
+      ],
+      "mira": [
+       0,
+       14.283333333333333,
+       -300
+      ]
+     },
+     {
+      "t": 3.55,
+      "pos": [
+       0,
+       14.168888888888889,
+       -300.50555555555553
+      ],
+      "mira": [
+       0,
+       14.29111111111111,
+       -300
+      ]
+     },
+     {
+      "t": 4,
+      "pos": [
+       0,
+       14.168888888888889,
+       -300.49444444444447
+      ],
+      "mira": [
+       0,
+       14.29111111111111,
+       -300
+      ]
+     }
+    ],
+    "desenfoque": 0.0006
+   },
+   "ancla": [
+    0,
+    14,
+    -300
+   ],
+   "mundo": [
+    {
+     "pieza": "azotea"
+    }
+   ],
+   "actores": [
+    {
+     "personaje": "hugo",
+     "pos": [
+      0,
+      -0.95
+     ],
+     "giro": 0,
+     "cerca": true,
+     "manos": [
+      {
+       "t": -1,
+       "dura": 0.05,
+       "lado": "der"
+      },
+      {
+       "t": 1.75,
+       "dura": 0.5,
+       "lado": "der",
+       "en": [
+        -0.05,
+        1.67,
+        -0.69
+       ],
+       "dedos": [
+        0.9,
+        0.35,
+        0
+       ],
+       "palma": [
+        0,
+        0,
+        1
+       ]
+      }
+     ],
+     "cabeza": [
+      {
+       "t": 0,
+       "giro": [
+        -13,
+        0,
+        0
+       ]
+      },
+      {
+       "t": 1.75,
+       "dura": 0.6,
+       "giro": [
+        -4,
+        -6,
+        0
+       ]
+      }
+     ],
+     "tronco": [
+      {
+       "t": 0,
+       "giro": [
+        -2,
+        0,
+        0
+       ]
+      },
+      {
+       "t": 1.75,
+       "dura": 0.6,
+       "giro": [
+        -5,
+        8,
+        0
+       ]
+      }
+     ]
+    }
+   ],
+   "canales": {
+    "flota": 0,
+    "nave": [
+     0,
+     150,
+     505
+    ],
+    "alas": 1,
+    "hora": [
+     [
+      2.5,
+      1
+     ],
+     [
+      3.4,
+      2,
+      "recta"
+     ]
+    ],
+    "sol": [
+     215,
+     38
+    ],
+    "motores": [
+     [
+      1.05,
+      0
+     ],
+     [
+      2.6,
+      9,
+      "recta"
+     ]
+    ],
+    "luz_motores": [
+     [
+      2.5,
+      1
+     ],
+     [
+      3.4,
+      0.55
+     ]
+    ],
+    "bombillas": [
+     [
+      2.8,
+      1
+     ],
+     [
+      3.3,
+      0.25
+     ]
+    ],
+    "tiembla": [
+     [
+      1.1,
+      0
+     ],
+     [
+      1.7,
+      0.0007
+     ],
+     [
+      3.5,
+      0.0011
+     ]
+    ],
+    "fuerza_sol": 1
+   },
+   "ruidos": [
+    {
+     "tipo": "noche",
+     "t": 0,
+     "dura": 2.4,
+     "volumen": 0.7
+    },
+    {
+     "tipo": "nave_grave",
+     "t": 0,
+     "dura": 3.6,
+     "volumen": 0.22
+    },
+    {
+     "tipo": "motor",
+     "t": 1.1,
+     "dura": 2.65,
+     "volumen": 0.11,
+     "hz": 46,
+     "lado": 0
+    },
+    {
+     "tipo": "motor",
+     "t": 1.265,
+     "dura": 2.48,
+     "volumen": 0.118,
+     "hz": 49,
+     "lado": -0.4
+    },
+    {
+     "tipo": "motor",
+     "t": 1.43,
+     "dura": 2.32,
+     "volumen": 0.126,
+     "hz": 43,
+     "lado": 0.4
+    },
+    {
+     "tipo": "motor",
+     "t": 1.595,
+     "dura": 2.15,
+     "volumen": 0.134,
+     "hz": 55,
+     "lado": 0
+    },
+    {
+     "tipo": "motor",
+     "t": 1.76,
+     "dura": 1.99,
+     "volumen": 0.14200000000000002,
+     "hz": 58,
+     "lado": -0.4
+    },
+    {
+     "tipo": "motor",
+     "t": 1.925,
+     "dura": 1.82,
+     "volumen": 0.15,
+     "hz": 52,
+     "lado": 0.4
+    },
+    {
+     "tipo": "motor",
+     "t": 2.09,
+     "dura": 1.66,
+     "volumen": 0.158,
+     "hz": 65,
+     "lado": 0
+    },
+    {
+     "tipo": "motor",
+     "t": 2.255,
+     "dura": 1.5,
+     "volumen": 0.166,
+     "hz": 69,
+     "lado": -0.4
+    },
+    {
+     "tipo": "motor",
+     "t": 2.42,
+     "dura": 1.33,
+     "volumen": 0.174,
+     "hz": 61,
+     "lado": 0.4
+    },
+    {
+     "tipo": "tension",
+     "t": 1.9,
+     "dura": 1.1,
+     "volumen": 0.16
+    },
+    {
+     "tipo": "impacto",
+     "t": 3.0,
+     "volumen": 0.42
+    }
+   ]
+  },
+  {
+   "plano": "mundo",
+   "escenario": "nave-ciudad",
+   "dura": 1.7,
+   "camara": {
+    "fov": 62,
+    "claves": [
+     {
+      "t": -0.2,
+      "pos": [
+       330,
+       720,
+       -1000
+      ],
+      "mira": [
+       0,
+       140,
+       -110
+      ]
+     },
+     {
+      "t": 0,
+      "pos": [
+       318,
+       705,
+       -985
+      ],
+      "mira": [
+       0,
+       140,
+       -110
+      ]
+     },
+     {
+      "t": 1.0,
+      "pos": [
+       240,
+       620,
+       -950
+      ],
+      "mira": [
+       0,
+       145,
+       -60
+      ]
+     },
+     {
+      "t": 1.22,
+      "pos": [
+       225,
+       600,
+       -940
+      ],
+      "mira": [
+       0,
+       160,
+       -20
+      ]
+     },
+     {
+      "t": 1.45,
+      "pos": [
+       190,
+       560,
+       -900
+      ],
+      "mira": [
+       0,
+       230,
+       300
+      ]
+     },
+     {
+      "t": 1.72,
+      "pos": [
+       150,
+       500,
+       -760
+      ],
+      "mira": [
+       0,
+       420,
+       1500
+      ]
+     },
+     {
+      "t": 2,
+      "pos": [
+       140,
+       470,
+       -700
+      ],
+      "mira": [
+       0,
+       520,
+       2200
+      ]
+     }
+    ],
+    "obturador": 0.5,
+    "cerca": 2
+   },
+   "mundo": [
+    {
+     "pieza": "nubes",
+     "cerca": 60,
+     "capas": [
+      {
+       "n": 44,
+       "centro": [
+        0,
+        470,
+        1900
+       ],
+       "radio": [
+        900,
+        110,
+        900
+       ],
+       "hueco": 0.08,
+       "tam": 230,
+       "a": 0.62
+      }
+     ]
+    }
+   ],
+   "canales": {
+    "flota": 0,
+    "hora": 2,
+    "sol": [
+     215,
+     40
+    ],
+    "alas": 1,
+    "motores": 9,
+    "energia": [
+     [
+      0.12,
+      0
+     ],
+     [
+      1.12,
+      1.0,
+      "recta"
+     ]
+    ],
+    "chorro": [
+     [
+      0,
+      1
+     ],
+     [
+      1.15,
+      1
+     ],
+     [
+      1.35,
+      3.4
+     ]
+    ],
+    "nave": [
+     [
+      1.18,
+      [
+       0,
+       165,
+       0
+      ]
+     ],
+     [
+      1.85,
+      [
+       0,
+       640,
+       3100
+      ],
+      "acelera"
+     ]
+    ],
+    "giro_nave": [
+     [
+      1.15,
+      [
+       0,
+       0,
+       0
+      ]
+     ],
+     [
+      1.55,
+      [
+       -13,
+       0,
+       0
+      ]
+     ]
+    ],
+    "tiembla": [
+     [
+      0.3,
+      0
+     ],
+     [
+      1.15,
+      1.1
+     ],
+     [
+      1.35,
+      5
+     ],
+     [
+      1.9,
+      2
+     ]
+    ],
+    "estampido": [
+     [
+      1.15,
+      0
+     ],
+     [
+      1.25,
+      1
+     ]
+    ]
+   },
+   "ruidos": [
+    {
+     "tipo": "lanzamiento",
+     "t": 0,
+     "dura": 2.5,
+     "golpe": 1.2,
+     "volumen": 0.5,
+     "eco": 0.5
+    },
+    {
+     "tipo": "nave_grave",
+     "t": 0,
+     "dura": 1.3,
+     "volumen": 0.4
+    }
+   ]
+  },
+  {
+   "plano": "mundo",
+   "escenario": "nave-espacio",
+   "dura": 0.6666666666666666,
+   "camara": {
+    "fov": 60,
+    "claves": [
+     {
+      "t": -0.2,
+      "pos": [
+       520,
+       210,
+       1500
+      ],
+      "mira": [
+       0,
+       -60,
+       -300
+      ]
+     },
+     {
+      "t": 0,
+      "pos": [
+       430,
+       180,
+       1230
+      ],
+      "mira": [
+       0,
+       -40,
+       -250
+      ]
+     },
+     {
+      "t": 0.66,
+      "pos": [
+       250,
+       120,
+       640
+      ],
+      "mira": [
+       0,
+       0,
+       -80
+      ]
+     },
+     {
+      "t": 1,
+      "pos": [
+       190,
+       100,
+       420
+      ],
+      "mira": [
+       0,
+       20,
+       0
+      ]
+     }
+    ],
+    "obturador": 0.5
+   },
+   "canales": {
+    "motores": 9,
+    "alas": 1,
+    "energia": 1.0,
+    "chorro": 3,
+    "tiembla": 0.8,
+    "sol": [
+     118,
+     30
+    ],
+    "relleno": 0.9,
+    "fuerza_sol": 0.8
+   },
+   "ruidos": [
+    {
+     "tipo": "rafaga",
+     "t": -0.1,
+     "dura": 0.9,
+     "volumen": 0.4,
+     "hz": 420,
+     "pico": 0.3
+    },
+    {
+     "tipo": "nave_grave",
+     "t": 0,
+     "dura": 0.7,
+     "volumen": 0.35
+    }
+   ]
+  },
+  {
+   "plano": "mundo",
+   "escenario": "nave-espacio",
+   "dura": 1.0,
+   "camara": {
+    "fov": 58,
+    "claves": [
+     {
+      "t": -0.2,
+      "pos": [
+       -230,
+       190,
+       -1240
+      ],
+      "mira": [
+       120,
+       60,
+       1000
+      ]
+     },
+     {
+      "t": 0,
+      "pos": [
+       -200,
+       170,
+       -1140
+      ],
+      "mira": [
+       130,
+       70,
+       1000
+      ]
+     },
+     {
+      "t": 0.6,
+      "pos": [
+       -90,
+       120,
+       -960
+      ],
+      "mira": [
+       260,
+       110,
+       2000
+      ]
+     },
+     {
+      "t": 1.2,
+      "pos": [
+       -40,
+       90,
+       -860
+      ],
+      "mira": [
+       330,
+       140,
+       2600
+      ]
+     }
+    ],
+    "obturador": 0.5
+   },
+   "canales": {
+    "motores": 9,
+    "alas": 1,
+    "energia": 1.0,
+    "chorro": 3,
+    "sol": [
+     235,
+     34
+    ],
+    "relleno": 0.5,
+    "nave": [
+     [
+      0,
+      [
+       0,
+       0,
+       0
+      ]
+     ],
+     [
+      1,
+      [
+       0,
+       0,
+       900
+      ],
+      "acelera"
+     ]
+    ],
+    "planeta1": [
+     [
+      0,
+      [
+       2600,
+       1500,
+       23000
+      ]
+     ],
+     [
+      1.0,
+      [
+       1500,
+       500,
+       13600
+      ],
+      "acelera"
+     ]
+    ],
+    "tiembla": 0.8
+   },
+   "ruidos": [
+    {
+     "tipo": "rafaga",
+     "t": 0.25,
+     "dura": 1.0,
+     "volumen": 0.46,
+     "hz": 700,
+     "pico": 0.85
+    },
+    {
+     "tipo": "nave_grave",
+     "t": 0,
+     "dura": 1,
+     "volumen": 0.35
+    },
+    {
+     "tipo": "tension",
+     "t": 0,
+     "dura": 1.0,
+     "volumen": 0.16
+    }
+   ]
+  },
+  {
+   "plano": "mundo",
+   "escenario": "planeta-agua",
+   "dura": 1.0333333333333334,
+   "camara": {
+    "fov": 70,
+    "claves": [
+     {
+      "t": -0.2,
+      "pos": [
+       0,
+       150,
+       -620
+      ],
+      "mira": [
+       0,
+       140,
+       60
+      ]
+     },
+     {
+      "t": 0,
+      "pos": [
+       0,
+       118,
+       -520
+      ],
+      "mira": [
+       0,
+       128,
+       80
+      ]
+     },
+     {
+      "t": 0.5,
+      "pos": [
+       10,
+       58,
+       -380
+      ],
+      "mira": [
+       0,
+       96,
+       80
+      ]
+     },
+     {
+      "t": 0.85,
+      "pos": [
+       18,
+       16,
+       -300
+      ],
+      "mira": [
+       0,
+       24,
+       -120
+      ],
+      "inclina": -5
+     },
+     {
+      "t": 1.02,
+      "pos": [
+       20,
+       1.6,
+       -272
+      ],
+      "mira": [
+       4,
+       -12,
+       -170
+      ],
+      "inclina": -9
+     },
+     {
+      "t": 1.2,
+      "pos": [
+       22,
+       -14,
+       -250
+      ],
+      "mira": [
+       8,
+       -40,
+       -190
+      ],
+      "inclina": -10
+     }
+    ],
+    "obturador": 0.55
+   },
+   "canales": {
+    "flota": 0,
+    "nave": [
+     0,
+     230,
+     200
+    ],
+    "motores": 3,
+    "alas": 1,
+    "relleno": 0.9
+   },
+   "ruidos": [
+    {
+     "tipo": "viento",
+     "t": -0.1,
+     "dura": 1.2,
+     "volumen": 0.55,
+     "hz": 340
+    },
+    {
+     "tipo": "nave_grave",
+     "t": 0,
+     "dura": 1.0,
+     "volumen": 0.35
+    },
+    {
+     "tipo": "rafaga",
+     "t": 0.3,
+     "dura": 0.8,
+     "volumen": 0.36,
+     "hz": 460,
+     "pico": 0.9
+    }
+   ]
+  },
+  {
+   "plano": "mundo",
+   "escenario": "planeta-fondo",
+   "dura": 1.3666666666666667,
+   "camara": {
+    "fov": 52,
+    "claves": [
+     {
+      "t": -0.1,
+      "pos": [
+       -4.6,
+       8.6,
+       6.2
+      ],
+      "mira": [
+       -0.4,
+       1.6,
+       0.6
+      ]
+     },
+     {
+      "t": 0,
+      "pos": [
+       -4.0,
+       6.6,
+       5.4
+      ],
+      "mira": [
+       -0.35,
+       1.4,
+       0.5
+      ]
+     },
+     {
+      "t": 0.35,
+      "pos": [
+       -2.65,
+       2.5,
+       3.5
+      ],
+      "mira": [
+       -0.25,
+       1.18,
+       0.35
+      ],
+      "inclina": 5
+     },
+     {
+      "t": 0.75,
+      "pos": [
+       -2.15,
+       1.62,
+       2.72
+      ],
+      "mira": [
+       -0.22,
+       1.16,
+       0.32
+      ],
+      "inclina": 7
+     },
+     {
+      "t": 1.6,
+      "pos": [
+       -1.98,
+       1.46,
+       2.48
+      ],
+      "mira": [
+       -0.21,
+       1.13,
+       0.32
+      ],
+      "inclina": 8
+     }
+    ],
+    "obturador": 0.5,
+    "desenfoque": [
+     [
+      0,
+      0.0012
+     ],
+     [
+      0.7,
+      0.004
+     ]
+    ]
+   },
+   "canales": {
+    "burbujas": [
+     [
+      0,
+      1
+     ],
+     [
+      0.25,
+      1
+     ],
+     [
+      0.9,
+      0.06
+     ]
+    ]
+   },
+   "ruidos": [
+    {
+     "tipo": "sumergir",
+     "t": -0.04,
+     "dura": 1.3,
+     "volumen": 0.62,
+     "eco": 0.5
+    },
+    {
+     "tipo": "burbujas",
+     "t": 0,
+     "dura": 1.0,
+     "volumen": 0.42
+    },
+    {
+     "tipo": "bajo_agua",
+     "t": 0.05,
+     "dura": 1.35,
+     "volumen": 0.75
+    }
+   ]
+  },
+  {
+   "plano": "mundo",
+   "escenario": "nave-ciudad",
+   "dura": 3.9,
+   "camara": {
+    "fov": 56,
+    "claves": [
+     {
+      "t": -0.2,
+      "pos": [
+       15.2056,
+       165.05,
+       429.7444
+      ],
+      "mira": [
+       14.9944,
+       164.9978,
+       430.0278
+      ]
+     },
+     {
+      "t": 0,
+      "pos": [
+       15.2,
+       165.0467,
+       429.7556
+      ],
+      "mira": [
+       14.9944,
+       165.0,
+       430.0278
+      ]
+     },
+     {
+      "t": 0.5,
+      "pos": [
+       15.2167,
+       165.05,
+       429.7778
+      ],
+      "mira": [
+       14.9944,
+       165.0,
+       430.0278
+      ]
+     },
+     {
+      "t": 0.78,
+      "pos": [
+       16.3444,
+       165.8889,
+       428.1111
+      ],
+      "mira": [
+       14.9556,
+       165.0556,
+       430.0222
+      ]
+     },
+     {
+      "t": 1.15,
+      "pos": [
+       70,
+       235,
+       372
+      ],
+      "mira": [
+       13,
+       168,
+       420
+      ],
+      "inclina": 4
+     },
+     {
+      "t": 1.55,
+      "pos": [
+       74,
+       318,
+       262
+      ],
+      "mira": [
+       6,
+       166,
+       410
+      ],
+      "inclina": 6
+     },
+     {
+      "t": 2.4,
+      "pos": [
+       66,
+       292,
+       270
+      ],
+      "mira": [
+       9,
+       167,
+       402
+      ],
+      "inclina": 7
+     },
+     {
+      "t": 3.3,
+      "pos": [
+       63,
+       276,
+       277
+      ],
+      "mira": [
+       11,
+       168,
+       394
+      ],
+      "inclina": 8
+     },
+     {
+      "t": 4.1,
+      "pos": [
+       60,
+       266,
+       284
+      ],
+      "mira": [
+       11,
+       168,
+       390
+      ],
+      "inclina": 8
+     }
+    ],
+    "obturador": 0.5,
+    "cerca": 0.1,
+    "lejos": 9000
+   },
+   "ancla": [
+    14.9,
+    165,
+    430
+   ],
+   "mundo": [
+    {
+     "pieza": "trabajador",
+     "giro": 82,
+     "persona": [
+      1,
+      0,
+      0.3
+     ],
+     "chispa": [
+      1,
+      0.35,
+      -0.2
+     ],
+     "cuerda": [
+      0.45,
+      9,
+      0.1
+     ]
+    }
+   ],
+   "actores": [
+    {
+     "personaje": "tecnico",
+     "pos": [
+      1.05,
+      0.3
+     ],
+     "giro": -78,
+     "cerca": true,
+     "cuelga": {
+      "alto": -0.9,
+      "pies": [
+       [
+        0.1,
+        0.14,
+        0.2
+       ],
+       [
+        -0.1,
+        0.3,
+        0.3
+       ]
+      ]
+     },
+     "manos": [
+      {
+       "t": -1,
+       "dura": 0.05,
+       "lado": "der",
+       "en": [
+        0.42,
+        0.4,
+        0.16
+       ],
+       "dedos": [
+        -1,
+        0.1,
+        0
+       ],
+       "palma": [
+        0,
+        -1,
+        0
+       ]
+      },
+      {
+       "t": -1,
+       "dura": 0.05,
+       "lado": "izq",
+       "en": [
+        0.92,
+        1.02,
+        0.5
+       ],
+       "dedos": [
+        -0.2,
+        1,
+        0
+       ],
+       "palma": [
+        0,
+        0,
+        -1
+       ]
+      }
+     ],
+     "cabeza": [
+      {
+       "t": 0,
+       "giro": [
+        12,
+        8,
+        0
+       ]
+      }
+     ],
+     "tronco": [
+      {
+       "t": 0,
+       "giro": [
+        6,
+        0,
+        0
+       ]
+      }
+     ]
+    }
+   ],
+   "canales": {
+    "flota": 0,
+    "sol": [
+     128,
+     16
+    ],
+    "niebla": 0.7,
+    "soldadura": [
+     [
+      0,
+      1
+     ],
+     [
+      0.9,
+      1
+     ]
+    ],
+    "destello": [
+     [
+      2.42,
+      -1.2
+     ],
+     [
+      3.8,
+      7.2,
+      "recta"
+     ]
+    ]
+   },
+   "ruidos": [
+    {
+     "tipo": "viento",
+     "t": 0,
+     "dura": 3.8,
+     "volumen": 0.45
+    },
+    {
+     "tipo": "chispas",
+     "t": 0,
+     "dura": 0.95,
+     "volumen": 0.16,
+     "lado": -0.3
+    },
+    {
+     "tipo": "rafaga",
+     "t": 0.45,
+     "dura": 1.15,
+     "volumen": 0.5,
+     "hz": 640,
+     "pico": 0.45
+    },
+    {
+     "tipo": "impacto",
+     "t": 1.5,
+     "volumen": 0.34
+    },
+    {
+     "tipo": "metal",
+     "t": 2.617,
+     "volumen": 0.24,
+     "hz": 392,
+     "lado": -0.6,
+     "eco": 0.6
+    },
+    {
+     "tipo": "metal",
+     "t": 2.781,
+     "volumen": 0.24,
+     "hz": 440,
+     "lado": -0.39999999999999997,
+     "eco": 0.6
+    },
+    {
+     "tipo": "metal",
+     "t": 2.946,
+     "volumen": 0.24,
+     "hz": 466,
+     "lado": -0.19999999999999996,
+     "eco": 0.6
+    },
+    {
+     "tipo": "metal",
+     "t": 3.11,
+     "volumen": 0.24,
+     "hz": 523,
+     "lado": 1.1102230246251565e-16,
+     "eco": 0.6
+    },
+    {
+     "tipo": "metal",
+     "t": 3.274,
+     "volumen": 0.24,
+     "hz": 587,
+     "lado": 0.20000000000000007,
+     "eco": 0.6
+    },
+    {
+     "tipo": "metal",
+     "t": 3.439,
+     "volumen": 0.24,
+     "hz": 622,
+     "lado": 0.4,
+     "eco": 0.6
+    },
+    {
+     "tipo": "metal",
+     "t": 3.603,
+     "volumen": 0.24,
+     "hz": 698,
+     "lado": 0.6000000000000002,
+     "eco": 0.6
+    }
+   ]
+  },
+  {
+   "plano": "mundo",
+   "escenario": "nave-capsulas",
+   "dura": 3.8333333333333335,
+   "camara": {
+    "fov": 60,
+    "claves": [
+     {
+      "t": -0.2,
+      "pos": [
+       1.3,
+       1.45,
+       -29.6
+      ],
+      "mira": [
+       7.5,
+       1.45,
+       -26.6
+      ]
+     },
+     {
+      "t": 0,
+      "pos": [
+       1.3,
+       1.45,
+       -23.6
+      ],
+      "mira": [
+       7.5,
+       1.45,
+       -21.2
+      ]
+     },
+     {
+      "t": 0.5,
+      "pos": [
+       1.35,
+       1.42,
+       -4.6
+      ],
+      "mira": [
+       7.5,
+       1.42,
+       -3.0
+      ]
+     },
+     {
+      "t": 0.95,
+      "pos": [
+       1.4,
+       1.4,
+       4.05
+      ],
+      "mira": [
+       7.5,
+       1.38,
+       4.38
+      ]
+     },
+     {
+      "t": 1.6,
+      "pos": [
+       1.6,
+       1.38,
+       4.4
+      ],
+      "mira": [
+       7.5,
+       1.32,
+       4.4
+      ]
+     },
+     {
+      "t": 2.55,
+      "pos": [
+       2.3,
+       1.34,
+       4.4
+      ],
+      "mira": [
+       7.5,
+       1.26,
+       4.4
+      ]
+     },
+     {
+      "t": 3.05,
+      "pos": [
+       5.2,
+       0.95,
+       4.5
+      ],
+      "mira": [
+       7.5,
+       0.6,
+       4.4
+      ],
+      "fov": 54
+     },
+     {
+      "t": 3.75,
+      "pos": [
+       6.2,
+       0.78,
+       4.45
+      ],
+      "mira": [
+       7.6,
+       0.47,
+       4.4
+      ],
+      "fov": 48
+     },
+     {
+      "t": 4.1,
+      "pos": [
+       6.32,
+       0.76,
+       4.44
+      ],
+      "mira": [
+       7.6,
+       0.46,
+       4.4
+      ],
+      "fov": 48
+     }
+    ],
+    "obturador": 0.5,
+    "desenfoque": [
+     [
+      0,
+      0.0014
+     ],
+     [
+      2.6,
+      0.0014
+     ],
+     [
+      3.2,
+      0.005
+     ]
+    ]
+   },
+   "baranda": false,
+   "durmientes": {
+    "0,3": "hugo2",
+    "0,4": "nora",
+    "0,5": "tomas",
+    "vacia 0,3": "vacia2",
+    "vacia 0,4": "vacia",
+    "vacia 0,5": "vacia3"
+   },
+   "protagonista": {
+    "lado": 1,
+    "fila": 0,
+    "col": 60
+   },
+   "canales": {
+    "ocupadas": [
+     [
+      1.98,
+      100000
+     ],
+     [
+      1.985,
+      0,
+      "recta"
+     ]
+    ],
+    "escarcha": [
+     [
+      0.95,
+      0
+     ],
+     [
+      1.9,
+      1.15
+     ]
+    ],
+    "frio": [
+     [
+      1.0,
+      0
+     ],
+     [
+      1.9,
+      1
+     ]
+    ],
+    "ambiente_frio": [
+     [
+      1.0,
+      0
+     ],
+     [
+      1.9,
+      1
+     ]
+    ],
+    "nivel": [
+     [
+      1.0,
+      1
+     ],
+     [
+      1.9,
+      0.85
+     ],
+     [
+      2.3,
+      1.0
+     ],
+     [
+      2.6,
+      1
+     ],
+     [
+      3.2,
+      0.62
+     ]
+    ],
+    "tapas": [
+     [
+      2.08,
+      0
+     ],
+     [
+      2.75,
+      1
+     ]
+    ],
+    "luz_cesta": [
+     [
+      2.5,
+      0
+     ],
+     [
+      3.2,
+      1
+     ]
+    ]
+   },
+   "ruidos": [
+    {
+     "tipo": "tecnologia",
+     "t": 0,
+     "dura": 1.5,
+     "volumen": 0.7
+    },
+    {
+     "tipo": "rafaga",
+     "t": -0.1,
+     "dura": 1.3,
+     "volumen": 0.4,
+     "hz": 760,
+     "pico": 0.4,
+     "lado": [
+      -0.6,
+      0.2
+     ]
+    },
+    {
+     "tipo": "hielo",
+     "t": 0.95,
+     "dura": 1.0,
+     "volumen": 0.55
+    },
+    {
+     "tipo": "apagar",
+     "t": 1.0,
+     "dura": 0.8,
+     "volumen": 0.3
+    },
+    {
+     "tipo": "tapas",
+     "t": 2.06,
+     "dura": 0.72,
+     "volumen": 0.75,
+     "eco": 0.6
+    },
+    {
+     "tipo": "tecnologia",
+     "t": 1.6,
+     "dura": 2.2,
+     "volumen": 0.45,
+     "frio": true
+    },
+    {
+     "tipo": "impacto",
+     "t": 3.15,
+     "volumen": 0.26,
+     "hz": 38
+    }
+   ]
+  },
+  {
+   "plano": "mundo",
+   "escenario": "nave-capsulas",
+   "dura": 1.8,
+   "camara": {
+    "fov": 74,
+    "claves": [
+     {
+      "t": -0.2,
+      "pos": [
+       0,
+       -3.0,
+       -62
+      ],
+      "mira": [
+       0,
+       -2.9,
+       -20
+      ]
+     },
+     {
+      "t": 0,
+      "pos": [
+       0,
+       -3.0,
+       -48
+      ],
+      "mira": [
+       0,
+       -2.9,
+       -8
+      ]
+     },
+     {
+      "t": 0.5,
+      "pos": [
+       0.5,
+       -3.1,
+       6
+      ],
+      "mira": [
+       0.2,
+       -3.0,
+       40
+      ],
+      "inclina": -4
+     },
+     {
+      "t": 1.0,
+      "pos": [
+       0,
+       -3.75,
+       49.2
+      ],
+      "mira": [
+       0,
+       -3.25,
+       59
+      ]
+     },
+     {
+      "t": 1.45,
+      "pos": [
+       0,
+       -3.85,
+       50.6
+      ],
+      "mira": [
+       0,
+       -3.3,
+       58.4
+      ]
+     },
+     {
+      "t": 1.62,
+      "pos": [
+       0,
+       -3.8,
+       50.2
+      ],
+      "mira": [
+       0,
+       -3.3,
+       58.4
+      ]
+     },
+     {
+      "t": 1.95,
+      "pos": [
+       0,
+       -3.4,
+       36
+      ],
+      "mira": [
+       0,
+       -3.2,
+       58.4
+      ]
+     }
+    ],
+    "obturador": 0.55,
+    "desenfoque": 0.0012
+   },
+   "baranda": false,
+   "mundo": [
+    {
+     "pieza": "letreros",
+     "punta": 60,
+     "puerta": -60
+    }
+   ],
+   "cols": [
+    -52,
+    52
+   ],
+   "canales": {
+    "ocupadas": 0,
+    "frio": 1,
+    "cartel": 0,
+    "destello": [
+     [
+      0.95,
+      -2.6
+     ],
+     [
+      1.6,
+      2.8
+     ]
+    ]
+   },
+   "ruidos": [
+    {
+     "tipo": "tecnologia",
+     "t": 0,
+     "dura": 1.8,
+     "volumen": 0.5,
+     "frio": true
+    },
+    {
+     "tipo": "rafaga",
+     "t": -0.1,
+     "dura": 1.35,
+     "volumen": 0.46,
+     "hz": 780,
+     "pico": 0.45
+    },
+    {
+     "tipo": "metal",
+     "t": 1.05,
+     "volumen": 0.16,
+     "hz": 540
+    },
+    {
+     "tipo": "rafaga",
+     "t": 1.5,
+     "dura": 0.5,
+     "volumen": 0.34,
+     "hz": 900,
+     "pico": 0.8
+    }
+   ]
+  },
+  {
+   "plano": "mundo",
+   "escenario": "nave-capsulas",
+   "dura": 2.6333333333333333,
+   "camara": {
+    "fov": 74,
+    "claves": [
+     {
+      "t": -0.2,
+      "pos": [
+       0,
+       -3.1,
+       40
+      ],
+      "mira": [
+       0,
+       -3.2,
+       0
+      ]
+     },
+     {
+      "t": 0,
+      "pos": [
+       0,
+       -3.1,
+       22
+      ],
+      "mira": [
+       0,
+       -3.2,
+       -20
+      ]
+     },
+     {
+      "t": 0.35,
+      "pos": [
+       -0.4,
+       -3.3,
+       -20
+      ],
+      "mira": [
+       -0.1,
+       -3.5,
+       -50
+      ],
+      "inclina": 4
+     },
+     {
+      "t": 0.72,
+      "pos": [
+       0,
+       -4.3,
+       -51.2
+      ],
+      "mira": [
+       0,
+       -4.05,
+       -58.4
+      ]
+     },
+     {
+      "t": 1.2,
+      "pos": [
+       0,
+       -4.42,
+       -52.3
+      ],
+      "mira": [
+       0,
+       -4.1,
+       -58.4
+      ]
+     },
+     {
+      "t": 2.63,
+      "pos": [
+       0,
+       -4.42,
+       -52.75
+      ],
+      "mira": [
+       0,
+       -4.1,
+       -58.4
+      ]
+     },
+     {
+      "t": 3,
+      "pos": [
+       0,
+       -4.42,
+       -52.85
+      ],
+      "mira": [
+       0,
+       -4.1,
+       -58.4
+      ]
+     }
+    ],
+    "obturador": 0.55,
+    "desenfoque": 0.001
+   },
+   "baranda": false,
+   "mundo": [
+    {
+     "pieza": "letreros",
+     "punta": 60,
+     "puerta": -60
+    }
+   ],
+   "cols": [
+    -52,
+    52
+   ],
+   "canales": {
+    "ocupadas": 0,
+    "frio": 1,
+    "cartel": [
+     [
+      0.72,
+      0
+     ],
+     [
+      1.25,
+      1,
+      "recta"
+     ]
+    ],
+    "destello": [
+     [
+      1.55,
+      -2.7
+     ],
+     [
+      2.5,
+      2.9
+     ]
+    ],
+    "alarma": [
+     [
+      0,
+      0.5
+     ],
+     [
+      0.7,
+      1
+     ]
+    ]
+   },
+   "ruidos": [
+    {
+     "tipo": "tecnologia",
+     "t": 0,
+     "dura": 2.63,
+     "volumen": 0.5,
+     "frio": true
+    },
+    {
+     "tipo": "rafaga",
+     "t": -0.15,
+     "dura": 1.0,
+     "volumen": 0.5,
+     "hz": 840,
+     "pico": 0.55
+    },
+    {
+     "tipo": "cartel",
+     "t": 0.98,
+     "volumen": 0.62,
+     "eco": 0.6
+    },
+    {
+     "tipo": "metal",
+     "t": 1.95,
+     "volumen": 0.1,
+     "hz": 1250,
+     "eco": 0.7
+    }
+   ]
+  },
+  {
+   "plano": "mundo",
+   "escenario": "nave-ciudad",
+   "dura": 1.5666666666666667,
+   "camara": {
+    "fov": 76,
+    "claves": [
+     {
+      "t": -0.15,
+      "pos": [
+       58,
+       216,
+       262
+      ],
+      "mira": [
+       20,
+       171,
+       345
+      ],
+      "fov": 58
+     },
+     {
+      "t": 0,
+      "pos": [
+       56,
+       213,
+       265
+      ],
+      "mira": [
+       20,
+       171,
+       345
+      ],
+      "fov": 58
+     },
+     {
+      "t": 0.58,
+      "pos": [
+       50,
+       202,
+       280
+      ],
+      "mira": [
+       21,
+       171,
+       345
+      ],
+      "fov": 58
+     },
+     {
+      "t": 0.85,
+      "pos": [
+       66,
+       176,
+       330
+      ],
+      "mira": [
+       20,
+       160,
+       290
+      ],
+      "fov": 66
+     },
+     {
+      "t": 1.15,
+      "pos": [
+       44,
+       84,
+       420
+      ],
+      "mira": [
+       4,
+       104,
+       190
+      ],
+      "fov": 74
+     },
+     {
+      "t": 1.5667,
+      "pos": [
+       0,
+       26,
+       315.69096
+      ],
+      "mira": [
+       0,
+       64,
+       115.69096
+      ],
+      "fov": 76
+     },
+     {
+      "t": 1.9,
+      "pos": [
+       0,
+       25,
+       110
+      ],
+      "mira": [
+       0,
+       62,
+       -90
+      ],
+      "fov": 76
+     }
+    ],
+    "obturador": 0.55
+   },
+   "mundo": [
+    {
+     "pieza": "chispas",
+     "n": 170,
+     "escala": 3.2,
+     "vel": 2.0,
+     "vida": 0.6,
+     "grosor": 0.028,
+     "gravedad": 2.5,
+     "dir": [
+      0.4,
+      1,
+      0.2
+     ],
+     "sitio": "octava",
+     "canal": "salta"
+    }
+   ],
+   "canales": {
+    "flota": 0,
+    "sol": [
+     [
+      0.6,
+      [
+       150,
+       9
+      ]
+     ],
+     [
+      1.1,
+      [
+       180,
+       3.2
+      ]
+     ]
+    ],
+    "graba": [
+     [
+      0.05,
+      0
+     ],
+     [
+      0.62,
+      1,
+      "recta"
+     ]
+    ],
+    "salta": [
+     [
+      0,
+      1
+     ],
+     [
+      0.6,
+      1
+     ],
+     [
+      0.68,
+      0
+     ]
+    ],
+    "octava": [
+     [
+      0.05,
+      [
+       20.86,
+       176.0,
+       313.5
+      ]
+     ],
+     [
+      0.62,
+      [
+       29.660000000000004,
+       171.8,
+       313.5
+      ],
+      "recta"
+     ]
+    ]
+   },
+   "reloj0": -1.5667,
+   "ruidos": [
+    {
+     "tipo": "viento",
+     "t": 0,
+     "dura": 1.5,
+     "volumen": 0.4
+    },
+    {
+     "tipo": "chispas",
+     "t": 0,
+     "dura": 0.65,
+     "volumen": 0.26
+    },
+    {
+     "tipo": "grabado",
+     "t": 0.02,
+     "dura": 0.6,
+     "volumen": 0.3
+    },
+    {
+     "tipo": "rafaga",
+     "t": 0.5,
+     "dura": 1.25,
+     "volumen": 0.48,
+     "hz": 640,
+     "pico": 0.8
+    },
+    {
+     "tipo": "nave_grave",
+     "t": 0.5,
+     "dura": 1.1,
+     "volumen": 0.3
+    }
+   ]
+  }
+ ]
+}

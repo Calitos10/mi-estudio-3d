@@ -1,8 +1,11 @@
 // Efectos de sonido hechos por código: pasos tras la puerta y pomo. Siempre salen iguales.
 import fs from 'node:fs';
+import { CINE } from './sonidos_cine.mjs';
+import { partitura, sala } from './partitura.mjs';
 const HZ = 48000;
 const azar = z => () => { z = (z + 0x6d2b79f5) >>> 0; let t = Math.imul(z ^ z >>> 15, 1 | z); t ^= t + Math.imul(t ^ t >>> 7, 61 | t); return ((t ^ t >>> 14) >>> 0) / 2147483648 - 1; };
 const recetas = {
+  ...CINE,
   // Golpe grave y roce apagado: se oye a través de la madera.
   paso: r => { let b = 0; return [.38, t => { b += (r() - b) * .045; return Math.sin(2 * Math.PI * (52 * t + 1.1 * (1 - Math.exp(-t * 40)))) * Math.exp(-t * 17) * .8 + b * 1.6 * Math.exp(-t * 13); }]; },
   // Zapato sobre tarima, en la misma habitación.
@@ -64,7 +67,7 @@ export function sonidosDe(plano, t0, voces = []) {
   const s = [];
   if (plano.sonido) s.push({ tipo: plano.sonido, inicio: Math.max(0, t0 - .1), dur: plano.duracion + .2, vol: .10 });
   for (const v of voces) if (v.por === 'interfono') s.push({ tipo: 'interfono', inicio: Math.max(0, v.inicio - .14), dur: v.dur + .26, vol: .20 });
-  for (const x of plano.ruidos ?? []) s.push({ tipo: x.tipo, inicio: t0 + x.t, dur: x.dura ?? .3, vol: x.volumen ?? .3 });
+  for (const x of plano.ruidos ?? []) s.push({ tipo: x.tipo, inicio: t0 + x.t, dur: x.dura ?? .3, vol: x.volumen ?? .3, ...(x.hz && { hz: x.hz }), ...(x.pico && { pico: x.pico }), ...(x.golpe && { golpe: x.golpe }), ...(x.frio && { frio: true }), ...(x.lado !== undefined && { lado: x.lado }), ...(x.eco && { eco: x.eco }) });
   for (const e of plano.efectos ?? []) if (e.tipo === 'planta') s.push({ tipo: e.valor === '-3' ? 'campana' : 'tic', inicio: t0 + e.inicio, dur: .2, vol: e.valor === '-3' ? .16 : .22 }); else if (e.tipo === 'luz' && !e.mudo && e.a < .1 && (e.falla || e.fin - e.inicio < .6)) s.push({ tipo: e.falla ? 'lampara' : 'apagon', inicio: t0 + e.inicio, dur: e.fin - e.inicio, vol: e.falla ? .20 : .42 });
   for (const a of plano.acciones ?? []) if (a.sonido) s.push({ tipo: a.sonido, inicio: t0 + a.inicio, dur: a.fin - a.inicio, vol: .3 });
   for (const e of plano.efectos ?? []) if (e.tipo === 'pies') { const n = e.pasos ?? 4; for (const i of [0, 1]) for (let k = 0; k <= n; k++) { const x = (k + .625 - i * .5) / n; if (x > 0 && x <= 1) s.push({ tipo: 'paso', inicio: t0 + e.inicio + x * (e.fin - e.inicio), dur: .38, vol: .5 }); } }
@@ -76,9 +79,14 @@ export function sonidosDe(plano, t0, voces = []) {
   }
   return s.sort((a, b) => a.inicio - b.inicio);
 }
-export function escribirSonidos(lista, dur, semilla, ruta) {
-  const x = new Float32Array(Math.ceil(dur * HZ));
-  lista.forEach((s, n) => { const [d, f] = recetas[s.tipo](azar(semilla * 1000 + n), s.dur, s), a = Math.round(s.inicio * HZ); for (let i = 0; i < d * HZ && a + i < x.length; i++) x[a + i] += f(i / HZ) * s.vol * Math.min(1, i / 60, (d * HZ - i) / 400); });
-  const h = Buffer.alloc(44); h.write('RIFF', 0); h.writeUInt32LE(36 + x.length * 4, 4); h.write('WAVEfmt ', 8); h.writeUInt32LE(16, 16); h.writeUInt16LE(3, 20); h.writeUInt16LE(1, 22); h.writeUInt32LE(HZ, 24); h.writeUInt32LE(HZ * 4, 28); h.writeUInt16LE(4, 32); h.writeUInt16LE(32, 34); h.write('data', 36); h.writeUInt32LE(x.length * 4, 40);
-  fs.writeFileSync(ruta, Buffer.concat([h, Buffer.from(x.buffer)])); return ruta;
+export const TIPOS = Object.keys(recetas);
+const cabecera = (muestras, canales) => { const h = Buffer.alloc(44), n = muestras * canales * 4; h.write('RIFF', 0); h.writeUInt32LE(36 + n, 4); h.write('WAVEfmt ', 8); h.writeUInt32LE(16, 16); h.writeUInt16LE(3, 20); h.writeUInt16LE(canales, 22); h.writeUInt32LE(HZ, 24); h.writeUInt32LE(HZ * 4 * canales, 28); h.writeUInt16LE(4 * canales, 32); h.writeUInt16LE(32, 34); h.write('data', 36); h.writeUInt32LE(n, 40); return h; };
+// Con música de suspense la banda es estéreo: cada sonido tiene su lado (-1 a 1, o un recorrido [de, a]) y su eco de sala.
+export function escribirSonidos(lista, dur, semilla, ruta, musica) {
+  const N = Math.ceil(dur * HZ), toca = (s, n, pon) => { const [d, f] = recetas[s.tipo](azar(semilla * 1000 + n), s.dur, s), a = Math.round(s.inicio * HZ); for (let i = 0; i < d * HZ && a + i < N; i++) { const x = f(i / HZ) * s.vol * Math.min(1, i / 60, (d * HZ - i) / 400); if (a + i >= 0) pon(a + i, x, i / (d * HZ)); } };
+  if (!musica) { const x = new Float32Array(N); lista.forEach((s, n) => toca(s, n, (i, v) => { x[i] += v; })); fs.writeFileSync(ruta, Buffer.concat([cabecera(N, 1), Buffer.from(x.buffer)])); return ruta; }
+  const [L, R] = partitura(musica, dur, semilla), eL = L.map(x => x * .30), eR = R.map(x => x * .30);
+  lista.forEach((s, n) => { const [a, b] = [s.lado ?? 0].flat().length === 2 ? s.lado : [s.lado ?? 0, s.lado ?? 0], k = s.eco ?? .25; toca(s, n, (i, v, u) => { const p = (a + (b - a) * u + 1) * Math.PI / 4, l = v * Math.cos(p) * 1.19, r = v * Math.sin(p) * 1.19; L[i] += l; R[i] += r; eL[i] += l * k; eR[i] += r * k; }); });
+  const [sL, sR] = sala(eL, eR, musica.sala), x = new Float32Array(N * 2); for (let i = 0; i < N; i++) { x[i * 2] = L[i] + sL[i]; x[i * 2 + 1] = R[i] + sR[i]; }
+  fs.writeFileSync(ruta, Buffer.concat([cabecera(N, 2), Buffer.from(x.buffer)])); return ruta;
 }

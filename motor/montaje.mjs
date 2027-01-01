@@ -14,13 +14,16 @@ const INTERFONO = 'highpass=f=420,highpass=f=420,lowpass=f=3000,lowpass=f=3000,a
 // Altavoz de un móvil: más claro que el interfono. Pasillo: la voz llega de lejos, apagada y con eco.
 const POR = { interfono: INTERFONO, movil: 'highpass=f=330,highpass=f=330,lowpass=f=3800,acompressor=threshold=.05:ratio=4:makeup=3,volume=1.1,', pasillo: 'highpass=f=140,lowpass=f=4200,aecho=.85:.75:37|61|97|143:.34|.27|.20|.13,volume=1.7,' };
 // Ambiente hecho por código (ruido grave y zumbido); baja solo cuando hay voz.
-export function mezclar({ voces, efectos, dur, semilla, vol, dir, fondo = 'tenso', calla = [], bucle }) {
+export function mezclar({ voces, efectos, dur, semilla, vol, dir, fondo = 'tenso', calla = [], bucle, cine }) {
   const bruto = path.join(dir, 'mezcla.wav'), sal = path.join(dir, 'audio.wav');
   const ent = ['-f', 'lavfi', '-i', `anoisesrc=color=brown:seed=${semilla}:r=48000:a=0.5:d=${dur}`, '-f', 'lavfi', '-i', `sine=f=55:r=48000:d=${dur}`];
   voces.forEach(v => ent.push('-i', v.mp3)); if (efectos) ent.push('-i', efectos);
   let f = `[0]lowpass=f=320,volume=${fondo === 'claro' ? .07 : .35}[r];[1]tremolo=f=0.2:d=0.6,volume=${fondo === 'claro' ? 0 : .5}[z];[r][z]amix=2:normalize=0${bucle ? '' : `,afade=t=in:d=0.4,afade=t=out:st=${Math.max(0, dur - .5)}:d=0.5`}${calla.map(([a, b]) => `,volume=0:enable='between(t,${a.toFixed(3)},${b.toFixed(3)})'`).join('')},aformat=channel_layouts=stereo[amb]`;
   if (efectos) f += `;[${voces.length + 2}]aformat=channel_layouts=stereo[ef]`;
-  if (voces.length) {
+  if (cine && efectos) { // música y efectos en estéreo: se apartan un poco cuando habla la voz, y no hay ruido de fondo
+    const e = voces.length; f = `[${e + 2}]aformat=channel_layouts=stereo,highpass=f=28[ef]`;
+    if (e) f += ';' + voces.map((v, i) => `[${i + 2}]aresample=48000,highpass=f=70,acompressor=threshold=.10:ratio=2.6:attack=6:release=120:makeup=1.7,equalizer=f=3200:t=q:w=1.1:g=2.2,aformat=channel_layouts=mono,pan=stereo|c0=c0|c1=c0,atrim=start=${Math.max(0, -v.inicio).toFixed(4)},asetpts=PTS-STARTPTS,adelay=${Math.round(Math.max(0, v.inicio) * 1000)}:all=1[v${i}]`).join(';') + `;${voces.map((_, i) => `[v${i}]`).join('')}amix=${e}:normalize=0,apad=whole_dur=${dur},volume=1.25,asplit[va][vb];[ef][va]sidechaincompress=threshold=0.030:ratio=3.2:attack=25:release=260[eb];[eb][vb]amix=2:normalize=0[m]`; else f += ';[ef]anull[m]';
+  } else if (voces.length) {
     f += ';' + voces.map((v, i) => `[${i + 2}]aresample=48000,${POR[v.por] ?? ''}aformat=channel_layouts=stereo,adelay=${Math.round(v.inicio * 1000)}:all=1[v${i}]`).join(';');
     f += `;${voces.map((_, i) => `[v${i}]`).join('')}amix=${voces.length}:normalize=0,apad=whole_dur=${dur},asplit[va][vb];[amb][va]sidechaincompress=threshold=0.02:ratio=8:attack=40:release=400[ab];[ab][vb]${efectos ? '[ef]amix=3' : 'amix=2'}:normalize=0[m]`;
   } else f += efectos ? ';[amb][ef]amix=2:normalize=0[m]' : ';[amb]anull[m]';

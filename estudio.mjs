@@ -7,6 +7,8 @@ import { energia, habla } from './motor/habla.mjs';
 import { completarPalabras, hayVoz, contarCaracteres, generarVoz, quitarEtiquetas, rutaVoz, sinEtiquetas, tiemposEstimados } from './motor/voz.mjs';
 import { afinar, ajustar, ass, srt, trocear } from './motor/subtitulos.mjs';
 import { dirigir, juzgar, VARIANTES } from './motor/director.mjs';
+import { prepararFrase } from './motor/narracion.mjs';
+import { assPalabras, rotular } from './motor/palabras.mjs';
 import { musicaDe } from './motor/musica.mjs';
 import { CHROME, medirPlanos, muestras, renderizar } from './motor/render.mjs';
 import { escribirSonidos, sonidosDe } from './motor/sonidos.mjs';
@@ -14,11 +16,11 @@ import { comprobar, mezclar, montar } from './motor/montaje.mjs';
 const RAIZ = import.meta.dirname;
 
 export function validar(p) {
-  const ajv = new Ajv({ allErrors: true }), ok = ajv.compile(leerJSON(path.join(RAIZ, 'esquemas/proyecto.schema.json')));
+  const ajv = new Ajv({ allErrors: true, allowUnionTypes: true }), ok = ajv.compile(leerJSON(path.join(RAIZ, 'esquemas/proyecto.schema.json')));
   const e = ok(p) ? [] : quejas(ok.errors, 'proyecto');
   if (!e.length) {
     if (new Set(p.planos.map(x => x.id)).size !== p.planos.length) e.push('Hay planos con el mismo id.');
-    for (const q of p.planos) {
+    for (const q of [...p.planos, { id: 'narracion', dialogos: p.narracion }]) {
       for (const d of q.dialogos ?? []) if (!p.personajes[d.personaje]) e.push(`${q.id}: el personaje "${d.personaje}" no existe.`);
       for (const d of q.dialogos ?? []) {
         if (/[\[\]]/.test(d.texto.replace(/\[[^\[\]]+\]/g, ''))) e.push(`${q.id}: hay un corchete sin cerrar o una etiqueta vacía en "${d.texto}".`);
@@ -50,11 +52,11 @@ export async function crear(nombre, op = {}) {
   if (!/^[a-z0-9-]+$/.test(nombre ?? '')) throw new ErrorEstudio('Indica el nombre de un proyecto de la carpeta proyectos/.');
   const dir = path.join(RAIZ, 'proyectos', nombre), f = path.join(dir, 'proyecto.json');
   const di = op.aviso ?? console.log;
-  if (fs.existsSync(path.join(dir, 'guion.json'))) { planificar(nombre); if (!fs.existsSync(path.join(dir, 'camaras.json'))) di(`AVISO: cámaras sin revisar. Antes conviene: node estudio.mjs revisar ${nombre}`); } // manda el guion: nunca se dibuja un plan viejo
+  if (fs.existsSync(path.join(dir, 'guion.json'))) { planificar(nombre); if (!fs.existsSync(path.join(dir, 'camaras.json')) && leerJSON(f).planos.some(q => !q.canales)) di(`AVISO: cámaras sin revisar. Antes conviene: node estudio.mjs revisar ${nombre}`); } // manda el guion: nunca se dibuja un plan viejo
   if (!fs.existsSync(f)) throw new ErrorEstudio(`No existe proyectos/${nombre}/guion.json ni proyecto.json`);
   const p = validar(leerJSON(f)), cfg = leerJSON(path.join(RAIZ, 'config/config.json')), tam = cfg.formato[p.formato], fps = cfg.fps; hayDeTodo(p); // antes de gastar voz
   for (const x of Object.values(p.personajes)) x.voz ??= cfg.voz.voz_por_defecto;
-  const lineas = p.planos.flatMap(q => q.dialogos ?? []), audioDir = path.join(dir, 'audio');
+  const lineas = [...p.planos.flatMap(q => q.dialogos ?? []), ...(p.narracion ?? [])], audioDir = path.join(dir, 'audio');
   if (!op.sinVoz) {
     if (!/^eleven_v[34]/.test(cfg.voz.modelo) && lineas.some(l => l.texto.includes('['))) throw new ErrorEstudio(`El modelo ${cfg.voz.modelo} leería en alto las etiquetas entre corchetes. Usa eleven_v4.`);
     const n = contarCaracteres(lineas.filter(l => !fs.existsSync(rutaVoz(audioDir, l, p.personajes[l.personaje].voz, cfg.voz).mp3)));
@@ -75,16 +77,23 @@ export async function crear(nombre, op = {}) {
     }
     dur = Math.ceil(dur * fps - 1e-6) / fps; rotulos.push(...(q.rotulos ?? []).map(x => ({ ...x, inicio: t0 + x.inicio, fin: t0 + x.fin }))); planos.push({ ...conActores(q, p, bocas), duracion: dur }); sonidos.push(...sonidosDe({ ...q, duracion: dur }, t0, voces.filter(v => v.inicio >= t0))); t0 += dur;
   }
+  const tmp = path.join(dir, '.temporal'), sal = path.join(dir, 'salida'), karaoke = p.subtitulos && { max_letras_linea: 17, fuente: 'Montserrat ExtraBold', altura: .15, tamano: .045, ...p.subtitulos }; fs.mkdirSync(tmp, { recursive: true }); fs.mkdirSync(sal, { recursive: true });
+  // Narración: va por el reloj del vídeo entero, puede cruzar cortes y no alarga los planos.
+  const dichas = []; for (const d of p.narracion ?? []) {
+    const pj = p.personajes[d.personaje], v = op.sinVoz ? null : generarVoz(audioDir, d, pj.voz, cfg.voz, di); let w;
+    if (v) { completarPalabras(v, cfg.voz); const r = prepararFrase(v, d, tmp); w = r.palabras; voces.push({ mp3: r.mp3, inicio: r.inicio, dur: r.dur }); } else { const e = tiemposEstimados(d.texto); w = trocear(e, 1).flatMap(x => x.texto.split(' ').map(y => ({ ...x, texto: y }))).map(x => ({ ...x, inicio: x.inicio + d.en, fin: x.fin + d.en })); }
+    if (w.at(-1).fin > t0) throw new ErrorEstudio(`La frase "${quitarEtiquetas(d.texto)}" termina en ${w.at(-1).fin.toFixed(2)} s y el vídeo dura ${t0.toFixed(2)} s.`); const u = dichas.at(-1); if (u && u.fin > w[0].inicio) throw new ErrorEstudio(`La frase "${quitarEtiquetas(d.texto)}" pisa a la anterior: empieza en ${w[0].inicio.toFixed(2)} s y la otra acaba en ${u.fin.toFixed(2)} s.`); dichas.push(...w);
+  }
+  const grupos = karaoke && rotular(dichas, karaoke, t0); subs.push(...(grupos ?? rotular(dichas, { max_letras_linea: cfg.subtitulos.max_letras_linea, cifras: false }, t0)).map(g => ({ texto: g.texto.replace('\n', ' '), inicio: g.inicio, fin: g.fin, color: '#ffffff', grupo: g })));
   const est = p.categoria && leerJSON(path.join(RAIZ, 'motor/estilos.json'))[p.categoria]; let tq = 0; const calla = planos.flatMap(q => { const a = tq; tq += q.duracion; return q.silencio ? [[a, tq]] : []; });
-  if (est?.musica) sonidos.push(...musicaDe(est.musica, t0, p.semilla, calla));
+  if (est?.musica && !p.partitura) sonidos.push(...musicaDe(est.musica, t0, p.semilla, calla));
   if (p.bucle && subs[0]?.inicio < .5) subs[0].inicio = 0; // al repetirse, el texto está desde el primer fotograma
-  const listos = ajustar(subs.sort((a, b) => a.inicio - b.inicio), t0), tmp = path.join(dir, '.temporal'), sal = path.join(dir, 'salida');
-  fs.mkdirSync(tmp, { recursive: true }); fs.mkdirSync(sal, { recursive: true });
+  const listos = ajustar(subs.sort((a, b) => a.inicio - b.inicio), t0);
   const r = await renderizar({ planos, tam, fps, semilla: p.semilla, cache: path.join(RAIZ, '.cache/planos'), aviso: di });
   di(`Imagen: ${r.hechos} trozos nuevos, ${r.reutilizados} reutilizados.`);
   const base = path.join(sal, op.sinVoz ? `${nombre}-borrador-sin-voz` : nombre), ruta = path.join(tmp, 'subtitulos.ass');
-  fs.writeFileSync(ruta, ass(listos, tam, cfg.subtitulos, rotulos)); fs.writeFileSync(base + '.srt', srt(listos, cfg.subtitulos.max_letras_linea));
-  montar({ trozos: r.trozos, audio: mezclar({ voces, efectos: sonidos.length ? escribirSonidos(sonidos, t0, p.semilla, path.join(tmp, 'efectos.wav')) : null, dur: t0, semilla: p.semilla, vol: cfg.volumen, dir: tmp, fondo: est?.fondo, calla, bucle: p.bucle }), ass: ruta, dir: tmp, salida: base + '.mp4', dur: t0, titulo: p.titulo });
+  fs.writeFileSync(ruta, grupos ? assPalabras(grupos, tam, karaoke) : ass(listos, tam, cfg.subtitulos, rotulos)); fs.writeFileSync(base + '.srt', srt(listos, cfg.subtitulos.max_letras_linea));
+  montar({ trozos: r.trozos, audio: mezclar({ voces, efectos: sonidos.length || p.partitura ? escribirSonidos(sonidos, t0, p.semilla, path.join(tmp, 'efectos.wav'), p.partitura) : null, cine: !!p.partitura, dur: t0, semilla: p.semilla, vol: cfg.volumen, dir: tmp, fondo: est?.fondo, calla, bucle: p.bucle }), ass: ruta, dir: tmp, salida: base + '.mp4', dur: t0, titulo: p.titulo });
   ejecutar('ffmpeg', ['-v', 'error', '-y', '-ss', String(listos.length ? (listos[0].inicio + listos[0].fin) / 2 : t0 / 2), '-i', base + '.mp4', '-frames:v', '1', '-update', '1', base + '-portada.png']);
   if (p.portada) { // un fotograma elegido, sin subtítulos, sacado del vídeo ya dibujado
     const i = planos.findIndex(q => q.id === p.portada.plano); if (i < 0) throw new ErrorEstudio(`La portada pide el plano "${p.portada.plano}", que no existe.`); const lista = path.join(tmp, 'lista.txt'), en = planos.slice(0, i).reduce((s, q) => s + q.duracion, 0) + p.portada.t;
@@ -112,12 +121,12 @@ export function planificar(nombre, elegido) {
 }
 // Graba solo las voces, para conocer su duración antes de colocar las cámaras.
 export function voces(nombre, di = console.log) {
-  const { dir, g } = leerGuion(nombre), cfg = leerJSON(path.join(RAIZ, 'config/config.json')), l = g.escenas.flatMap(s => s.dialogos ?? []); planificar(nombre);
+  const { dir, g } = leerGuion(nombre), cfg = leerJSON(path.join(RAIZ, 'config/config.json')), l = [...g.escenas.flatMap(s => s.dialogos ?? []), ...(g.narracion ?? [])]; planificar(nombre);
   if (contarCaracteres(l) > cfg.voz.limite_caracteres) throw new ErrorEstudio(`El guion supera ${cfg.voz.limite_caracteres} caracteres.`); di(`Voz: ${contarCaracteres(l)} caracteres en total.`); for (const d of l) generarVoz(path.join(dir, 'audio'), d, g.personajes[d.personaje].voz ?? cfg.voz.voz_por_defecto, cfg.voz, di);
 }
 // Mide cada plano y, si algo sale cortado, tapado o a oscuras, prueba otras cámaras y se queda con la mejor.
 export async function revisar(nombre, solo = [], di = console.log) {
-  const fc = path.join(leerGuion(nombre).dir, 'camaras.json'), antes = solo.length && fs.existsSync(fc) ? leerJSON(fc) : {}, mejor = {}, elegidas = { ...antes.variantes }, centros = { ...antes.centros }, toca = id => !solo.length || solo.includes(id); 
+  const fc = path.join(leerGuion(nombre).dir, 'camaras.json'), antes = solo.length && fs.existsSync(fc) ? leerJSON(fc) : {}, mejor = {}, elegidas = { ...antes.variantes }, centros = { ...antes.centros }, toca = id => !solo.length || solo.includes(id);
   const mide = q => medirPlanos({ planos: q.map(x => conActores(x, p, {})), semilla: p.semilla }); let { p } = planificar(nombre, { variantes: Object.fromEntries(Object.entries(elegidas).filter(([id]) => !toca(id))) }), faltan = p.planos.map(q => q.id).filter(toca); if (!faltan.length) throw new ErrorEstudio(`No existe el plano ${solo.join(', ')}.`); const suyos = p.planos.filter(q => toca(q.id));
   (await mide(suyos)).forEach((m, i) => { const c = centros[suyos[i].id] = {}; for (const a of m[0].actores) c[a.personaje] = [0, 1, 2].map(k => m.reduce((s, x) => s + x.actores.find(b => b.personaje === a.personaje).centro[k], 0) / m.length); });
   for (let v = 0; v < VARIANTES && faltan.length; v++) {

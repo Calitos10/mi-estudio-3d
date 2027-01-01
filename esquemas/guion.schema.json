@@ -100,7 +100,8 @@
        "detalle",
        "cenital",
        "ojos",
-       "negro"
+       "negro",
+       "mundo"
       ]
      },
      "a": {
@@ -623,6 +624,77 @@
        }
       },
       "description": "Luces de más para las caras de este plano"
+     },
+     "canales": {
+      "type": "object",
+      "description": "Mundos: cómo cambia cada cosa durante el plano",
+      "additionalProperties": {
+       "description": "Número fijo, punto [x, y, z] o claves [[t, valor], ...] con \"recta\", \"acelera\" o \"frena\" como tercer dato",
+       "type": [
+        "number",
+        "array"
+       ]
+      }
+     },
+     "ancla": {
+      "type": "array",
+      "items": {
+       "type": "number"
+      },
+      "minItems": 3,
+      "maxItems": 3,
+      "description": "Mundos: dónde está, en unidades del mundo, lo que se ve a escala de persona"
+     },
+     "mundo": {
+      "type": "array",
+      "description": "Mundos: piezas que se añaden solo en este plano",
+      "items": {
+       "type": "object",
+       "required": [
+        "pieza"
+       ],
+       "properties": {
+        "pieza": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "sin": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "Mundos: piezas que se quitan en este plano"
+     },
+     "protagonista": {
+      "type": "object"
+     },
+     "durmientes": {
+      "type": "object"
+     },
+     "cols": {
+      "type": "array",
+      "items": {
+       "type": "number"
+      }
+     },
+     "baranda": {
+      "type": "boolean"
+     },
+     "reloj0": {
+      "type": "number"
+     },
+     "camara": {
+      "type": "object",
+      "description": "Mundos: fov, claves, desenfoque, obturador..."
+     },
+     "actores": {
+      "type": "array",
+      "description": "Mundos: quién sale y cómo"
+     },
+     "acabado": {
+      "type": "object"
      }
     }
    }
@@ -644,6 +716,134 @@
     },
     "t": {
      "type": "number"
+    }
+   }
+  },
+  "narracion": {
+   "type": "array",
+   "description": "Voz en off en segundos del vídeo entero: puede cruzar cortes y no alarga los planos",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "personaje",
+     "texto",
+     "en"
+    ],
+    "properties": {
+     "personaje": {
+      "type": "string"
+     },
+     "texto": {
+      "type": "string",
+      "minLength": 1
+     },
+     "en": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Segundo del vídeo en que empieza la primera palabra"
+     },
+     "ritmo": {
+      "type": "number",
+      "minimum": 0.8,
+      "maximum": 1.35,
+      "description": "1: como se grabó; 1.1: un poco más deprisa"
+     },
+     "pausa": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Pausa más larga permitida dentro de la frase"
+     }
+    }
+   }
+  },
+  "subtitulos": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "estilo"
+   ],
+   "properties": {
+    "estilo": {
+     "enum": [
+      "palabras"
+     ],
+     "description": "Palabra por palabra: blanca la que suena, gris claro las anteriores"
+    },
+    "fuente": {
+     "type": "string"
+    },
+    "altura": {
+     "type": "number"
+    },
+    "tamano": {
+     "type": "number"
+    },
+    "max_letras_linea": {
+     "type": "integer"
+    },
+    "lineas": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 2
+    },
+    "cifras": {
+     "type": "boolean"
+    }
+   }
+  },
+  "partitura": {
+   "type": "object",
+   "additionalProperties": false,
+   "description": "Música de suspense hecha por código",
+   "properties": {
+    "tempo": {
+     "type": "number"
+    },
+    "tono": {
+     "type": "number"
+    },
+    "acordes": {
+     "type": "array",
+     "items": {
+      "type": "array",
+      "items": {
+       "type": "number"
+      }
+     }
+    },
+    "compases": {
+     "type": "number"
+    },
+    "intensidad": {
+     "type": "array",
+     "items": {
+      "type": "array",
+      "items": {
+       "type": "number"
+      }
+     }
+    },
+    "callar": {
+     "type": "array",
+     "items": {
+      "type": "array",
+      "items": {
+       "type": "number"
+      }
+     }
+    },
+    "golpes": {
+     "type": "array"
+    },
+    "volumen": {
+     "type": "number"
+    },
+    "bucle": {
+     "type": "boolean"
+    },
+    "sala": {
+     "type": "object"
     }
    }
   }

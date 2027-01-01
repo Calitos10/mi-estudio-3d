@@ -4,7 +4,12 @@ import path from 'node:path';
 import { ErrorEstudio, leerJSON } from './util.mjs';
 const RAIZ = path.resolve(import.meta.dirname, '..'), G = Math.PI / 180;
 const mas = (a, b, k = 1) => a.map((x, i) => x + b[i] * k), menos = (a, b) => a.map((x, i) => x - b[i]), largo = a => Math.hypot(...a), uno = a => { const l = largo(a) || 1; return a.map(x => x / l); }, gira = ([x, y, z], g) => [x * Math.cos(g) + z * Math.sin(g), y, -x * Math.sin(g) + z * Math.cos(g)], red = a => a.map(x => Math.round(x * 1000) / 1000);
-export const PLANOS = ['general', 'primer', 'muycerca', 'hombro', 'detalle', 'cenital', 'ojos', 'negro'];
+export const PLANOS = ['general', 'primer', 'muycerca', 'hombro', 'detalle', 'cenital', 'ojos', 'negro', 'mundo'];
+// Plano de un mundo grande (escenario con "mundo"): la cámara y los canales vienen ya escritos en el guion.
+function planoMundo({ plano, dura, escenario, camara, altura_subtitulos, ...s }, i, g, decorado) {
+  const n = escenario ?? g.escenario, e = decorado(n); if (!e.mundo) throw new ErrorEstudio(`Escena ${i + 1}: el escenario "${n}" no es un mundo. Usa un plano normal.`); if (!dura || !camara) throw new ErrorEstudio(`Escena ${i + 1}: un plano de mundo necesita "dura" y "camara".`);
+  return { id: `p${String(i + 1).padStart(2, '0')}`, escenario: n, duracion: Math.round(dura * 30) / 30, camara, ...s };
+}
 export const VARIANTES = 5; // formas distintas de rodar cada plano, para que el revisor elija
 
 export function dirigir(g, { duracionVoz, variantes = {}, centros = {} }) {
@@ -13,6 +18,7 @@ export function dirigir(g, { duracionVoz, variantes = {}, centros = {} }) {
   const modelos = Object.fromEntries(Object.entries(g.personajes).filter(([, p]) => p.modelo).map(([n, p]) => [n, leerJSON(path.join(RAIZ, 'biblioteca/personajes', p.modelo, 'personaje.json'))]));
   const donde = {}, visibles = {}, estado = {}; let generalN = 0, amb = null, movil = null, marca = null;
   const planos = g.escenas.map((s0, i) => {
+    if (s0.plano === 'mundo') return planoMundo(s0, i, g, decorado);
     const s = s0.plano === 'cenital' ? { ...s0, plano: 'detalle', detalle: s0.detalle ?? 'cenital', con_gente: true } : s0;
     const id = `p${String(i + 1).padStart(2, '0')}`, nomEsc = s.escenario ?? g.escenario, e = decorado(nomEsc), falla = m => { throw new ErrorEstudio(`Escena ${i + 1} (${id}): ${m}`); };
     if (!PLANOS.includes(s.plano)) falla(`no conozco el plano "${s.plano}". Hay: ${PLANOS.join(', ')}.`);
@@ -94,7 +100,7 @@ export function dirigir(g, { duracionVoz, variantes = {}, centros = {} }) {
       camara: { fov, pulso: s.pulso ?? est.pulso, desenfoque: est.desenfoque * (s.plano === 'detalle' ? 1.3 : s.plano === 'general' ? .6 : 1) * (s.fotones ? .3 : 1) * (typeof s.nitido === 'number' ? s.nitido : s.nitido ? .45 : 1), claves }, luces, ...(gente && { actores }), ...(acciones.length && { acciones }), ...(s.efectos && { efectos: s.efectos }), ...(Object.keys(ambiente).length && { ambiente }), ...(s.rayos && { rayos: s.rayos }), ...(s.fotones && { fotones: s.fotones }), ...(s.ruidos && { ruidos: s.ruidos }), ...(s.plano === 'general' && { conjunto: true }), ...(objetos.length && { objetos }), ...(marca0 && { planta: marca0 }), ...(s.rotulos && { rotulos: s.rotulos }), ...(dialogos.length && { dialogos }) };
   });
   const personajes = Object.fromEntries(Object.entries(g.personajes).map(([n, { sitio, accesorio, fondo, oscuro, manta, sin_reflejo, ...p }]) => [n, p]));
-  return { titulo: g.titulo, formato: g.formato ?? '9:16', semilla: g.semilla ?? 1, uso: g.uso ?? 'personal', categoria: g.categoria, ...(g.publicacion && { publicacion: g.publicacion }), ...(g.portada && { portada: g.portada }), ...(g.bucle && { bucle: true }), personajes, planos };
+  return { titulo: g.titulo, formato: g.formato ?? '9:16', semilla: g.semilla ?? 1, uso: g.uso ?? 'personal', categoria: g.categoria, ...(g.publicacion && { publicacion: g.publicacion }), ...(g.portada && { portada: g.portada }), ...(g.bucle && { bucle: true }), ...(g.narracion && { narracion: g.narracion }), ...(g.subtitulos && { subtitulos: g.subtitulos }), ...(g.partitura && { partitura: g.partitura }), personajes, planos };
 }
 
 // Nota de un plano según lo que se ve: 0 perfecto. Devuelve también los motivos.

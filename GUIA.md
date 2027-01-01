@@ -45,6 +45,18 @@ Vapor: `humos` en `escenario`, con el punto y la altura.
 
 En la lista van también los `sitios` (dónde se sienta o está cada personaje), los `detalles` (objetos para primeros planos) y los planos `generales`. Hace falta fondo largo en las direcciones de cámara: otra habitación, una ventana.
 
+## Mundos grandes (naves, ciudades, espacio, mar)
+Ejemplo completo: `proyectos/la-nave-de-las-capsulas/guion.json`. Un escenario con lista `mundo` se dibuja con las piezas de `motor/mundo/` en vez de un decorado horneado: `nave-ciudad`, `nave-capsulas`, `nave-espacio`, `planeta-agua` y `planeta-fondo`.
+- Escena: `"plano": "mundo"`, `escenario`, `dura` exacta y `camara` (`fov`, `claves` con `t`, `pos` y `mira`, y si hace falta `inclina`, `desenfoque` y `obturador`, que es el rastro de movimiento). Para que la cámara ya venga en marcha en el corte, pon una clave antes de 0 y otra después del final.
+- `canales`: todo lo que cambia. Un número, o claves `[[segundo, valor, "recta|acelera|frena"]]`. La primera línea de cada archivo de `motor/mundo/` dice los suyos: `alas`, `motores` (0 a 9), `energia`, `hora`, `sol`, `ocupadas`, `frio`, `escarcha`, `tapas`, `graba`, `destello`...
+- `mundo` en la escena añade piezas solo ahí (azotea, trabajador, letreros, chispas, nubes). `ancla` dice dónde están, en unidades del exterior (1 unidad = 9 m), los personajes con `cerca: true`.
+- Voz en off: `narracion`, con `texto`, `en` (segundo del vídeo en que empieza la primera palabra), `ritmo` y `pausa` (pausa más larga que se permite). Puede cruzar cortes. Si dos frases se pisan o la última se sale, avisa.
+- `"subtitulos": {"estilo": "palabras"}`: palabra por palabra, blanca la que suena y gris las anteriores. Las cantidades salen en cifras (100.000).
+- `partitura`: música con `intensidad` por segundos, `golpes` y silencios (`callar`). Con partitura, la mezcla es estéreo y la música baja sola cuando hay voz.
+- Ruidos nuevos en `motor/sonidos_cine.mjs`. Admiten `lado` (de -1 a 1), `eco`, `hz` y empezar antes del corte (`t` negativo).
+- Modelos: `fabricas/objetos/nave.py`, `capsula.py` y `enseres.py`. Solo hay que volver a pasarlos si cambia la forma.
+- `revisar` no sirve para estos planos: míralos con `node estudio.mjs mirar <nombre>`.
+
 ## Caché
 Los trozos dibujados se guardan en `.cache/planos` (máximo 3 GB; se borra lo más antiguo). Cambiar un guion redibuja solo los planos tocados; cambiar el motor o un decorado, todo lo que lo use. La caché no va al repositorio: en una sesión nueva se dibuja todo otra vez.
 
