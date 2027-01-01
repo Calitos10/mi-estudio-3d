@@ -59,7 +59,9 @@ export function generarVoz(carpeta, linea, voz, cfg, aviso = () => { }) {
       fs.writeFileSync(prueba, Buffer.from(d.audio_base64, 'base64'));
       if (cfg.revision) { // eleven_v4 puede repetir o añadir palabras: se transcribe y se compara
         const oida = pedir(`${base}/v1/speech-to-text`, [`form-string = "model_id=${cfg.revision}"`, 'form-string = "language_code=es"', 'form-string = "tag_audio_events=false"', `form = ${JSON.stringify(`file=@"${prueba}"`)}`]); oido = oida.text ?? ''; palabras = lasPalabras(oida);
-        if (normalizar(oido) !== normalizar(linea.texto)) { aviso(`Toma ${i + 1} descartada: se oye "${oido}".`); continue; }
+        if (normalizar(oido) !== normalizar(linea.texto)) { // se guarda: a veces basta con recortar la parte buena, sin pagar otra toma
+          const g = path.join(carpeta, '..', '.temporal', 'descartes'), n = path.join(g, `${path.basename(r.mp3, '.mp3')}-${i + 1}`); fs.mkdirSync(g, { recursive: true }); fs.copyFileSync(prueba, n + '.mp3'); fs.writeFileSync(n + '.json', JSON.stringify({ texto: linea.texto, letras: d.alignment.characters, inicio: d.alignment.character_start_times_seconds, fin: d.alignment.character_end_times_seconds, palabras }));
+          aviso(`Toma ${i + 1} descartada: se oye "${oido}".`); continue; }
         aviso(`Toma ${i + 1} correcta: se oye "${oido}".`);
       }
       const tiempos = { texto: linea.texto, letras: d.alignment.characters, inicio: d.alignment.character_start_times_seconds, fin: d.alignment.character_end_times_seconds, palabras };
