@@ -9,7 +9,14 @@
 - **Fase 5:** aprobada (`el-ultimo-donut`, comedia de 32 s).
 - **Fase 6:** aprobada (`anuncio-cafe-lunes` y `por-que-el-cielo-es-azul`).
 - **Fase 7:** aprobada. `PLAN.md` está completo.
-- **Rama:** todo está en `main`.
+- **Rama:** lo aprobado está en `main`. «La nave de las 100.000 cápsulas» está en `claude/serene-brown-w32ctg`, pendiente de aprobación.
+
+## Vídeo «La nave de las 100.000 cápsulas» (pendiente de aprobación)
+- `proyectos/la-nave-de-las-capsulas`: 42,0 s, 15 escenas en 20 tomas, narrador Ricky con el guion cerrado del usuario. Dibujar entero desde cero: unos 16 min.
+- Nuevo en el motor: planos `mundo` con cámara y canales (`motor/mundo/`), voz en off por segundos (`narracion`), subtítulos palabra por palabra, sonidos de cine en estéreo y partitura. Explicado en `GUIA.md`.
+- Modelos propios: nave, cápsula con 15 variantes de luz horneada, azotea, letreros, equipo del técnico y arcos. Personajes nuevos: Alba (sudadera rosa), Hugo (sudadera verde) y el técnico.
+- Comprobado: 1260 fotogramas a 1080x1920 y 30 por segundo, volumen y pico en norma, transcripción de la mezcla final igual al guion, nueve motores, siete marcas y la octava solo al final, TÚ, ELSA, LA PUNTA y LA SALIDA bien escritos, sin fotogramas negros y último fotograma encajado con el primero. `npm test`: 36 de 36.
+- Límites: nadie ha oído la mezcla, solo está medida y transcrita. El desenfoque de movimiento es de cámara: los objetos que se mueven solos no dejan rastro. Alba, Hugo y el técnico están exportados con menos detalle (paso .16); para primeros planos de cara habría que usar `--paso .08`.
 
 ## Siguiente paso
 Vídeos nuevos a partir de la idea del usuario, según `GUIA.md`. Primero el guion, y esperar su aprobación antes de gastar voz.
