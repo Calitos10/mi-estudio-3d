@@ -47,4 +47,5 @@
 | Voces de `proyectos/cuatro-platos/audio` | ElevenLabs, plan Starter: Marina (Nora), Diego (Leo), Tete (Amparo) y Ricky (Tomás) | Unos 665 caracteres, con dos tomas repetidas |
 | Escenario `ciudad`, `motor/ciudad.js` y `biblioteca/objetos/` fachada-*, esquina-*, cornisa, ventana-404, azotea-404, farola, semaforo, viaducto, vagon, estacion y deposito | Creados por código: `fabricas/escenarios/piezas_ciudad.py` y `motor/ciudad.js` | Propio |
 | Personaje `paco`, escenario `pradera`, `biblioteca/objetos/cumple-*`, `motor/paco.js` y `motor/pradera.js` | Creados por código: `fabricas/cumple/` y el motor | Propio |
-| Sonidos de pradera y noche | Propios, hechos por código | `el-cumple-de-paco` |
+| Vals torpe (melodía original, estilo `cumple`) y sonidos de pradera, noche, matasuegras, arrastre, madera, soplido, estallido, plof, lápiz, goma y soplo | Propios, hechos por código | `el-cumple-de-paco` |
+| Voces de `proyectos/el-cumple-de-paco` | ElevenLabs, plan Starter: Ricky | 1.147 caracteres, sin tomas repetidas |
