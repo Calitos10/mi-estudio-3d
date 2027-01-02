@@ -12,10 +12,13 @@
 - **Rama:** `claude/happy-franklin-7pi6on` reúne `claude/zealous-hypatia-ah49a5`, `claude/admiring-cray-vhfi7i` y `fase-1-cadena-minima`. `main` sigue en «3:07»; no tocarla sin permiso.
 
 ## Siguiente paso
-Vídeo `el-velorio` (terror en un velorio, 102,7 s, 23 planos en 33 cortes), en la rama `claude/el-velorio`: paso 1 aprobado; paso 2 entregado (sala, abuela, asistentes y un fotograma por corte en `proyectos/el-velorio/diseno/`), a la espera del visto bueno. 0 caracteres de voz gastados. Encargo y decisiones en `proyectos/el-velorio/prompt.md`; frases en `voz.json`.
-- Hecho: escenario `sala-velorio`, personajes `abuela`, `comadre`, `vecina` y `compadre` (con versión `-ligero`), retrato del abuelo, `motor/velorio.js` (llamas, agua, reloj, tapa, vidrio, rosarios, cinta) y `motor/reunion.mjs` (posturas de grupo). 40 pruebas bien.
-- Falta para el paso 3: voces, murmullo del rosario, sonidos (crepitar, madera, toc, agua, tictac al revés), voz apagada del abuelo, subtítulos en cursiva con nombre debajo, dibujo completo, SRT, portada y texto de publicación.
-- Aprendido: un personaje completo cuesta hasta 1,5 s por fotograma. Para grupos hacen falta versiones ligeras (12 personas: de 21,6 a unos 6 s), y el reflejo del suelo casi dobla el tiempo.
+Vídeo `el-velorio` (terror en un velorio, 106,6 s, 23 planos en 33 cortes), en la rama `claude/el-velorio`: pasos 1 y 2 aprobados; paso 3 (voces, sonido, dibujo definitivo y revisión) en marcha. Encargo y decisiones en `proyectos/el-velorio/prompt.md`. Se rehace con `node estudio.mjs crear el-velorio`, sin gastar voz.
+- Voz gastada: 2.531 caracteres de los 3.500 autorizados (2.173 del guion, 50 de una toma repetida y 308 del avemaría de fondo). Tony, Azu y Aurelio.
+- Dura 106,6 s en vez de 103 porque las frases, a buen ritmo, no cabían en menos.
+- En la biblioteca: escenario `sala-velorio`; personajes `abuela`, `comadre`, `vecina` y `compadre` (con versión `-ligero`); objeto `reloj-pendulo`; `motor/velorio.js` (llamas, agua, reloj, tapa, vidrio, rosarios, cinta) y `motor/reunion.mjs` (posturas de grupo).
+- Nuevo en el motor: `pistas`, `mezcla`, doce sonidos, voz tras la madera, subtítulos en cursiva con nombre, `altura_palabras`, `salta`, `boca`, portada con escena propia y orden `sonido`.
+- Sonido medido y transcrito, sin escuchar.
+- Aprendido: un personaje completo cuesta hasta 1,5 s por fotograma; para grupos hacen falta versiones ligeras (12 personas: de 21,6 a unos 6 s). Antes del dibujo largo conviene un borrador pequeño con los subtítulos puestos: descubrió textos encima de la esfera, del retrato y de la cara.
 
 ## Vídeo «ventana-404»
 Vídeo `ventana-404` (ciudad de noche, 53,6 s, 11 planos): los tres pasos hechos y entregado; a la espera de la opinión del usuario. Encargo en `prompt.md`; frases en `voz.json`; se rehace con `node estudio.mjs crear ventana-404` (unos 32 min, sin gastar voz).

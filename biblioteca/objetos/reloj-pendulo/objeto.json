@@ -1,0 +1,18 @@
+{
+ "nombre": "reloj-pendulo",
+ "agujas": "Las agujas, el péndulo y la hora los pone y mueve motor/velorio.js (crearReloj) con velorio.reloj { pos, giro } en el escenario y { hora, para, atras, quieto } en el guion",
+ "origen": "Creado por código: fabricas/escenarios/decorado.py reloj-pendulo.json",
+ "licencia": "Propio",
+ "modelo": "modelo.glb",
+ "capas": [
+  "velas",
+  "luna"
+ ],
+ "pases": {
+  "cuerpo": {
+   "velas": "velas-cuerpo.exr",
+   "luna": "luna-cuerpo.exr"
+  }
+ },
+ "piezas": {}
+}

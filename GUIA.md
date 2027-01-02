@@ -63,6 +63,14 @@ Espacio y cámara libre (ejemplo: `proyectos/capsula-666`):
   - `grupo` sienta a los asistentes: `pose` (atenta, reza, quieta, dormida, alzada, vuelta), `cambios: [{ t, pose, dura, quien }]` para que todos hagan algo a la vez, `quien` o `menos` para elegir, `cerca` para los que salen de cerca (modelo completo; el resto usa el ligero), `actua` para mandar en uno solo y `tu` para ver tus propias manos en primera persona. Los nombres y las sillas están en `velorio.gente` de `escenario.json`.
   - `velorio` mueve los objetos: `llamas { inclina, fuerza }`, `vaso { fino, tiembla }`, `reloj { hora, para, atras, quieto }`, `respira { alto, periodo, luz, base }` (la tapa), `ventanita { vela, toques, vaho, reflejo }` y `rebobina { inicio, texto, negro }`. Los valores que cambian se escriben `[{ t, v }]`.
   - Personaje nuevo para un grupo: se exporta con `--paso .08` y se aligera con `python fabricas/personajes/aligerar.py <carpeta> <carpeta>-ligero`. `--pieza rebozo` rehace solo esa pieza (unos 15 s).
+  - El reloj está también suelto en `biblioteca/objetos/reloj-pendulo`. En la sala va como pieza `reloj_pendulo` más `velorio.reloj { pos, giro }` en el escenario, que pone agujas y péndulo.
+  - `boca` (1 a 6, en `actua` o en el personaje) da luz dentro de la boca en escenas oscuras, para que al hablar no sea un agujero negro.
+- Sonido y voz por frase o entre planos:
+  - `pistas: [{ tipo, de: ["p04", 0], a: ["p14", 2.8], vol }]`: un sonido continuo que pasa de un plano a otro (tictac, velas, rosario…). `mezcla` cambia el fondo de un plano.
+  - Ruidos del velorio: tictac, tictac_reves, velas, crujido, toc, agua_tiembla, soplo, tela, caen, aliento, vaho y cinta. Son propios, hechos por código.
+  - `por: "madera"` en una frase la hace sonar encerrada dentro del ataúd. `salta: 1.2` quita el silencio con que empieza una toma.
+  - `subtitulos.cursiva` pone en cursiva a los personajes, con su nombre debajo; `altura_palabras` mueve el texto en un plano para no tapar una cara. `node estudio.mjs sonido <proyecto>` mezcla el sonido y los subtítulos sin dibujar.
+- `portada: { plano, t }` usa un fotograma del vídeo; `portada: { escena: { … } }` compone una imagen aparte, con una escena `libre`.
 
 ## Caché
 Los trozos dibujados se guardan en `.cache/planos` (máximo 3 GB; se borra lo más antiguo). Cambiar un guion redibuja solo los planos tocados; cambiar el motor o un decorado, todo lo que lo use. La caché no va al repositorio: en una sesión nueva se dibuja todo otra vez.

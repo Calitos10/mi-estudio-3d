@@ -1,0 +1,79 @@
+{
+ "capas": [
+  "velas",
+  "luna"
+ ],
+ "mapas": {
+  "cuerpo": 900
+ },
+ "mundo": {
+  "luna": "#0a1430"
+ },
+ "vista": {
+  "pos": [
+   0.9,
+   0.25,
+   2.4
+  ],
+  "mira": [
+   0,
+   0,
+   0
+  ],
+  "fov": 32,
+  "exposicion": 0.3,
+  "tam": [
+   540,
+   800
+  ]
+ },
+ "piezas": [
+  {
+   "pieza": "reloj_pendulo",
+   "grupo": "cuerpo"
+  }
+ ],
+ "luces": [
+  {
+   "tipo": "AREA",
+   "capa": "velas",
+   "pos": [
+    -1.1,
+    -0.2,
+    1.5
+   ],
+   "hacia": [
+    0,
+    0,
+    0
+   ],
+   "ancho": 0.5,
+   "alto": 0.5,
+   "fuerza": 26,
+   "color": "#ffb469"
+  },
+  {
+   "tipo": "AREA",
+   "capa": "luna",
+   "pos": [
+    1.6,
+    1.2,
+    1.6
+   ],
+   "hacia": [
+    0,
+    0,
+    0
+   ],
+   "ancho": 1,
+   "alto": 1,
+   "fuerza": 22,
+   "color": "#a9bdf0"
+  }
+ ],
+ "escenario": {
+  "nombre": "reloj-pendulo",
+  "agujas": "Las agujas, el péndulo y la hora los pone y mueve motor/velorio.js (crearReloj) con velorio.reloj { pos, giro } en el escenario y { hora, para, atras, quieto } en el guion"
+ },
+ "objeto": true
+}
