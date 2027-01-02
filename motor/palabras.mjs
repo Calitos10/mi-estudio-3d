@@ -22,17 +22,18 @@ export function palabrasDe(t, exactas, cifras = {}) {
   if (exactas?.length === l.length) l = l.map((w, i) => ({ ...w, inicio: exactas[i].inicio, fin: exactas[i].fin }));
   return l;
 }
+const juntos = (a, b) => a[0].quien === b[0].quien && a[0].altura === b[0].altura;
 // Grupos de una o dos líneas; se corta al acabar la frase y, si ya hay bastante, en las comas.
 export function agrupar(l, max = 19) {
   const r = []; let g = null;
   for (const w of l) {
     const u = g?.at(-1), cabe = g && partir([...g, w], max).length <= 2;
-    if (!g || /[.!?…:]["»]?$/.test(u.texto) || (/,$/.test(u.texto) && g.length > 2) || !cabe || w.inicio - u.fin > .9) r.push(g = []); g.push(w);
+    if (!g || /[.!?…:]["»]?$/.test(u.texto) || (/,$/.test(u.texto) && g.length > 2) || !cabe || w.inicio - u.fin > .9 || w.quien !== u.quien || w.altura !== u.altura) r.push(g = []); g.push(w);
   }
   // Una palabra sola al final de la frase se lleva a sus vecinas.
-  for (let i = 1; i < r.length; i++) { const a = r[i - 1], b = r[i]; if (b.length > 1 || /[.!?…:,]["»]?$/.test(a.at(-1).texto)) continue; while (a.length > 3 && b.length < 3) b.unshift(a.pop()); }
+  for (let i = 1; i < r.length; i++) { const a = r[i - 1], b = r[i]; if (b.length > 1 || !juntos(a, b) || /[.!?…:,]["»]?$/.test(a.at(-1).texto)) continue; while (a.length > 3 && b.length < 3) b.unshift(a.pop()); }
   // Un grupo no acaba en «una», «en», «hasta»...: esas palabras pasan al siguiente si caben en sus dos líneas.
-  for (let i = 1; i < r.length; i++) { const a = r[i - 1], b = r[i]; while (a.length > 2 && FLOJAS.has(limpia(a.at(-1).texto)) && !/[.!?…:,]["»]?$/.test(a.at(-1).texto) && partir([a.at(-1), ...b], max).length <= 2) b.unshift(a.pop()); }
+  for (let i = 1; i < r.length; i++) { const a = r[i - 1], b = r[i]; while (juntos(a, b) && a.length > 2 && FLOJAS.has(limpia(a.at(-1).texto)) && !/[.!?…:,]["»]?$/.test(a.at(-1).texto) && partir([a.at(-1), ...b], max).length <= 2) b.unshift(a.pop()); }
   return r;
 }
 const FLOJAS = new Set('a al ante con de del desde e el en hasta la las lo los me mi ni no o para pero por que se sin su sus te tu u un una y'.split(' '));
@@ -43,10 +44,15 @@ export function assPalabras(grupos, [W, H], { destaca = [], altura = .165, tam =
   const pon = (capa, a, b, t) => b - a > .005 && ev.push(`Dialogue: ${capa},${hora(a)},${hora(b)},P,,0,0,0,,${t}`);
   grupos.forEach((g, n) => {
     const fin = Math.min(g.at(-1).fin + .45, grupos[n + 1]?.[0].inicio ?? Infinity);
-    partir(g, max).forEach((l, j) => {
-      const a = l.map(w => medirTexto(w.texto, px)), caja = l.map(w => on.has(limpia(w.texto)) ? px * .16 : 0), y = Math.round(H * altura + j * alto); let x = W / 2 - (a.reduce((s, q) => s + q, 0) + sep * (l.length - 1) + 2 * caja.reduce((s, q) => s + q, 0)) / 2;
+    const quien = g[0].quien, lineas = partir(g, max), desde = g[0].altura ?? altura;
+    if (quien) { // el nombre de quien habla, pequeño y debajo
+      const c = (g[0].color ?? '#ffffff').slice(1), q = `\\an5\\pos(${W / 2},${Math.round(H * desde + lineas.length * alto - px * .18)})\\fs${Math.round(fs * .60)}\\fsp${Math.round(px * .05)}\\fad(60,0)`, n = quien.replace(/[{}\\]/g, '').toUpperCase();
+      pon(0, g[0].inicio, fin, `{${q}\\1a&HFF&\\3c&H140A04&\\3a&H20&\\bord${Math.round(px * .14)}\\blur${Math.round(px * .12)}}${n}`); pon(2, g[0].inicio, fin, `{${q}\\bord0\\1c&H${c.slice(4, 6)}${c.slice(2, 4)}${c.slice(0, 2)}&}${n}`);
+    }
+    lineas.forEach((l, j) => {
+      const a = l.map(w => medirTexto(w.texto, px)), caja = l.map(w => on.has(limpia(w.texto)) ? px * .16 : 0), y = Math.round(H * desde + j * alto); let x = W / 2 - (a.reduce((s, q) => s + q, 0) + sep * (l.length - 1) + 2 * caja.reduce((s, q) => s + q, 0)) / 2;
       l.forEach((w, i) => {
-        x += caja[i]; const c = Math.round(x + a[i] / 2), k = g.indexOf(w), sig = Math.min(g[k + 1]?.inicio ?? fin, fin), pos = `\\an5\\pos(${c},${y})`, T = w.texto.replace(/[{}\\]/g, ''), sale = '\\fad(60,0)';
+        x += caja[i]; const c = Math.round(x + a[i] / 2), k = g.indexOf(w), sig = Math.min(g[k + 1]?.inicio ?? fin, fin), pos = `\\an5\\pos(${c},${y})${quien ? '\\i1' : ''}`, T = w.texto.replace(/[{}\\]/g, ''), sale = '\\fad(60,0)';
         pon(0, w.inicio, fin, `{${pos}${sale}\\1a&HFF&\\3c&H140A04&\\3a&H20&\\bord${Math.round(px * .20)}\\blur${Math.round(px * .15)}}${T}`); // halo oscuro: se lee sobre cualquier fondo
         if (caja[i]) { const m = px * .17, A = Math.round(a[i] + 2 * m), B = Math.round(px * 1.22), r = Math.round(px * .2); pon(1, w.inicio, fin, `{\\an7\\pos(${Math.round(c - A / 2)},${Math.round(y - B / 2)})${sale}\\1c&HE8642A&\\1a&H28&\\3c&HFFC08A&\\3a&H10&\\bord${Math.max(1, Math.round(px * .045))}\\p1}m ${r} 0 l ${A - r} 0 b ${A} 0 ${A} 0 ${A} ${r} l ${A} ${B - r} b ${A} ${B} ${A} ${B} ${A - r} ${B} l ${r} ${B} b 0 ${B} 0 ${B} 0 ${B - r} l 0 ${r} b 0 0 0 0 ${r} 0`); }
         pon(2, w.inicio, caja[i] ? fin : sig, `{${pos}${sale}\\bord0}${T}`); if (!caja[i]) pon(2, sig, fin, `{${pos}\\bord0\\1c&HDCCFC4&\\1a&H28&}${T}`);

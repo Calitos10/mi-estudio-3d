@@ -3,7 +3,7 @@
  "categoria": "terror",
  "escenario": "sala-velorio",
  "semilla": 300,
- "ritmo_voz": 1.0,
+ "ritmo_voz": 1.05,
  "portada": {
   "plano": "p32",
   "t": 0.7
@@ -13,6 +13,10 @@
   "altura": 0.125,
   "tam": 0.033,
   "max": 17,
+  "cursiva": [
+   "abuela",
+   "abuelo"
+  ],
   "destaca": [
    "abuelo",
    "dormidos",
@@ -47,6 +51,10 @@
    "color": "#a9c4ff",
    "voz": "PHNjiQZ95SnMQ7rDQsXz"
   }
+ },
+ "mezcla": {
+  "fondo": "quieto",
+  "agacha": true
  },
  "escenas": [
   {
@@ -168,7 +176,7 @@
   },
   {
    "plano": "libre",
-   "dura": 2.8,
+   "dura": 3.3,
    "fov": 58,
    "pulso": 0.004,
    "desenfoque": 0.005,
@@ -192,7 +200,7 @@
      ]
     },
     {
-     "t": 2.8,
+     "t": 3.3,
      "pos": [
       -0.03,
       1.97,
@@ -214,7 +222,7 @@
     "pose": "atenta",
     "cambios": [
      {
-      "t": 1.45,
+      "t": 1.62,
       "pose": "dormida",
       "dura": 0.42
      }
@@ -231,11 +239,19 @@
      "luna": "#8fb0ff",
      "borde": "#9ab0d0"
     }
-   }
+   },
+   "ruidos": [
+    {
+     "tipo": "caen",
+     "t": 1.55,
+     "dura": 0.5,
+     "volumen": 0.16
+    }
+   ]
   },
   {
    "plano": "libre",
-   "dura": 1.2,
+   "dura": 1.3,
    "fov": 32,
    "pulso": 0.004,
    "desenfoque": 0.016,
@@ -259,7 +275,7 @@
      ]
     },
     {
-     "t": 1.2,
+     "t": 1.3,
      "pos": [
       1.12,
       1.3,
@@ -301,14 +317,15 @@
     {
      "personaje": "narrador",
      "texto": "[chilling whisper, falling tone] Menos tú.",
-     "inicio": 0.0,
-     "sigue": true
+     "inicio": 0.12,
+     "sigue": true,
+     "salta": 0.26
     }
    ]
   },
   {
    "plano": "libre",
-   "dura": 2.4,
+   "dura": 2.5,
    "fov": 58,
    "pulso": 0.004,
    "desenfoque": 0.004,
@@ -327,7 +344,7 @@
      ]
     },
     {
-     "t": 2.4,
+     "t": 2.5,
      "pos": [
       0,
       1.46,
@@ -347,14 +364,14 @@
     {
      "personaje": "narrador",
      "texto": "[warm, nostalgic, quiet] Es en la sala de la casa de tu abuela.",
-     "inicio": 0,
+     "inicio": 0.05,
      "sigue": true
     }
    ]
   },
   {
    "plano": "libre",
-   "dura": 2.5,
+   "dura": 2.7,
    "fov": 40,
    "pulso": 0.004,
    "desenfoque": 0.016,
@@ -378,7 +395,7 @@
      ]
     },
     {
-     "t": 2.5,
+     "t": 2.7,
      "pos": [
       1.7,
       1.1,
@@ -408,14 +425,15 @@
     {
      "personaje": "narrador",
      "texto": "[tender, breathing in the memory] Huele a café de olla y a flores.",
-     "inicio": 0.0,
-     "sigue": true
+     "inicio": 0.05,
+     "sigue": true,
+     "salta": 1.2
     }
    ]
   },
   {
    "plano": "libre",
-   "dura": 3.2,
+   "dura": 3.15,
    "fov": 42,
    "pulso": 0.004,
    "desenfoque": 0.016,
@@ -439,7 +457,7 @@
      ]
     },
     {
-     "t": 3.2,
+     "t": 3.15,
      "pos": [
       -0.28,
       1.18,
@@ -475,14 +493,14 @@
     {
      "personaje": "narrador",
      "texto": "[low, respectful, solemn] Las señoras rezan el rosario frente al ataúd.",
-     "inicio": 0.0,
+     "inicio": 0.05,
      "sigue": true
     }
    ]
   },
   {
    "plano": "libre",
-   "dura": 6.4,
+   "dura": 6.15,
    "fov": 50,
    "pulso": 0.004,
    "desenfoque": 0.016,
@@ -596,7 +614,7 @@
      ]
     },
     {
-     "t": 6.4,
+     "t": 6.15,
      "pos": [
       -1.17,
       1.255,
@@ -811,11 +829,31 @@
      }
     }
    },
+   "ruidos": [
+    {
+     "tipo": "tela",
+     "t": 1.25,
+     "dura": 0.7,
+     "volumen": 0.05
+    },
+    {
+     "tipo": "tela",
+     "t": 2.05,
+     "dura": 0.5,
+     "volumen": 0.1
+    },
+    {
+     "tipo": "crujido",
+     "t": 4.5,
+     "dura": 0.8,
+     "volumen": 0.05
+    }
+   ],
    "dialogos": [
     {
      "personaje": "narrador",
      "texto": "[uneasy, drawing closer, slowing down] Antes de que dé la hora, tu abuela te agarra la mano, muy fuerte, y te dice en voz baja:",
-     "inicio": 0.0,
+     "inicio": 0.05,
      "sigue": true
     }
    ]
@@ -1006,14 +1044,14 @@
     {
      "personaje": "abuela",
      "texto": "[elderly woman, low voice, grave warning] Si a las tres te pide agua, no se la des.",
-     "inicio": 0.0,
+     "inicio": 0,
      "sigue": true
     }
    ]
   },
   {
    "plano": "libre",
-   "dura": 2.2,
+   "dura": 1.15,
    "fov": 30,
    "pulso": 0.004,
    "desenfoque": 0.016,
@@ -1037,7 +1075,7 @@
      ]
     },
     {
-     "t": 2.2,
+     "t": 1.15,
      "pos": [
       1.68,
       1.035,
@@ -1066,7 +1104,7 @@
   },
   {
    "plano": "libre",
-   "dura": 1.2,
+   "dura": 1.35,
    "fov": 44,
    "pulso": 0.004,
    "desenfoque": 0.016,
@@ -1085,7 +1123,7 @@
      ]
     },
     {
-     "t": 1.2,
+     "t": 1.35,
      "pos": [
       -1.2,
       1.25,
@@ -1249,7 +1287,7 @@
   },
   {
    "plano": "libre",
-   "dura": 3.1,
+   "dura": 3.35,
    "fov": 47,
    "pulso": 0.004,
    "desenfoque": 0.016,
@@ -1268,7 +1306,7 @@
      ]
     },
     {
-     "t": 3.1,
+     "t": 3.35,
      "pos": [
       0.48,
       1.44,
@@ -1297,14 +1335,14 @@
     {
      "personaje": "abuela",
      "texto": "[whispering, frightened, pleading] Y pase lo que pase... no le abras la ventanita.",
-     "inicio": 0,
+     "inicio": 0.1,
      "sigue": true
     }
    ]
   },
   {
    "plano": "libre",
-   "dura": 3.3,
+   "dura": 3.7,
    "fov": 44,
    "pulso": 0.004,
    "desenfoque": 0.016,
@@ -1323,7 +1361,7 @@
      ]
     },
     {
-     "t": 3.3,
+     "t": 3.7,
      "pos": [
       -1.2,
       1.25,
@@ -1461,7 +1499,7 @@
         "a": "camara"
        },
        {
-        "t": 2.1,
+        "t": 2.6,
         "a": [
          0,
          1.1,
@@ -1479,7 +1517,7 @@
         ]
        },
        {
-        "t": 2.15,
+        "t": 2.65,
         "dura": 0.7,
         "giro": [
          2,
@@ -1498,7 +1536,7 @@
         ]
        },
        {
-        "t": 2.2,
+        "t": 2.7,
         "dura": 0.9,
         "giro": [
          4,
@@ -1516,18 +1554,27 @@
      }
     }
    },
+   "ruidos": [
+    {
+     "tipo": "tela",
+     "t": 2.7,
+     "dura": 0.8,
+     "volumen": 0.05
+    }
+   ],
    "dialogos": [
     {
      "personaje": "narrador",
      "texto": "[nervous half laugh, then dead serious] Te ríes, nervioso. Ella no.",
-     "inicio": 0.0,
-     "sigue": true
+     "inicio": 0.1,
+     "sigue": true,
+     "salta": 1.8
     }
    ]
   },
   {
    "plano": "libre",
-   "dura": 3.9,
+   "dura": 4.6,
    "fov": 44,
    "pulso": 0.004,
    "desenfoque": 0.016,
@@ -1546,7 +1593,7 @@
      ]
     },
     {
-     "t": 3.9,
+     "t": 4.6,
      "pos": [
       1.48,
       1.74,
@@ -1566,24 +1613,32 @@
       0,
       0
      ],
-     "para": 2.3
+     "para": 2.85
     }
    },
    "grupo": {
     "quien": []
    },
+   "ruidos": [
+    {
+     "tipo": "crujido",
+     "t": 3.5,
+     "dura": 0.7,
+     "volumen": 0.05
+    }
+   ],
    "dialogos": [
     {
      "personaje": "narrador",
      "texto": "[slow, tense, holding breath before the end] El reloj de la pared marca las tres... y se detiene.",
-     "inicio": 0.0,
+     "inicio": 0,
      "sigue": true
     }
    ]
   },
   {
    "plano": "libre",
-   "dura": 2.5,
+   "dura": 2.3,
    "fov": 42,
    "pulso": 0.004,
    "desenfoque": 0.016,
@@ -1607,7 +1662,7 @@
      ]
     },
     {
-     "t": 2.5,
+     "t": 2.3,
      "pos": [
       -0.19,
       1.2,
@@ -1650,7 +1705,7 @@
     ],
     "cambios": [
      {
-      "t": 0.85,
+      "t": 0.95,
       "pose": "quieta",
       "dura": 0.05
      }
@@ -1660,14 +1715,14 @@
     {
      "personaje": "narrador",
      "texto": "[abrupt, cold, hushed] El rosario se corta a media palabra.",
-     "inicio": 0.0,
+     "inicio": 0.05,
      "sigue": true
     }
    ]
   },
   {
    "plano": "libre",
-   "dura": 3.5,
+   "dura": 4.5,
    "fov": 58,
    "pulso": 0.004,
    "desenfoque": 0.005,
@@ -1691,7 +1746,7 @@
      ]
     },
     {
-     "t": 3.5,
+     "t": 4.5,
      "pos": [
       0.03,
       1.97,
@@ -1723,24 +1778,38 @@
     "pose": "quieta",
     "cambios": [
      {
-      "t": 0.9,
+      "t": 1.35,
       "pose": "dormida",
       "dura": 0.42
      }
     ]
    },
+   "ruidos": [
+    {
+     "tipo": "caen",
+     "t": 1.28,
+     "dura": 0.5,
+     "volumen": 0.24
+    },
+    {
+     "tipo": "crujido",
+     "t": 2.3,
+     "dura": 0.9,
+     "volumen": 0.07
+    }
+   ],
    "dialogos": [
     {
      "personaje": "narrador",
      "texto": "[slow, disturbed, disbelief] Todas las cabezas caen hacia adelante. Al mismo tiempo.",
-     "inicio": 0.0,
+     "inicio": 0,
      "sigue": true
     }
    ]
   },
   {
    "plano": "libre",
-   "dura": 1.5,
+   "dura": 1.45,
    "fov": 58,
    "pulso": 0.004,
    "desenfoque": 0.016,
@@ -1764,7 +1833,7 @@
      ]
     },
     {
-     "t": 1.5,
+     "t": 1.45,
      "pos": [
       -1.14,
       1.32,
@@ -1947,14 +2016,14 @@
     {
      "personaje": "narrador",
      "texto": "[barely audible, sinking dread] Tu abuela también.",
-     "inicio": 0.0,
+     "inicio": 0,
      "sigue": true
     }
    ]
   },
   {
    "plano": "libre",
-   "dura": 3.2,
+   "dura": 3.85,
    "fov": 48,
    "pulso": 0.004,
    "desenfoque": 0.006,
@@ -1978,7 +2047,7 @@
      ]
     },
     {
-     "t": 3.2,
+     "t": 3.85,
      "pos": [
       -0.06,
       1.55,
@@ -2008,11 +2077,11 @@
     "llamas": {
      "inclina": [
       {
-       "t": 0.5,
+       "t": 0.6,
        "v": 0
       },
       {
-       "t": 1.7,
+       "t": 1.9,
        "v": 1
       }
      ]
@@ -2021,18 +2090,26 @@
    "grupo": {
     "quien": []
    },
+   "ruidos": [
+    {
+     "tipo": "soplo",
+     "t": 0.35,
+     "dura": 1.9,
+     "volumen": 0.3
+    }
+   ],
    "dialogos": [
     {
      "personaje": "narrador",
      "texto": "[awed whisper, unsettled] Las velas se inclinan, todas, hacia el ataúd.",
-     "inicio": 0.0,
+     "inicio": 0,
      "sigue": true
     }
    ]
   },
   {
    "plano": "libre",
-   "dura": 2.5,
+   "dura": 2.4,
    "fov": 58,
    "pulso": 0.004,
    "desenfoque": 0.005,
@@ -2051,7 +2128,7 @@
      ]
     },
     {
-     "t": 2.5,
+     "t": 2.4,
      "pos": [
       0,
       1.21,
@@ -2088,18 +2165,26 @@
      "b1"
     ]
    },
+   "ruidos": [
+    {
+     "tipo": "crujido",
+     "t": 0.3,
+     "dura": 1.0,
+     "volumen": 0.1
+    }
+   ],
    "dialogos": [
     {
      "personaje": "narrador",
      "texto": "[very low, fearful] Como si algo respirara adentro.",
-     "inicio": 0,
+     "inicio": 0.1,
      "sigue": true
     }
    ]
   },
   {
    "plano": "libre",
-   "dura": 3.4,
+   "dura": 3.9,
    "fov": 47,
    "pulso": 0.004,
    "desenfoque": 0.016,
@@ -2118,7 +2203,7 @@
      ]
     },
     {
-     "t": 3.4,
+     "t": 3.9,
      "pos": [
       0.49,
       1.44,
@@ -2150,25 +2235,32 @@
       1.0
      ],
      "toques": [
-      0.45
+      0.25
      ]
     }
    },
    "grupo": {
     "quien": []
    },
+   "ruidos": [
+    {
+     "tipo": "toc",
+     "t": 0.25,
+     "volumen": 0.95
+    }
+   ],
    "dialogos": [
     {
      "personaje": "narrador",
      "texto": "[dry, tiny, startled] Toc. [whispering, frozen] Un golpecito en el vidrio.",
-     "inicio": 0.0,
+     "inicio": 0.55,
      "sigue": true
     }
    ]
   },
   {
    "plano": "libre",
-   "dura": 4.8,
+   "dura": 4.75,
    "fov": 54,
    "pulso": 0.004,
    "desenfoque": 0.007,
@@ -2226,7 +2318,7 @@
      ]
     },
     {
-     "t": 4.8,
+     "t": 4.75,
      "pos": [
       0.14,
       1.48,
@@ -2267,30 +2359,48 @@
      "e2"
     ]
    },
+   "ruidos": [
+    {
+     "tipo": "crujido",
+     "t": 0.5,
+     "dura": 0.8,
+     "volumen": 0.08
+    },
+    {
+     "tipo": "pisada",
+     "t": 1.5,
+     "volumen": 0.1
+    },
+    {
+     "tipo": "pisada",
+     "t": 2.25,
+     "volumen": 0.1
+    },
+    {
+     "tipo": "pisada",
+     "t": 3.0,
+     "volumen": 0.09
+    }
+   ],
    "dialogos": [
     {
      "personaje": "narrador",
      "texto": "[trembling, moved, slow] Y una voz que conoces de toda la vida:",
-     "inicio": 0.0,
+     "inicio": 0,
      "sigue": true
     },
     {
      "personaje": "abuelo",
      "texto": "[old man, very weak, parched, fading] Tengo sed...",
-     "inicio": 2.5,
-     "sigue": true
-    },
-    {
-     "personaje": "narrador",
-     "texto": "[broken, quiet grief] Es tu abuelo.",
-     "inicio": 4.6,
-     "sigue": true
+     "inicio": 3.4,
+     "sigue": true,
+     "por": "madera"
     }
    ]
   },
   {
    "plano": "libre",
-   "dura": 1.3,
+   "dura": 1.25,
    "fov": 32,
    "pulso": 0.004,
    "desenfoque": 0.016,
@@ -2314,7 +2424,7 @@
      ]
     },
     {
-     "t": 1.3,
+     "t": 1.25,
      "pos": [
       1.64,
       1.09,
@@ -2347,11 +2457,20 @@
    },
    "grupo": {
     "quien": []
-   }
+   },
+   "dialogos": [
+    {
+     "personaje": "narrador",
+     "texto": "[broken, quiet grief] Es tu abuelo.",
+     "inicio": 0.1,
+     "sigue": true,
+     "salta": 0.5
+    }
+   ]
   },
   {
    "plano": "libre",
-   "dura": 3.3,
+   "dura": 3.2,
    "fov": 28,
    "pulso": 0.004,
    "desenfoque": 0.016,
@@ -2375,7 +2494,7 @@
      ]
     },
     {
-     "t": 3.3,
+     "t": 3.2,
      "pos": [
       1.71,
       1.02,
@@ -2422,18 +2541,26 @@
    "grupo": {
     "quien": []
    },
+   "ruidos": [
+    {
+     "tipo": "agua_tiembla",
+     "t": 0.3,
+     "dura": 2.95,
+     "volumen": 0.3
+    }
+   ],
    "dialogos": [
     {
      "personaje": "narrador",
      "texto": "[tense, watching closely] El vaso de agua del altar empieza a temblar.",
-     "inicio": 0,
+     "inicio": 0.05,
      "sigue": true
     }
    ]
   },
   {
    "plano": "libre",
-   "dura": 5.0,
+   "dura": 4.5,
    "fov": 58,
    "pulso": 0.004,
    "desenfoque": 0.007,
@@ -2457,7 +2584,7 @@
      ]
     },
     {
-     "t": 5.0,
+     "t": 4.5,
      "pos": [
       -0.62,
       1.03,
@@ -2510,18 +2637,27 @@
    "grupo": {
     "quien": []
    },
+   "ruidos": [
+    {
+     "tipo": "crujido",
+     "t": 1.9,
+     "dura": 1.1,
+     "volumen": 0.09
+    }
+   ],
    "dialogos": [
     {
      "personaje": "abuelo",
      "texto": "[old man, tender, pleading, in pain, hoarse] Nomás un traguito, mi amor... me estoy quemando por dentro.",
-     "inicio": 0.0,
-     "sigue": true
+     "inicio": 0.15,
+     "sigue": true,
+     "por": "madera"
     }
    ]
   },
   {
    "plano": "libre",
-   "dura": 3.1,
+   "dura": 2.9,
    "fov": 58,
    "pulso": 0.004,
    "desenfoque": 0.016,
@@ -2545,7 +2681,7 @@
      ]
     },
     {
-     "t": 3.1,
+     "t": 2.9,
      "pos": [
       -1.15,
       1.35,
@@ -3046,18 +3182,44 @@
      }
     }
    },
+   "ruidos": [
+    {
+     "tipo": "tela",
+     "t": 0.5,
+     "dura": 0.3,
+     "volumen": 0.1
+    },
+    {
+     "tipo": "tela",
+     "t": 0.98,
+     "dura": 0.3,
+     "volumen": 0.1
+    },
+    {
+     "tipo": "tela",
+     "t": 1.46,
+     "dura": 0.3,
+     "volumen": 0.1
+    },
+    {
+     "tipo": "tela",
+     "t": 1.94,
+     "dura": 0.35,
+     "volumen": 0.1
+    }
+   ],
    "dialogos": [
     {
      "personaje": "narrador",
      "texto": "[urgent, desperate, hushed] Sacudes a tu abuela. No despierta.",
-     "inicio": 0.0,
+     "inicio": 0.05,
      "sigue": true
     }
    ]
   },
   {
    "plano": "libre",
-   "dura": 3.8,
+   "dura": 4.2,
    "fov": 40,
    "pulso": 0.004,
    "desenfoque": 0.016,
@@ -3081,7 +3243,7 @@
      ]
     },
     {
-     "t": 3.8,
+     "t": 4.2,
      "pos": [
       -1.285,
       0.985,
@@ -3172,14 +3334,14 @@
     {
      "personaje": "narrador",
      "texto": "[horrified whisper, slow] Pero sus labios, dormidos, siguen rezando.",
-     "inicio": 0.0,
+     "inicio": 0,
      "sigue": true
     }
    ]
   },
   {
    "plano": "libre",
-   "dura": 2.7,
+   "dura": 3.5,
    "fov": 58,
    "pulso": 0.004,
    "desenfoque": 0.005,
@@ -3203,7 +3365,7 @@
      ]
     },
     {
-     "t": 2.7,
+     "t": 3.5,
      "pos": [
       0.02,
       1.97,
@@ -3238,24 +3400,38 @@
     "pose": "dormida",
     "cambios": [
      {
-      "t": 0.75,
+      "t": 1.75,
       "pose": "alzada",
       "dura": 1.3
      }
     ]
    },
+   "ruidos": [
+    {
+     "tipo": "caen",
+     "t": 1.75,
+     "dura": 1.0,
+     "volumen": 0.16
+    },
+    {
+     "tipo": "crujido",
+     "t": 2.1,
+     "dura": 1.0,
+     "volumen": 0.1
+    }
+   ],
    "dialogos": [
     {
      "personaje": "narrador",
      "texto": "[slow, rising dread] Entonces todas las cabezas se levantan.",
-     "inicio": 0.0,
+     "inicio": 0.05,
      "sigue": true
     }
    ]
   },
   {
    "plano": "libre",
-   "dura": 1.4,
+   "dura": 1.65,
    "fov": 26,
    "pulso": 0.004,
    "desenfoque": 0.016,
@@ -3279,7 +3455,7 @@
      ]
     },
     {
-     "t": 1.4,
+     "t": 1.65,
      "pos": [
       0.45,
       1.27,
@@ -3325,14 +3501,14 @@
     {
      "personaje": "narrador",
      "texto": "[icy whisper, a pause between both sentences] Con los ojos cerrados. Y voltean hacia ti.",
-     "inicio": 0.0,
+     "inicio": 0,
      "sigue": true
     }
    ]
   },
   {
    "plano": "libre",
-   "dura": 1.8,
+   "dura": 2.15,
    "fov": 31,
    "pulso": 0.004,
    "desenfoque": 0.016,
@@ -3356,7 +3532,7 @@
      ]
     },
     {
-     "t": 1.8,
+     "t": 2.15,
      "pos": [
       -1.13,
       1.25,
@@ -3416,16 +3592,30 @@
     ],
     "cambios": [
      {
-      "t": 0.25,
+      "t": 0.45,
       "pose": "vuelta",
       "dura": 1.25
      }
     ]
-   }
+   },
+   "ruidos": [
+    {
+     "tipo": "tela",
+     "t": 0.45,
+     "dura": 1.2,
+     "volumen": 0.1
+    },
+    {
+     "tipo": "crujido",
+     "t": 0.5,
+     "dura": 1.2,
+     "volumen": 0.1
+    }
+   ]
   },
   {
    "plano": "libre",
-   "dura": 3.2,
+   "dura": 3.7,
    "fov": 47,
    "pulso": 0.004,
    "desenfoque": 0.016,
@@ -3444,7 +3634,7 @@
      ]
     },
     {
-     "t": 3.2,
+     "t": 3.7,
      "pos": [
       0.49,
       1.42,
@@ -3490,11 +3680,19 @@
    "grupo": {
     "quien": []
    },
+   "ruidos": [
+    {
+     "tipo": "vaho",
+     "t": 0.15,
+     "dura": 3.2,
+     "volumen": 0.26
+    }
+   ],
    "dialogos": [
     {
      "personaje": "narrador",
      "texto": "[low, tense, chilling end] El vidrio del ataúd se empaña. Desde adentro.",
-     "inicio": 0.0,
+     "inicio": 0.05,
      "sigue": true
     }
    ]
@@ -3554,24 +3752,32 @@
       0,
       0
      ],
-     "atras": 1.0
+     "atras": 2.0
     }
    },
    "grupo": {
     "quien": []
    },
+   "ruidos": [
+    {
+     "tipo": "tictac_reves",
+     "t": 2.0,
+     "dura": 3.7,
+     "volumen": 0.34
+    }
+   ],
    "dialogos": [
     {
      "personaje": "narrador",
      "texto": "[uneasy, slowly accelerating, ominous end] Y en el reloj de la pared, las manecillas empiezan a girar... hacia atrás.",
-     "inicio": 0.0,
+     "inicio": 0.1,
      "sigue": true
     }
    ]
   },
   {
    "plano": "libre",
-   "dura": 12,
+   "dura": 11.6,
    "fov": 52,
    "pulso": 0.004,
    "desenfoque": 0.008,
@@ -3595,7 +3801,7 @@
      ]
     },
     {
-     "t": 12,
+     "t": 11.6,
      "pos": [
       -1.14,
       1.295,
@@ -3665,7 +3871,7 @@
      "late": 8.5,
      "lista": [
       {
-       "t": 1.3,
+       "t": 1.2,
        "texto": "Le das el agua",
        "letra": "A",
        "color": [
@@ -3674,7 +3880,7 @@
        ]
       },
       {
-       "t": 4.0,
+       "t": 3.85,
        "texto": "Te tapas los oídos y rezas",
        "letra": "B",
        "color": [
@@ -3787,7 +3993,116 @@
      "e2"
     ]
    },
-   "silencio": true
+   "silencio": true,
+   "ruidos": [
+    {
+     "tipo": "cinta",
+     "t": 0.05,
+     "dura": 1.25,
+     "volumen": 0.3
+    }
+   ]
   }
- ]
+ ],
+ "pistas": [
+  {
+   "tipo": "tictac",
+   "de": [
+    "p01",
+    0
+   ],
+   "a": [
+    "p14",
+    2.85
+   ],
+   "volumen": 0.15
+  },
+  {
+   "archivo": "audio/rosario.mp3",
+   "coro": 6,
+   "de": [
+    "p01",
+    0
+   ],
+   "a": [
+    "p15",
+    0.97
+   ],
+   "volumen": 0.13
+  },
+  {
+   "tipo": "velas",
+   "de": [
+    "p15",
+    1.0
+   ],
+   "a": [
+    "p33",
+    0
+   ],
+   "volumen": 0.22
+  },
+  {
+   "tipo": "aliento",
+   "de": [
+    "p19",
+    0
+   ],
+   "a": [
+    "p22",
+    0
+   ],
+   "volumen": 0.12
+  },
+  {
+   "tipo": "grave",
+   "de": [
+    "p23",
+    0
+   ],
+   "a": [
+    "p25",
+    0
+   ],
+   "volumen": 0.035
+  },
+  {
+   "archivo": "audio/rosario.mp3",
+   "coro": 1,
+   "de": [
+    "p26",
+    0.2
+   ],
+   "a": [
+    "p27",
+    1.7
+   ],
+   "volumen": 0.12
+  },
+  {
+   "tipo": "grave",
+   "de": [
+    "p27",
+    0
+   ],
+   "a": [
+    "p32",
+    3
+   ],
+   "volumen": 0.045
+  },
+  {
+   "tipo": "aliento",
+   "de": [
+    "p32",
+    0
+   ],
+   "a": [
+    "p33",
+    0
+   ],
+   "volumen": 0.14
+  }
+ ],
+ "publicacion": "En el velorio de tu abuelo, a las tres en punto, todos se quedan dormidos al mismo tiempo. Menos tú.\n\nTu abuela te lo advirtió: si a las tres te pide agua, no se la des.\n\n¿Tú qué harías?\n\n#terror #historiasdeterror #velorio #miedo #quéharías\n\nComentario para fijar:\n¿A o B? 👀"
 }

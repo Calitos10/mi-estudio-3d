@@ -52,14 +52,16 @@ export function generarVoz(carpeta, linea, voz, cfg, aviso = () => { }) {
   fs.mkdirSync(carpeta, { recursive: true });
   const prueba = r.mp3 + '.toma.mp3'; let oido = '', palabras;
   try {
-    for (let i = 0; i < tomas; i++) {
+    for (let i = cfg.desde ?? 0; i < tomas; i++) { // "desde": salta tomas ya descartadas, para no pagarlas otra vez
       const cuerpo = { text: linea.texto, model_id: cfg.modelo, voice_settings: cfg.ajustes, seed: cfg.semilla + i };
       const d = pedir(`${base}/v1/text-to-speech/${voz}/with-timestamps?output_format=${cfg.formato}`, ['header = "Content-Type: application/json"', `data-raw = ${JSON.stringify(JSON.stringify(cuerpo))}`]);
       if (!d.audio_base64 || !d.alignment) throw new ErrorEstudio('ElevenLabs ha respondido sin audio o sin tiempos.');
       fs.writeFileSync(prueba, Buffer.from(d.audio_base64, 'base64'));
       if (cfg.revision) { // eleven_v4 puede repetir o añadir palabras: se transcribe y se compara
         const oida = pedir(`${base}/v1/speech-to-text`, [`form-string = "model_id=${cfg.revision}"`, 'form-string = "language_code=es"', 'form-string = "tag_audio_events=false"', `form = ${JSON.stringify(`file=@"${prueba}"`)}`]); oido = oida.text ?? ''; palabras = lasPalabras(oida);
-        if (normalizar(oido) !== normalizar(linea.texto)) { aviso(`Toma ${i + 1} descartada: se oye "${oido}".`); continue; }
+        if (normalizar(oido) !== normalizar(linea.texto)) {
+          if (cfg.descartes) { fs.mkdirSync(cfg.descartes, { recursive: true }); const b = path.join(cfg.descartes, `${path.basename(r.mp3, '.mp3')}-${i}`); fs.copyFileSync(prueba, b + '.mp3'); fs.writeFileSync(b + '.json', JSON.stringify({ texto: linea.texto, oido, letras: d.alignment.characters, inicio: d.alignment.character_start_times_seconds, fin: d.alignment.character_end_times_seconds, palabras })); } // se guarda para recortar la parte buena
+          aviso(`Toma ${i + 1} descartada: se oye "${oido}".`); continue; }
         aviso(`Toma ${i + 1} correcta: se oye "${oido}".`);
       }
       const tiempos = { texto: linea.texto, letras: d.alignment.characters, inicio: d.alignment.character_start_times_seconds, fin: d.alignment.character_end_times_seconds, palabras };
@@ -74,10 +76,11 @@ export function generarVoz(carpeta, linea, voz, cfg, aviso = () => { }) {
 export const hayVoz = cfg => `responde, voz "${pedir(`${cfg.url ?? 'https://api.elevenlabs.io'}/v1/voices/${cfg.voz_por_defecto}`, []).name}"`;
 const lasPalabras = d => (d.words ?? []).filter(w => w.type === 'word').map(w => ({ texto: w.text, inicio: w.start, fin: w.end }));
 // La misma voz algo más rápida o más lenta, sin cambiar el tono. No toca la grabación original.
-export function aRitmo(v, ritmo, dir) {
-  if (!ritmo || ritmo === 1) return v; const q = x => x / ritmo, t = v.tiempos, tiempos = { ...t, inicio: t.inicio.map(q), fin: t.fin.map(q), ...(t.palabras && { palabras: t.palabras.map(w => ({ ...w, inicio: q(w.inicio), fin: q(w.fin) })) }) };
-  if (!v.mp3) return { ...v, tiempos }; fs.mkdirSync(dir, { recursive: true }); const wav = path.join(dir, `${path.basename(v.mp3, '.mp3')}-${ritmo}.wav`);
-  if (!fs.existsSync(wav)) ejecutar('ffmpeg', ['-v', 'error', '-y', '-i', v.mp3, '-af', `atempo=${ritmo}`, '-c:a', 'pcm_s16le', wav]); return { ...v, mp3: wav, tiempos };
+// "salta": segundos del principio que no se usan (silencio o ruido antes de la frase).
+export function aRitmo(v, ritmo, dir, salta = 0) {
+  ritmo ||= 1; if (ritmo === 1 && !salta) return v; const q = x => Math.max(0, x - salta) / ritmo, t = v.tiempos, tiempos = { ...t, inicio: t.inicio.map(q), fin: t.fin.map(q), ...(t.palabras && { palabras: t.palabras.map(w => ({ ...w, inicio: q(w.inicio), fin: q(w.fin) })) }) };
+  if (!v.mp3) return { ...v, tiempos }; fs.mkdirSync(dir, { recursive: true }); const wav = path.join(dir, `${path.basename(v.mp3, '.mp3')}-${ritmo}${salta ? `-${salta}` : ''}.wav`);
+  if (!fs.existsSync(wav)) ejecutar('ffmpeg', ['-v', 'error', '-y', '-i', v.mp3, '-af', `${salta ? `atrim=start=${salta},asetpts=PTS-STARTPTS,afade=t=in:d=0.03,` : ''}atempo=${ritmo}`, '-c:a', 'pcm_s16le', wav]); return { ...v, mp3: wav, tiempos };
 }
 // Para grabaciones anteriores a guardar las palabras: las pide una vez y las deja junto al audio.
 export function completarPalabras(r, cfg) {

@@ -409,6 +409,11 @@
           "type": "string"
          },
          "description": "Cómo se escribe en el subtítulo lo que se dice en letra: {\"cien mil\": \"100.000\"}"
+        },
+        "salta": {
+         "type": "number",
+         "minimum": 0,
+         "description": "Segundos del principio de la toma que no se usan (silencio antes de hablar)"
         }
        }
       }
@@ -699,6 +704,10 @@
        "type": "string"
       },
       "description": "Espejos del escenario que se dibujan; [] ninguno"
+     },
+     "altura_palabras": {
+      "type": "number",
+      "description": "Altura de los subtítulos palabra a palabra solo en este plano, para no tapar una cara o un objeto"
      }
     }
    }
@@ -748,6 +757,13 @@
     "max": {
      "type": "integer",
      "description": "Letras por línea. Normal: 19"
+    },
+    "cursiva": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "Personajes cuyas frases van en cursiva y con su nombre debajo"
     }
    },
    "description": "\"palabras\": arriba, la palabra que se dice en blanco, las anteriores atenuadas y recuadro en las de \"destaca\""
@@ -780,6 +796,67 @@
     "calla": {
      "type": "string",
      "description": "Plano en el que la música se corta en seco y no suena"
+    }
+   }
+  },
+  "mezcla": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "fondo": {
+     "enum": [
+      "tenso",
+      "claro",
+      "quieto"
+     ],
+     "description": "Ruido de fondo de la sala. \"quieto\": casi nada"
+    },
+    "agacha": {
+     "type": "boolean",
+     "description": "Los efectos bajan cuando hay voz y las frases se acercan al mismo volumen"
+    }
+   }
+  },
+  "pistas": {
+   "type": "array",
+   "description": "Sonidos largos que cruzan varios planos y se cortan en seco al final",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "de",
+     "a"
+    ],
+    "properties": {
+     "archivo": {
+      "type": "string",
+      "description": "Grabación dentro de la carpeta del proyecto"
+     },
+     "tipo": {
+      "type": "string",
+      "description": "O un sonido hecho por código"
+     },
+     "de": {
+      "type": "array",
+      "description": "[plano, segundo]"
+     },
+     "a": {
+      "type": "array",
+      "description": "[plano, segundo]"
+     },
+     "volumen": {
+      "type": "number"
+     },
+     "coro": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 8,
+      "description": "Cuántas voces se hacen con la misma grabación"
+     },
+     "funde": {
+      "type": "number",
+      "description": "Segundos de fundido al final; sin él, corte seco"
+     }
     }
    }
   }

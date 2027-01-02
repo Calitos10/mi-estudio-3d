@@ -3,6 +3,8 @@ import fs from 'node:fs';
 const HZ = 48000;
 const azar = z => () => { z = (z + 0x6d2b79f5) >>> 0; let t = Math.imul(z ^ z >>> 15, 1 | z); t ^= t + Math.imul(t ^ t >>> 7, 61 | t); return ((t ^ t >>> 14) >>> 0) / 2147483648 - 1; };
 const suaviza = x => { x = Math.min(1, Math.max(0, x)); return x * x * (3 - 2 * x); };
+// Un golpe del escape del reloj: madera seca, con dos tonos que se turnan.
+const golpecito = (u, f, b) => (Math.sin(2 * Math.PI * (f ? 1020 : 1310) * u) * .42 * Math.exp(-u * 95) + Math.sin(2 * Math.PI * (f ? 268 : 312) * u) * .50 * Math.exp(-u * 46) + b * .55 * Math.exp(-u * 130));
 const recetas = {
   // Golpe grave y roce apagado: se oye a través de la madera.
   paso: r => { let b = 0; return [.38, t => { b += (r() - b) * .045; return Math.sin(2 * Math.PI * (52 * t + 1.1 * (1 - Math.exp(-t * 40)))) * Math.exp(-t * 17) * .8 + b * 1.6 * Math.exp(-t * 13); }]; },
@@ -37,6 +39,31 @@ const recetas = {
   arrullo: () => [1.3, t => { const u = t % .62, f = 330 + 60 * Math.sin(Math.PI * Math.min(1, u / .5)); return Math.sin(2 * Math.PI * f * t) * (.75 + .25 * Math.sin(2 * Math.PI * 26 * t)) * Math.max(0, Math.sin(Math.PI * Math.min(1, u / .5))) * .5; }],
   // Nevera vieja de madrugada: zumbido que respira.
   nevera: (r, d) => { let b = 0; return [d, t => { b += (r() - b) * .03; return (Math.sin(2 * Math.PI * 100 * t) * .5 + Math.sin(2 * Math.PI * 200.4 * t) * .22 + Math.sin(2 * Math.PI * 301 * t) * .08 + b * 1.6) * (.86 + .14 * Math.sin(t * 3.1)) * Math.min(1, t * 8, (d - t) * 8); }]; },
+  // Reloj de péndulo: dos golpes de madera, uno por segundo; el último cae justo al final.
+  tictac: (r, d) => { let b = 0; return [d + .15, t => { b += (r() - b) * .35; const n = Math.ceil(d - t - 1e-6), u = t - (d - n), f = n % 2; return u < 0 ? 0 : golpecito(u, f, b) * Math.min(1, t * 2 + .3); }]; },
+  // El mismo reloj hacia atrás: cada golpe llega creciendo y se corta, cada vez más seguidos.
+  tictac_reves: (r, d) => { let b = 0; const g = []; for (let t = .35, p = .95; t < d; t += p, p = Math.max(.07, p * .84)) g.push(t); return [d, t => { b += (r() - b) * .35; let y = 0; for (let i = 0; i < g.length; i++) { const u = g[i] - t; if (u >= 0 && u < .22) y += golpecito(u, i % 2, b) + b * .10 * Math.exp(-u * 16); } return y; }]; },
+  // Cirios: un siseo casi nulo y chasquidos pequeños, sueltos.
+  velas: (r, d) => { let b = 0, a = 0, f = 0, k = 0; return [d, t => { const w = r(); b += (w - b) * .25; if (Math.abs(r()) > .99993) { a = .35 + .65 * Math.abs(r()); k = .990 + .006 * Math.abs(r()); f = 0; } a *= k; f++; return ((w - b) * a * .55 + b * .012) * Math.min(1, t * 2, (d - t) * 4); }]; },
+  // Madera que cede: se agarra y se suelta, cada vez más despacio.
+  crujido: (r, d) => { let fase = 0, a = 0, x1 = 0, y1 = 0, x2 = 0, y2 = 0; const k = Math.abs(r()); return [d + .15, t => { const u = Math.min(1, t / d); fase += (16 + 70 * Math.sin(Math.PI * u) ** 2 + 10 * k + 9 * Math.sin(t * 23)) / HZ; let e = r() * .01; if (fase > 1) { fase -= 1; e += (.6 + .4 * Math.abs(r())) * (t < d ? 1 : 0); }
+    const w1 = 2 * Math.PI * (430 + 120 * u) / HZ, w2 = 2 * Math.PI * (1180 + 300 * k) / HZ; const n1 = 2 * .9955 * Math.cos(w1) * x1 - .9955 ** 2 * y1 + e; y1 = x1; x1 = n1; const n2 = 2 * .993 * Math.cos(w2) * x2 - .993 ** 2 * y2 + e; y2 = x2; x2 = n2; return (x1 * .050 + x2 * .035) * Math.sin(Math.PI * Math.min(1, t / (d + .15))) ** .6; }]; },
+  // Un nudillo en el vidrio: limpio, corto, con la caja de madera detrás.
+  toc: r => [.7, t => (Math.sin(2 * Math.PI * 1420 * t) * .50 * Math.exp(-t * 62) + Math.sin(2 * Math.PI * 2980 * t) * .28 * Math.exp(-t * 95) + Math.sin(2 * Math.PI * 5130 * t) * .10 * Math.exp(-t * 140) + Math.sin(2 * Math.PI * (205 * t + .5 * (1 - Math.exp(-t * 60)))) * .75 * Math.exp(-t * 30) + r() * .5 * Math.exp(-t * 600)) * Math.min(1, t * 2500)],
+  // Vaso lleno que vibra sobre la mesa: tintineo fino que crece y agua que gorgotea.
+  agua_tiembla: (r, d) => { let b = 0, fase = 0, u0 = 9; return [d, t => { b += (r() - b) * .02; const u = suaviza(t / (d * .75)), v = 11 + 12 * u; fase += v * (1 + .10 * Math.sin(t * 7)) / HZ; u0 += 1 / HZ; if (fase > 1) { fase -= 1; u0 = 0; } const q = Math.exp(-u0 * 85); return ((Math.sin(2 * Math.PI * 2240 * t) * .34 + Math.sin(2 * Math.PI * 3710 * t) * .20 + Math.sin(2 * Math.PI * 5380 * t) * .07) * q * (.6 + .4 * Math.sin(t * 13)) + Math.sin(2 * Math.PI * 128 * t + 2 * Math.sin(t * 19)) * .18 * (.5 + .5 * Math.sin(t * 2 * Math.PI * 5.5)) + b * 1.1) * u * Math.min(1, (d - t) * 12); }]; },
+  // Aire que pasa y tumba las llamas.
+  soplo: (r, d) => { let a = 0, b = 0; return [d, t => { const u = t / d, e = Math.sin(Math.PI * Math.min(1, u) ** .7) ** 1.6; a += (r() - a) * (.05 + .10 * e); b += (a - b) * .012; return (a - b) * 1.7 * e; }]; },
+  // Roce de ropa.
+  tela: (r, d) => { let a = 0, b = 0; return [d, t => { const w = r(); a += (w - a) * .45; b += (a - b) * .10; return (a - b) * Math.sin(Math.PI * Math.min(1, t / d)) ** 1.5 * (.55 + .45 * Math.sin(t * 31 + 2 * Math.sin(t * 13))) * .8; }]; },
+  // Muchas cabezas a la vez: ropa, aire y un golpe sordo.
+  caen: (r, d) => { let a = 0, b = 0, c = 0; const g = Array.from({ length: 11 }, () => d * .55 + Math.abs(r()) * .07); return [d + .7, t => { const w = r(); a += (w - a) * .40; b += (a - b) * .09; c += (w - c) * .03; return (a - b) * Math.sin(Math.PI * Math.min(1, t / (d * 1.15))) ** 2 * .9 + g.reduce((s, x) => { const u = t - x; return u < 0 ? s : s + Math.sin(2 * Math.PI * (62 * u + .8 * (1 - Math.exp(-u * 40)))) * Math.exp(-u * 16) * .14 + c * .55 * Math.exp(-u * 24); }, 0); }]; },
+  // Algo que respira dentro de una caja: aire apagado, una vez por "periodo".
+  aliento: (r, d, s) => { let a = 0, b = 0, c = 0; const p = s.periodo ?? 2.8; return [d, t => { a += (r() - a) * .055; b += (a - b) * .055; c += (b - c) * .006; const u = (t % p) / p, e = Math.sin(Math.PI * Math.min(1, u / .5)) ** 2 * (u < .5) + .75 * Math.sin(Math.PI * Math.max(0, (u - .5) / .5)) ** 2; return ((b - c) * 5.5 + Math.sin(2 * Math.PI * 46 * t) * .10) * e * Math.min(1, t * 4, (d - t) * 6); }]; },
+  // Vaho en el vidrio: un soplo largo, muy cerca.
+  vaho: (r, d) => { let a = 0, b = 0; return [d, t => { const w = r(); a += (w - a) * .22; b += (a - b) * .04; const u = t / d; return (a - b) * Math.min(1, u * 3.2) * (1 - u) ** .8 * 1.1; }]; },
+  // Cinta que rebobina: gorjeos agudos que suben y siseo; se para en seco.
+  cinta: (r, d) => { let b = 0, m = 0; return [d, t => { const w = r(), u = t / d; b += (w - b) * .5; const f = 900 + 2300 * u + 700 * Math.sin(t * 67) + 420 * Math.sin(t * 151 + 2 * Math.sin(t * 23)); m += f / HZ; return (Math.sin(2 * Math.PI * m) * .20 * (.55 + .45 * Math.sin(t * 97)) + Math.sin(2 * Math.PI * m * 1.51) * .09 + (w - b) * .30 + Math.sin(2 * Math.PI * 58 * t) * .22) * Math.min(1, t * 18); }]; },
   // Una respiración contenida: coge aire, tiembla y lo suelta.
   respira: r => { let a = 0, b = 0; return [2.1, t => { const w = r(), dentro = t < .8, u = dentro ? t / .8 : (t - 1.0) / 1.1; if (!dentro && u < 0) return 0; const k = dentro ? .34 : .20; a += (w - a) * k; b += (a - b) * .06; return (a - b) * Math.sin(Math.PI * Math.min(1, u)) ** 1.4 * (dentro ? .8 + .2 * Math.sin(t * 46) : .7) * 1.1; }]; },
   // Bombilla que salta: chasquido y zumbido cortado.

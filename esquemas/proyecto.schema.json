@@ -333,7 +333,20 @@
           "tren",
           "zumbido",
           "amanecer",
-          "viento"
+          "viento",
+          "pisada",
+          "tictac",
+          "tictac_reves",
+          "velas",
+          "crujido",
+          "toc",
+          "agua_tiembla",
+          "soplo",
+          "tela",
+          "caen",
+          "aliento",
+          "vaho",
+          "cinta"
          ]
         },
         "t": {
@@ -352,6 +365,10 @@
         "cae": {
          "type": "boolean",
          "description": "Solo oleada: false si sube en vez de caer"
+        },
+        "periodo": {
+         "type": "number",
+         "description": "Solo aliento: segundos de cada respiración"
         }
        }
       }
@@ -1279,7 +1296,8 @@
           "pensamiento",
           "interfono",
           "movil",
-          "pasillo"
+          "pasillo",
+          "madera"
          ],
          "description": "La voz se oye por un aparato"
         },
@@ -1297,6 +1315,11 @@
           "type": "string"
          },
          "description": "Cómo se escribe en el subtítulo lo que se dice en letra: {\"cien mil\": \"100.000\"}"
+        },
+        "salta": {
+         "type": "number",
+         "minimum": 0,
+         "description": "Segundos del principio de la toma que no se usan (silencio antes de hablar)"
         }
        }
       }
@@ -1384,6 +1407,10 @@
      "velorio": {
       "type": "object",
       "description": "Escenario velorio (motor/velorio.js): llamas { inclina, fuerza }, vaso { fino, tiembla }, reloj { hora, para, atras, quieto }, respira { alto, periodo, luz }, ventanita { vela, toques, vaho, reflejo }, rebobina { inicio, texto, negro }"
+     },
+     "altura_palabras": {
+      "type": "number",
+      "description": "Altura de los subtítulos palabra a palabra solo en este plano, para no tapar una cara o un objeto"
      }
     }
    }
@@ -1416,6 +1443,67 @@
   },
   "musica": {
    "type": "object"
+  },
+  "mezcla": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "fondo": {
+     "enum": [
+      "tenso",
+      "claro",
+      "quieto"
+     ],
+     "description": "Ruido de fondo de la sala. \"quieto\": casi nada"
+    },
+    "agacha": {
+     "type": "boolean",
+     "description": "Los efectos bajan cuando hay voz y las frases se acercan al mismo volumen"
+    }
+   }
+  },
+  "pistas": {
+   "type": "array",
+   "description": "Sonidos largos que cruzan varios planos y se cortan en seco al final",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "de",
+     "a"
+    ],
+    "properties": {
+     "archivo": {
+      "type": "string",
+      "description": "Grabación dentro de la carpeta del proyecto"
+     },
+     "tipo": {
+      "type": "string",
+      "description": "O un sonido hecho por código"
+     },
+     "de": {
+      "type": "array",
+      "description": "[plano, segundo]"
+     },
+     "a": {
+      "type": "array",
+      "description": "[plano, segundo]"
+     },
+     "volumen": {
+      "type": "number"
+     },
+     "coro": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 8,
+      "description": "Cuántas voces se hacen con la misma grabación"
+     },
+     "funde": {
+      "type": "number",
+      "description": "Segundos de fundido al final; sin él, corte seco"
+     }
+    }
+   }
   }
  }
 }
