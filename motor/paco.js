@@ -43,15 +43,16 @@ export async function crearPaco(d, base, q, reflejo) {
   // Rebote: cuello, cola y alas llegan un poco tarde y se pasan; se calcula siempre desde 1,2 s antes, así un trozo suelto sale igual
   function muelle(t, f, k = 130, c = 11) { const n = 72, h = 1.2 / n; let x = f(t - 1.2), v = 0; for (let i = 1; i <= n; i++) { const o = f(t - 1.2 + i * h); v += (k * (o - x) - c * v) * h; x += v * h; } return x - f(t); }
   const cierra = t => { let c = 0; for (const b of q.parpadeos ?? []) { const u = (t - b) / .16; if (u > 0 && u < 2) c = Math.max(c, u < .8 ? suave(u / .8) : 1 - suave((u - .8) / 1.2)); } return c; };
-  return { raiz, boca, cab, B, pose, animar(t) {
-    const p = pose(t), resp = Math.sin(t * 2.1) * .006, R1 = muelle(t, x => en('inclina', x) + en('cuello', x)[0] * .6), R2 = muelle(t, x => en('giro', x) + en('gira', x), 90, 9), R3 = muelle(t, x => en('pos', x)[1] * 90 + en('aplasta', x) * 30, 160, 10), des = [0, 2].map(i => muelle(t, x => en('pos', x)[i] * 60, 110, 9));
+  return { raiz, boca, cab, B, pose, animar(t, reloj = 0) { const ta = t + reloj; // reloj del aliento, para enlazar el final con el principio
+  
+    const p = pose(t), resp = Math.sin(ta * 2.1) * .006, R1 = muelle(t, x => en('inclina', x) + en('cuello', x)[0] * .6), R2 = muelle(t, x => en('giro', x) + en('gira', x), 90, 9), R3 = muelle(t, x => en('pos', x)[1] * 90 + en('aplasta', x) * 30, 160, 10), des = [0, 2].map(i => muelle(t, x => en('pos', x)[i] * 60, 110, 9));
     raiz.position.fromArray(p.pos); raiz.rotation.set(0, p.giro * G, 0); const ap = p.aplasta + resp + R3 * .004, an = 1 / Math.sqrt(ap); cuerpoG.scale.set(an * (1 + p.hincha * .05), ap, an * (1 + p.hincha * .05)); cuerpoG.position.y = -p.sentado * 0;
     const g0 = p.giro * G, atr = (des[0] * Math.sin(g0) + des[1] * Math.cos(g0)) * .55; // al arrancar, la cabeza se queda atrás
     B.cuerpo.rotation.set((p.inclina + atr * .3) * G, p.gira * G, p.ladea * G); const [cx, cy, cz] = p.cuello, [hx, hy, hz] = p.cabeza;
     for (const n of ['cuello1', 'cuello2']) { B[n].rotation.set((cx * .5 + R1 * .22 + atr * .5) * G, (cy * .5 + R2 * .15) * G, cz * .5 * G); B[n].position.copy(B[n].userData.p0); B[n].position.y += p.estira * .45; } B.cabeza.rotation.set((hx + R1 * .3 + atr * .4) * G, (hy + R2 * .2) * G, hz * G); B.cabeza.position.copy(B.cabeza.userData.p0); B.cabeza.position.y += p.estira * .55;
-    B.cola.rotation.set(R1 * .8 * G + Math.sin(t * 1.3) * .03, (p.cola + R2 * .5) * G, 0);
+    B.cola.rotation.set(R1 * .8 * G + Math.sin(ta * 1.3) * .03, (p.cola + R2 * .5) * G, 0);
     const c = Math.max(p.parpado, cierra(t)); for (const o of ojos) { o.lid.rotation.set((-62 + 146 * c) * G, 0, o.s * (-9 + 9 * c) * G); o.abajo.rotation.set((48 - 22 * c) * G, 0, 0); }
-    bajo.rotation.x = p.pico * 24 * G; for (const a of alas) { const [ad, ab, gi, co] = a.s < 0 ? p.alaD : p.alaI, v = R3 * -.9 + Math.sin(t * 2.1 + .6) * .8; a.g.rotation.set(-ad * G, a.s * gi * G, a.s * (ab + v) * G, 'XYZ'); a.h.rotation.set(0, 0, 0); a.c.rotation.set(-co * G, 0, 0); }
+    bajo.rotation.x = p.pico * 24 * G; for (const a of alas) { const [ad, ab, gi, co] = a.s < 0 ? p.alaD : p.alaI, v = R3 * -.9 + Math.sin(ta * 2.1 + .6) * .8; a.g.rotation.set(-ad * G, a.s * gi * G, a.s * (ab + v) * G, 'XYZ'); a.h.rotation.set(0, 0, 0); a.c.rotation.set(-co * G, 0, 0); }
     for (const a of patas) { const f = p.paso * Math.PI * 2 + (a.s > 0 ? Math.PI : 0), anda = pasoVivo(claves, t); a.g.position.y = a.y + Math.max(0, Math.sin(f)) * .035 * anda; a.g.rotation.x = (Math.cos(f) * 24 * anda - p.sentado * 78) * G; a.g.position.z = d.cadera[2] + p.sentado * .07; a.g.visible = p.patas > .5; }
   } };
 }
