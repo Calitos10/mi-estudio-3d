@@ -12,7 +12,8 @@
 - **Rama:** `claude/happy-franklin-7pi6on` reúne `claude/zealous-hypatia-ah49a5`, `claude/admiring-cray-vhfi7i` y `fase-1-cadena-minima`. `main` sigue en «3:07»; no tocarla sin permiso.
 
 ## Siguiente paso
-Vídeo `el-velorio` (terror en un velorio, 106,6 s, 23 planos en 33 cortes), en la rama `claude/el-velorio`: pasos 1 y 2 aprobados; paso 3 (voces, sonido, dibujo definitivo y revisión) en marcha. Encargo y decisiones en `proyectos/el-velorio/prompt.md`. Se rehace con `node estudio.mjs crear el-velorio`, sin gastar voz.
+Vídeo `el-velorio` (terror en un velorio, 106,6 s, 23 planos en 33 cortes), en la rama `claude/el-velorio`: pasos 1 y 2 aprobados; paso 3 entregado, a la espera de la opinión del usuario. Encargo y decisiones en `proyectos/el-velorio/prompt.md`. Se rehace con `node estudio.mjs crear el-velorio`, sin gastar voz (unos 85 min de dibujo).
+- Revisado: fotogramas de los 33 cortes, sin saltos ni congelados, voz e imagen a la par, -14,2 LUFS y pico de -1,35 dBTP. Pega pequeña: la tela del hombro de la abuela se estira un poco al sacudirla.
 - Voz gastada: 2.531 caracteres de los 3.500 autorizados (2.173 del guion, 50 de una toma repetida y 308 del avemaría de fondo). Tony, Azu y Aurelio.
 - Dura 106,6 s en vez de 103 porque las frases, a buen ritmo, no cabían en menos.
 - En la biblioteca: escenario `sala-velorio`; personajes `abuela`, `comadre`, `vecina` y `compadre` (con versión `-ligero`); objeto `reloj-pendulo`; `motor/velorio.js` (llamas, agua, reloj, tapa, vidrio, rosarios, cinta) y `motor/reunion.mjs` (posturas de grupo).
