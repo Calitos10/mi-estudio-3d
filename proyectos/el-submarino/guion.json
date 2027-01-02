@@ -2011,6 +2011,7 @@
      }
     }
    ],
+   "altura_subtitulos": 0.13,
    "ruidos": [
     {
      "tipo": "crujido",
