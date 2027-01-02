@@ -12,7 +12,8 @@ export function medir(f) {
 // Altavoz pequeño: sin graves ni agudos, comprimido y algo saturado.
 const INTERFONO = 'highpass=f=420,highpass=f=420,lowpass=f=3000,lowpass=f=3000,acompressor=threshold=.08:ratio=5:makeup=2.5,asoftclip=type=tanh,volume=1.25,';
 // Altavoz de un móvil: más claro que el interfono. Pasillo: la voz llega de lejos, apagada y con eco.
-const POR = { interfono: INTERFONO, movil: 'highpass=f=330,highpass=f=330,lowpass=f=3800,acompressor=threshold=.05:ratio=4:makeup=3,volume=1.1,', pasillo: 'highpass=f=140,lowpass=f=4200,aecho=.85:.75:37|61|97|143:.34|.27|.20|.13,volume=1.7,' };
+// Cerca: susurro pegado al oído. Sueño: habla dormida, algo apagada. Dentro: un susurro cercano que sale de un mueble.
+const POR = { cerca: 'volume=.85,highpass=f=80,equalizer=f=180:t=q:w=1:g=2.5,equalizer=f=6500:t=q:w=1:g=3.5,acompressor=threshold=.05:ratio=3:makeup=1.5,', sueno: 'volume=1.45,highpass=f=90,lowpass=f=5200,aecho=.9:.5:23|41:.10|.07,', dentro: 'highpass=f=110,equalizer=f=260:t=q:w=1:g=3,lowpass=f=6000,aecho=.9:.7:19|31|53:.24|.17|.11,acompressor=threshold=.05:ratio=3:makeup=1.5,', interfono: INTERFONO, movil: 'highpass=f=330,highpass=f=330,lowpass=f=3800,acompressor=threshold=.05:ratio=4:makeup=3,volume=1.1,', pasillo: 'highpass=f=140,lowpass=f=4200,aecho=.85:.75:37|61|97|143:.34|.27|.20|.13,volume=1.7,' };
 // "agacha": la música y los efectos bajan cuando hay voz, y las frases se acercan al mismo volumen.
 // Ambiente hecho por código (ruido grave y zumbido); baja solo cuando hay voz.
 export function mezclar({ voces, efectos, dur, semilla, vol, dir, fondo = 'tenso', calla = [], bucle, agacha }) {

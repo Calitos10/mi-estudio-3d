@@ -153,7 +153,21 @@
       "type": "boolean"
      },
      "silencio": {
-      "type": "boolean"
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "array",
+        "items": {
+         "type": "number",
+         "minimum": 0
+        },
+        "minItems": 2,
+        "maxItems": 2
+       }
+      ],
+      "description": "Sin música ni ambiente en todo el plano, o solo entre dos segundos"
      },
      "altura_subtitulos": {
       "type": "number"
@@ -1667,6 +1681,20 @@
         "tapado": {
          "type": "number",
          "description": "Tumbado: desde qué z lo tapa la manta"
+        },
+        "apaga": {
+         "type": "array",
+         "items": {
+          "type": "number"
+         },
+         "minItems": 2,
+         "maxItems": 2,
+         "description": "De qué segundo a qué segundo se lo traga la oscuridad"
+        },
+        "pisa": {
+         "type": "number",
+         "minimum": 0,
+         "description": "Volumen de sus pisadas al andar con marcha"
         }
        }
       },
@@ -2099,6 +2127,10 @@
      "description": "Plano en el que la música se corta en seco y no suena"
     }
    }
+  },
+  "agacha": {
+   "type": "boolean",
+   "description": "Música y efectos bajan con la voz, y las frases se acercan al mismo volumen"
   }
  },
  "$defs": {

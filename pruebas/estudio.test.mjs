@@ -13,6 +13,7 @@ import { musicaEspacial } from '../motor/musica.mjs';
 import { agrupar, assPalabras, marca, medirTexto, palabrasDe } from '../motor/palabras.mjs';
 import { aRitmo, enLetra } from '../motor/voz.mjs';
 import { crearMarcha } from '../motor/actores.js';
+import { escribirSonidos, sonidosDe } from '../motor/sonidos.mjs';
 import { dirigir } from '../motor/director.mjs';
 import { hms, segundoDe, velocidad } from '../motor/reproductor.js';
 const raiz = path.resolve(import.meta.dirname, '..'), ej = () => JSON.parse(fs.readFileSync(path.join(raiz, 'proyectos/prueba-minima/proyecto.json')));
@@ -270,4 +271,14 @@ test('el armario: guion válido, con su reloj dentro de las 4:03:51 y las fotos 
   const g = JSON.parse(fs.readFileSync(path.join(raiz, 'proyectos/el-armario/guion.json'))), p = validar(dirigir(g, { duracionVoz: () => 1 }));
   for (const q of p.planos) { for (const k of q.reproductor?.reloj ?? []) assert.ok(k.s >= 0 && k.s <= q.reproductor.total); for (const t of q.tarjetas?.lista ?? []) assert.ok(fs.existsSync(path.join(raiz, 'biblioteca/objetos/movil/fotos', t.foto))); }
   assert.equal(p.planos.filter(q => q.reproductor).length, 18); assert.ok(p.planos.some(q => q.actores?.some(a => a.personaje === 'intruso' && a.marcha)));
+});
+test('bisagra, crujido, muelles, coche, avance rápido, alarma y roce suenan sin saturar, y cada pie que pisa suena', () => {
+  for (const [tipo, volumen] of [['bisagra', .2], ['crujido', .2], ['muelles', .24], ['coche', .2], ['rapido', .09], ['alarma', .22], ['roce', .7]]) {
+    const f = path.join(os.tmpdir(), `el-armario-${tipo}.wav`); escribirSonidos(sonidosDe({ duracion: 3, ruidos: [{ tipo, t: .2, volumen, dura: 2 }] }, 0), 3, 47, f); const b = fs.readFileSync(f); let pico = 0, suma = 0, n = 0;
+    for (let i = 44; i < b.length; i += 4) { const x = b.readFloatLE(i); assert.ok(Number.isFinite(x), tipo); pico = Math.max(pico, Math.abs(x)); suma += x * x; n++; } fs.rmSync(f); assert.ok(pico < .9, `${tipo} llega a ${pico}`); assert.ok(Math.sqrt(suma / n) > 1e-4, `${tipo} no suena`);
+  }
+  const anda = { personaje: 'x', pos: [0, 0], giro: 0, pisa: .1, marcha: [{ t: 0, dura: 3, pos: [0, 2], seguido: true }] }; assert.ok(sonidosDe({ duracion: 4, actores: [anda] }, 0).filter(s => s.tipo === 'pisada').length >= 3); assert.equal(sonidosDe({ duracion: 4, actores: [{ ...anda, pisa: 0 }] }, 0).length, 0);
+});
+test('los subtítulos por palabras pueden bajar en un plano para no tapar una cara', () => {
+  const w = altura => [{ texto: 'Mira.', inicio: 0, fin: .5, ...(altura && { altura }) }], y = g => +assPalabras([g], [1080, 1920]).match(/pos\(\d+,(\d+)\)/)[1]; assert.equal(y(w()), Math.round(1920 * .165)); assert.equal(y(w(.66)), Math.round(1920 * .66));
 });

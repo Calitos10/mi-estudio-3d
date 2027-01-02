@@ -1,5 +1,6 @@
 // Efectos de sonido hechos por código: pasos tras la puerta y pomo. Siempre salen iguales.
 import fs from 'node:fs';
+import { crearMarcha } from './actores.js';
 const HZ = 48000;
 const azar = z => () => { z = (z + 0x6d2b79f5) >>> 0; let t = Math.imul(z ^ z >>> 15, 1 | z); t ^= t + Math.imul(t ^ t >>> 7, 61 | t); return ((t ^ t >>> 14) >>> 0) / 2147483648 - 1; };
 const suaviza = x => { x = Math.min(1, Math.max(0, x)); return x * x * (3 - 2 * x); };
@@ -91,6 +92,20 @@ const recetas = {
   zumbido: (r, d) => { let b = 0; return [d, t => { b += (r() - b) * .4; const k = Math.sin(t * 5.1) * Math.sin(t * 27) > .82 ? .35 : 1; return (Math.sin(2 * Math.PI * 100 * t) * .42 + Math.sin(2 * Math.PI * 200.3 * t) * .26 + Math.sin(2 * Math.PI * 300.7 * t) * .12 + Math.sin(2 * Math.PI * 1201 * t) * .03 * (1 + Math.sin(t * 13)) + b * .06) * k * (.88 + .12 * Math.sin(t * 5.1)) * Math.min(1, t * 6, (d - t) * 12); }]; },
   // Amanece: acorde mayor ancho que se abre, con campanas arriba.
   amanecer: (r, d, s) => { const n = s.notas ?? [130.8, 196, 261.6, 329.6, 392, 523.3]; let b = 0; return [d, t => { b += (r() - b) * .2; const e = suaviza(t / (d * .45)) * Math.min(1, (d - t) * 60); let y = 0; n.forEach((f, i) => { for (const q of [-.0025, .0025]) { const w = 2 * Math.PI * f * (1 + q) * t + i * 1.7; y += (Math.sin(w) + (.5 * Math.sin(2 * w) + .28 * Math.sin(3 * w)) * e) / (n.length * 1.5); } }); const c = [784, 1047, 1319, 1568].reduce((z, f, i) => { const u = t - d * .42 - i * .13; return u < 0 ? z : z + Math.sin(2 * Math.PI * f * u) * Math.exp(-u * 2.2) * .10; }, 0); return y * e * .9 + c + b * .05 * e; }]; },
+  // Bisagra seca: tirones que raspan, cada vez a otra velocidad, sobre tres resonancias de madera y hierro.
+  bisagra: (r, d) => { const R = [[610, 14], [1340, 11], [2480, 9]].map(([f, q]) => ({ k: 2 * Math.sin(Math.PI * f / HZ), q: 1 / q, a: 0, b: 0 })), g = [1, .55, .22]; let fa = 0, lento = 0; return [d, t => { lento += (r() - lento) * .0009; const u = t / d, f = 26 + 34 * Math.abs(Math.sin(u * 5.2 + lento * 30)) + 18 * u; fa += f / HZ; let x = r() * .012; if (fa >= 1) { fa -= 1; x += .9 + r() * .35; } return R.reduce((s, z, i) => { z.a += z.k * (x - z.b - z.q * z.a); z.b += z.k * z.a; return s + z.a * g[i]; }, 0) * Math.sin(Math.PI * Math.min(1, u)) ** .6 * (.55 + .45 * Math.sin(u * 9 + 1) ** 2) * 6; }]; },
+  // Madera que se queja: pocos chasquidos irregulares.
+  crujido: r => { const c = Array.from({ length: 5 }, (_, i) => [i * .07 + Math.abs(r()) * .05, .35 + Math.abs(r()) * .65, 260 + Math.abs(r()) * 520]); let b = 0; return [.6, t => { b += (r() - b) * .3; return c.reduce((s, [a, k, f]) => { const u = t - a; return u < 0 ? s : s + k * (Math.sin(2 * Math.PI * f * u) * Math.exp(-u * 75) * .7 + b * Math.exp(-u * 130) * .9); }, 0); }]; },
+  // Colchón que cede: muelles que vibran y tela que se hunde.
+  muelles: (r, d) => { const c = Array.from({ length: 7 }, (_, i) => [d * (i / 7) ** 1.2 + Math.abs(r()) * .05, 310 + Math.abs(r()) * 420, .4 + Math.abs(r()) * .6]); let b = 0; return [d + .5, t => { b += (r() - b) * .02; return c.reduce((s, [a, f, k]) => { const u = t - a; return u < 0 ? s : s + k * .30 * Math.sin(2 * Math.PI * (f * u + 2.4 * Math.sin(u * 36) * Math.exp(-u * 7))) * Math.exp(-u * 9) * Math.min(1, u * 300); }, 0) + b * 2.6 * Math.sin(Math.PI * Math.min(1, t / (d + .5))); }]; },
+  // Un coche que pasa por la calle, lejos.
+  coche: (r, d) => { let b = 0, c = 0, f = 0; return [d, t => { const w = r(), u = t / d, e = Math.exp(-(((u - .5) / .22) ** 2)); b += (w - b) * .03; c += (w - c) * (.03 + .10 * e); f += (64 - 14 * suaviza((u - .3) / .4)) / HZ; return (c * .9 + b * 1.6 + (Math.sin(2 * Math.PI * f) + .5 * Math.sin(4 * Math.PI * f + 1)) * .16) * e; }]; },
+  // Vídeo a toda velocidad: zumbido que sube, aguanta y cae. "atras": al revés.
+  rapido: (r, d, s) => { let f = 0, b = 0, c = 0; return [d, t => { const w = r(), u = Math.min(1, t / d), v = suaviza(u / .25) * suaviza((1 - u) / .18), x = s?.atras ? 1 - u : u; b += (w - b) * .35; c += (b - c) * .05; f += (120 + 300 * v + 90 * x) / HZ; return (Math.sin(2 * Math.PI * f) * .42 + Math.sin(4 * Math.PI * f) * .16 + (b - c) * .5) * (.55 + .45 * Math.sin(2 * Math.PI * 23 * t)) * Math.min(1, t * 14, (d - t) * 16); }]; },
+  // Alarma de móvil: cuatro notas de madera que se repiten.
+  alarma: (r, d) => [d, t => { const n = [880, 1174.7, 1318.5, 1174.7]; let s = 0; for (let k = Math.max(0, Math.floor(t / .2) - 4); k <= t / .2; k++) { if (k % 6 > 3) continue; const u = t - k * .2, f = n[k % 6]; s += (Math.sin(2 * Math.PI * f * u) + .30 * Math.sin(2 * Math.PI * f * 3.9 * u) * Math.exp(-u * 30)) * Math.exp(-u * 11) * Math.min(1, u * 400); } return s * .5 * Math.min(1, (d - t) * 20); }],
+  // Ropa que roza.
+  roce: (r, d) => { let a = 0, b = 0, m = 0; return [d, t => { const w = r(); a += (w - a) * .45; b += (a - b) * .09; m += (Math.abs(r()) - m) * .0016; return (a - b) * (m * 2.2) ** 2 * Math.sin(Math.PI * Math.min(1, t / d)) * .08; }]; },
   plop: () => [.2, t => Math.sin(2 * Math.PI * (260 * t + 900 * t * t)) * Math.exp(-t * 26) * .8],
   // Muelle que cede, con chirrido metálico, y golpe del pestillo al final.
   pomo: (r, d) => { let b = 0; return [d + .3, t => {
@@ -112,6 +127,8 @@ export function sonidosDe(plano, t0, voces = []) {
     for (const q of a.pasos ?? []) { if (!q.a) continue; const D = Math.hypot(q.a[0] - x, q.a[1] - z), n = Math.max(2, Math.ceil(D / .40)); [x, z] = q.a;
       for (let k = 1; k <= 2 * n; k++) { let u = 0; while (u < 1 && u * u * (3 - 2 * u) < k / (2 * n) - 1e-6) u += .005; s.push({ tipo: 'pisada', inicio: t0 + q.t + Math.min(1, u) * q.dura, dur: .2, vol: .16 }); } }
   }
+  for (const a of plano.actores ?? []) if (a.marcha && a.pisa) { // con "marcha" suena cada pie que llega de verdad al suelo; "pisa" es el volumen
+    const m = crearMarcha(a.marcha, a); let antes = [0, 0]; for (let t = 0; t < plano.duracion; t += 1 / 60) m(t).pies.forEach((p, i) => { if (antes[i] > .004 && p.alto <= .004) s.push({ tipo: 'pisada', inicio: t0 + t, dur: .2, vol: a.pisa }); antes[i] = p.alto; }); }
   return s.sort((a, b) => a.inicio - b.inicio);
 }
 export function escribirSonidos(lista, dur, semilla, ruta) {

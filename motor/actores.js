@@ -85,6 +85,7 @@ export async function crearActor(d, datos, semilla) {
   const pisadas = [new T.Vector3(), new T.Vector3()];
   const animar = (t, camara) => {
     if (cama) { cama.matrix.identity(); cama.updateMatrixWorld(true); } raiz.visible = !(t >= datos.hasta) && (!datos.ver || datos.ver.some(([a, b]) => t >= a && t < b)); if (!raiz.visible) { pisadas.forEach(p => p.set(0, 0, 0)); return; }
+    if (datos.apaga) { const k = 1 - suave(lim((t - datos.apaga[0]) / (datos.apaga[1] - datos.apaga[0]), 0, 1)); raiz.traverse(o => { const m = o.material; if (!m?.isMeshPhysicalMaterial) return; const b = m.userData.base ??= { c: m.color.clone(), e: m.envMapIntensity, s: m.sheen, r: m.specularIntensity }; m.color.copy(b.c).multiplyScalar(k); m.envMapIntensity = b.e * k; m.sheen = b.s * k; m.specularIntensity = b.r * k; }); if (k < .004) { raiz.visible = false; return; } } // se lo traga la oscuridad
     const e = clave(datos.emociones, t, .35, k => Object.fromEntries(Object.entries(EMOCIONES[k.emocion]).map(([n, x]) => [n, x * (k.fuerza ?? 1)])), mz) ?? {};
     let abre = 0, redondo = 0, ancho = 0, cierra = 0, voz = 0;
     for (const h of datos.habla ?? []) { const x = (t - h.inicio) * RITMO, i = Math.floor(x), u = x - i; if (i < 0 || i >= h.abre.length - 1) continue; const l = k => h[k][i] * (1 - u) + h[k][i + 1] * u; abre = l('abre'); redondo = l('redondo'); ancho = l('ancho'); cierra = l('cierra'); voz = l('fuerza'); }
