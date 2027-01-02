@@ -4,7 +4,8 @@ Encargo del usuario: terror sobrenatural en segunda persona, vertical 1080 x 192
 
 Rama: `claude/el-velorio`, creada desde `claude/happy-franklin-7pi6on`. «el-puente», «el-submarino» y «el-armario» van en otras ramas: no tocarlas, no partir de ellas ni mezclarlas. Tampoco tocar las demás ni `main`.
 
-Estado: **paso 1 entregado, pendiente de aprobación**. Ningún carácter de voz gastado.
+Estado: **paso 1 aprobado; paso 2 entregado, pendiente de aprobación**. Ningún carácter de voz gastado.
+Con el «Aprobado» del paso 1 se entienden aceptadas las propuestas: narrador Tony (mexicano, solo en este vídeo), abuela Azu, abuelo Aurelio, la Virgen de Guadalupe como cuadro antiguo de dominio público y un máximo de 3.500 caracteres en el paso 3, con un fragmento de avemaría como murmullo. El usuario puede cambiarlo antes del paso 3.
 
 Idea: en el velorio de tu abuelo, a las tres en punto todos se duermen menos tú. Él, desde el ataúd, te pide agua. Y tu abuela te había avisado.
 

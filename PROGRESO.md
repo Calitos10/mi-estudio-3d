@@ -12,7 +12,9 @@
 - **Rama:** `claude/happy-franklin-7pi6on` reúne `claude/zealous-hypatia-ah49a5`, `claude/admiring-cray-vhfi7i` y `fase-1-cadena-minima`. `main` sigue en «3:07»; no tocarla sin permiso.
 
 ## Siguiente paso
-Vídeo `el-velorio` (terror en un velorio, unos 103 s, 23 planos), en la rama `claude/el-velorio`: paso 1 entregado, a la espera del visto bueno y de las voces. Encargo, voces candidatas y prueba de tiempo en `proyectos/el-velorio/prompt.md`; frases en `voz.json`. 0 caracteres gastados.
+Vídeo `el-velorio` (terror en un velorio, 102,7 s, 23 planos en 33 cortes), en la rama `claude/el-velorio`: paso 1 aprobado; paso 2 entregado (sala, abuela, asistentes y un fotograma por corte en `proyectos/el-velorio/diseno/`), a la espera del visto bueno. 0 caracteres de voz gastados. Encargo y decisiones en `proyectos/el-velorio/prompt.md`; frases en `voz.json`.
+- Hecho: escenario `sala-velorio`, personajes `abuela`, `comadre`, `vecina` y `compadre` (con versión `-ligero`), retrato del abuelo, `motor/velorio.js` (llamas, agua, reloj, tapa, vidrio, rosarios, cinta) y `motor/reunion.mjs` (posturas de grupo). 40 pruebas bien.
+- Falta para el paso 3: voces, murmullo del rosario, sonidos (crepitar, madera, toc, agua, tictac al revés), voz apagada del abuelo, subtítulos en cursiva con nombre debajo, dibujo completo, SRT, portada y texto de publicación.
 - Aprendido: un personaje completo cuesta hasta 1,5 s por fotograma. Para grupos hacen falta versiones ligeras (12 personas: de 21,6 a unos 6 s), y el reflejo del suelo casi dobla el tiempo.
 
 ## Vídeo «ventana-404»
