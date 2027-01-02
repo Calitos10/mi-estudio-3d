@@ -157,7 +157,7 @@ pieza('pelo', pelo, (-13, -9, -14 - 2 * ('mono' in P)), (13, 14, 10) if PEINADO 
 pieza('cejas', cejas, (-6, 1, 3), (6, 7, 9.5), .10, 5000, PEL * (.75 if QUIEN == 'tomas' else 1), 'cabeza', dict(rug=.6), ('cejas', 'pena'), False)
 if BARBA: pieza('barba', barba, (-9.8, -14.5, -5), (9.8, 5, 11), .14, 40000, PEL, 'cabeza', dict(rug=.65), ('mandibula', 'cerrar', 'redondo', 'ancho', 'sonrisa'))
 if CHAQUETA: pieza('camisa', camisa2, (-14, -80, -14), (14, -8, 9), .30, 9000, P['ropa2'], 'columna', dict(rug=.85, velo=.4))
-pieza('ropa', jersey, (-48, -84, -14), (48, -8, 12), .33, 46000, P['ropa'], 'piel', dict(rug=.92, velo=LUTO or .5, punto=P.get('punto', .0085 if N_ else .0065)), pesos=pesos_jersey)
+pieza('ropa', jersey, (-48, -84, -14), (48, -8, 12), .33, 46000, P['ropa'], 'piel', dict(rug=.92, velo=LUTO or .5, punto=P.get('punto', .0085 if N_ else .0065)), pesos=pesos_jersey, tapa=(lambda v: rebozo(v) < -.9) if REB else None)   # lo que tapa el rebozo no se hace: no puede asomar
 pieza('pantalon', pantalon, (-20, -ALT + 5, -14), (20, CAD[1] + 12, 12), .42, 16000, P.get('pantalon', (.030, .036, .058) if N_ else (.075, .055, .042)), 'piel', dict(rug=.9, velo=LUTO or .3), pesos=pesos_pantalon, ao=False)
 pieza('zapato', zapato, (-6, -9.5, -8), (6, 6, 19), .22, 9000, P.get('zapato', (.20, .022, .018) if N_ else (.11, .05, .028)), 'pie', dict(rug=.35 if N_ else .8, barniz=.4 if N_ else 0, velo=0 if N_ else .5), ao=False)
 def pesos_rebozo(v):

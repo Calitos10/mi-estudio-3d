@@ -40,7 +40,7 @@ def ataud(q, d):
         q.cil(x, y, z - .032, .010, .075, g, eje='z'); q.cil(x, y, z - .066, .036, .010, g, eje='z'); q.cil(x, y, z, .020, .036, g, eje='x')
 def tapa_ataud(q, d):
     """Tapa con dos caras inclinadas y una ventanita en la de delante. vx: dónde queda la ventanita."""
-    W = M(d.get('madera', '#7a2a18'), .15, 'barniz'); g = ORO(); a = AT; vx, w, t0, t1 = d.get('vx', .46), d.get('vw', .40), .17, .87; x0, x1 = a['x0'], a['x1']
+    W = M(d.get('madera', '#7a2a18'), .15, 'barniz'); g = ORO(); a = AT; vx, w, t0, t1 = d.get('vx', .46), d.get('vw', .40), d.get('t0', .11), d.get('t1', .91); x0, x1 = a['x0'], a['x1']
     q.caja(0, a['y1'] + .022, 0, 1.99, .030, .645, W, .010)
     # cara de delante por trozos, para dejar el hueco de la ventanita
     CH = .13; mete = lambda s_, t: s_ + (CH * t if s_ == x0 else -CH * t if s_ == x1 else 0)      # los extremos también se inclinan
@@ -157,7 +157,7 @@ def olla(q, d):
 def reloj_pendulo(q, d):
     """Caja de reloj de pared; la esfera lleva números, y las agujas y el péndulo los mueve el motor."""
     W = M('#4a2414', .3, 'maderaZ'); k = M('#2c140b', .35, 'maderaZ'); g = ORO(); q.caja(0, .02, .045, .36, .80, .09, W, .010); q.caja(0, .455, .055, .42, .05, .12, W, .012); q.caja(0, .50, .05, .30, .05, .09, W, .014); q.bola(0, .55, .05, .026, g); [q.bola(s * .18, .505, .06, .018, g) for s in (-1, 1)]; q.caja(0, -.40, .055, .40, .045, .11, W, .012); q.caja(0, -.44, .05, .28, .05, .08, W, .014)
-    q.cil(0, .19, .094, .165, .020, g, eje='z', bis=.006); q.cil(0, .19, .100, .148, .018, M('#e9dfc6', .45, 'suave'), eje='z', bis=0)
+    q.cil(0, .19, .094, .165, .020, g, eje='z', bis=.006, v=128); q.cil(0, .19, .100, .148, .018, M('#e9dfc6', .45, 'suave'), eje='z', bis=0, v=128)
     for i in range(60): a_ = i * math.pi / 30; L = .012 if i % 5 == 0 else .006; q.caja(.138 * math.sin(a_), .19 + .138 * math.cos(a_), .1095, .0035 if i % 5 == 0 else .0015, L, .001, M('#1c130c', .6), 0, (0, 0, -i * 6))
     for i, t in enumerate(('XII', 'I', 'II', 'III', 'IIII', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI')): a_ = i * math.pi / 6; letrero('p', t, q.p(.112 * math.sin(a_), .19 + .112 * math.cos(a_), .1095), .027, M('#1c130c', .6), q.g, (math.pi / 2, R(i * 30) if abs(math.cos(a_)) > .01 or 1 else 0, q.a), .0006)
     q.caja(0, -.19, .0905, .23, .30, .004, k, 0)                                          # hueco del péndulo

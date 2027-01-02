@@ -17,7 +17,7 @@ class Pz:
     def __init__(s, d, g): s.o = d.get('pos', [0, 0, 0]); s.a = R(d.get('giro', 0)); s.g = g; s.e = d.get('escala', 1)
     def p(s, x, y, z): x, y, z = x * s.e, y * s.e, z * s.e; c, n = math.cos(s.a), math.sin(s.a); return (s.o[0] + x * c + z * n, -(s.o[2] - x * n + z * c), s.o[1] + y)
     def caja(s, x, y, z, w, h, d, m, bis=.006, inc=(0, 0, 0)): return caja('p', s.p(x, y, z), (w * s.e, d * s.e, h * s.e), m, s.g, bis * s.e, (R(inc[0]), R(inc[2]), s.a + R(inc[1])))
-    def cil(s, x, y, z, r, h, m, r2=None, eje='y', bis=None): return cil('p', s.p(x, y, z), r * s.e, h * s.e, m, s.g, {'y': (0, 0, s.a), 'x': (0, R(90), s.a), 'z': (R(90), 0, s.a)}[eje], bis, None if r2 is None else r2 * s.e)
+    def cil(s, x, y, z, r, h, m, r2=None, eje='y', bis=None, v=32): return cil('p', s.p(x, y, z), r * s.e, h * s.e, m, s.g, {'y': (0, 0, s.a), 'x': (0, R(90), s.a), 'z': (R(90), 0, s.a)}[eje], bis, None if r2 is None else r2 * s.e, v)
     def bola(s, x, y, z, r, m, k=(1, 1, 1)): o = bola('p', s.p(x, y, z), r * s.e, m, s.g, (k[0], k[2], k[1])); o.rotation_euler[2] = s.a; return o
     def tubo(s, pts, r, m): return tubo('p', [s.p(*q) for q in pts], r * s.e, m, s.g)
     def luz(s, x, y, z, e, c, capa, hacia=None, tam=.12, t='POINT'): l = luz(t, 'l', s.p(x, y, z), e, col(c), s.p(*hacia) if hacia else None, **({'size': tam} if t == 'AREA' else {'shadow_soft_size': tam})); LUC.setdefault(capa, []).append(l); return l

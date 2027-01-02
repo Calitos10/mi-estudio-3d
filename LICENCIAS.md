@@ -46,3 +46,6 @@
 | Muestras de `proyectos/cuatro-platos/muestras-voz` | ElevenLabs, plan Starter, voces de España de su biblioteca: Rosa, Tete, Alegría Sana, Mateo, Álvaro y Diego | 429 caracteres |
 | Voces de `proyectos/cuatro-platos/audio` | ElevenLabs, plan Starter: Marina (Nora), Diego (Leo), Tete (Amparo) y Ricky (Tomás) | Unos 665 caracteres, con dos tomas repetidas |
 | Escenario `ciudad`, `motor/ciudad.js` y `biblioteca/objetos/` fachada-*, esquina-*, cornisa, ventana-404, azotea-404, farola, semaforo, viaducto, vagon, estacion y deposito | Creados por código: `fabricas/escenarios/piezas_ciudad.py` y `motor/ciudad.js` | Propio |
+| `biblioteca/escenarios/sala-velorio`, `fabricas/escenarios/piezas_velorio.py`, `motor/velorio.js` y `motor/reunion.mjs` | Creados por código | Propio |
+| `biblioteca/personajes/` abuela, comadre, vecina, compadre y sus versiones `-ligero`; retrato del abuelo (`fabricas/escenarios/decorados/velorio-abuelo.jpg`) | Creados por código: `fabricas/personajes/`. Ninguno retrata a una persona real | Propios |
+| `fabricas/escenarios/decorados/velorio-virgen.jpg` | Virgen de Guadalupe (imagen original del Tepeyac, siglo XVI). Archivo `Virgen_de_guadalupe1.jpg` de Wikimedia Commons, marcado como dominio público (autor fallecido hace más de 100 años). Entera y sin deformar; solo se le añade un paspartú | Cuadro de `sala-velorio` |

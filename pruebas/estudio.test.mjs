@@ -249,3 +249,13 @@ test('viento, interruptor, farola, oleada, tren, zumbido y amanecer suenan sin s
   const { escribirSonidos } = await import('../motor/sonidos.mjs'), dir = fs.mkdtempSync(path.join(os.tmpdir(), 'ciu-'));
   for (const tipo of ['viento', 'clic', 'farola', 'oleada', 'tren', 'zumbido', 'amanecer']) { const f = path.join(dir, tipo + '.wav'); escribirSonidos([{ tipo, inicio: 0, dur: 3, vol: 1 }], 3.5, 5, f); const b = fs.readFileSync(f), x = new Float32Array(b.buffer.slice(b.byteOffset + 44, b.byteOffset + b.length)); let p = 0; for (const v of x) { assert.ok(Number.isFinite(v), tipo); p = Math.max(p, Math.abs(v)); } assert.ok(p > .05 && p < 2.5, `${tipo}: ${p}`); }
 });
+
+test('velorio: cada plano llega al motor, la gente obedece la postura del grupo y todo lo que pide existe', async () => {
+  const { leerJSON } = await import('../motor/util.mjs'), { dirigir } = await import('../motor/director.mjs'), RAIZ = path.resolve(import.meta.dirname, '..'), g = leerJSON(path.join(RAIZ, 'proyectos/el-velorio/guion.json')), va = x => validar(dirigir(x, { duracionVoz: () => 1 })), p = va(g), e = leerJSON(path.join(RAIZ, 'biblioteca/escenarios/sala-velorio/escenario.json'));
+  assert.equal(Math.round(p.planos.reduce((n, x) => n + x.duracion, 0) * 10), 1027); assert.ok(p.planos.every(x => x.actores && x.luces.length));
+  for (const m of new Set(p.planos.flatMap(x => x.actores.map(a => a.modelo)))) assert.ok(fs.existsSync(path.join(RAIZ, 'biblioteca/personajes', m, 'modelo.bin')), m);
+  assert.ok(e.piezas.tapa && e.capas.includes('borde') && e.velorio.gente.length >= 12);
+  const caen = p.planos.find(x => x.actores.length > 10 && x.actores.every(a => a.emociones.at(-1).emocion === 'cerrados' && a.emociones[0].emocion !== 'cerrados')); assert.ok(caen, 'hay un plano en el que todos se duermen'); const t = caen.actores.map(a => a.cabeza.at(-1).t); assert.ok(Math.max(...t) - Math.min(...t) < .1, 'las cabezas caen a la vez');
+  const voz = leerJSON(path.join(RAIZ, 'proyectos/el-velorio/voz.json')).map(x => x.texto); assert.deepEqual(p.planos.flatMap(x => (x.dialogos ?? []).map(d => d.texto)), voz);
+  const mal = (k, f) => { const c = structuredClone(g); f(c.escenas.find(s => s.grupo)); assert.throws(() => va(c), k); }; mal(/fulano/, s => { s.grupo.quien = ['fulano']; }); mal(/bailando/, s => { s.grupo.pose = 'bailando'; });
+});

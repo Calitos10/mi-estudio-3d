@@ -6,7 +6,7 @@ export const EMOCIONES = {
   neutro: {}, dormido: { parpado: .78, cejas: -.1, pena: .15, sonrisa: -.1, abre: .06 }, calma: { parpado: .10, sonrisa: .15 }, cansancio: { parpado: .24, cejas: -.12, pena: .3, sonrisa: -.15 },
   miedo: { parpado: -.17, cejas: .55, pena: .95, sonrisa: -.45, ancho: .25, abre: .07 }, sorpresa: { parpado: -.2, cejas: 1, pena: .2, abre: .2 },
   tristeza: { parpado: .14, cejas: -.05, pena: 1, sonrisa: -.6 }, enfado: { parpado: .10, cejas: -.55, pena: -.7, sonrisa: -.45 }, alegria: { parpado: .08, cejas: .3, sonrisa: 1, ancho: .3 }, sospecha: { parpado: .2, cejas: -.25, pena: -.3, sonrisa: -.2 },
-  cerrados: { parpado: 1, sella: 1, cejas: -.05, pena: .1, sonrisa: -.12 }, rezo: { parpado: .42, pena: .45, sonrisa: -.3 }, aviso: { parpado: -.24, cejas: -.16, pena: .60, sonrisa: -.35 }
+  cerrados: { parpado: 1, sella: 1, cejas: -.05, pena: .1, sonrisa: -.12 }, rezo: { parpado: .42, pena: .45, sonrisa: -.3 }, aviso: { parpado: -.24, cejas: -.26, pena: .42, sonrisa: -.40 }
 };
 const ACCESORIOS = { // x, y, z, radio, color, estirado
   glaseado: [[.030, -.052, .088, .0085, '#f26d9b', 1.5, .8], [.041, -.057, .083, .0055, '#f26d9b', 1.2, .9], [-.026, -.082, .089, .008, '#f26d9b', 1.4, .7], [-.034, -.078, .087, .005, '#f26d9b'], [.012, -.094, .092, .006, '#f26d9b', .8, 1.4], [.022, -.088, .093, .002, '#ffd23a', 1.8, .7], [-.022, -.060, .093, .002, '#4db6e8', .7, 1.8], [.046, -.076, .078, .002, '#ffffff', 1.6, .8]]
