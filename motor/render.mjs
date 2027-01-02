@@ -23,10 +23,11 @@ export async function renderizar({ planos, tam, fps, semilla, cache, aviso = () 
     for (const { objeto } of plano.objetos ?? []) {
       const d = path.join(RAIZ, 'biblioteca/objetos', objeto);
       if (!fs.existsSync(path.join(d, 'objeto.json'))) throw new ErrorEstudio(`No existe el objeto "${objeto}" en la biblioteca.`);
-      objetos[objeto] = leerJSON(path.join(d, 'objeto.json')); extra.push(objetos[objeto], fs.readFileSync(path.join(d, objetos[objeto].modelo)), ...(plano.objetos.find(q => q.objeto === objeto).pantalla?.fotos ?? []).map(f => fs.readFileSync(path.join(d, 'fotos', f))), ...(objetos[objeto].reflejo ? [fs.readFileSync(path.join(d, objetos[objeto].reflejo))] : []));
+      objetos[objeto] = leerJSON(path.join(d, 'objeto.json')); extra.push(objetos[objeto], fs.readFileSync(path.join(d, objetos[objeto].modelo)), ...(plano.objetos.find(q => q.objeto === objeto).pantalla?.fotos ?? []).map(f => fs.readFileSync(path.join(RAIZ, 'biblioteca/objetos/movil/fotos', f))), ...(objetos[objeto].reflejo ? [fs.readFileSync(path.join(d, objetos[objeto].reflejo))] : []));
     }
     for (const objeto of susObjetos(escenario, plano)) { const d = path.join(RAIZ, 'biblioteca/objetos', objeto), q = objetos[objeto] = leerObjeto(objeto); extra.push(q, ...[q.modelo, q.lejos, ...Object.values(q.pases ?? {}).flatMap(x => Object.values(x))].filter(Boolean).map(f => fs.readFileSync(path.join(d, f)))); }
     if (plano.espacio?.ojo_de_buey) extra.push(fs.readFileSync(path.join(RAIZ, 'biblioteca/objetos/nave/fotos', plano.espacio.ojo_de_buey.foto)));
+    for (const t of plano.tarjetas?.lista ?? []) extra.push(fs.readFileSync(path.join(RAIZ, 'biblioteca/objetos/movil/fotos', t.foto)));
     const actores = losActores(plano); for (const [n, d] of Object.entries(actores)) extra.push(d, fs.readFileSync(path.join(RAIZ, 'biblioteca/personajes', n, d.modelo)));
     const luces = escenario.vivo ? (escenario.texturas ?? []).map(f => path.relative(dir, path.join(RAIZ, 'biblioteca', f))) : escenario.pases ? Object.values(escenario.pases).flatMap(x => Object.values(x)) : escenario.luz ? [escenario.luz] : [];
     const id = huella(js, plano, escenario, escenario.modelo ? fs.readFileSync(path.join(dir, escenario.modelo)) : '', ...luces.map(f => fs.readFileSync(path.join(dir, f))), ...extra, tam, fps, semilla);

@@ -5,10 +5,10 @@ import * as T from 'three';
 // celdas: objeto repetido muchas veces; cada copia trae sus niveles (iNivel) y, si quiere, el color de su luz interior (iDentro).
 export function crearCapas(mapas, c, espejo, celdas, tono = {}) { // tono: { color, viveza } para apagar una parte del decorado
   const n = Object.keys(mapas), u = { cubo: c.cubo, cajaA: c.cajaA, cajaB: c.cajaB, centro: c.centro, huella: c.huella, espejando: c.espejando, niebla: c.niebla, densidad: c.densidad, tiempo: c.tiempo ?? { value: 0 }, tono: { value: new T.Color(tono.color ?? '#ffffff') }, viveza: { value: tono.viveza ?? 1 }, vidrio: { value: espejo?.vidrio ?? 0 }, espejo: { value: espejo?.textura ?? null }, aEspejo: { value: espejo?.matriz ?? null } };
-  const orden = ['frio', 'ambar', 'rojo'];
+  const orden = ['frio', 'ambar', 'rojo'], barre = n.includes('coche'); if (barre) u.barrido = c.barrido ?? { value: new T.Vector3(0, 9, 0) };
   for (const k of n) { u['m_' + k] = { value: mapas[k] }; u['n_' + k] = c.niveles[k]; u['t_' + k] = c.tintes?.[k] ?? { value: new T.Color(1, 1, 1) }; }
   return new T.ShaderMaterial({ side: celdas ? T.DoubleSide : T.FrontSide, ...(espejo?.vidrio && { transparent: true, blending: T.AdditiveBlending }),
-    defines: { ...(celdas && { CELDAS: 1 }), ...(espejo?.vidrio && { VIDRIO: 1 }), ...(espejo && { ESPEJO: 1 }), ...(espejo?.limpio && { LIMPIO: 1 }), ...(espejo?.charcos && { CHARCOS: 1 }) }, uniforms: u,
+    defines: { ...(barre && { BARRE: 1 }), ...(celdas && { CELDAS: 1 }), ...(espejo?.vidrio && { VIDRIO: 1 }), ...(espejo && { ESPEJO: 1 }), ...(espejo?.limpio && { LIMPIO: 1 }), ...(espejo?.charcos && { CHARCOS: 1 }) }, uniforms: u,
     vertexShader: `attribute vec4 color; varying vec4 vB; varying vec2 vUv; varying vec3 vP, vN;
       #ifdef CELDAS
       attribute vec4 iNivel, iDentro; varying vec4 vI, vD;
@@ -19,10 +19,14 @@ export function crearCapas(mapas, c, espejo, celdas, tono = {}) { // tono: { col
       #endif
       vec4 p = M * vec4(position, 1.); vP = p.xyz; vN = mat3(M) * normal; gl_Position = projectionMatrix * viewMatrix * p; }`,
     fragmentShader: `${celdas ? 'varying vec4 vI, vD;' : ''} uniform sampler2D espejo; ${n.map(k => `uniform sampler2D m_${k}; uniform float n_${k}; uniform vec3 t_${k};`).join(' ')} uniform samplerCube cubo; uniform vec3 cajaA, cajaB, centro, niebla, huella[4]; uniform float densidad, espejando, tiempo, vidrio, viveza; uniform vec3 tono; uniform mat4 aEspejo; varying vec4 vB; varying vec2 vUv; varying vec3 vP, vN;
+      #ifdef BARRE
+      uniform vec3 barrido; // faros que pasan: dónde están, lo anchos que son y cuánto se notan las lamas
+      float faros(){ float x = vP.x - vP.z * .35, a = (x - barrido.x) / barrido.y; return exp(-a * a * a * a) * mix(1., smoothstep(-.35, .25, sin((vP.y - vP.x * .22) * 75.4)), barrido.z); }
+      #endif
       vec3 tope(vec3 c){ return c * min(1., 9. / max(max(c.r, max(c.g, c.b)), .001)); }
       float az(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5); }
       float nube(vec2 p){ float s = 0., a = .5; for (int i = 0; i < 4; i++) { vec2 e = floor(p), f = fract(p); f = f * f * (3. - 2. * f); s += a * mix(mix(az(e), az(e + vec2(1, 0)), f.x), mix(az(e + vec2(0, 1)), az(e + vec2(1, 1)), f.x), f.y); p = p * 2.1 + 7.3; a *= .5; } return s; }
-      void main(){ vec3 c = vec3(0.); ${n.map(k => `if (n_${k} > 0.) { vec3 q = tope(texture2D(m_${k}, vUv).rgb) * n_${k} * t_${k}; ${celdas && orden.includes(k) ? (k === 'ambar' ? 'q *= vI.y; if (vD.x >= 0.) q = dot(tope(texture2D(m_ambar, vUv).rgb), vec3(.45)) * vD.rgb;' : `q *= vI.${'xyz'[orden.indexOf(k)]};`) : ''} c += q; }`).join(' ')}
+      void main(){ vec3 c = vec3(0.); ${n.map(k => `if (n_${k} > 0.) { vec3 q = tope(texture2D(m_${k}, vUv).rgb) * n_${k} * t_${k}; ${k === 'coche' ? 'q *= faros();' : ''} ${celdas && orden.includes(k) ? (k === 'ambar' ? 'q *= vI.y; if (vD.x >= 0.) q = dot(tope(texture2D(m_ambar, vUv).rgb), vec3(.45)) * vD.rgb;' : `q *= vI.${'xyz'[orden.indexOf(k)]};`) : ''} c += q; }`).join(' ')}
         c = mix(vec3(dot(c, vec3(.3, .59, .11))), c, viveza) * tono;
         vec3 V = cameraPosition - vP; float D = length(V); V /= D; vec3 N = normalize(vN); if (dot(N, V) < 0.) N = -N; float NV = clamp(dot(N, V), 0., 1.), rug = vB.a;
         #ifndef LIMPIO

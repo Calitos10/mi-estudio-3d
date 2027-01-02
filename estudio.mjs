@@ -5,7 +5,7 @@ import Ajv from 'ajv/dist/2020.js';
 import { ErrorEstudio, duracionDe, ejecutar, leerJSON, quejas } from './motor/util.mjs';
 import { energia, habla } from './motor/habla.mjs';
 import { aRitmo, completarPalabras, hayVoz, contarCaracteres, generarVoz, quitarEtiquetas, rutaVoz, sinEtiquetas, tiemposEstimados } from './motor/voz.mjs';
-import { agrupar, assPalabras, palabrasDe, subsDe } from './motor/palabras.mjs';
+import { agrupar, assPalabras, marca, palabrasDe, subsDe } from './motor/palabras.mjs';
 import { afinar, ajustar, ass, srt, trocear } from './motor/subtitulos.mjs';
 import { dirigir, juzgar, VARIANTES } from './motor/director.mjs';
 import { musicaDe, musicaEspacial } from './motor/musica.mjs';
@@ -72,7 +72,7 @@ export async function crear(nombre, op = {}) {
       if (!d.sigue) dur = Math.max(dur, d.inicio + largo + (q.corte ?? .4));
       if (!d.por && q.actores?.some(a => a.personaje === d.personaje)) (bocas[d.personaje] ??= []).push(boca(v, d.inicio, largo, cfg));
       if (v.mp3) voces.push({ mp3: v.mp3, inicio: t0 + d.inicio, dur: largo, por: d.por });
-      if (porPalabra) dichas.push(...palabrasDe(sinEtiquetas(v.tiempos), v.mp3 && completarPalabras(v, cfg.voz), d.cifras).map(w => ({ ...w, inicio: w.inicio + t0 + d.inicio, fin: w.fin + t0 + d.inicio })));
+      if (porPalabra) dichas.push(...marca(palabrasDe(sinEtiquetas(v.tiempos), v.mp3 && completarPalabras(v, cfg.voz), d.cifras), d.destaca).map(w => ({ ...w, inicio: w.inicio + t0 + d.inicio, fin: w.fin + t0 + d.inicio })));
       else for (const s of afinar(trocear(sinEtiquetas(v.tiempos), cfg.subtitulos.max_letras_linea), v.mp3 && completarPalabras(v, cfg.voz))) subs.push({ ...s, inicio: s.inicio + t0 + d.inicio, fin: s.fin + t0 + d.inicio, color: pj.color, altura: q.altura_subtitulos });
     }
     dur = Math.ceil(dur * fps - 1e-6) / fps; rotulos.push(...(q.rotulos ?? []).map(x => ({ ...x, inicio: t0 + x.inicio, fin: t0 + x.fin }))); planos.push({ ...conActores(q, p, bocas), duracion: dur }); sonidos.push(...sonidosDe({ ...q, duracion: dur }, t0, voces.filter(v => v.inicio >= t0))); t0 += dur;

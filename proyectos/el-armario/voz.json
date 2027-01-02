@@ -20,7 +20,7 @@
  {"planos": "14", "de": 75.0, "a": 76.6, "quien": "dormido", "texto": "[half asleep, barely audible, drowsy] A las siete.", "destaca": ["siete"]},
  {"planos": "15", "de": 76.6, "a": 84, "texto": "[dread rising, slow, each sentence closer and quieter] Entonces se levanta... y viene hacia la cámara. Acerca la cara al móvil. Solo se le ve la boca... sonriendo.", "destaca": ["sonriendo"]},
  {"planos": "16", "de": 84, "a": 87.9, "texto": "[hushed, chilled] Se pone un dedo en los labios... y vuelve a meterse en el armario."},
- {"planos": "17", "de": 87.9, "a": 91.4, "texto": "[grave, slow realization] Y en las tres horas que quedan, el armario no se vuelve a abrir."},
+ {"planos": "17", "de": 87.9, "a": 91.4, "texto": "[grave, slow realization] Y en las dos horas que quedan, el armario no se vuelve a abrir."},
  {"planos": "18", "de": 91.4, "a": 96, "texto": "[quiet, matter of fact, then frozen] El vídeo acaba a las siete menos dos. Y ahora mismo son las siete.", "destaca": ["siete"]},
  {"planos": "19", "de": 96, "a": 102.6, "texto": "[barely breathing, slow, fearful] Levantas la vista. El armario está ahí, cerrado, a dos metros de tu cama. Y desde dentro, una voz susurra:"},
  {"planos": "19", "de": 103.1, "a": 105.2, "quien": "intruso", "texto": "[extremely close whisper, tender and terrifying] ¿Ya te has despertado?", "destaca": ["despertado"]},

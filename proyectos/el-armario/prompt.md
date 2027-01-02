@@ -2,7 +2,7 @@
 
 Encargo: terror psicológico en segunda persona, vertical 1080 x 1920, unos 116 s, español de España, un narrador. Sin cuentas, logos ni marcas de agua. Calidad mínima: `ventana-404`. Recreación de un vídeo anterior del usuario: mismos planos, orden, acciones y texto, con nuestro sistema 3D. Rama `claude/el-armario`, sacada de `claude/happy-franklin-7pi6on`. No tocar ni mezclar `el-puente`, `el-submarino`, `main` ni otras ramas.
 
-Estado: **paso 1 entregado, pendiente de aprobación**. No se ha gastado voz. El vídeo de referencia no venía adjunto.
+Estado: **paso 1 aprobado con cuatro cambios** («dos horas», «Hoy · 2:55», unos 128 s, hasta 4.500 caracteres de voz con Ricky para todo). Paso 2 en marcha. El vídeo de referencia no venía adjunto.
 
 Idea: encuentras en tu móvil un vídeo de cuatro horas en el que sales durmiendo. Alguien sale de tu armario, te hace preguntas y vuelve a entrar. Y ahora mismo sigue ahí.
 
@@ -46,7 +46,7 @@ Vídeo, SRT, portada (intruso sentado en la cama, reproductor en 0:47:28), texto
 ## Reloj del vídeo
 2: 0:00:00 a 0:47:00 · 4: 0:00:00 a x64 · 5: 0:47:00 · 6: 0:47:06 · 7: hasta 0:00:01 · 8: 0:47:16 · 9: 0:47:20 · 10: 0:47:26 · 11: hasta 1:52:00 · 12-14: 1:52:00 en adelante · 15: 2:09:00 · 16: 2:09:08 · 17: hasta 4:03:51.
 
-## Pendiente de que decida el usuario
+## Cambios aprobados por el usuario (mandan sobre lo de arriba)
 - Plano 17: de 2:09 a 4:03:51 quedan 1 h 54 min. «Tres horas» no cuadra; propuesta: «dos horas».
 - Plano 2: el vídeo se ve a las 6:59 y se grabó a las 2:55 de esa misma madrugada. «Ayer» no cuadra; propuesta: «Hoy · 2:55».
 - Duración: con las pausas entre planos, `ritmo_voz` 1,12 da unos 128 s (propuesta). Para 116 s haría falta 1,25: una voz un 25 % más rápida que la natural. Es un cálculo con el ritmo medido en `ventana-404`.

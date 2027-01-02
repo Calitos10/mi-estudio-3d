@@ -11,6 +11,7 @@ let fuente; function letras() {
     for (let k = 0; k < s; k++) { const fin = b.readUInt16BE(o + 14 + k * 2), ini = b.readUInt16BE(o + 16 + s * 2 + k * 2), d = b.readInt16BE(o + 16 + s * 4 + k * 2), ro = o + 16 + s * 6 + k * 2, r = b.readUInt16BE(ro); for (let c = ini; c <= fin && c < 65535; c++) { const g = r ? b.readUInt16BE(ro + r + (c - ini) * 2) : c; mapa.set(c, g && (g + d) & 65535); } } }
   return fuente = { em, alto: (asc + desc) / em, ancho: c => b.readUInt16BE(tab.hmtx + Math.min(mapa.get(c) ?? 0, n - 1) * 4) / em };
 }
+export const marca = (l, destaca = []) => { const on = new Set(destaca.map(limpia)); return l.map(w => on.has(limpia(w.texto)) ? { ...w, marca: true } : w); }; // recuadro solo en las palabras de esta frase
 export const medirTexto = (s, px) => [...s].reduce((a, c) => a + letras().ancho(c.codePointAt(0)), 0) * px;
 // Palabras con su tiempo. "cifras" cambia lo dicho en letra por el número escrito: { "cien mil": "100.000" }.
 export function palabrasDe(t, exactas, cifras = {}) {
@@ -44,7 +45,7 @@ export function assPalabras(grupos, [W, H], { destaca = [], altura = .165, tam =
   grupos.forEach((g, n) => {
     const fin = Math.min(g.at(-1).fin + .45, grupos[n + 1]?.[0].inicio ?? Infinity);
     partir(g, max).forEach((l, j) => {
-      const a = l.map(w => medirTexto(w.texto, px)), caja = l.map(w => on.has(limpia(w.texto)) ? px * .16 : 0), y = Math.round(H * altura + j * alto); let x = W / 2 - (a.reduce((s, q) => s + q, 0) + sep * (l.length - 1) + 2 * caja.reduce((s, q) => s + q, 0)) / 2;
+      const a = l.map(w => medirTexto(w.texto, px)), caja = l.map(w => w.marca || on.has(limpia(w.texto)) ? px * .16 : 0), y = Math.round(H * altura + j * alto); let x = W / 2 - (a.reduce((s, q) => s + q, 0) + sep * (l.length - 1) + 2 * caja.reduce((s, q) => s + q, 0)) / 2;
       l.forEach((w, i) => {
         x += caja[i]; const c = Math.round(x + a[i] / 2), k = g.indexOf(w), sig = Math.min(g[k + 1]?.inicio ?? fin, fin), pos = `\\an5\\pos(${c},${y})`, T = w.texto.replace(/[{}\\]/g, ''), sale = '\\fad(60,0)';
         pon(0, w.inicio, fin, `{${pos}${sale}\\1a&HFF&\\3c&H140A04&\\3a&H20&\\bord${Math.round(px * .20)}\\blur${Math.round(px * .15)}}${T}`); // halo oscuro: se lee sobre cualquier fondo

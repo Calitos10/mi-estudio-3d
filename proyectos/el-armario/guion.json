@@ -1,0 +1,5890 @@
+{
+ "titulo": "El armario",
+ "categoria": "terror",
+ "semilla": 47,
+ "ritmo_voz": 1.12,
+ "escenario": "dormitorio",
+ "portada": {
+  "plano": "p10",
+  "t": 5.0
+ },
+ "subtitulos": {
+  "estilo": "palabras",
+  "altura": 0.165,
+  "tam": 0.033,
+  "max": 17,
+  "destaca": []
+ },
+ "publicacion": "Un vídeo de cuatro horas. Tú, durmiendo. Y en el minuto 47, alguien entra en tu cuarto.\n\nSígueme para ver cómo sigue.\n\n#terror #historiasdemiedo #animacion3d #misterio\n\nComentario para fijar:\n¿A o B?",
+ "personajes": {
+  "narrador": {
+   "nombre": "Narrador",
+   "color": "#ffffff"
+  },
+  "tu": {
+   "nombre": "Tú, dormido",
+   "color": "#ffd9a0",
+   "modelo": "alex"
+  },
+  "intruso": {
+   "nombre": "El del armario",
+   "color": "#9fc4ff",
+   "modelo": "intruso"
+  }
+ },
+ "escenas": [
+  {
+   "plano": "libre",
+   "dura": 6.3,
+   "fov": 46,
+   "pulso": 0,
+   "desenfoque": 0,
+   "claves": [
+    {
+     "t": 0,
+     "pos": [
+      0.06,
+      1.12,
+      0.95
+     ],
+     "mira": [
+      -0.12,
+      0.62,
+      -1.2
+     ],
+     "foco": [
+      -0.12,
+      0.62,
+      -1.2
+     ]
+    },
+    {
+     "t": 6.3,
+     "pos": [
+      0.06,
+      1.12,
+      0.93
+     ],
+     "mira": [
+      -0.12,
+      0.64,
+      -1.2
+     ],
+     "foco": [
+      -0.12,
+      0.64,
+      -1.2
+     ]
+    }
+   ],
+   "dialogos": [
+    {
+     "personaje": "narrador",
+     "texto": "[casual, then puzzled, slowing down, unease creeping in] Revisas la galería del móvil... y hay un vídeo de cuatro horas, grabado anoche desde tu mesilla.",
+     "inicio": 0.15,
+     "destaca": [
+      "mesilla"
+     ]
+    }
+   ],
+   "ambiente": {
+    "noche": 0,
+    "farola": 0,
+    "amanecer": 1,
+    "coche": 0
+   },
+   "cama": {
+    "postura": [
+     {
+      "t": 0,
+      "n": "sentado",
+      "dura": 0.5
+     }
+    ],
+    "cabeza": null,
+    "embozo": [
+     {
+      "t": 0,
+      "z": 0.36
+     }
+    ]
+   },
+   "objetos": [
+    {
+     "objeto": "mano-movil",
+     "pantalla": {
+      "tipo": "galeria",
+      "hora": "06:58",
+      "fotos": [
+       "playa.jpg",
+       "perro.jpg",
+       "cafe.jpg",
+       "montes.jpg",
+       "playa-tarde.jpg",
+       "cafe-arriba.jpg",
+       "montes-tarde.jpg",
+       "perro-lado.jpg",
+       "video-cuarto.jpg"
+      ],
+      "orden": [
+       0,
+       5,
+       2,
+       1,
+       6,
+       3,
+       2,
+       0,
+       5,
+       4,
+       1,
+       6,
+       5,
+       2,
+       0,
+       7,
+       4,
+       1,
+       0,
+       5,
+       2,
+       2,
+       7,
+       4,
+       3,
+       0,
+       5,
+       4,
+       2,
+       7,
+       6,
+       3,
+       0,
+       7,
+       4,
+       2,
+       1,
+       6,
+       3,
+       2,
+       7,
+       4,
+       4,
+       1,
+       6,
+       5,
+       2,
+       7,
+       6,
+       8,
+       1,
+       0,
+       5,
+       2,
+       1,
+       6,
+       4,
+       3,
+       0,
+       5,
+       4,
+       1,
+       6,
+       6,
+       3,
+       0
+      ],
+      "meta": 49,
+      "duraciones": {
+       "49": "4:03:51",
+       "46": "0:21",
+       "51": "0:48"
+      },
+      "frena": 3.0,
+      "abre": 4.55,
+      "tarda": 1.15,
+      "brillo": 0.95
+     },
+     "claves": [
+      {
+       "t": 0,
+       "pos": [
+        0.004,
+        -0.03,
+        -0.235
+       ],
+       "giro": [
+        -4,
+        0,
+        0
+       ]
+      },
+      {
+       "t": 3.0,
+       "pos": [
+        0.004,
+        -0.022,
+        -0.205
+       ],
+       "giro": [
+        -2,
+        0,
+        0
+       ]
+      },
+      {
+       "t": 5.9,
+       "pos": [
+        0.0005,
+        -0.0025,
+        -0.1135
+       ],
+       "giro": [
+        0,
+        0,
+        0
+       ]
+      },
+      {
+       "t": 6.3,
+       "pos": [
+        0.0005,
+        -0.0025,
+        -0.112
+       ],
+       "giro": [
+        0,
+        0,
+        0
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "plano": "libre",
+   "dura": 7.4,
+   "fov": 74,
+   "pulso": 0,
+   "desenfoque": 0,
+   "claves": [
+    {
+     "t": 0,
+     "pos": [
+      0.64,
+      0.95,
+      1.62
+     ],
+     "mira": [
+      -0.8,
+      1.02,
+      -2.5
+     ],
+     "foco": [
+      -0.8,
+      1.02,
+      -2.5
+     ]
+    },
+    {
+     "t": 2.6,
+     "pos": [
+      0.64,
+      0.95,
+      1.62
+     ],
+     "mira": [
+      -0.8,
+      1.02,
+      -2.5
+     ],
+     "foco": [
+      -0.8,
+      1.02,
+      -2.5
+     ]
+    },
+    {
+     "t": 7.4,
+     "pos": [
+      0.6,
+      0.97,
+      1.5
+     ],
+     "mira": [
+      -0.72,
+      1.05,
+      -2.5
+     ],
+     "foco": [
+      -0.72,
+      1.05,
+      -2.5
+     ]
+    }
+   ],
+   "dialogos": [
+    {
+     "personaje": "narrador",
+     "texto": "[low, curious, then suddenly cold and quiet] Le das al play: eres tú, durmiendo. Y en el minuto cuarenta y siete, alguien entra en tu cuarto.",
+     "inicio": 0.2,
+     "cifras": {
+      "cuarenta y siete": "47"
+     },
+     "destaca": [
+      "47"
+     ]
+    }
+   ],
+   "ambiente": {
+    "noche": 1,
+    "farola": 1,
+    "amanecer": 0,
+    "coche": 0
+   },
+   "efectos": [
+    {
+     "tipo": "luz",
+     "capa": "farola",
+     "a": 0.1,
+     "inicio": 6.05,
+     "fin": 6.75
+    }
+   ],
+   "actores": [
+    {
+     "personaje": "tu",
+     "pos": [
+      0,
+      0
+     ],
+     "tapado": 0.46,
+     "quieto": 1,
+     "acostado": [
+      {
+       "t": 0,
+       "pos": [
+        0.08,
+        0.655,
+        0.8
+       ],
+       "rollo": 0,
+       "giro": 0,
+       "dura": 0.1
+      },
+      {
+       "t": 3.0,
+       "pos": [
+        0.1,
+        0.665,
+        0.8
+       ],
+       "rollo": -72,
+       "giro": 0,
+       "dura": 0.1
+      },
+      {
+       "t": 3.9,
+       "pos": [
+        0.08,
+        0.655,
+        0.8
+       ],
+       "rollo": 0,
+       "giro": 0,
+       "dura": 0.1
+      },
+      {
+       "t": 4.7,
+       "pos": [
+        0.04,
+        0.665,
+        0.8
+       ],
+       "rollo": 72,
+       "giro": 0,
+       "dura": 0.1
+      },
+      {
+       "t": 5.6,
+       "pos": [
+        0.08,
+        0.655,
+        0.8
+       ],
+       "rollo": 0,
+       "giro": 0,
+       "dura": 0.1
+      }
+     ],
+     "emociones": [
+      {
+       "t": 0,
+       "emocion": "durmiendo",
+       "dura": 0.14
+      }
+     ]
+    }
+   ],
+   "cama": {
+    "postura": [
+     {
+      "t": 0,
+      "n": "arriba",
+      "dura": 0.1
+     },
+     {
+      "t": 3.0,
+      "n": "lado",
+      "dura": 0.1
+     },
+     {
+      "t": 3.9,
+      "n": "arriba",
+      "dura": 0.1
+     },
+     {
+      "t": 4.7,
+      "n": "pared",
+      "dura": 0.1
+     },
+     {
+      "t": 5.6,
+      "n": "arriba",
+      "dura": 0.1
+     }
+    ],
+    "cabeza": [
+     0.08,
+     0.55
+    ],
+    "embozo": [
+     {
+      "t": 0,
+      "z": 0.36
+     }
+    ]
+   },
+   "reproductor": {
+    "fecha": "Hoy · 2:55",
+    "nombre": "Cámara delantera",
+    "total": 14631,
+    "reloj": [
+     {
+      "t": 0,
+      "s": 0
+     },
+     {
+      "t": 1.0,
+      "s": 0
+     },
+     {
+      "t": 2.7,
+      "s": 1.7
+     },
+     {
+      "t": 5.9,
+      "s": 2820
+     },
+     {
+      "t": 7.4,
+      "s": 2821.5
+     }
+    ],
+    "toca": 1.0,
+    "pausa": [
+     [
+      0,
+      1.0
+     ]
+    ]
+   }
+  },
+  {
+   "plano": "libre",
+   "dura": 4.6,
+   "fov": 44,
+   "pulso": 0.2,
+   "desenfoque": 0.0035,
+   "claves": [
+    {
+     "t": 0,
+     "pos": [
+      0.28,
+      1.1,
+      0.72
+     ],
+     "mira": [
+      0.8,
+      0.7,
+      1.42
+     ],
+     "foco": [
+      0.8,
+      0.7,
+      1.42
+     ]
+    },
+    {
+     "t": 4.6,
+     "pos": [
+      0.56,
+      0.9,
+      1.0
+     ],
+     "mira": [
+      0.8,
+      0.6,
+      1.37
+     ],
+     "foco": [
+      0.8,
+      0.6,
+      1.37
+     ]
+    }
+   ],
+   "dialogos": [
+    {
+     "personaje": "narrador",
+     "texto": "[firm, unsettled, slow on the last words] Tú no grabaste nada: anoche dejaste el móvil cargando, boca abajo.",
+     "inicio": 0.2
+    }
+   ],
+   "ambiente": {
+    "noche": 1.15,
+    "farola": 0.35,
+    "amanecer": 0,
+    "coche": 0
+   },
+   "cama": {
+    "postura": [
+     {
+      "t": 0,
+      "n": "arriba",
+      "dura": 0.5
+     }
+    ],
+    "cabeza": null,
+    "embozo": [
+     {
+      "t": 0,
+      "z": 0.36
+     }
+    ]
+   },
+   "objetos": [
+    {
+     "objeto": "movil",
+     "en": "mundo",
+     "pantalla": {
+      "nombre": "",
+      "apagado": [
+       0,
+       99
+      ]
+     },
+     "claves": [
+      {
+       "t": 0,
+       "pos": [
+        0.8,
+        0.5668,
+        1.325
+       ],
+       "giro": [
+        90,
+        90,
+        0
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "plano": "libre",
+   "dura": 6.6,
+   "fov": 58,
+   "pulso": 0,
+   "desenfoque": 0,
+   "claves": [
+    {
+     "t": 0,
+     "pos": [
+      0.6,
+      0.98,
+      1.42
+     ],
+     "mira": [
+      -0.18,
+      0.72,
+      0.2
+     ],
+     "foco": [
+      -0.18,
+      0.72,
+      0.2
+     ],
+     "fov": 58
+    },
+    {
+     "t": 2.9,
+     "pos": [
+      0.6,
+      0.98,
+      1.4
+     ],
+     "mira": [
+      -0.2,
+      0.74,
+      0.1
+     ],
+     "foco": [
+      -0.2,
+      0.74,
+      0.1
+     ],
+     "fov": 58
+    },
+    {
+     "t": 4.9,
+     "pos": [
+      0.5,
+      1.06,
+      1.1
+     ],
+     "mira": [
+      -1.42,
+      1.12,
+      -3.0
+     ],
+     "foco": [
+      -1.42,
+      1.12,
+      -3.0
+     ]
+    },
+    {
+     "t": 6.6,
+     "pos": [
+      0.46,
+      1.07,
+      1.02
+     ],
+     "mira": [
+      -1.44,
+      1.12,
+      -3.0
+     ],
+     "fov": 46,
+     "foco": [
+      -1.44,
+      1.12,
+      -3.0
+     ]
+    }
+   ],
+   "dialogos": [
+    {
+     "personaje": "narrador",
+     "texto": "[quick, restless, then slowing with dread] Pasas el vídeo deprisa: tú, dando vueltas en la cama, y la puerta del cuarto, cerrada.",
+     "inicio": 0.2
+    }
+   ],
+   "ambiente": {
+    "noche": 1,
+    "farola": 1,
+    "amanecer": 0,
+    "coche": 0
+   },
+   "actores": [
+    {
+     "personaje": "tu",
+     "pos": [
+      0,
+      0
+     ],
+     "tapado": 0.46,
+     "quieto": 1,
+     "acostado": [
+      {
+       "t": 0,
+       "pos": [
+        0.08,
+        0.655,
+        0.8
+       ],
+       "rollo": 0,
+       "giro": 0,
+       "dura": 0.05
+      },
+      {
+       "t": 0.7,
+       "pos": [
+        0.1,
+        0.665,
+        0.8
+       ],
+       "rollo": -72,
+       "giro": 0,
+       "dura": 0.05
+      },
+      {
+       "t": 1.4,
+       "pos": [
+        0.11,
+        0.655,
+        0.81
+       ],
+       "rollo": -22,
+       "giro": 4,
+       "dura": 0.05
+      },
+      {
+       "t": 2.1,
+       "pos": [
+        0.04,
+        0.665,
+        0.8
+       ],
+       "rollo": 72,
+       "giro": 0,
+       "dura": 0.05
+      },
+      {
+       "t": 2.8,
+       "pos": [
+        0.08,
+        0.655,
+        0.8
+       ],
+       "rollo": 0,
+       "giro": 0,
+       "dura": 0.05
+      },
+      {
+       "t": 3.5,
+       "pos": [
+        0.1,
+        0.665,
+        0.8
+       ],
+       "rollo": -72,
+       "giro": 0,
+       "dura": 0.05
+      }
+     ],
+     "emociones": [
+      {
+       "t": 0,
+       "emocion": "durmiendo",
+       "dura": 0.14
+      }
+     ]
+    }
+   ],
+   "cama": {
+    "postura": [
+     {
+      "t": 0,
+      "n": "arriba",
+      "dura": 0.05
+     },
+     {
+      "t": 0.7,
+      "n": "lado",
+      "dura": 0.05
+     },
+     {
+      "t": 1.4,
+      "n": "estirado",
+      "dura": 0.05
+     },
+     {
+      "t": 2.1,
+      "n": "pared",
+      "dura": 0.05
+     },
+     {
+      "t": 2.8,
+      "n": "arriba",
+      "dura": 0.05
+     },
+     {
+      "t": 3.5,
+      "n": "lado",
+      "dura": 0.05
+     }
+    ],
+    "cabeza": [
+     0.08,
+     0.55
+    ],
+    "embozo": [
+     {
+      "t": 0,
+      "z": 0.36
+     }
+    ]
+   },
+   "reproductor": {
+    "fecha": "Hoy · 2:55",
+    "nombre": "Cámara delantera",
+    "total": 14631,
+    "reloj": [
+     {
+      "t": 0,
+      "s": 0
+     },
+     {
+      "t": 6.6,
+      "s": 422.4
+     }
+    ]
+   }
+  },
+  {
+   "plano": "libre",
+   "dura": 6.6,
+   "fov": 44,
+   "pulso": 0,
+   "desenfoque": 0,
+   "claves": [
+    {
+     "t": 0,
+     "pos": [
+      0.3,
+      1.15,
+      0.6
+     ],
+     "mira": [
+      -1.44,
+      1.1,
+      -3.0
+     ],
+     "fov": 44,
+     "foco": [
+      -1.44,
+      1.1,
+      -3.0
+     ]
+    },
+    {
+     "t": 2.5,
+     "pos": [
+      0.3,
+      1.15,
+      0.56
+     ],
+     "mira": [
+      -1.42,
+      1.1,
+      -3.0
+     ],
+     "fov": 44,
+     "foco": [
+      -1.42,
+      1.1,
+      -3.0
+     ]
+    },
+    {
+     "t": 4.1,
+     "pos": [
+      0.34,
+      1.15,
+      0.4
+     ],
+     "mira": [
+      -0.02,
+      1.08,
+      -2.5
+     ],
+     "fov": 46,
+     "foco": [
+      -0.02,
+      1.08,
+      -2.5
+     ]
+    },
+    {
+     "t": 6.6,
+     "pos": [
+      0.28,
+      1.14,
+      0.05
+     ],
+     "mira": [
+      -0.12,
+      1.06,
+      -2.5
+     ],
+     "fov": 46,
+     "foco": [
+      -0.12,
+      1.06,
+      -2.5
+     ]
+    }
+   ],
+   "dialogos": [
+    {
+     "personaje": "narrador",
+     "texto": "[hushed, held breath, long tense pause before the reveal] Minuto cuarenta y siete. La puerta no se abre. Lo que se abre... es tu armario.",
+     "inicio": 0.2,
+     "cifras": {
+      "cuarenta y siete": "47"
+     },
+     "destaca": [
+      "47",
+      "armario"
+     ]
+    }
+   ],
+   "ambiente": {
+    "noche": 1,
+    "farola": 1,
+    "amanecer": 0,
+    "coche": 0
+   },
+   "cama": {
+    "postura": [
+     {
+      "t": 0,
+      "n": "arriba",
+      "dura": 0.5
+     }
+    ],
+    "cabeza": [
+     0.08,
+     0.55
+    ],
+    "embozo": [
+     {
+      "t": 0,
+      "z": 0.36
+     }
+    ]
+   },
+   "acciones": [
+    {
+     "pieza": "hoja-izq",
+     "tipo": "girar",
+     "grados": -82,
+     "inicio": 4.0,
+     "fin": 6.4
+    }
+   ],
+   "reproductor": {
+    "fecha": "Hoy · 2:55",
+    "nombre": "Cámara delantera",
+    "total": 14631,
+    "reloj": [
+     {
+      "t": 0,
+      "s": 2820
+     },
+     {
+      "t": 6.6,
+      "s": 2826.6
+     }
+    ]
+   }
+  },
+  {
+   "plano": "libre",
+   "dura": 5.4,
+   "fov": 54,
+   "pulso": 0,
+   "desenfoque": 0,
+   "claves": [
+    {
+     "t": 0,
+     "pos": [
+      0.24,
+      1.14,
+      0.0
+     ],
+     "mira": [
+      -0.14,
+      1.06,
+      -2.5
+     ],
+     "foco": [
+      -0.14,
+      1.06,
+      -2.5
+     ]
+    },
+    {
+     "t": 5.4,
+     "pos": [
+      0.2,
+      1.06,
+      0.02
+     ],
+     "mira": [
+      -0.16,
+      1.24,
+      -2.2
+     ],
+     "foco": [
+      -0.16,
+      1.24,
+      -2.2
+     ]
+    }
+   ],
+   "dialogos": [
+    {
+     "personaje": "narrador",
+     "texto": "[whispered dread, very slow, each word weighed] Alguien sale de dentro, despacio, doblado, como si no cupiera.",
+     "inicio": 0.2,
+     "destaca": [
+      "doblado"
+     ]
+    }
+   ],
+   "ambiente": {
+    "noche": 1,
+    "farola": 1,
+    "amanecer": 0,
+    "coche": 0
+   },
+   "cama": {
+    "postura": [
+     {
+      "t": 0,
+      "n": "arriba",
+      "dura": 0.5
+     }
+    ],
+    "cabeza": [
+     0.08,
+     0.55
+    ],
+    "embozo": [
+     {
+      "t": 0,
+      "z": 0.36
+     }
+    ]
+   },
+   "acciones": [
+    {
+     "pieza": "hoja-izq",
+     "tipo": "girar",
+     "grados": -96,
+     "inicio": -1,
+     "fin": -0.9
+    }
+   ],
+   "actores": [
+    {
+     "personaje": "intruso",
+     "pos": [
+      -0.14,
+      -3.55
+     ],
+     "giro": 0,
+     "quieto": 1,
+     "marcha": [
+      {
+       "t": -5,
+       "dura": 0.5,
+       "baja": 0.62,
+       "pies": [
+        0.1,
+        0
+       ],
+       "alto": 0.1
+      },
+      {
+       "t": 0.7,
+       "dura": 2.3,
+       "pos": [
+        -0.16,
+        -2.48
+       ],
+       "seguido": true
+      },
+      {
+       "t": 2.9,
+       "dura": 0.9,
+       "pos": [
+        -0.16,
+        -1.98
+       ]
+      },
+      {
+       "t": 3.3,
+       "dura": 1.6,
+       "baja": 0
+      }
+     ],
+     "tronco": [
+      {
+       "t": 0,
+       "giro": [
+        64,
+        0,
+        0
+       ],
+       "dura": 0.5
+      },
+      {
+       "t": 3.0,
+       "giro": [
+        30,
+        0,
+        4
+       ],
+       "dura": 1.0
+      },
+      {
+       "t": 3.9,
+       "giro": [
+        2,
+        0,
+        0
+       ],
+       "dura": 1.1
+      }
+     ],
+     "pecho": [
+      {
+       "t": 0,
+       "giro": [
+        50,
+        0,
+        0
+       ],
+       "dura": 0.5
+      },
+      {
+       "t": 3.3,
+       "giro": [
+        38,
+        0,
+        0
+       ],
+       "dura": 0.9
+      },
+      {
+       "t": 4.1,
+       "giro": [
+        8,
+        0,
+        0
+       ],
+       "dura": 1.0
+      }
+     ],
+     "cabeza": [
+      {
+       "t": 0,
+       "giro": [
+        -42,
+        0,
+        0
+       ],
+       "dura": 0.5
+      },
+      {
+       "t": 3.0,
+       "giro": [
+        -20,
+        10,
+        8
+       ],
+       "dura": 0.9
+      },
+      {
+       "t": 4.2,
+       "giro": [
+        10,
+        14,
+        6
+       ],
+       "dura": 0.9
+      }
+     ],
+     "manos": [
+      {
+       "t": -1,
+       "lado": "der",
+       "en": [
+        -0.5,
+        1.16,
+        -2.85
+       ],
+       "dedos": [
+        0.1,
+        0.8,
+        0.6
+       ],
+       "palma": [
+        0.9,
+        0,
+        -0.3
+       ],
+       "forma": "garra",
+       "dura": 0.6
+      },
+      {
+       "t": 0.15,
+       "lado": "der",
+       "en": [
+        -0.535,
+        1.2,
+        -2.455
+       ],
+       "dedos": [
+        -0.15,
+        0.75,
+        0.65
+       ],
+       "palma": [
+        0.9,
+        0,
+        -0.3
+       ],
+       "forma": "garra",
+       "dura": 0.9
+      },
+      {
+       "t": 1.5,
+       "lado": "izq",
+       "en": [
+        0.16,
+        1.02,
+        -2.44
+       ],
+       "dedos": [
+        0.1,
+        0.7,
+        0.7
+       ],
+       "palma": [
+        -0.9,
+        0,
+        -0.3
+       ],
+       "forma": "garra",
+       "dura": 0.9
+      },
+      {
+       "t": 3.2,
+       "lado": "der",
+       "dura": 1.1
+      },
+      {
+       "t": 3.5,
+       "lado": "izq",
+       "dura": 1.1
+      }
+     ]
+    }
+   ],
+   "reproductor": {
+    "fecha": "Hoy · 2:55",
+    "nombre": "Cámara delantera",
+    "total": 14631,
+    "reloj": [
+     {
+      "t": 0,
+      "s": 2826
+     },
+     {
+      "t": 5.4,
+      "s": 2831.4
+     }
+    ]
+   }
+  },
+  {
+   "plano": "libre",
+   "dura": 5.9,
+   "fov": 50,
+   "pulso": 0,
+   "desenfoque": 0,
+   "claves": [
+    {
+     "t": 0,
+     "pos": [
+      0.46,
+      1.04,
+      0.4
+     ],
+     "mira": [
+      -0.05,
+      1.1,
+      -2.5
+     ],
+     "fov": 56,
+     "foco": [
+      -0.05,
+      1.1,
+      -2.5
+     ]
+    },
+    {
+     "t": 2.2,
+     "pos": [
+      0.4,
+      1.1,
+      0.1
+     ],
+     "mira": [
+      0.1,
+      1.24,
+      -2.5
+     ],
+     "fov": 50,
+     "foco": [
+      0.1,
+      1.24,
+      -2.5
+     ]
+    },
+    {
+     "t": 4.2,
+     "pos": [
+      0.43,
+      1.52,
+      -2.0
+     ],
+     "mira": [
+      0.135,
+      1.53,
+      -2.49
+     ],
+     "fov": 28,
+     "foco": [
+      0.135,
+      1.53,
+      -2.49
+     ]
+    },
+    {
+     "t": 5.9,
+     "pos": [
+      0.385,
+      1.525,
+      -2.08
+     ],
+     "mira": [
+      0.135,
+      1.53,
+      -2.49
+     ],
+     "fov": 28,
+     "foco": [
+      0.135,
+      1.53,
+      -2.49
+     ]
+    }
+   ],
+   "dialogos": [
+    {
+     "personaje": "narrador",
+     "texto": "[uneasy, lowering to a chilling whisper] Vuelves al principio del vídeo... y por la rendija del armario, ya te estaba mirando.",
+     "inicio": 0.2,
+     "destaca": [
+      "rendija"
+     ]
+    }
+   ],
+   "ambiente": {
+    "noche": 1,
+    "farola": 1,
+    "amanecer": 0,
+    "coche": 0
+   },
+   "cama": {
+    "postura": [
+     {
+      "t": 0,
+      "n": "arriba",
+      "dura": 0.5
+     }
+    ],
+    "cabeza": [
+     0.08,
+     0.55
+    ],
+    "embozo": [
+     {
+      "t": 0,
+      "z": 0.36
+     }
+    ]
+   },
+   "acciones": [
+    {
+     "pieza": "hoja-izq",
+     "tipo": "girar",
+     "grados": -4,
+     "inicio": -1,
+     "fin": -0.9
+    }
+   ],
+   "ojo": {
+    "en": [
+     0.0995,
+     1.53,
+     -2.54
+    ],
+    "tam": 0.018,
+    "giro": 31,
+    "brillo": 0.85,
+    "abre": [
+     {
+      "t": 0,
+      "n": 0
+     },
+     {
+      "t": 4.15,
+      "n": 1,
+      "dura": 0.35
+     }
+    ],
+    "mira": [
+     {
+      "t": 0,
+      "a": [
+       -0.5,
+       0
+      ]
+     },
+     {
+      "t": 4.75,
+      "a": [
+       0.06,
+       -0.02
+      ],
+      "dura": 0.14
+     }
+    ]
+   },
+   "reproductor": {
+    "fecha": "Hoy · 2:55",
+    "nombre": "Cámara delantera",
+    "total": 14631,
+    "reloj": [
+     {
+      "t": 0,
+      "s": 2836
+     },
+     {
+      "t": 0.5,
+      "s": 2836
+     },
+     {
+      "t": 2.9,
+      "s": 1
+     },
+     {
+      "t": 5.9,
+      "s": 4
+     }
+    ]
+   }
+  },
+  {
+   "plano": "libre",
+   "dura": 4.4,
+   "fov": 46,
+   "pulso": 0,
+   "desenfoque": 0,
+   "claves": [
+    {
+     "t": 0,
+     "pos": [
+      0.1,
+      1.02,
+      -0.6
+     ],
+     "mira": [
+      -0.02,
+      1.02,
+      -1.9
+     ],
+     "foco": [
+      -0.02,
+      1.02,
+      -1.9
+     ]
+    },
+    {
+     "t": 1.0,
+     "pos": [
+      0.1,
+      1.06,
+      -0.62
+     ],
+     "mira": [
+      -0.02,
+      1.12,
+      -1.9
+     ],
+     "foco": [
+      -0.02,
+      1.12,
+      -1.9
+     ]
+    },
+    {
+     "t": 3.4,
+     "pos": [
+      0.12,
+      1.3,
+      -0.74
+     ],
+     "mira": [
+      -0.03,
+      1.9,
+      -1.9
+     ],
+     "foco": [
+      -0.03,
+      1.9,
+      -1.9
+     ]
+    },
+    {
+     "t": 4.4,
+     "pos": [
+      0.12,
+      1.32,
+      -0.8
+     ],
+     "mira": [
+      -0.03,
+      1.93,
+      -1.9
+     ],
+     "foco": [
+      -0.03,
+      1.93,
+      -1.9
+     ]
+    }
+   ],
+   "dialogos": [
+    {
+     "personaje": "narrador",
+     "texto": "[flat horror, recognizing, short pause, quiet] Lleva tu sudadera gris, con la capucha puesta. No se le ve la cara.",
+     "inicio": 0.15,
+     "destaca": [
+      "cara"
+     ]
+    }
+   ],
+   "ambiente": {
+    "noche": 1,
+    "farola": 1,
+    "amanecer": 0,
+    "coche": 0
+   },
+   "cama": {
+    "postura": [
+     {
+      "t": 0,
+      "n": "arriba",
+      "dura": 0.5
+     }
+    ],
+    "cabeza": [
+     0.08,
+     0.55
+    ],
+    "embozo": [
+     {
+      "t": 0,
+      "z": 0.36
+     }
+    ]
+   },
+   "acciones": [
+    {
+     "pieza": "hoja-izq",
+     "tipo": "girar",
+     "grados": -96,
+     "inicio": -1,
+     "fin": -0.9
+    }
+   ],
+   "actores": [
+    {
+     "personaje": "intruso",
+     "pos": [
+      -0.04,
+      -1.9
+     ],
+     "giro": 4,
+     "quieto": 1,
+     "pecho": [
+      {
+       "t": 0,
+       "giro": [
+        8,
+        0,
+        0
+       ],
+       "dura": 0.5
+      }
+     ],
+     "cabeza": [
+      {
+       "t": 0,
+       "giro": [
+        16,
+        0,
+        0
+       ],
+       "dura": 0.5
+      },
+      {
+       "t": 2.6,
+       "giro": [
+        20,
+        6,
+        10
+       ],
+       "dura": 1.4
+      }
+     ]
+    }
+   ],
+   "reproductor": {
+    "fecha": "Hoy · 2:55",
+    "nombre": "Cámara delantera",
+    "total": 14631,
+    "reloj": [
+     {
+      "t": 0,
+      "s": 2836
+     },
+     {
+      "t": 4.4,
+      "s": 2840.4
+     }
+    ]
+   }
+  },
+  {
+   "plano": "libre",
+   "dura": 6.0,
+   "fov": 78,
+   "pulso": 0,
+   "desenfoque": 0,
+   "claves": [
+    {
+     "t": 0,
+     "pos": [
+      0.62,
+      1.0,
+      1.62
+     ],
+     "mira": [
+      -0.5,
+      1.12,
+      -2.5
+     ],
+     "foco": [
+      -0.5,
+      1.12,
+      -2.5
+     ]
+    },
+    {
+     "t": 2.2,
+     "pos": [
+      0.62,
+      1.0,
+      1.62
+     ],
+     "mira": [
+      -0.12,
+      1.22,
+      -2.5
+     ],
+     "foco": [
+      -0.12,
+      1.22,
+      -2.5
+     ]
+    },
+    {
+     "t": 4.0,
+     "pos": [
+      0.6,
+      1.0,
+      1.64
+     ],
+     "mira": [
+      0.3,
+      1.42,
+      -2.5
+     ],
+     "foco": [
+      0.3,
+      1.42,
+      -2.5
+     ]
+    },
+    {
+     "t": 6.0,
+     "pos": [
+      0.56,
+      1.0,
+      1.68
+     ],
+     "mira": [
+      0.52,
+      1.9,
+      -2.2
+     ],
+     "foco": [
+      0.52,
+      1.9,
+      -2.2
+     ]
+    }
+   ],
+   "dialogos": [
+    {
+     "personaje": "narrador",
+     "texto": "[low, steady footsteps rhythm, disturbed certainty] No enciende la luz. Cruza el cuarto a oscuras sin tropezar con nada, como si fuera suyo.",
+     "inicio": 0.15,
+     "destaca": [
+      "suyo"
+     ]
+    }
+   ],
+   "ambiente": {
+    "noche": 1,
+    "farola": 1,
+    "amanecer": 0,
+    "coche": 0
+   },
+   "cama": {
+    "postura": [
+     {
+      "t": 0,
+      "n": "arriba",
+      "dura": 0.5
+     }
+    ],
+    "cabeza": [
+     0.08,
+     0.55
+    ],
+    "embozo": [
+     {
+      "t": 0,
+      "z": 0.36
+     }
+    ]
+   },
+   "acciones": [
+    {
+     "pieza": "hoja-izq",
+     "tipo": "girar",
+     "grados": -96,
+     "inicio": -1,
+     "fin": -0.9
+    }
+   ],
+   "actores": [
+    {
+     "personaje": "tu",
+     "pos": [
+      0,
+      0
+     ],
+     "tapado": 0.46,
+     "quieto": 1,
+     "acostado": [
+      {
+       "t": 0,
+       "pos": [
+        0.08,
+        0.655,
+        0.8
+       ],
+       "rollo": 0,
+       "giro": 0,
+       "dura": 0.5
+      }
+     ],
+     "emociones": [
+      {
+       "t": 0,
+       "emocion": "durmiendo",
+       "dura": 0.14
+      }
+     ]
+    },
+    {
+     "personaje": "intruso",
+     "pos": [
+      -0.06,
+      -1.85
+     ],
+     "giro": 8,
+     "marcha": [
+      {
+       "t": 0.3,
+       "dura": 5.7,
+       "por": [
+        [
+         0.3,
+         -1.55
+        ],
+        [
+         0.82,
+         -1.15
+        ],
+        [
+         0.92,
+         -0.45
+        ]
+       ],
+       "pos": [
+        0.84,
+        0.18
+       ],
+       "mira_camino": true,
+       "seguido": true,
+       "alto": 0.07
+      }
+     ],
+     "tronco": [
+      {
+       "t": 0,
+       "giro": [
+        6,
+        0,
+        0
+       ],
+       "dura": 0.5
+      }
+     ],
+     "pecho": [
+      {
+       "t": 0,
+       "giro": [
+        12,
+        0,
+        0
+       ],
+       "dura": 0.5
+      }
+     ],
+     "cabeza": [
+      {
+       "t": 0,
+       "giro": [
+        10,
+        0,
+        0
+       ],
+       "dura": 0.5
+      },
+      {
+       "t": 3.2,
+       "giro": [
+        14,
+        -24,
+        6
+       ],
+       "dura": 1.6
+      }
+     ]
+    }
+   ],
+   "reproductor": {
+    "fecha": "Hoy · 2:55",
+    "nombre": "Cámara delantera",
+    "total": 14631,
+    "reloj": [
+     {
+      "t": 0,
+      "s": 2840
+     },
+     {
+      "t": 6.0,
+      "s": 2846
+     }
+    ]
+   }
+  },
+  {
+   "plano": "libre",
+   "dura": 6.7,
+   "fov": 78,
+   "pulso": 0,
+   "desenfoque": 0,
+   "claves": [
+    {
+     "t": 0,
+     "pos": [
+      0.56,
+      1.0,
+      1.68
+     ],
+     "mira": [
+      0.46,
+      1.86,
+      -2.2
+     ],
+     "foco": [
+      0.46,
+      1.86,
+      -2.2
+     ]
+    },
+    {
+     "t": 1.1,
+     "pos": [
+      0.57,
+      1.0,
+      1.67
+     ],
+     "mira": [
+      0.4,
+      1.8,
+      -2.2
+     ],
+     "foco": [
+      0.4,
+      1.8,
+      -2.2
+     ]
+    },
+    {
+     "t": 2.9,
+     "pos": [
+      0.6,
+      1.0,
+      1.6
+     ],
+     "mira": [
+      -0.52,
+      1.26,
+      -2.5
+     ],
+     "foco": [
+      -0.52,
+      1.26,
+      -2.5
+     ]
+    },
+    {
+     "t": 6.7,
+     "pos": [
+      0.53,
+      0.99,
+      1.46
+     ],
+     "mira": [
+      -0.5,
+      1.2,
+      -2.5
+     ],
+     "foco": [
+      -0.5,
+      1.2,
+      -2.5
+     ]
+    }
+   ],
+   "dialogos": [
+    {
+     "personaje": "narrador",
+     "texto": "[very quiet, slow, breath held between sentences] Se sienta en el borde de tu cama... y el colchón se hunde. Y se queda ahí, mirándote dormir.",
+     "inicio": 0.2,
+     "destaca": [
+      "hunde"
+     ]
+    }
+   ],
+   "ambiente": {
+    "noche": 1,
+    "farola": 1,
+    "amanecer": 0,
+    "coche": 0
+   },
+   "acciones": [
+    {
+     "pieza": "hoja-izq",
+     "tipo": "girar",
+     "grados": -96,
+     "inicio": -1,
+     "fin": -0.9
+    }
+   ],
+   "actores": [
+    {
+     "personaje": "tu",
+     "pos": [
+      0,
+      0
+     ],
+     "tapado": 0.46,
+     "quieto": 1,
+     "acostado": [
+      {
+       "t": 0,
+       "pos": [
+        0.08,
+        0.655,
+        0.8
+       ],
+       "rollo": 0,
+       "giro": 0,
+       "dura": 0.5
+      }
+     ],
+     "emociones": [
+      {
+       "t": 0,
+       "emocion": "durmiendo",
+       "dura": 0.14
+      }
+     ],
+     "cabeza": [
+      {
+       "t": 0,
+       "giro": [
+        0,
+        0,
+        0
+       ],
+       "dura": 0.5
+      },
+      {
+       "t": 2.1,
+       "giro": [
+        2,
+        0,
+        -9
+       ],
+       "dura": 1.0
+      }
+     ]
+    },
+    {
+     "personaje": "intruso",
+     "pos": [
+      0.7,
+      0.36
+     ],
+     "giro": 20,
+     "quieto": 1,
+     "marcha": [
+      {
+       "t": -5,
+       "dura": 0.5,
+       "pies": [
+        0.12,
+        0
+       ]
+      },
+      {
+       "t": 0.15,
+       "dura": 1.0,
+       "giro": 50
+      },
+      {
+       "t": 1.0,
+       "dura": 1.5,
+       "pos": [
+        0.36,
+        0.3
+       ],
+       "baja": 0.58,
+       "pies": [
+        0.13,
+        0.5
+       ]
+      }
+     ],
+     "tronco": [
+      {
+       "t": 0,
+       "giro": [
+        4,
+        0,
+        0
+       ],
+       "dura": 0.5
+      },
+      {
+       "t": 0.9,
+       "giro": [
+        34,
+        -10,
+        0
+       ],
+       "dura": 0.9
+      },
+      {
+       "t": 1.9,
+       "giro": [
+        14,
+        -28,
+        0
+       ],
+       "dura": 1.3
+      }
+     ],
+     "pecho": [
+      {
+       "t": 0,
+       "giro": [
+        10,
+        0,
+        0
+       ],
+       "dura": 0.5
+      },
+      {
+       "t": 1.0,
+       "giro": [
+        24,
+        0,
+        0
+       ],
+       "dura": 0.9
+      },
+      {
+       "t": 2.2,
+       "giro": [
+        20,
+        -14,
+        0
+       ],
+       "dura": 1.4
+      }
+     ],
+     "cabeza": [
+      {
+       "t": 0,
+       "giro": [
+        14,
+        -10,
+        0
+       ],
+       "dura": 0.5
+      },
+      {
+       "t": 2.0,
+       "giro": [
+        18,
+        -26,
+        8
+       ],
+       "dura": 1.8
+      }
+     ],
+     "manos": [
+      {
+       "t": 1.1,
+       "lado": "izq",
+       "en": [
+        0.9,
+        0.745,
+        0.56
+       ],
+       "dedos": [
+        0.75,
+        -0.35,
+        0.55
+       ],
+       "palma": [
+        0,
+        -1,
+        0
+       ],
+       "dura": 1.2
+      },
+      {
+       "t": 1.1,
+       "lado": "der",
+       "en": [
+        0.73,
+        0.745,
+        0.8
+       ],
+       "dedos": [
+        0.75,
+        -0.35,
+        0.55
+       ],
+       "palma": [
+        0,
+        -1,
+        0
+       ],
+       "dura": 1.2
+      }
+     ]
+    }
+   ],
+   "cama": {
+    "postura": [
+     {
+      "t": 0,
+      "n": "arriba",
+      "dura": 0.5
+     }
+    ],
+    "cabeza": [
+     0.08,
+     0.55
+    ],
+    "embozo": [
+     {
+      "t": 0,
+      "z": 0.36
+     }
+    ],
+    "hunde": [
+     {
+      "t": 0,
+      "en": [
+       0.36,
+       0.03
+      ],
+      "n": 0
+     },
+     {
+      "t": 1.75,
+      "en": [
+       0.36,
+       0.03
+      ],
+      "n": 0.088,
+      "dura": 0.8
+     }
+    ]
+   },
+   "reproductor": {
+    "fecha": "Hoy · 2:55",
+    "nombre": "Cámara delantera",
+    "total": 14631,
+    "reloj": [
+     {
+      "t": 0,
+      "s": 2846
+     },
+     {
+      "t": 6.7,
+      "s": 2852.7
+     }
+    ]
+   }
+  },
+  {
+   "plano": "libre",
+   "dura": 4.3,
+   "fov": 78,
+   "pulso": 0,
+   "desenfoque": 0,
+   "claves": [
+    {
+     "t": 0,
+     "pos": [
+      0.6,
+      1.0,
+      1.6
+     ],
+     "mira": [
+      -0.52,
+      1.22,
+      -2.5
+     ],
+     "foco": [
+      -0.52,
+      1.22,
+      -2.5
+     ]
+    },
+    {
+     "t": 4.3,
+     "pos": [
+      0.58,
+      1.0,
+      1.56
+     ],
+     "mira": [
+      -0.52,
+      1.22,
+      -2.5
+     ],
+     "foco": [
+      -0.52,
+      1.22,
+      -2.5
+     ]
+    }
+   ],
+   "dialogos": [
+    {
+     "personaje": "narrador",
+     "texto": "[disbelief, cold] Adelantas una hora: no se ha movido ni un centímetro.",
+     "inicio": 0.15
+    }
+   ],
+   "ambiente": {
+    "noche": 1,
+    "farola": 1,
+    "amanecer": 0,
+    "coche": 0
+   },
+   "acciones": [
+    {
+     "pieza": "hoja-izq",
+     "tipo": "girar",
+     "grados": -96,
+     "inicio": -1,
+     "fin": -0.9
+    }
+   ],
+   "actores": [
+    {
+     "personaje": "tu",
+     "pos": [
+      0,
+      0
+     ],
+     "tapado": 0.46,
+     "quieto": 1,
+     "acostado": [
+      {
+       "t": 0,
+       "pos": [
+        0.08,
+        0.655,
+        0.8
+       ],
+       "rollo": 0,
+       "giro": 0,
+       "dura": 0.08
+      },
+      {
+       "t": 1.1,
+       "pos": [
+        0.04,
+        0.665,
+        0.8
+       ],
+       "rollo": 72,
+       "giro": 0,
+       "dura": 0.08
+      },
+      {
+       "t": 2.6,
+       "pos": [
+        0.1,
+        0.665,
+        0.8
+       ],
+       "rollo": -72,
+       "giro": 0,
+       "dura": 0.08
+      }
+     ],
+     "emociones": [
+      {
+       "t": 0,
+       "emocion": "durmiendo",
+       "dura": 0.14
+      }
+     ]
+    },
+    {
+     "personaje": "intruso",
+     "pos": [
+      0.36,
+      0.3
+     ],
+     "giro": 50,
+     "quieto": 1,
+     "marcha": [
+      {
+       "t": -5,
+       "dura": 1,
+       "baja": 0.58,
+       "pies": [
+        0.13,
+        0.5
+       ]
+      }
+     ],
+     "tronco": [
+      {
+       "t": 0,
+       "giro": [
+        14,
+        -28,
+        0
+       ],
+       "dura": 0.5
+      }
+     ],
+     "pecho": [
+      {
+       "t": 0,
+       "giro": [
+        20,
+        -14,
+        0
+       ],
+       "dura": 0.5
+      }
+     ],
+     "cabeza": [
+      {
+       "t": 0,
+       "giro": [
+        18,
+        -26,
+        8
+       ],
+       "dura": 0.5
+      }
+     ],
+     "manos": [
+      {
+       "t": -1,
+       "lado": "izq",
+       "en": [
+        0.9,
+        0.745,
+        0.56
+       ],
+       "dedos": [
+        0.75,
+        -0.35,
+        0.55
+       ],
+       "palma": [
+        0,
+        -1,
+        0
+       ],
+       "dura": 0.6
+      },
+      {
+       "t": -1,
+       "lado": "der",
+       "en": [
+        0.73,
+        0.745,
+        0.8
+       ],
+       "dedos": [
+        0.75,
+        -0.35,
+        0.55
+       ],
+       "palma": [
+        0,
+        -1,
+        0
+       ],
+       "dura": 0.6
+      }
+     ]
+    }
+   ],
+   "cama": {
+    "postura": [
+     {
+      "t": 0,
+      "n": "arriba",
+      "dura": 0.08
+     },
+     {
+      "t": 1.1,
+      "n": "pared",
+      "dura": 0.08
+     },
+     {
+      "t": 2.6,
+      "n": "lado",
+      "dura": 0.08
+     }
+    ],
+    "cabeza": [
+     0.08,
+     0.55
+    ],
+    "embozo": [
+     {
+      "t": 0,
+      "z": 0.36
+     }
+    ],
+    "hunde": [
+     {
+      "t": 0,
+      "en": [
+       0.36,
+       0.03
+      ],
+      "n": 0.085
+     }
+    ]
+   },
+   "barrido": {
+    "inicio": 1.3,
+    "dura": 1.5,
+    "de": 1.6,
+    "a": -3.2,
+    "ancho": 0.75,
+    "lamas": 0.75,
+    "fuerza": 1.3
+   },
+   "reproductor": {
+    "fecha": "Hoy · 2:55",
+    "nombre": "Cámara delantera",
+    "total": 14631,
+    "reloj": [
+     {
+      "t": 0,
+      "s": 2853
+     },
+     {
+      "t": 0.3,
+      "s": 2853.3
+     },
+     {
+      "t": 3.6,
+      "s": 6720
+     },
+     {
+      "t": 4.3,
+      "s": 6720.7
+     }
+    ]
+   }
+  },
+  {
+   "plano": "libre",
+   "dura": 4.5,
+   "fov": 70,
+   "pulso": 0,
+   "desenfoque": 0,
+   "claves": [
+    {
+     "t": 0,
+     "pos": [
+      0.6,
+      0.98,
+      1.58
+     ],
+     "mira": [
+      -0.44,
+      1.02,
+      -2.0
+     ],
+     "foco": [
+      -0.44,
+      1.02,
+      -2.0
+     ]
+    },
+    {
+     "t": 4.5,
+     "pos": [
+      0.55,
+      0.9,
+      1.5
+     ],
+     "mira": [
+      -0.36,
+      0.66,
+      -1.0
+     ],
+     "foco": [
+      -0.36,
+      0.66,
+      -1.0
+     ]
+    }
+   ],
+   "dialogos": [
+    {
+     "personaje": "narrador",
+     "texto": "[intimate whisper, slow, frightened] Hasta que se inclina sobre ti... y te susurra algo al oído.",
+     "inicio": 0.15
+    }
+   ],
+   "ambiente": {
+    "noche": 1,
+    "farola": 1,
+    "amanecer": 0,
+    "coche": 0
+   },
+   "acciones": [
+    {
+     "pieza": "hoja-izq",
+     "tipo": "girar",
+     "grados": -96,
+     "inicio": -1,
+     "fin": -0.9
+    }
+   ],
+   "actores": [
+    {
+     "personaje": "tu",
+     "pos": [
+      0,
+      0
+     ],
+     "tapado": 0.46,
+     "quieto": 1,
+     "acostado": [
+      {
+       "t": 0,
+       "pos": [
+        0.1,
+        0.665,
+        0.8
+       ],
+       "rollo": -72,
+       "giro": 0,
+       "dura": 0.5
+      }
+     ],
+     "emociones": [
+      {
+       "t": 0,
+       "emocion": "durmiendo",
+       "dura": 0.14
+      }
+     ]
+    },
+    {
+     "personaje": "intruso",
+     "pos": [
+      0.36,
+      0.3
+     ],
+     "giro": 50,
+     "quieto": 1,
+     "marcha": [
+      {
+       "t": -5,
+       "dura": 1,
+       "baja": 0.58,
+       "pies": [
+        0.13,
+        0.5
+       ]
+      }
+     ],
+     "tronco": [
+      {
+       "t": 0,
+       "giro": [
+        14,
+        -28,
+        0
+       ],
+       "dura": 0.5
+      },
+      {
+       "t": 0.4,
+       "giro": [
+        43,
+        -50,
+        0
+       ],
+       "dura": 3.4
+      }
+     ],
+     "pecho": [
+      {
+       "t": 0,
+       "giro": [
+        20,
+        -14,
+        0
+       ],
+       "dura": 0.5
+      },
+      {
+       "t": 0.4,
+       "giro": [
+        36,
+        -16,
+        0
+       ],
+       "dura": 3.4
+      }
+     ],
+     "cabeza": [
+      {
+       "t": 0,
+       "giro": [
+        18,
+        -26,
+        8
+       ],
+       "dura": 0.5
+      },
+      {
+       "t": 0.4,
+       "giro": [
+        14,
+        -20,
+        22
+       ],
+       "dura": 3.4
+      }
+     ],
+     "manos": [
+      {
+       "t": -1,
+       "lado": "izq",
+       "en": [
+        0.9,
+        0.745,
+        0.56
+       ],
+       "dedos": [
+        0.75,
+        -0.35,
+        0.55
+       ],
+       "palma": [
+        0,
+        -1,
+        0
+       ],
+       "dura": 0.6
+      },
+      {
+       "t": -1,
+       "lado": "der",
+       "en": [
+        0.73,
+        0.745,
+        0.8
+       ],
+       "dedos": [
+        0.75,
+        -0.35,
+        0.55
+       ],
+       "palma": [
+        0,
+        -1,
+        0
+       ],
+       "dura": 0.6
+      },
+      {
+       "t": 0.5,
+       "lado": "izq",
+       "en": [
+        0.44,
+        0.6,
+        0.72
+       ],
+       "dedos": [
+        -0.3,
+        -0.3,
+        1
+       ],
+       "palma": [
+        0,
+        -1,
+        0
+       ],
+       "forma": "abierta",
+       "dura": 2.72
+      },
+      {
+       "t": 0.7,
+       "lado": "der",
+       "en": [
+        -0.26,
+        0.62,
+        0.62
+       ],
+       "dedos": [
+        -0.2,
+        -0.3,
+        1
+       ],
+       "palma": [
+        0,
+        -1,
+        0
+       ],
+       "forma": "abierta",
+       "dura": 2.72
+      }
+     ]
+    }
+   ],
+   "cama": {
+    "postura": [
+     {
+      "t": 0,
+      "n": "lado",
+      "dura": 0.5
+     }
+    ],
+    "cabeza": [
+     0.1,
+     0.55
+    ],
+    "embozo": [
+     {
+      "t": 0,
+      "z": 0.36
+     }
+    ],
+    "hunde": [
+     {
+      "t": 0,
+      "en": [
+       0.36,
+       0.03
+      ],
+      "n": 0.085
+     }
+    ]
+   },
+   "reproductor": {
+    "fecha": "Hoy · 2:55",
+    "nombre": "Cámara delantera",
+    "total": 14631,
+    "reloj": [
+     {
+      "t": 0,
+      "s": 6721
+     },
+     {
+      "t": 4.5,
+      "s": 6725.5
+     }
+    ]
+   }
+  },
+  {
+   "plano": "libre",
+   "dura": 6.9,
+   "fov": 54,
+   "pulso": 0,
+   "desenfoque": 0,
+   "claves": [
+    {
+     "t": 0,
+     "pos": [
+      0.76,
+      0.84,
+      0.86
+     ],
+     "mira": [
+      0.1,
+      0.785,
+      0.74
+     ],
+     "foco": [
+      0.1,
+      0.785,
+      0.74
+     ]
+    },
+    {
+     "t": 6.9,
+     "pos": [
+      0.68,
+      0.82,
+      0.85
+     ],
+     "mira": [
+      0.1,
+      0.775,
+      0.74
+     ],
+     "foco": [
+      0.1,
+      0.775,
+      0.74
+     ]
+    }
+   ],
+   "dialogos": [
+    {
+     "personaje": "narrador",
+     "texto": "[tense, leaning in to listen, stunned on the last words] Subes el volumen al máximo: te está haciendo preguntas. Y tú, dormido... le contestas.",
+     "inicio": 0.15,
+     "destaca": [
+      "preguntas",
+      "contestas"
+     ]
+    }
+   ],
+   "luces": [
+    {
+     "color": "#a9c0ff",
+     "fuerza": 0.045,
+     "desde": [
+      0.62,
+      0.95,
+      0.98
+     ],
+     "punto": true
+    }
+   ],
+   "ambiente": {
+    "noche": 1,
+    "farola": 1,
+    "amanecer": 0,
+    "coche": 0
+   },
+   "acciones": [
+    {
+     "pieza": "hoja-izq",
+     "tipo": "girar",
+     "grados": -96,
+     "inicio": -1,
+     "fin": -0.9
+    }
+   ],
+   "actores": [
+    {
+     "personaje": "tu",
+     "pos": [
+      0,
+      0
+     ],
+     "tapado": 0.46,
+     "quieto": 1,
+     "acostado": [
+      {
+       "t": 0,
+       "pos": [
+        0.1,
+        0.665,
+        0.8
+       ],
+       "rollo": -72,
+       "giro": 0,
+       "dura": 0.5
+      }
+     ],
+     "emociones": [
+      {
+       "t": 0,
+       "emocion": "durmiendo",
+       "dura": 0.14
+      },
+      {
+       "t": 5.5,
+       "emocion": "murmura",
+       "dura": 0.14
+      },
+      {
+       "t": 5.65,
+       "emocion": "durmiendo",
+       "dura": 0.14
+      },
+      {
+       "t": 5.8,
+       "emocion": "murmura",
+       "dura": 0.14
+      },
+      {
+       "t": 5.95,
+       "emocion": "durmiendo",
+       "dura": 0.14
+      },
+      {
+       "t": 6.1,
+       "emocion": "murmura",
+       "dura": 0.14
+      },
+      {
+       "t": 6.25,
+       "emocion": "durmiendo",
+       "dura": 0.14
+      },
+      {
+       "t": 6.3999999999999995,
+       "emocion": "murmura",
+       "dura": 0.14
+      },
+      {
+       "t": 6.55,
+       "emocion": "durmiendo",
+       "dura": 0.14
+      }
+     ]
+    },
+    {
+     "personaje": "intruso",
+     "pos": [
+      0.02,
+      -0.13
+     ],
+     "giro": 4,
+     "quieto": 1,
+     "marcha": [
+      {
+       "t": -5,
+       "dura": 1,
+       "baja": 0.79,
+       "pies": [
+        0.13,
+        0.5
+       ]
+      }
+     ],
+     "tronco": [
+      {
+       "t": 0,
+       "giro": [
+        46,
+        0,
+        0
+       ],
+       "dura": 0.5
+      }
+     ],
+     "pecho": [
+      {
+       "t": 0,
+       "giro": [
+        36,
+        0,
+        0
+       ],
+       "dura": 0.5
+      }
+     ],
+     "cabeza": [
+      {
+       "t": 0,
+       "giro": [
+        -22,
+        38,
+        -10
+       ],
+       "dura": 0.5
+      }
+     ],
+     "manos": [
+      {
+       "t": -9,
+       "lado": "izq",
+       "en": [
+        0.34,
+        0.6,
+        0.1
+       ],
+       "dedos": [
+        0,
+        -0.3,
+        1
+       ],
+       "palma": [
+        0,
+        -1,
+        0
+       ],
+       "forma": "abierta",
+       "dura": 0.6
+      },
+      {
+       "t": -9,
+       "lado": "der",
+       "en": [
+        -0.3,
+        0.6,
+        0.45
+       ],
+       "dedos": [
+        0,
+        -0.3,
+        1
+       ],
+       "palma": [
+        0,
+        -1,
+        0
+       ],
+       "forma": "abierta",
+       "dura": 0.6
+      }
+     ]
+    }
+   ],
+   "cama": {
+    "postura": [
+     {
+      "t": 0,
+      "n": "lado",
+      "dura": 0.5
+     }
+    ],
+    "cabeza": [
+     0.1,
+     0.55
+    ],
+    "embozo": [
+     {
+      "t": 0,
+      "z": 0.36
+     }
+    ],
+    "hunde": [
+     {
+      "t": 0,
+      "en": [
+       0.36,
+       0.03
+      ],
+      "n": 0.085
+     }
+    ]
+   },
+   "reproductor": {
+    "fecha": "Hoy · 2:55",
+    "nombre": "Cámara delantera",
+    "total": 14631,
+    "reloj": [
+     {
+      "t": 0,
+      "s": 6726
+     },
+     {
+      "t": 6.9,
+      "s": 6732.9
+     }
+    ],
+    "volumen": {
+     "claves": [
+      {
+       "t": 0,
+       "n": 0.34
+      },
+      {
+       "t": 0.5,
+       "n": 1,
+       "dura": 1.5
+      }
+     ],
+     "ve": [
+      {
+       "t": 0,
+       "n": 0
+      },
+      {
+       "t": 0.1,
+       "n": 1,
+       "dura": 0.25
+      },
+      {
+       "t": 3.0,
+       "n": 0,
+       "dura": 0.5
+      }
+     ]
+    },
+    "onda": {
+     "voces": [
+      {
+       "t": 0.9,
+       "dura": 1.0,
+       "n": 0.3,
+       "color": "#9fc4ff"
+      },
+      {
+       "t": 2.2,
+       "dura": 1.4,
+       "n": 0.8,
+       "color": "#9fc4ff"
+      },
+      {
+       "t": 4.0,
+       "dura": 0.9,
+       "n": 1,
+       "color": "#9fc4ff"
+      },
+      {
+       "t": 5.5,
+       "dura": 1.0,
+       "n": 0.7,
+       "color": "#ffd9a0"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "plano": "libre",
+   "dura": 2.1,
+   "fov": 52,
+   "pulso": 0,
+   "desenfoque": 0,
+   "claves": [
+    {
+     "t": 0,
+     "pos": [
+      0.66,
+      0.815,
+      0.85
+     ],
+     "mira": [
+      0.1,
+      0.775,
+      0.74
+     ],
+     "foco": [
+      0.1,
+      0.775,
+      0.74
+     ]
+    },
+    {
+     "t": 2.1,
+     "pos": [
+      0.63,
+      0.81,
+      0.85
+     ],
+     "mira": [
+      0.1,
+      0.77,
+      0.74
+     ],
+     "foco": [
+      0.1,
+      0.77,
+      0.74
+     ]
+    }
+   ],
+   "dialogos": [
+    {
+     "personaje": "intruso",
+     "texto": "[close intimate whisper, gentle and sinister] ¿Dónde guardas las llaves?",
+     "inicio": 0.12
+    }
+   ],
+   "luces": [
+    {
+     "color": "#a9c0ff",
+     "fuerza": 0.045,
+     "desde": [
+      0.62,
+      0.95,
+      0.98
+     ],
+     "punto": true
+    }
+   ],
+   "ambiente": {
+    "noche": 1,
+    "farola": 1,
+    "amanecer": 0,
+    "coche": 0
+   },
+   "acciones": [
+    {
+     "pieza": "hoja-izq",
+     "tipo": "girar",
+     "grados": -96,
+     "inicio": -1,
+     "fin": -0.9
+    }
+   ],
+   "actores": [
+    {
+     "personaje": "tu",
+     "pos": [
+      0,
+      0
+     ],
+     "tapado": 0.46,
+     "quieto": 1,
+     "acostado": [
+      {
+       "t": 0,
+       "pos": [
+        0.1,
+        0.665,
+        0.8
+       ],
+       "rollo": -72,
+       "giro": 0,
+       "dura": 0.5
+      }
+     ],
+     "emociones": [
+      {
+       "t": 0,
+       "emocion": "durmiendo",
+       "dura": 0.14
+      }
+     ]
+    },
+    {
+     "personaje": "intruso",
+     "pos": [
+      0.02,
+      -0.13
+     ],
+     "giro": 4,
+     "quieto": 1,
+     "marcha": [
+      {
+       "t": -5,
+       "dura": 1,
+       "baja": 0.79,
+       "pies": [
+        0.13,
+        0.5
+       ]
+      }
+     ],
+     "tronco": [
+      {
+       "t": 0,
+       "giro": [
+        46,
+        0,
+        0
+       ],
+       "dura": 0.5
+      }
+     ],
+     "pecho": [
+      {
+       "t": 0,
+       "giro": [
+        36,
+        0,
+        0
+       ],
+       "dura": 0.5
+      }
+     ],
+     "cabeza": [
+      {
+       "t": 0,
+       "giro": [
+        -22,
+        38,
+        -10
+       ],
+       "dura": 0.5
+      }
+     ],
+     "manos": [
+      {
+       "t": -9,
+       "lado": "izq",
+       "en": [
+        0.34,
+        0.6,
+        0.1
+       ],
+       "dedos": [
+        0,
+        -0.3,
+        1
+       ],
+       "palma": [
+        0,
+        -1,
+        0
+       ],
+       "forma": "abierta",
+       "dura": 0.6
+      },
+      {
+       "t": -9,
+       "lado": "der",
+       "en": [
+        -0.3,
+        0.6,
+        0.45
+       ],
+       "dedos": [
+        0,
+        -0.3,
+        1
+       ],
+       "palma": [
+        0,
+        -1,
+        0
+       ],
+       "forma": "abierta",
+       "dura": 0.6
+      }
+     ]
+    }
+   ],
+   "cama": {
+    "postura": [
+     {
+      "t": 0,
+      "n": "lado",
+      "dura": 0.5
+     }
+    ],
+    "cabeza": [
+     0.1,
+     0.55
+    ],
+    "embozo": [
+     {
+      "t": 0,
+      "z": 0.36
+     }
+    ],
+    "hunde": [
+     {
+      "t": 0,
+      "en": [
+       0.36,
+       0.03
+      ],
+      "n": 0.085
+     }
+    ]
+   },
+   "reproductor": {
+    "fecha": "Hoy · 2:55",
+    "nombre": "Cámara delantera",
+    "total": 14631,
+    "reloj": [
+     {
+      "t": 0,
+      "s": 6733
+     },
+     {
+      "t": 2.1,
+      "s": 6735.1
+     }
+    ],
+    "volumen": {
+     "claves": [
+      {
+       "t": 0,
+       "n": 1
+      }
+     ],
+     "ve": [
+      {
+       "t": 0,
+       "n": 0
+      }
+     ]
+    },
+    "onda": {
+     "voces": [
+      {
+       "t": 0.12,
+       "dura": 1.7000000000000002,
+       "n": 0.8,
+       "color": "#9fc4ff"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "plano": "libre",
+   "dura": 1.9,
+   "fov": 42,
+   "pulso": 0,
+   "desenfoque": 0.004,
+   "claves": [
+    {
+     "t": 0,
+     "pos": [
+      0.58,
+      1.24,
+      -0.46
+     ],
+     "mira": [
+      0.68,
+      0.72,
+      -0.83
+     ],
+     "foco": [
+      0.68,
+      0.72,
+      -0.83
+     ]
+    },
+    {
+     "t": 1.9,
+     "pos": [
+      0.6,
+      1.19,
+      -0.5
+     ],
+     "mira": [
+      0.69,
+      0.72,
+      -0.82
+     ],
+     "foco": [
+      0.69,
+      0.72,
+      -0.82
+     ]
+    }
+   ],
+   "dialogos": [
+    {
+     "personaje": "tu",
+     "texto": "[half asleep, mumbling, drowsy, slurred] En el cajón de la entrada.",
+     "inicio": 0.1
+    }
+   ],
+   "escenario": "entrada",
+   "ambiente": {
+    "noche": 1.5,
+    "lampara": 1.1
+   }
+  },
+  {
+   "plano": "libre",
+   "dura": 1.8,
+   "fov": 40,
+   "pulso": 0,
+   "desenfoque": 0,
+   "claves": [
+    {
+     "t": 0,
+     "pos": [
+      0.56,
+      0.76,
+      0.76
+     ],
+     "mira": [
+      0.11,
+      0.7,
+      0.735
+     ],
+     "foco": [
+      0.11,
+      0.7,
+      0.735
+     ]
+    },
+    {
+     "t": 1.8,
+     "pos": [
+      0.53,
+      0.755,
+      0.76
+     ],
+     "mira": [
+      0.11,
+      0.7,
+      0.735
+     ],
+     "foco": [
+      0.11,
+      0.7,
+      0.735
+     ]
+    }
+   ],
+   "dialogos": [
+    {
+     "personaje": "intruso",
+     "texto": "[close intimate whisper, patient, sinister] ¿Quién más vive aquí?",
+     "inicio": 0.12
+    }
+   ],
+   "luces": [
+    {
+     "color": "#a9c0ff",
+     "fuerza": 0.045,
+     "desde": [
+      0.62,
+      0.95,
+      0.98
+     ],
+     "punto": true
+    }
+   ],
+   "ambiente": {
+    "noche": 1,
+    "farola": 1,
+    "amanecer": 0,
+    "coche": 0
+   },
+   "acciones": [
+    {
+     "pieza": "hoja-izq",
+     "tipo": "girar",
+     "grados": -96,
+     "inicio": -1,
+     "fin": -0.9
+    }
+   ],
+   "actores": [
+    {
+     "personaje": "tu",
+     "pos": [
+      0,
+      0
+     ],
+     "tapado": 0.46,
+     "quieto": 1,
+     "acostado": [
+      {
+       "t": 0,
+       "pos": [
+        0.1,
+        0.665,
+        0.8
+       ],
+       "rollo": -72,
+       "giro": 0,
+       "dura": 0.5
+      }
+     ],
+     "emociones": [
+      {
+       "t": 0,
+       "emocion": "durmiendo",
+       "dura": 0.14
+      }
+     ]
+    },
+    {
+     "personaje": "intruso",
+     "pos": [
+      0.02,
+      -0.13
+     ],
+     "giro": 4,
+     "quieto": 1,
+     "marcha": [
+      {
+       "t": -5,
+       "dura": 1,
+       "baja": 0.79,
+       "pies": [
+        0.13,
+        0.5
+       ]
+      }
+     ],
+     "tronco": [
+      {
+       "t": 0,
+       "giro": [
+        46,
+        0,
+        0
+       ],
+       "dura": 0.5
+      }
+     ],
+     "pecho": [
+      {
+       "t": 0,
+       "giro": [
+        36,
+        0,
+        0
+       ],
+       "dura": 0.5
+      }
+     ],
+     "cabeza": [
+      {
+       "t": 0,
+       "giro": [
+        -22,
+        38,
+        -10
+       ],
+       "dura": 0.5
+      }
+     ],
+     "manos": [
+      {
+       "t": -9,
+       "lado": "izq",
+       "en": [
+        0.34,
+        0.6,
+        0.1
+       ],
+       "dedos": [
+        0,
+        -0.3,
+        1
+       ],
+       "palma": [
+        0,
+        -1,
+        0
+       ],
+       "forma": "abierta",
+       "dura": 0.6
+      },
+      {
+       "t": -9,
+       "lado": "der",
+       "en": [
+        -0.3,
+        0.6,
+        0.45
+       ],
+       "dedos": [
+        0,
+        -0.3,
+        1
+       ],
+       "palma": [
+        0,
+        -1,
+        0
+       ],
+       "forma": "abierta",
+       "dura": 0.6
+      }
+     ]
+    }
+   ],
+   "cama": {
+    "postura": [
+     {
+      "t": 0,
+      "n": "lado",
+      "dura": 0.5
+     }
+    ],
+    "cabeza": [
+     0.1,
+     0.55
+    ],
+    "embozo": [
+     {
+      "t": 0,
+      "z": 0.36
+     }
+    ],
+    "hunde": [
+     {
+      "t": 0,
+      "en": [
+       0.36,
+       0.03
+      ],
+      "n": 0.085
+     }
+    ]
+   },
+   "reproductor": {
+    "fecha": "Hoy · 2:55",
+    "nombre": "Cámara delantera",
+    "total": 14631,
+    "reloj": [
+     {
+      "t": 0,
+      "s": 6737
+     },
+     {
+      "t": 1.8,
+      "s": 6738.8
+     }
+    ],
+    "volumen": {
+     "claves": [
+      {
+       "t": 0,
+       "n": 1
+      }
+     ],
+     "ve": [
+      {
+       "t": 0,
+       "n": 0
+      }
+     ]
+    },
+    "onda": {
+     "voces": [
+      {
+       "t": 0.12,
+       "dura": 1.4,
+       "n": 0.8,
+       "color": "#9fc4ff"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "plano": "libre",
+   "dura": 1.8,
+   "fov": 46,
+   "pulso": 0,
+   "desenfoque": 0.004,
+   "claves": [
+    {
+     "t": 0,
+     "pos": [
+      -0.28,
+      0.42,
+      0.42
+     ],
+     "mira": [
+      -0.56,
+      0.3,
+      -1.2
+     ],
+     "foco": [
+      -0.56,
+      0.3,
+      -1.2
+     ]
+    },
+    {
+     "t": 1.8,
+     "pos": [
+      -0.32,
+      0.38,
+      0.26
+     ],
+     "mira": [
+      -0.57,
+      0.28,
+      -1.2
+     ],
+     "foco": [
+      -0.57,
+      0.28,
+      -1.2
+     ]
+    }
+   ],
+   "dialogos": [
+    {
+     "personaje": "tu",
+     "texto": "[half asleep, drowsy, vulnerable] Nadie. Vivo solo.",
+     "inicio": 0.1,
+     "destaca": [
+      "solo"
+     ]
+    }
+   ],
+   "escenario": "entrada",
+   "ambiente": {
+    "noche": 1.5,
+    "lampara": 1.1
+   }
+  },
+  {
+   "plano": "libre",
+   "dura": 2.0,
+   "fov": 50,
+   "pulso": 0,
+   "desenfoque": 0,
+   "claves": [
+    {
+     "t": 0,
+     "pos": [
+      0.58,
+      0.98,
+      1.02
+     ],
+     "mira": [
+      0.07,
+      0.82,
+      0.7
+     ],
+     "foco": [
+      0.07,
+      0.82,
+      0.7
+     ]
+    },
+    {
+     "t": 2.0,
+     "pos": [
+      0.55,
+      0.96,
+      1.0
+     ],
+     "mira": [
+      0.07,
+      0.82,
+      0.7
+     ],
+     "foco": [
+      0.07,
+      0.82,
+      0.7
+     ]
+    }
+   ],
+   "dialogos": [
+    {
+     "personaje": "intruso",
+     "texto": "[close whisper, slower, almost smiling] ¿A qué hora te despiertas?",
+     "inicio": 0.12
+    }
+   ],
+   "luces": [
+    {
+     "color": "#a9c0ff",
+     "fuerza": 0.045,
+     "desde": [
+      0.62,
+      0.95,
+      0.98
+     ],
+     "punto": true
+    }
+   ],
+   "ambiente": {
+    "noche": 1,
+    "farola": 1,
+    "amanecer": 0,
+    "coche": 0
+   },
+   "acciones": [
+    {
+     "pieza": "hoja-izq",
+     "tipo": "girar",
+     "grados": -96,
+     "inicio": -1,
+     "fin": -0.9
+    }
+   ],
+   "actores": [
+    {
+     "personaje": "tu",
+     "pos": [
+      0,
+      0
+     ],
+     "tapado": 0.46,
+     "quieto": 1,
+     "acostado": [
+      {
+       "t": 0,
+       "pos": [
+        0.1,
+        0.665,
+        0.8
+       ],
+       "rollo": -72,
+       "giro": 0,
+       "dura": 0.5
+      }
+     ],
+     "emociones": [
+      {
+       "t": 0,
+       "emocion": "durmiendo",
+       "dura": 0.14
+      }
+     ]
+    },
+    {
+     "personaje": "intruso",
+     "pos": [
+      0.02,
+      -0.13
+     ],
+     "giro": 4,
+     "quieto": 1,
+     "marcha": [
+      {
+       "t": -5,
+       "dura": 1,
+       "baja": 0.79,
+       "pies": [
+        0.13,
+        0.5
+       ]
+      }
+     ],
+     "tronco": [
+      {
+       "t": 0,
+       "giro": [
+        46,
+        0,
+        0
+       ],
+       "dura": 0.5
+      }
+     ],
+     "pecho": [
+      {
+       "t": 0,
+       "giro": [
+        36,
+        0,
+        0
+       ],
+       "dura": 0.5
+      }
+     ],
+     "cabeza": [
+      {
+       "t": 0,
+       "giro": [
+        -22,
+        38,
+        -10
+       ],
+       "dura": 0.5
+      }
+     ],
+     "manos": [
+      {
+       "t": -9,
+       "lado": "izq",
+       "en": [
+        0.34,
+        0.6,
+        0.1
+       ],
+       "dedos": [
+        0,
+        -0.3,
+        1
+       ],
+       "palma": [
+        0,
+        -1,
+        0
+       ],
+       "forma": "abierta",
+       "dura": 0.6
+      },
+      {
+       "t": -9,
+       "lado": "der",
+       "en": [
+        -0.3,
+        0.6,
+        0.45
+       ],
+       "dedos": [
+        0,
+        -0.3,
+        1
+       ],
+       "palma": [
+        0,
+        -1,
+        0
+       ],
+       "forma": "abierta",
+       "dura": 0.6
+      }
+     ]
+    }
+   ],
+   "cama": {
+    "postura": [
+     {
+      "t": 0,
+      "n": "lado",
+      "dura": 0.5
+     }
+    ],
+    "cabeza": [
+     0.1,
+     0.55
+    ],
+    "embozo": [
+     {
+      "t": 0,
+      "z": 0.36
+     }
+    ],
+    "hunde": [
+     {
+      "t": 0,
+      "en": [
+       0.36,
+       0.03
+      ],
+      "n": 0.085
+     }
+    ]
+   },
+   "reproductor": {
+    "fecha": "Hoy · 2:55",
+    "nombre": "Cámara delantera",
+    "total": 14631,
+    "reloj": [
+     {
+      "t": 0,
+      "s": 6741
+     },
+     {
+      "t": 2.0,
+      "s": 6743.0
+     }
+    ],
+    "volumen": {
+     "claves": [
+      {
+       "t": 0,
+       "n": 1
+      }
+     ],
+     "ve": [
+      {
+       "t": 0,
+       "n": 0
+      }
+     ]
+    },
+    "onda": {
+     "voces": [
+      {
+       "t": 0.12,
+       "dura": 1.6,
+       "n": 0.8,
+       "color": "#9fc4ff"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "plano": "libre",
+   "dura": 2.0,
+   "fov": 23,
+   "pulso": 0,
+   "desenfoque": 0.0035,
+   "claves": [
+    {
+     "t": 0,
+     "pos": [
+      0.54,
+      0.96,
+      1.02
+     ],
+     "mira": [
+      0.775,
+      0.585,
+      1.335
+     ],
+     "foco": [
+      0.775,
+      0.585,
+      1.335
+     ]
+    },
+    {
+     "t": 2.0,
+     "pos": [
+      0.57,
+      0.92,
+      1.06
+     ],
+     "mira": [
+      0.775,
+      0.585,
+      1.335
+     ],
+     "foco": [
+      0.775,
+      0.585,
+      1.335
+     ]
+    }
+   ],
+   "dialogos": [
+    {
+     "personaje": "tu",
+     "texto": "[half asleep, barely audible, drowsy] A las siete.",
+     "inicio": 0.1,
+     "destaca": [
+      "siete"
+     ]
+    }
+   ],
+   "ambiente": {
+    "noche": 1.1,
+    "farola": 0.3,
+    "amanecer": 0,
+    "coche": 0
+   },
+   "cama": {
+    "postura": [
+     {
+      "t": 0,
+      "n": "arriba",
+      "dura": 0.5
+     }
+    ],
+    "cabeza": null,
+    "embozo": [
+     {
+      "t": 0,
+      "z": 0.36
+     }
+    ]
+   },
+   "objetos": [
+    {
+     "objeto": "movil",
+     "en": "mundo",
+     "pantalla": {
+      "tipo": "ajuste-alarma",
+      "hora": "23:41",
+      "activa": 0.75,
+      "brillo": 1.0
+     },
+     "claves": [
+      {
+       "t": 0,
+       "pos": [
+        0.78,
+        0.5705,
+        1.36
+       ],
+       "giro": [
+        -90,
+        -142,
+        0
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "plano": "libre",
+   "dura": 8.4,
+   "fov": 76,
+   "pulso": 0,
+   "desenfoque": 0,
+   "claves": [
+    {
+     "t": 0,
+     "pos": [
+      0.6,
+      1.0,
+      1.62
+     ],
+     "mira": [
+      -0.45,
+      1.24,
+      -2.5
+     ],
+     "fov": 76,
+     "foco": [
+      -0.45,
+      1.24,
+      -2.5
+     ]
+    },
+    {
+     "t": 2.2,
+     "pos": [
+      0.6,
+      1.0,
+      1.62
+     ],
+     "mira": [
+      0.1,
+      1.52,
+      -1.2
+     ],
+     "foco": [
+      0.1,
+      1.52,
+      -1.2
+     ]
+    },
+    {
+     "t": 4.4,
+     "pos": [
+      0.6,
+      1.0,
+      1.64
+     ],
+     "mira": [
+      0.66,
+      1.52,
+      -0.4
+     ],
+     "fov": 76,
+     "foco": [
+      0.66,
+      1.52,
+      -0.4
+     ]
+    },
+    {
+     "t": 6.2,
+     "pos": [
+      0.6,
+      1.0,
+      1.66
+     ],
+     "mira": [
+      0.67,
+      1.3,
+      1.1
+     ],
+     "fov": 66,
+     "foco": [
+      0.67,
+      1.3,
+      1.1
+     ]
+    },
+    {
+     "t": 8.4,
+     "pos": [
+      0.61,
+      1.0,
+      1.64
+     ],
+     "mira": [
+      0.665,
+      1.195,
+      1.18
+     ],
+     "fov": 56,
+     "foco": [
+      0.665,
+      1.195,
+      1.18
+     ]
+    }
+   ],
+   "dialogos": [
+    {
+     "personaje": "narrador",
+     "texto": "[dread rising, slow, each sentence closer and quieter] Entonces se levanta... y viene hacia la cámara. Acerca la cara al móvil. Solo se le ve la boca... sonriendo.",
+     "inicio": 0.2,
+     "destaca": [
+      "sonriendo"
+     ]
+    }
+   ],
+   "ambiente": {
+    "noche": 1,
+    "farola": 1,
+    "amanecer": 0,
+    "coche": 0
+   },
+   "acciones": [
+    {
+     "pieza": "hoja-izq",
+     "tipo": "girar",
+     "grados": -96,
+     "inicio": -1,
+     "fin": -0.9
+    }
+   ],
+   "actores": [
+    {
+     "personaje": "tu",
+     "pos": [
+      0,
+      0
+     ],
+     "tapado": 0.46,
+     "quieto": 1,
+     "acostado": [
+      {
+       "t": 0,
+       "pos": [
+        0.1,
+        0.665,
+        0.8
+       ],
+       "rollo": -72,
+       "giro": 0,
+       "dura": 0.5
+      }
+     ],
+     "emociones": [
+      {
+       "t": 0,
+       "emocion": "durmiendo",
+       "dura": 0.14
+      }
+     ]
+    },
+    {
+     "personaje": "intruso",
+     "pos": [
+      0.36,
+      0.3
+     ],
+     "giro": 50,
+     "quieto": 1,
+     "marcha": [
+      {
+       "t": -5,
+       "dura": 1,
+       "baja": 0.58,
+       "pies": [
+        0.13,
+        0.5
+       ]
+      },
+      {
+       "t": 0.25,
+       "dura": 1.3,
+       "baja": 0.05,
+       "pies": [
+        0.12,
+        0.05
+       ],
+       "pos": [
+        0.72,
+        0.42
+       ]
+      },
+      {
+       "t": 1.9,
+       "dura": 2.2,
+       "pos": [
+        0.74,
+        0.4
+       ],
+       "giro": -5,
+       "baja": 0.06
+      },
+      {
+       "t": 4.1,
+       "dura": 1.9,
+       "baja": 0.2,
+       "pies": [
+        0.15,
+        0.0
+       ]
+      }
+     ],
+     "tronco": [
+      {
+       "t": 0,
+       "giro": [
+        14,
+        -28,
+        0
+       ],
+       "dura": 0.5
+      },
+      {
+       "t": 0.3,
+       "giro": [
+        36,
+        -6,
+        0
+       ],
+       "dura": 0.7
+      },
+      {
+       "t": 1.0,
+       "giro": [
+        6,
+        0,
+        0
+       ],
+       "dura": 0.9
+      },
+      {
+       "t": 3.3,
+       "giro": [
+        56,
+        0,
+        0
+       ],
+       "dura": 2.6
+      }
+     ],
+     "pecho": [
+      {
+       "t": 0,
+       "giro": [
+        20,
+        -14,
+        0
+       ],
+       "dura": 0.5
+      },
+      {
+       "t": 1.0,
+       "giro": [
+        10,
+        0,
+        0
+       ],
+       "dura": 0.9
+      },
+      {
+       "t": 3.4,
+       "giro": [
+        50,
+        0,
+        0
+       ],
+       "dura": 2.6
+      }
+     ],
+     "cabeza": [
+      {
+       "t": 0,
+       "giro": [
+        18,
+        -26,
+        8
+       ],
+       "dura": 0.5
+      },
+      {
+       "t": 1.0,
+       "giro": [
+        10,
+        -4,
+        0
+       ],
+       "dura": 0.9
+      },
+      {
+       "t": 3.4,
+       "giro": [
+        -88,
+        0,
+        0
+       ],
+       "dura": 2.5
+      },
+      {
+       "t": 6.0,
+       "giro": [
+        -88,
+        0,
+        7
+       ],
+       "dura": 1.8
+      }
+     ],
+     "manos": [
+      {
+       "t": -1,
+       "lado": "izq",
+       "en": [
+        0.9,
+        0.745,
+        0.56
+       ],
+       "dedos": [
+        0.75,
+        -0.35,
+        0.55
+       ],
+       "palma": [
+        0,
+        -1,
+        0
+       ],
+       "dura": 0.6
+      },
+      {
+       "t": -1,
+       "lado": "der",
+       "en": [
+        0.73,
+        0.745,
+        0.8
+       ],
+       "dedos": [
+        0.75,
+        -0.35,
+        0.55
+       ],
+       "palma": [
+        0,
+        -1,
+        0
+       ],
+       "dura": 0.6
+      },
+      {
+       "t": 0.5,
+       "lado": "izq",
+       "dura": 0.9
+      },
+      {
+       "t": 0.5,
+       "lado": "der",
+       "dura": 0.9
+      }
+     ],
+     "boca": [
+      {
+       "t": 0,
+       "n": 0
+      },
+      {
+       "t": 5.3,
+       "n": 1,
+       "dura": 1.0
+      }
+     ],
+     "emociones": [
+      {
+       "t": 0,
+       "emocion": "neutro"
+      },
+      {
+       "t": 6.1,
+       "emocion": "mueca",
+       "dura": 1.3
+      }
+     ]
+    }
+   ],
+   "cama": {
+    "postura": [
+     {
+      "t": 0,
+      "n": "lado",
+      "dura": 0.5
+     }
+    ],
+    "cabeza": [
+     0.1,
+     0.55
+    ],
+    "embozo": [
+     {
+      "t": 0,
+      "z": 0.36
+     }
+    ],
+    "hunde": [
+     {
+      "t": 0,
+      "en": [
+       0.36,
+       0.03
+      ],
+      "n": 0.085
+     },
+     {
+      "t": 0.7,
+      "en": [
+       0.36,
+       0.03
+      ],
+      "n": 0,
+      "dura": 0.7
+     }
+    ]
+   },
+   "reproductor": {
+    "fecha": "Hoy · 2:55",
+    "nombre": "Cámara delantera",
+    "total": 14631,
+    "reloj": [
+     {
+      "t": 0,
+      "s": 7740
+     },
+     {
+      "t": 8.4,
+      "s": 7748.4
+     }
+    ]
+   },
+   "luces": [
+    {
+     "color": "#b9ccff",
+     "fuerza": 0.05,
+     "desde": [
+      0.6,
+      1.02,
+      1.6
+     ],
+     "punto": true
+    }
+   ]
+  },
+  {
+   "plano": "libre",
+   "dura": 2.3,
+   "fov": 56,
+   "pulso": 0,
+   "desenfoque": 0,
+   "claves": [
+    {
+     "t": 0,
+     "pos": [
+      0.61,
+      1.0,
+      1.64
+     ],
+     "mira": [
+      0.665,
+      1.195,
+      1.18
+     ],
+     "foco": [
+      0.665,
+      1.195,
+      1.18
+     ]
+    },
+    {
+     "t": 2.3,
+     "pos": [
+      0.61,
+      1.0,
+      1.63
+     ],
+     "mira": [
+      0.665,
+      1.185,
+      1.18
+     ],
+     "foco": [
+      0.665,
+      1.185,
+      1.18
+     ]
+    }
+   ],
+   "dialogos": [
+    {
+     "personaje": "narrador",
+     "texto": "[hushed, chilled] Se pone un dedo en los labios... y vuelve a meterse en el armario.",
+     "inicio": 0.1
+    }
+   ],
+   "ambiente": {
+    "noche": 1,
+    "farola": 1,
+    "amanecer": 0,
+    "coche": 0
+   },
+   "acciones": [
+    {
+     "pieza": "hoja-izq",
+     "tipo": "girar",
+     "grados": -96,
+     "inicio": -1,
+     "fin": -0.9
+    }
+   ],
+   "actores": [
+    {
+     "personaje": "tu",
+     "pos": [
+      0,
+      0
+     ],
+     "tapado": 0.46,
+     "quieto": 1,
+     "acostado": [
+      {
+       "t": 0,
+       "pos": [
+        0.1,
+        0.665,
+        0.8
+       ],
+       "rollo": -72,
+       "giro": 0,
+       "dura": 0.5
+      }
+     ],
+     "emociones": [
+      {
+       "t": 0,
+       "emocion": "durmiendo",
+       "dura": 0.14
+      }
+     ]
+    },
+    {
+     "personaje": "intruso",
+     "pos": [
+      0.74,
+      0.4
+     ],
+     "giro": -5,
+     "quieto": 1,
+     "marcha": [
+      {
+       "t": -9,
+       "dura": 0.5,
+       "baja": 0.2,
+       "pies": [
+        0.15,
+        0.0
+       ]
+      }
+     ],
+     "tronco": [
+      {
+       "t": -9,
+       "giro": [
+        56,
+        0,
+        0
+       ],
+       "dura": 2.6
+      }
+     ],
+     "pecho": [
+      {
+       "t": -9,
+       "giro": [
+        50,
+        0,
+        0
+       ],
+       "dura": 2.6
+      }
+     ],
+     "cabeza": [
+      {
+       "t": -9,
+       "giro": [
+        -88,
+        0,
+        7
+       ],
+       "dura": 1.8
+      }
+     ],
+     "manos": [
+      {
+       "t": -9,
+       "lado": "der",
+       "en": [
+        0.56,
+        0.84,
+        1.05
+       ],
+       "dedos": [
+        0.0,
+        1,
+        0.1
+       ],
+       "palma": [
+        0,
+        0,
+        -1
+       ],
+       "forma": "indice",
+       "dura": 0.6
+      },
+      {
+       "t": 0.15,
+       "lado": "der",
+       "en": [
+        0.668,
+        0.955,
+        1.305
+       ],
+       "dedos": [
+        0.06,
+        1,
+        0.06
+       ],
+       "palma": [
+        -0.1,
+        0,
+        -1
+       ],
+       "forma": "indice",
+       "dura": 0.75
+      }
+     ],
+     "boca": [
+      {
+       "t": -9,
+       "n": 1,
+       "dura": 1.0
+      }
+     ],
+     "emociones": [
+      {
+       "t": -9,
+       "emocion": "mueca",
+       "dura": 1.3
+      }
+     ]
+    }
+   ],
+   "cama": {
+    "postura": [
+     {
+      "t": 0,
+      "n": "lado",
+      "dura": 0.5
+     }
+    ],
+    "cabeza": [
+     0.1,
+     0.55
+    ],
+    "embozo": [
+     {
+      "t": 0,
+      "z": 0.36
+     }
+    ]
+   },
+   "reproductor": {
+    "fecha": "Hoy · 2:55",
+    "nombre": "Cámara delantera",
+    "total": 14631,
+    "reloj": [
+     {
+      "t": 0,
+      "s": 7748
+     },
+     {
+      "t": 2.3,
+      "s": 7750.3
+     }
+    ]
+   },
+   "luces": [
+    {
+     "color": "#b9ccff",
+     "fuerza": 0.05,
+     "desde": [
+      0.6,
+      1.02,
+      1.6
+     ],
+     "punto": true
+    }
+   ]
+  },
+  {
+   "plano": "libre",
+   "dura": 3.6,
+   "fov": 52,
+   "pulso": 0,
+   "desenfoque": 0,
+   "claves": [
+    {
+     "t": 0,
+     "pos": [
+      0.34,
+      1.1,
+      0.45
+     ],
+     "mira": [
+      -0.1,
+      1.1,
+      -2.5
+     ],
+     "foco": [
+      -0.1,
+      1.1,
+      -2.5
+     ]
+    },
+    {
+     "t": 3.6,
+     "pos": [
+      0.3,
+      1.12,
+      0.25
+     ],
+     "mira": [
+      0.02,
+      1.1,
+      -2.5
+     ],
+     "foco": [
+      0.02,
+      1.1,
+      -2.5
+     ]
+    }
+   ],
+   "ambiente": {
+    "noche": 1,
+    "farola": 1,
+    "amanecer": 0,
+    "coche": 0
+   },
+   "acciones": [
+    {
+     "pieza": "hoja-izq",
+     "tipo": "girar",
+     "grados": -96,
+     "inicio": -1,
+     "fin": -0.9
+    },
+    {
+     "pieza": "hoja-izq",
+     "tipo": "girar",
+     "grados": 96,
+     "inicio": 2.1,
+     "fin": 3.3
+    }
+   ],
+   "actores": [
+    {
+     "personaje": "intruso",
+     "pos": [
+      -0.12,
+      -1.95
+     ],
+     "giro": 180,
+     "quieto": 1,
+     "marcha": [
+      {
+       "t": -5,
+       "dura": 0.5,
+       "pies": [
+        0.1,
+        0
+       ],
+       "alto": 0.1
+      },
+      {
+       "t": 0.1,
+       "dura": 1.1,
+       "baja": 0.6
+      },
+      {
+       "t": 0.7,
+       "dura": 1.7,
+       "pos": [
+        -0.14,
+        -3.5
+       ],
+       "seguido": true
+      }
+     ],
+     "tronco": [
+      {
+       "t": 0,
+       "giro": [
+        10,
+        0,
+        0
+       ],
+       "dura": 0.5
+      },
+      {
+       "t": 0.0,
+       "giro": [
+        62,
+        0,
+        0
+       ],
+       "dura": 1.1
+      }
+     ],
+     "pecho": [
+      {
+       "t": 0,
+       "giro": [
+        12,
+        0,
+        0
+       ],
+       "dura": 0.5
+      },
+      {
+       "t": 0.0,
+       "giro": [
+        50,
+        0,
+        0
+       ],
+       "dura": 1.1
+      }
+     ],
+     "cabeza": [
+      {
+       "t": 0,
+       "giro": [
+        10,
+        0,
+        0
+       ],
+       "dura": 0.5
+      },
+      {
+       "t": 0.1,
+       "giro": [
+        -20,
+        0,
+        0
+       ],
+       "dura": 1.0
+      }
+     ]
+    }
+   ],
+   "cama": {
+    "postura": [
+     {
+      "t": 0,
+      "n": "lado",
+      "dura": 0.5
+     }
+    ],
+    "cabeza": [
+     0.1,
+     0.55
+    ],
+    "embozo": [
+     {
+      "t": 0,
+      "z": 0.36
+     }
+    ]
+   },
+   "reproductor": {
+    "fecha": "Hoy · 2:55",
+    "nombre": "Cámara delantera",
+    "total": 14631,
+    "reloj": [
+     {
+      "t": 0,
+      "s": 7753
+     },
+     {
+      "t": 3.6,
+      "s": 7756.6
+     }
+    ]
+   }
+  },
+  {
+   "plano": "libre",
+   "dura": 4.3,
+   "fov": 74,
+   "pulso": 0,
+   "desenfoque": 0,
+   "claves": [
+    {
+     "t": 0,
+     "pos": [
+      0.6,
+      1.0,
+      1.6
+     ],
+     "mira": [
+      -0.45,
+      1.08,
+      -2.5
+     ],
+     "foco": [
+      -0.45,
+      1.08,
+      -2.5
+     ]
+    },
+    {
+     "t": 4.3,
+     "pos": [
+      0.52,
+      1.02,
+      1.3
+     ],
+     "mira": [
+      -0.34,
+      1.08,
+      -2.5
+     ],
+     "foco": [
+      -0.34,
+      1.08,
+      -2.5
+     ]
+    }
+   ],
+   "dialogos": [
+    {
+     "personaje": "narrador",
+     "texto": "[grave, slow realization] Y en las dos horas que quedan, el armario no se vuelve a abrir.",
+     "inicio": 0.15
+    }
+   ],
+   "ambiente": {
+    "noche": 1,
+    "farola": 1,
+    "amanecer": 0,
+    "coche": 0
+   },
+   "efectos": [
+    {
+     "tipo": "luz",
+     "capa": "farola",
+     "a": 0,
+     "inicio": 1.5,
+     "fin": 3.1
+    },
+    {
+     "tipo": "luz",
+     "capa": "noche",
+     "a": 0.12,
+     "inicio": 1.5,
+     "fin": 3.7
+    },
+    {
+     "tipo": "luz",
+     "capa": "amanecer",
+     "a": 0.85,
+     "inicio": 1.5,
+     "fin": 3.9
+    }
+   ],
+   "actores": [
+    {
+     "personaje": "tu",
+     "pos": [
+      0,
+      0
+     ],
+     "tapado": 0.46,
+     "quieto": 1,
+     "acostado": [
+      {
+       "t": 0,
+       "pos": [
+        0.1,
+        0.665,
+        0.8
+       ],
+       "rollo": -72,
+       "giro": 0,
+       "dura": 0.1
+      },
+      {
+       "t": 1.0,
+       "pos": [
+        0.08,
+        0.655,
+        0.8
+       ],
+       "rollo": 0,
+       "giro": 0,
+       "dura": 0.1
+      },
+      {
+       "t": 2.0,
+       "pos": [
+        0.04,
+        0.665,
+        0.8
+       ],
+       "rollo": 72,
+       "giro": 0,
+       "dura": 0.1
+      },
+      {
+       "t": 3.0,
+       "pos": [
+        0.08,
+        0.655,
+        0.8
+       ],
+       "rollo": 0,
+       "giro": 0,
+       "dura": 0.1
+      }
+     ],
+     "emociones": [
+      {
+       "t": 0,
+       "emocion": "durmiendo",
+       "dura": 0.14
+      }
+     ]
+    }
+   ],
+   "cama": {
+    "postura": [
+     {
+      "t": 0,
+      "n": "lado",
+      "dura": 0.1
+     },
+     {
+      "t": 1.0,
+      "n": "arriba",
+      "dura": 0.1
+     },
+     {
+      "t": 2.0,
+      "n": "pared",
+      "dura": 0.1
+     },
+     {
+      "t": 3.0,
+      "n": "arriba",
+      "dura": 0.1
+     }
+    ],
+    "cabeza": [
+     0.1,
+     0.55
+    ],
+    "embozo": [
+     {
+      "t": 0,
+      "z": 0.36
+     }
+    ]
+   },
+   "reproductor": {
+    "fecha": "Hoy · 2:55",
+    "nombre": "Cámara delantera",
+    "total": 14631,
+    "reloj": [
+     {
+      "t": 0,
+      "s": 7757
+     },
+     {
+      "t": 0.3,
+      "s": 7757.3
+     },
+     {
+      "t": 4.0,
+      "s": 14631
+     },
+     {
+      "t": 4.3,
+      "s": 14631
+     }
+    ]
+   }
+  },
+  {
+   "plano": "libre",
+   "dura": 5.2,
+   "fov": 50,
+   "pulso": 0.07,
+   "desenfoque": 0,
+   "claves": [
+    {
+     "t": 0,
+     "pos": [
+      0.05,
+      1.14,
+      0.9
+     ],
+     "mira": [
+      -0.06,
+      0.66,
+      -1.2
+     ],
+     "foco": [
+      -0.06,
+      0.66,
+      -1.2
+     ]
+    },
+    {
+     "t": 5.2,
+     "pos": [
+      0.05,
+      1.14,
+      0.9
+     ],
+     "mira": [
+      -0.06,
+      0.68,
+      -1.2
+     ],
+     "foco": [
+      -0.06,
+      0.68,
+      -1.2
+     ]
+    }
+   ],
+   "dialogos": [
+    {
+     "personaje": "narrador",
+     "texto": "[quiet, matter of fact, then frozen] El vídeo acaba a las siete menos dos. Y ahora mismo son las siete.",
+     "inicio": 0.2,
+     "destaca": [
+      "siete"
+     ]
+    }
+   ],
+   "ambiente": {
+    "noche": 0,
+    "farola": 0,
+    "amanecer": 1,
+    "coche": 0
+   },
+   "cama": {
+    "postura": [
+     {
+      "t": 0,
+      "n": "sentado",
+      "dura": 0.5
+     }
+    ],
+    "cabeza": null,
+    "embozo": [
+     {
+      "t": 0,
+      "z": 0.3
+     }
+    ]
+   },
+   "objetos": [
+    {
+     "objeto": "mano-movil",
+     "pantalla": {
+      "tipo": "fin",
+      "hora": "06:59",
+      "acaba": "6:58",
+      "texto": 0.15,
+      "barra": 2.3,
+      "alarma": 4.0,
+      "horas": [
+       {
+        "t": 3.95,
+        "hora": "07:00"
+       }
+      ],
+      "brillo": 1.0
+     },
+     "claves": [
+      {
+       "t": 0,
+       "pos": [
+        0.0005,
+        -0.0025,
+        -0.105
+       ],
+       "giro": [
+        0,
+        0,
+        0
+       ]
+      },
+      {
+       "t": 1.5,
+       "pos": [
+        0.0005,
+        -0.0025,
+        -0.105
+       ],
+       "giro": [
+        0,
+        0,
+        0
+       ]
+      },
+      {
+       "t": 4.0,
+       "pos": [
+        0.004,
+        -0.024,
+        -0.235
+       ],
+       "giro": [
+        -4,
+        0,
+        0
+       ]
+      },
+      {
+       "t": 5.2,
+       "pos": [
+        0.004,
+        -0.024,
+        -0.235
+       ],
+       "giro": [
+        -4,
+        0,
+        0
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "plano": "libre",
+   "dura": 10.4,
+   "fov": 56,
+   "pulso": 0.1,
+   "desenfoque": 0,
+   "claves": [
+    {
+     "t": 0,
+     "pos": [
+      0.05,
+      1.14,
+      0.9
+     ],
+     "mira": [
+      -0.06,
+      0.7,
+      -1.2
+     ],
+     "foco": [
+      -0.06,
+      0.7,
+      -1.2
+     ]
+    },
+    {
+     "t": 2.0,
+     "pos": [
+      0.05,
+      1.16,
+      0.88
+     ],
+     "mira": [
+      0.1,
+      1.14,
+      -2.5
+     ],
+     "foco": [
+      0.1,
+      1.14,
+      -2.5
+     ]
+    },
+    {
+     "t": 10.4,
+     "pos": [
+      0.11,
+      1.2,
+      -0.15
+     ],
+     "mira": [
+      0.13,
+      1.2,
+      -2.5
+     ],
+     "foco": [
+      0.13,
+      1.2,
+      -2.5
+     ]
+    }
+   ],
+   "dialogos": [
+    {
+     "personaje": "narrador",
+     "texto": "[barely breathing, slow, fearful] Levantas la vista. El armario está ahí, cerrado, a dos metros de tu cama. Y desde dentro, una voz susurra:",
+     "inicio": 0.3
+    },
+    {
+     "personaje": "intruso",
+     "texto": "[extremely close whisper, tender and terrifying] ¿Ya te has despertado?",
+     "inicio": 7.9,
+     "destaca": [
+      "despertado"
+     ]
+    }
+   ],
+   "ambiente": {
+    "noche": 0,
+    "farola": 0,
+    "amanecer": 1,
+    "coche": 0
+   },
+   "cama": {
+    "postura": [
+     {
+      "t": 0,
+      "n": "sentado",
+      "dura": 0.5
+     }
+    ],
+    "cabeza": null,
+    "embozo": [
+     {
+      "t": 0,
+      "z": 0.3
+     }
+    ]
+   },
+   "acciones": [
+    {
+     "pieza": "hoja-izq",
+     "tipo": "girar",
+     "grados": -7,
+     "inicio": 9.3,
+     "fin": 10.3
+    }
+   ],
+   "objetos": [
+    {
+     "objeto": "mano-movil",
+     "pantalla": {
+      "tipo": "fin",
+      "hora": "07:00",
+      "acaba": "6:58",
+      "alarma": -3,
+      "brillo": 0.9
+     },
+     "claves": [
+      {
+       "t": 0,
+       "pos": [
+        0.004,
+        -0.026,
+        -0.235
+       ],
+       "giro": [
+        -4,
+        0,
+        0
+       ]
+      },
+      {
+       "t": 0.25,
+       "pos": [
+        0.004,
+        -0.03,
+        -0.235
+       ],
+       "giro": [
+        -6,
+        0,
+        0
+       ]
+      },
+      {
+       "t": 1.5,
+       "pos": [
+        0.02,
+        -0.3,
+        -0.2
+       ],
+       "giro": [
+        -40,
+        0,
+        0
+       ]
+      },
+      {
+       "t": 10.4,
+       "pos": [
+        0.02,
+        -0.45,
+        -0.2
+       ],
+       "giro": [
+        -40,
+        0,
+        0
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "plano": "libre",
+   "dura": 11.6,
+   "fov": 50,
+   "pulso": 0.07,
+   "desenfoque": 0,
+   "claves": [
+    {
+     "t": 0,
+     "pos": [
+      0.11,
+      1.22,
+      -0.25
+     ],
+     "mira": [
+      0.13,
+      1.22,
+      -2.5
+     ],
+     "fov": 50,
+     "foco": [
+      0.13,
+      1.22,
+      -2.5
+     ]
+    },
+    {
+     "t": 4.5,
+     "pos": [
+      0.12,
+      1.5,
+      -0.8
+     ],
+     "mira": [
+      0.136,
+      1.52,
+      -2.5
+     ],
+     "fov": 25,
+     "foco": [
+      0.136,
+      1.52,
+      -2.5
+     ]
+    },
+    {
+     "t": 11.6,
+     "pos": [
+      0.12,
+      1.58,
+      -0.95
+     ],
+     "mira": [
+      0.136,
+      1.545,
+      -2.5
+     ],
+     "fov": 16.5,
+     "foco": [
+      0.136,
+      1.545,
+      -2.5
+     ]
+    }
+   ],
+   "dialogos": [
+    {
+     "personaje": "narrador",
+     "texto": "[urgent, low, clear pause between options] ¿Qué haces? A: te haces el dormido y no te mueves. B: sales corriendo hacia la puerta, pasando junto al armario.",
+     "inicio": 0.2
+    },
+    {
+     "personaje": "narrador",
+     "texto": "[quiet, inviting, ominous] Sígueme para ver cómo sigue.",
+     "inicio": 8.9
+    }
+   ],
+   "ambiente": {
+    "noche": 0,
+    "farola": 0,
+    "amanecer": 0.9,
+    "coche": 0
+   },
+   "cama": {
+    "postura": [
+     {
+      "t": 0,
+      "n": "sentado",
+      "dura": 0.5
+     }
+    ],
+    "cabeza": null,
+    "embozo": [
+     {
+      "t": 0,
+      "z": 0.3
+     }
+    ]
+   },
+   "acciones": [
+    {
+     "pieza": "hoja-izq",
+     "tipo": "girar",
+     "grados": -7,
+     "inicio": -1,
+     "fin": -0.9
+    },
+    {
+     "pieza": "hoja-izq",
+     "tipo": "girar",
+     "grados": -14,
+     "inicio": 5.5,
+     "fin": 11.4
+    }
+   ],
+   "efectos": [
+    {
+     "tipo": "luz",
+     "capa": "amanecer",
+     "a": 0.42,
+     "inicio": 1.2,
+     "fin": 2.6
+    }
+   ],
+   "ojo": {
+    "en": [
+     0.136,
+     1.6,
+     -2.545
+    ],
+    "tam": 0.017,
+    "giro": 0,
+    "brillo": 1.15,
+    "abre": [
+     {
+      "t": 0,
+      "n": 1
+     }
+    ],
+    "mira": [
+     {
+      "t": 0,
+      "a": [
+       0.05,
+       -0.12
+      ]
+     }
+    ]
+   },
+   "tarjetas": {
+    "altura": 1120,
+    "alto": 600,
+    "lista": [
+     {
+      "t": 2.0,
+      "letra": "A",
+      "texto": "TE HACES EL DORMIDO Y NO TE MUEVES",
+      "foto": "opcion-dormido.jpg",
+      "color": "#5fa8ff"
+     },
+     {
+      "t": 5.2,
+      "letra": "B",
+      "texto": "SALES CORRIENDO HACIA LA PUERTA",
+      "foto": "opcion-puerta.jpg",
+      "color": "#ff8a4a"
+     }
+    ]
+   }
+  }
+ ]
+}

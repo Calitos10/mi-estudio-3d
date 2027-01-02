@@ -23,6 +23,7 @@ class Pz:
     def luz(s, x, y, z, e, c, capa, hacia=None, tam=.12, t='POINT'): l = luz(t, 'l', s.p(x, y, z), e, col(c), s.p(*hacia) if hacia else None, **({'size': tam} if t == 'AREA' else {'shadow_soft_size': tam})); LUC.setdefault(capa, []).append(l); return l
     def texto(s, t, x, y, z, alto, m, inc=0): return letrero('p', t, s.p(x, y, z), alto * s.e, m, s.g, (math.pi / 2 + R(inc), 0, s.a), .0012)
 rnd = random.random
+from mathutils import Vector
 
 def habitacion(q, d):
     """Suelo, techo y cuatro paredes con huecos. d: x0 x1 z0 z1 alto; huecos: [{pared: 'fondo|izq|der|delante', de, a, y0, y1, tipo}]"""
@@ -44,6 +45,11 @@ def habitacion(q, d):
     for n, L0, L1, fijo, s_ in (('fondo', x0, x1, z0, -1), ('delante', x0, x1, z1, 1), ('izq', z0, z1, x0, -1), ('der', z0, z1, x1, 1)):
         if n in d.get('sin', []): continue
         f = fijo + s_ * G / 2; hor = n in ('fondo', 'delante'); P = lambda u0, u1, y0, y1, m, gr=G, sal=0, bis=0: u1 - u0 > .001 and y1 - y0 > .001 and q.caja(*(((u0 + u1) / 2, (y0 + y1) / 2, f - s_ * sal, u1 - u0, y1 - y0, gr) if hor else (f - s_ * sal, (y0 + y1) / 2, (u0 + u1) / 2, gr, y1 - y0, u1 - u0)), m, bis)
+        if d.get('muro_liso'):   # una sola lámina con los huecos recortados: sin juntas entre trozos de pared
+            hs = [(h['de'], h['a'], h.get('y0', 0), h['y1']) for h in d.get('huecos', []) if h['pared'] == n]; U = sorted({L0, L1, *[x for h in hs for x in h[:2]]}); Y = sorted({0, H, *[y for h in hs for y in h[2:]]}); g0 = fijo - s_ * .0015; k = len(U)
+            me = bpy.data.meshes.new('p'); me.from_pydata([q.p(*((u_, y_, g0) if hor else (g0, y_, u_))) for y_ in Y for u_ in U], [], [(j * k + i, j * k + i + 1, (j + 1) * k + i + 1, (j + 1) * k + i) for j in range(len(Y) - 1) for i in range(k - 1) if not any(h[0] <= U[i] < h[1] and h[2] <= Y[j] < h[3] for h in hs)]); me.update()
+            if me.polygons[0].normal.dot(Vector(q.p(*((0, 0, -s_) if hor else (-s_, 0, 0)))) - Vector(q.p(0, 0, 0))) < 0: me.flip_normals()
+            o = bpy.data.objects.new('p', me); S.collection.objects.link(o); bpy.ops.object.select_all(action='DESELECT'); o.select_set(True); bpy.context.view_layer.objects.active = o; fin(o, 'p', W, q.g, 0)
         u = L0; A_ = M(d.get('azulejo', '#7fb8ad'), .18)
         for h in sorted((h for h in d.get('huecos', []) if h['pared'] == n), key=lambda h: h['de']) + [None]:
             P(u, h['de'] if h else L1, 0, H, W); P(u, h['de'] if h else L1, 0, .09, Z, .02, G / 2 + .01, .004)
@@ -80,7 +86,7 @@ def estante(q, d):
             for i in range(random.randint(3, 5)): w = .022 + .02 * rnd(); h = .17 + .06 * rnd(); q.caja(x, .018 + h / 2, 0, w, h, .15, M(random.choice(['#e0694b', '#f0b95a', '#5f9c90', '#41708c', '#a9508a']), .7), .002); x += w + .002
             x += .07
 def lampara_colgante(q, d):
-    h = d['alto']; m = M(d.get('color', '#e0694b'), .35); y = d.get('techo', 2.6); q.cil(0, (h + y) / 2, 0, .005, y - h, M('#30302e', .5)); q.cil(0, h, 0, .20, .17, m, r2=.05, bis=.004); q.bola(0, h - .06, 0, .055, M(d.get('luz_color', '#ffd9a0'), .4, e=9, capa=d.get('capa', 'lampara'))); q.luz(0, h - .12, 0, d.get('fuerza', 14), d.get('luz_color', '#ffc27a'), d.get('capa', 'lampara'), tam=.10)
+    h = d['alto']; m = M(d.get('color', '#e0694b'), .35); y = d.get('techo', 2.6); q.cil(0, (h + y) / 2, 0, .005, y - h, M('#30302e', .5)); q.cil(0, h, 0, .20, .17, m, r2=.05, bis=.004); q.bola(0, h - .06, 0, .055, M(d.get('luz_color', '#ffd9a0'), .4, e=0 if d.get('apagada') else 9, capa=d.get('capa', 'lampara'))); d.get('apagada') or q.luz(0, h - .12, 0, d.get('fuerza', 14), d.get('luz_color', '#ffc27a'), d.get('capa', 'lampara'), tam=.10)
 def cuadro(q, d):
     w, h = d.get('ancho', .5), d.get('alto', .65); q.caja(0, 0, 0, w + .06, h + .06, .03, M(d.get('marco', '#b87a45'), .4, 'maderaZ'), .006); q.caja(0, 0, .014, w, h, .008, M(d.get('fondo', '#f6e9cf'), .8), 0); c = d.get('colores', ['#e0694b', '#f0b95a', '#41708c'])
     for i in range(3): r = w * (.30 - .07 * i); q.cil((i - 1) * w * .17, (1 - i) * h * .17, .020 + i * .002, r, .002, M(c[i % len(c)], .8), eje='z', bis=0)
@@ -232,7 +238,7 @@ def pan(q, d):
     q.caja(0, .010, 0, .24, .018, .15, M('#a9713f', .5, 'maderaX'), .006); [q.bola(-.06 + .045 * i, .045, 0, .034, M('#c98a45', .7, 'suave'), (.55, .95, 1.5)) for i in range(4)]
 def aparador(q, d):
     """Mueble bajo con cajones y puertas; largo en x, mira hacia +z."""
-    L, h, p = d.get('largo', 1.5), d.get('alto', .86), d.get('fondo', .42); C = M(d.get('color', '#6b4027'), .4, 'madera'); K = M(d.get('puerta', '#7a4a2d'), .4, 'maderaZ'); t = M('#d9a441', .3, m=1); q.caja(0, (h - .03 + .10) / 2, 0, L, h - .13, p, C, .008); q.caja(0, h - .015, 0, L + .05, .03, p + .04, C, .008); [q.cil(x, .05, z, .018, .10, C, r2=.026) for x in (-L / 2 + .08, L / 2 - .08) for z in (-p / 2 + .06, p / 2 - .06)]; n = d.get('puertas', 3); w = L / n
+    L, h, p = d.get('largo', 1.5), d.get('alto', .86), d.get('fondo', .42); C = M(d.get('color', '#6b4027'), .4, d.get('tex', 'madera')); K = M(d.get('puerta', '#7a4a2d'), .4, d.get('tex_puerta', 'maderaZ')); t = M('#d9a441', .3, m=1); q.caja(0, (h - .03 + .10) / 2, 0, L, h - .13, p, C, .008); q.caja(0, h - .015, 0, L + .05, .03, p + .04, C, .008); [q.cil(x, .05, z, .018, .10, C, r2=.026) for x in (-L / 2 + .08, L / 2 - .08) for z in (-p / 2 + .06, p / 2 - .06)]; n = d.get('puertas', 3); w = L / n
     for i in range(n):
         x = -L / 2 + (i + .5) * w; q.caja(x, .38, p / 2 + .008, w - .03, .46, .02, K, .008); q.caja(x, .38, p / 2 + .017, w - .13, .36, .012, C, .010); q.caja(x, h - .135, p / 2 + .008, w - .03, .15, .02, K, .008); q.bola(x, h - .135, p / 2 + .03, .014, t); q.bola(x + w * .36 * (1 if i == 0 else -1), .40, p / 2 + .03, .012, t)
 def vela(q, d): h = d.get('alto', .2); t = M('#c9973f', .3, m=1); q.cil(0, .008, 0, .042, .016, t); q.cil(0, h / 2, 0, .008, h, t); q.cil(0, h, 0, .018, .016, t, r2=.024); q.cil(0, h + .055, 0, .011, .11, M('#f3ead6', .5)); q.tubo([(0, h + .11, 0), (.001, h + .122, 0)], .0014, M('#1a1410', .9))
@@ -263,6 +269,7 @@ def arbol_navidad(q, d):
     q.bola(0, h + .03, 0, .06, M('#ffd76a', .3, e=4, capa=d.get('capa', 'lampara')))
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'piezas_espacio.py')).read())
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'piezas_ciudad.py')).read())
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'piezas_dormitorio.py')).read())
 CATALOGO = {k: v for k, v in globals().items() if k in ('habitacion', 'encimera', 'nevera', 'mesa_redonda', 'silla', 'estante', 'lampara_colgante', 'cuadro', 'reloj', 'planta', 'taza', 'plato', 'cafetera', 'frutero', 'caja_rosa', 'sofa', 'alfombra', 'lampara_pie', 'donut', 'migas', 'paloma', 'exterior', 'caja_simple', 'barra', 'taburete', 'espresso', 'paquete', 'granos', 'azulejos', 'pizarra', 'rotulo', 'ciudad', 'guirnalda', 'tendedero', 'jardinera', 'reloj_digital', 'mesa_mantel', 'servicio', 'cazuela', 'pan', 'aparador', 'vela', 'foto', 'cortinas', 'friso', 'alfombra_recta', 'arbol_navidad') + NUEVAS}
 for d in D['piezas']:
     if d['pieza'] not in CATALOGO: raise SystemExit(f"No existe la pieza {d['pieza']}. Hay: {', '.join(sorted(CATALOGO))}")
@@ -270,10 +277,10 @@ for d in D['piezas']:
     if d['pieza'] in ('exterior', 'ciudad'):   # el paisaje pintado no tapa el sol
         for o in GR:
             if GR[o] == g: o.visible_shadow = False
-    if d.get('suelta'): PIEZAS[g] = dict(mallas=[g], centro=[0, 0, 0], **({'oculta': True} if d.get('oculta') else {}))
+    if d.get('suelta'): PIEZAS[g] = dict(mallas=[g], centro=d.get('eje_en', [0, 0, 0]), **({'eje': d['eje']} if 'eje' in d else {}), **({'oculta': True} if d.get('oculta') else {}))
 C3 = lambda p: (p[0], -p[2], p[1])
 for l in D['luces']:
-    k = dict(angle=R(l.get('suave', 1.5))) if l['tipo'] == 'SUN' else dict(shape='RECTANGLE', size=l['ancho'], size_y=l['alto']); o = luz(l['tipo'], 'l', C3(l['pos']), l['fuerza'], col(l['color']), C3(l['hacia']), **k); LUC.setdefault(l['capa'], []).append(o)
+    k = dict(angle=R(l.get('suave', 1.5))) if l['tipo'] == 'SUN' else dict(shadow_soft_size=l.get('suave', .06)) if l['tipo'] == 'POINT' else dict(shape='RECTANGLE', size=l['ancho'], size_y=l['alto']); o = luz(l['tipo'], 'l', C3(l['pos']), l['fuerza'], col(l['color']), C3(l['hacia']), **k); LUC.setdefault(l['capa'], []).append(o)
 if '--solo' in A:   # vista con unas capas de luz, separadas por comas
     for c, l in LUC.items():
         for o in l: o.hide_render = c not in op('--solo', '').split(',')

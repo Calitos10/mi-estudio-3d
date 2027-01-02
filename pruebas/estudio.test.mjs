@@ -10,8 +10,11 @@ import { ajustarLetras, habla } from '../motor/habla.mjs';
 import { medir, mezclar } from '../motor/montaje.mjs';
 import { duracionDe, ejecutar } from '../motor/util.mjs';
 import { musicaEspacial } from '../motor/musica.mjs';
-import { agrupar, assPalabras, medirTexto, palabrasDe } from '../motor/palabras.mjs';
+import { agrupar, assPalabras, marca, medirTexto, palabrasDe } from '../motor/palabras.mjs';
 import { aRitmo, enLetra } from '../motor/voz.mjs';
+import { crearMarcha } from '../motor/actores.js';
+import { dirigir } from '../motor/director.mjs';
+import { hms, segundoDe, velocidad } from '../motor/reproductor.js';
 const raiz = path.resolve(import.meta.dirname, '..'), ej = () => JSON.parse(fs.readFileSync(path.join(raiz, 'proyectos/prueba-minima/proyecto.json')));
 
 test('acepta el proyecto de ejemplo y rechaza los erróneos', () => {
@@ -248,4 +251,23 @@ test('la música se corta en seco en el plano que calla y vuelve después', asyn
 test('viento, interruptor, farola, oleada, tren, zumbido y amanecer suenan sin saturar', async () => {
   const { escribirSonidos } = await import('../motor/sonidos.mjs'), dir = fs.mkdtempSync(path.join(os.tmpdir(), 'ciu-'));
   for (const tipo of ['viento', 'clic', 'farola', 'oleada', 'tren', 'zumbido', 'amanecer']) { const f = path.join(dir, tipo + '.wav'); escribirSonidos([{ tipo, inicio: 0, dur: 3, vol: 1 }], 3.5, 5, f); const b = fs.readFileSync(f), x = new Float32Array(b.buffer.slice(b.byteOffset + 44, b.byteOffset + b.length)); let p = 0; for (const v of x) { assert.ok(Number.isFinite(v), tipo); p = Math.max(p, Math.abs(v)); } assert.ok(p > .05 && p < 2.5, `${tipo}: ${p}`); }
+});
+test('el reloj del reproductor avanza, retrocede y nunca se pasa', () => {
+  const r = [{ t: 0, s: 2836 }, { t: .5, s: 2836 }, { t: 2.9, s: 1 }, { t: 5.9, s: 4 }];
+  assert.equal(hms(segundoDe(r, .2)), '0:47:16'); assert.equal(hms(segundoDe(r, 2.9)), '0:00:01'); assert.equal(hms(segundoDe(r, 99)), '0:00:04'); assert.equal(hms(14631), '4:03:51');
+  assert.equal(velocidad(r, .2), 0); assert.equal(velocidad(r, 1.5), -64); assert.equal(velocidad(r, 4), 1); assert.equal(velocidad([{ t: 0, s: 0 }, { t: 4, s: 6720 }], 2), 64);
+});
+test('un recuadro puede ser solo de una frase', () => {
+  const w = [{ texto: 'Vivo', inicio: 0, fin: .2 }, { texto: 'solo.', inicio: .2, fin: .5 }], si = marca(w, ['solo']), no = marca(w, []);
+  assert.deepEqual(si.map(x => !!x.marca), [false, true]); assert.ok(assPalabras([si], [1080, 1920]).includes('\\p1')); assert.ok(!assPalabras([no], [1080, 1920]).includes('\\p1'));
+});
+test('al andar, el pie que pisa no resbala y el cuerpo llega a su sitio', () => {
+  const m = crearMarcha([{ t: 0, dura: 4, pos: [1, 2], mira_camino: true, seguido: true }], { pos: [0, 0], giro: 0 }); let a = m(0), pasos = 0;
+  for (let t = 1 / 60; t < 6; t += 1 / 60) { const b = m(t); b.pies.forEach((p, i) => { const d = Math.hypot(p.x - a.pies[i].x, p.z - a.pies[i].z); if (p.alto < 1e-6 && a.pies[i].alto < 1e-6) assert.ok(d < .02, `resbala ${d} en ${t}`); if (p.alto > 1e-6 && a.pies[i].alto <= 1e-6) pasos++; }); a = b; }
+  assert.ok(pasos >= 4); assert.ok(Math.hypot(a.x - 1, a.z - 2) < 1e-6); assert.ok(a.pies.every(p => Math.hypot(p.x - 1, p.z - 2) < .25));
+});
+test('el armario: guion válido, con su reloj dentro de las 4:03:51 y las fotos en la biblioteca', () => {
+  const g = JSON.parse(fs.readFileSync(path.join(raiz, 'proyectos/el-armario/guion.json'))), p = validar(dirigir(g, { duracionVoz: () => 1 }));
+  for (const q of p.planos) { for (const k of q.reproductor?.reloj ?? []) assert.ok(k.s >= 0 && k.s <= q.reproductor.total); for (const t of q.tarjetas?.lista ?? []) assert.ok(fs.existsSync(path.join(raiz, 'biblioteca/objetos/movil/fotos', t.foto))); }
+  assert.equal(p.planos.filter(q => q.reproductor).length, 18); assert.ok(p.planos.some(q => q.actores?.some(a => a.personaje === 'intruso' && a.marcha)));
 });

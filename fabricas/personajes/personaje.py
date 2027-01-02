@@ -1,6 +1,6 @@
 """Personajes estilizados hechos por código. Diseño propio.
-Uso: python personaje.py <nora|tomas|amparo|leo> <gesto> [--paso cm] salida.png     (hoja de diseño)
-     python personaje.py <nora|tomas|amparo|leo> exportar [--paso cm] carpeta        (modelo animable para el motor; el bueno, con --paso .08)
+Uso: python personaje.py <nora|tomas|amparo|leo|alex|intruso> <gesto> [--paso cm] salida.png     (hoja de diseño)
+     python personaje.py <nora|tomas|amparo|leo|alex|intruso> exportar [--paso cm] carpeta        (modelo animable para el motor; el bueno, con --paso .08)
 Centímetros. Origen: centro de la cabeza. X derecha, Y arriba, Z hacia delante."""
 import sys, math
 import numpy as np
@@ -40,6 +40,12 @@ P = {
  'leo': dict(piel=(.64, .37, .265), rubor=(.66, .23, .17), labio=(.47, .175, .14), iris=(.115, .055, .025), pelo=(.020, .014, .012), ropa=(.66, .61, .51), ropa2=(.7, .7, .7),
    ancho=6.65, menton=(0, -7.5, 3.5, 2.35), mandibula=(5.1, 6.0, 5.7), pomulo=2.45, nariz=(.52, .98, 8.75), ala=.60, cuello=2.85, hombro=11.1, ojo=1.86, ceja=.36, labios=.46,
    peinado='flequillo', escote=True, an=.86, alto=167, estira=1.12, grueso=1.06, cadera=89, rodilla=47.5, brazos=(28.5, 25), mano=1.05, dedo=1.04, pantalon=(.050, .052, .060), zapato=(.30, .28, .25), parpado=.20),
+ 'alex': dict(piel=(.66, .385, .27), rubor=(.68, .24, .175), labio=(.50, .185, .145), iris=(.10, .065, .03), pelo=(.27, .125, .05), ropa=(.50, .33, .15), ropa2=(.7, .7, .7),
+   ancho=6.85, menton=(0, -6.9, 3.5, 2.4), mandibula=(5.3, 5.7, 5.7), pomulo=2.5, nariz=(.47, .86, 8.5), ala=.54, cuello=2.85, hombro=10.9, ojo=1.88, ceja=.31, labios=.50,
+   peinado='flequillo', escote=True, an=.86, alto=168, estira=1.12, grueso=1.04, cadera=90, rodilla=48, brazos=(28.5, 25), mano=1.02, dedo=1.0, pantalon=(.10, .12, .16), zapato=(.5, .5, .5), parpado=.20, punto=0, canale=.0, cuello_ropa=3.7, mechon=.62),
+ 'intruso': dict(piel=(.30, .315, .32), rubor=(.25, .25, .27), labio=(.13, .115, .125), iris=(.32, .30, .18), pelo=(.01, .01, .01), ropa=(.30, .30, .31), ropa2=(.7, .7, .7),
+   ancho=6.5, menton=(0, -8.0, 3.3, 2.2), mandibula=(5.2, 6.3, 5.9), pomulo=2.5, nariz=(.42, .78, 8.2), ala=.5, cuello=2.5, hombro=12.4, ojo=1.8, ceja=.1, labios=.30, boca=3.75, sonrisa=2.3,
+   peinado='nada', capucha=True, an=.84, alto=222, estira=1.56, grueso=.88, cadera=124, rodilla=64, brazos=(48, 47), mano=1.13, dedo=.70, largo_dedo=1.62, pierna=.80, pantalon=(.020, .022, .030), zapato=(.016, .016, .018), parpado=.20, punto=0, pecho=-55),
 }[QUIEN]
 FINO = QUIEN != 'tomas'                                    # familia de proporciones: la de Nora (fina) o la de Tomás (ancha)
 PEINADO, CHAQUETA = P.get('peinado', 'rizos' if FINO else 'calva'), P.get('chaqueta', not FINO)
@@ -64,7 +70,7 @@ def superficie(x, y, f=None, ext=0):
     z = np.linspace(13, 0, 1301); v = (f or craneo)(np.stack([np.full_like(z, x), np.full_like(z, y), z], -1)); i = np.argmax(v < ext); return z[i]
 def sobre(x, y, d=0): return V(x, y, superficie(x, y) + d)
 BY = -4.05 if FINO else -4.45      # altura de la boca
-ANB = 2.25 if FINO else 2.35
+ANB = P.get('boca', 2.25 if FINO else 2.35)
 def linea_boca(s, n=9):
     """s=+1 labio superior, -1 inferior."""
     r = []
@@ -126,10 +132,12 @@ if PEINADO == 'rizos':
     for y, rx, rz in ((-.6, 8.5, 8.2), (-2.6, 8.9, 8.2), (-4.6, 8.7, 7.8), (-6.4, 7.9, 6.8)):             # caída hasta la mandíbula
         for a in np.linspace(-100, 100, 15): t = math.radians(a + 5 * rnd.normal()); rizo((rx * math.sin(t), y + .5 * rnd.normal(), -1.4 - rz * math.cos(t)), 1.65 + .4 * rnd.random())
     for x, y in ((-5.7, 6.3), (-4.0, 7.3), (-2.2, 7.2), (-.3, 7.9), (1.8, 8.2), (3.8, 7.6), (5.4, 6.4), (6.5, 4.6), (-6.6, 4.5), (-7.0, 2.4), (7.0, 2.6)): rizo((x, y, max(1.2, superficie(np.clip(x, -5.8, 5.8), min(y, 7.6)) * .86)), 1.45 + .35 * rnd.random())
+MECHON = P.get('mechon', 1)
 if PEINADO == 'flequillo':                                                                       # mechones peinados hacia un lado, con flequillo
     CO = V(.22, .86, -.46); CO /= np.linalg.norm(CO); TA = np.cross(CO, V(0, 0, 1)); TA /= np.linalg.norm(TA); TB = np.cross(TA, CO)      # remolino en la coronilla: cada mechón sale de ahí
     def en(fi, te, alto): e = CO * math.cos(fi) + (TA * math.cos(te) + TB * math.sin(te)) * math.sin(fi); return V(0, 2.4, -1.2) + e * V(P['ancho'] + .55, 8.75, 8.9) * (1 + alto)
     for fi0, n in ((.02, 6), (.30, 11), (.58, 16), (.88, 20), (1.18, 23), (1.48, 22)):
+        n = round(n / MECHON ** 1.2)
         for k in range(n):
             te = 2 * math.pi * (k + .35 * rnd.normal()) / n; giro = .55 + .12 * rnd.normal(); fi1 = fi0; baja = .5 * rnd.normal()
             while fi1 < fi0 + 1.05:
@@ -137,10 +145,11 @@ if PEINADO == 'flequillo':                                                      
                 if q0[1] < (4.7 if q0[2] > 3 else 2.9 if q0[2] > -1.5 else -1.5) + baja: break
                 fi1 += .05
             if fi1 - fi0 < .3: continue
-            sube = .055 + .035 * rnd.random() + .05 * max(0, q0[2]) / 8; r = .78 + .22 * rnd.random()
+            sube = .055 + .035 * rnd.random() + .05 * max(0, q0[2]) / 8; r = (.78 + .22 * rnd.random()) * MECHON
             RIZOS.append(([en(fi0 + (fi1 - fi0) * t, te + giro * (fi0 + (fi1 - fi0) * t), sube * math.sin(math.pi * (.12 + .76 * t))) for t in (0, .22, .45, .68, .86, 1)], [r * .6, r * .95, r, r * .85, r * .55, .12]))
 MONO = V(0, 11.3, -5.6)
 def pelo(p):
+    if PEINADO == 'nada': return np.full(p.shape[:-1], 9.)
     y, z = p[..., 1], p[..., 2]; ax = np.abs(p[..., 0])
     if PEINADO == 'mono':                                                                      # recogido tirante hacia un moño alto
         linea = -6.2 + 12.0 * rampa(z, -4.6, 3.0) - .035 * ax**2 * rampa(z, 1, 4) + .35 * np.exp(-(ax / 1.1)**2) * -1; borde = np.minimum(y - linea, 9 + z * 0)
@@ -206,8 +215,8 @@ def ropa(p):
     e = L(p - V(0, 0, 0) * 0); t = np.sqrt((L(np.stack([p[..., 0], (p[..., 2] + 2.4) * 1.06], -1)) - 4.6)**2 + (p[..., 1] + 13.2 - .10 * (p[..., 2] + 2.4) * -1)**2) - 1.15
     a = np.arctan2(p[..., 0], p[..., 2] + 2.4); return une(d, t - .10 * np.cos(a * 34), .35)
 def cuello_redondo(p, d):
-    e = np.stack([p[..., 0], (p[..., 2] + 2.5) * 1.05], -1); d = np.maximum(d, -np.maximum(L(e) - 4.7, -(p[..., 1] + 19)))
-    t = np.sqrt((L(e) - 5.05)**2 + ((p[..., 1] + 13.8 + .30 * (p[..., 2] + 2.5)) * .8)**2) - .85; a = np.arctan2(p[..., 0], p[..., 2] + 2.5); return une(d, t - .06 * np.cos(a * 40), .3)
+    e = np.stack([p[..., 0], (p[..., 2] + 2.5) * 1.05], -1); R_ = P.get('cuello_ropa', 4.7); d = np.maximum(d, -np.maximum(L(e) - R_, -(p[..., 1] + 19)))
+    t = np.sqrt((L(e) - R_ - .35)**2 + ((p[..., 1] + 13.8 + .30 * (p[..., 2] + 2.5)) * .8)**2) - (.85 if 'canale' not in P else .62); a = np.arctan2(p[..., 0], p[..., 2] + 2.5); return une(d, t - P.get('canale', .06) * np.cos(a * 40), .3)
 def camisa(p):
     d = une(elip(p, (0, -27, -3), (P['hombro'] * (.82 if not FINO else .80), 13.0, 7.7 if not FINO else 7.3)), cap(par(p), (3, -15.6, -3), (9 if not FINO else 6.5, -17.5, -3), 3.0 if not FINO else 2.4, 3.4 if not FINO else 2.5), 3)
     if FINO: t = np.sqrt((L(np.stack([p[..., 0], (p[..., 2] + 2.4) * 1.04], -1)) - 3.75)**2 + ((p[..., 1] + 13.0 + .24 * (p[..., 2] + 2.4)) * .42)**2) - .42; return une(d, t, .8)

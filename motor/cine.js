@@ -9,6 +9,7 @@ import { OutputPass } from 'three/examples/jsm/postprocessing/OutputPass.js';
 
 import { crearCompartir } from './compartir.js';
 import { crearMensajes } from './mensajes.js';
+import { crearPantallaMovil, PANTALLAS } from './pantallas.js';
 
 // Suma la luz de luna, la de la rendija y la de la lámpara. Los pies tapan la rendija y proyectan sombra hacia quien mira.
 export const crearFijo = (mapas, u, reflejo) => new T.ShaderMaterial({
@@ -106,6 +107,7 @@ export function crearAcabado(r, s, c, a, w, h, lente) {
 
 // Pantalla de llamada: diseño propio, dibujada a partir de los datos del guion.
 export function crearPantalla(d, foto) {
+  if (PANTALLAS.includes(d.tipo)) return crearPantallaMovil(d, foto);
   if (d.tipo === 'compartir') return crearCompartir(d, foto);
   if (d.tipo) return crearMensajes(d, foto);
   const W = 704, H = 1534, l = document.createElement('canvas'); l.width = W; l.height = H; const g = l.getContext('2d'), t = new T.CanvasTexture(l); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 8;

@@ -516,7 +516,10 @@
            "enum": [
             "chat",
             "bloqueo",
-            "compartir"
+            "compartir",
+            "galeria",
+            "fin",
+            "ajuste-alarma"
            ]
           },
           "cambios": {
@@ -631,6 +634,71 @@
              "foto"
             ]
            }
+          },
+          "orden": {
+           "type": "array",
+           "items": {
+            "type": "integer",
+            "minimum": 0
+           },
+           "description": "galeria: qué foto va en cada hueco"
+          },
+          "meta": {
+           "type": "integer",
+           "minimum": 0,
+           "description": "galeria: hueco en el que se para"
+          },
+          "duraciones": {
+           "type": "object",
+           "additionalProperties": {
+            "type": "string"
+           }
+          },
+          "frena": {
+           "type": "number",
+           "exclusiveMinimum": 0
+          },
+          "abre": {
+           "type": "number"
+          },
+          "tarda": {
+           "type": "number",
+           "exclusiveMinimum": 0
+          },
+          "horas": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+             "t",
+             "hora"
+            ],
+            "properties": {
+             "t": {
+              "type": "number",
+              "minimum": 0
+             },
+             "hora": {
+              "type": "string"
+             }
+            }
+           }
+          },
+          "acaba": {
+           "type": "string"
+          },
+          "texto": {
+           "type": "number"
+          },
+          "barra": {
+           "type": "number"
+          },
+          "alarma": {
+           "type": "number"
+          },
+          "activa": {
+           "type": "number"
           }
          }
         },
@@ -836,7 +904,9 @@
            "forma": {
             "enum": [
              "relajada",
-             "abierta"
+             "abierta",
+             "indice",
+             "garra"
             ]
            }
           }
@@ -904,7 +974,11 @@
              "enfado",
              "alegria",
              "sospecha",
-             "dormido"
+             "dormido",
+             "durmiendo",
+             "murmura",
+             "entreabre",
+             "mueca"
             ]
            },
            "fuerza": {
@@ -993,6 +1067,159 @@
         "sin_reflejo": {
          "type": "boolean",
          "description": "No sale en espejos ni cristales"
+        },
+        "marcha": {
+         "type": "array",
+         "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+           "t"
+          ],
+          "properties": {
+           "t": {
+            "type": "number"
+           },
+           "dura": {
+            "type": "number",
+            "exclusiveMinimum": 0
+           },
+           "pos": {
+            "type": "array",
+            "items": {
+             "type": "number"
+            },
+            "minItems": 2,
+            "maxItems": 2
+           },
+           "por": {
+            "type": "array",
+            "items": {
+             "type": "array",
+             "items": {
+              "type": "number"
+             },
+             "minItems": 2,
+             "maxItems": 2
+            }
+           },
+           "giro": {
+            "type": "number"
+           },
+           "mira_camino": {
+            "type": "boolean"
+           },
+           "seguido": {
+            "type": "boolean"
+           },
+           "baja": {
+            "type": "number"
+           },
+           "pies": {
+            "type": "array",
+            "items": {
+             "type": "number"
+            },
+            "minItems": 2,
+            "maxItems": 2
+           },
+           "alto": {
+            "type": "number"
+           }
+          }
+         },
+         "description": "Andar con pies que pisan de verdad: recorrido, giro, cuánto bajan las caderas y separación y adelanto de los pies"
+        },
+        "acostado": {
+         "type": "array",
+         "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+           "t",
+           "pos"
+          ],
+          "properties": {
+           "t": {
+            "type": "number"
+           },
+           "dura": {
+            "type": "number",
+            "exclusiveMinimum": 0
+           },
+           "pos": {
+            "$ref": "#/$defs/v3"
+           },
+           "rollo": {
+            "type": "number"
+           },
+           "giro": {
+            "type": "number"
+           },
+           "cabecea": {
+            "type": "number"
+           }
+          }
+         },
+         "description": "Tumbado: dónde va la cabeza y cuánto gira sobre sí mismo (0, boca arriba)"
+        },
+        "pecho": {
+         "type": "array",
+         "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+           "t",
+           "giro"
+          ],
+          "properties": {
+           "t": {
+            "type": "number"
+           },
+           "dura": {
+            "type": "number",
+            "exclusiveMinimum": 0
+           },
+           "giro": {
+            "$ref": "#/$defs/v3"
+           }
+          }
+         },
+         "description": "Parte alta de la espalda, solo en personajes con ese hueso"
+        },
+        "boca": {
+         "type": "array",
+         "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+           "t",
+           "n"
+          ],
+          "properties": {
+           "t": {
+            "type": "number"
+           },
+           "n": {
+            "type": "number"
+           },
+           "dura": {
+            "type": "number",
+            "exclusiveMinimum": 0
+           }
+          }
+         },
+         "description": "Cuánto se ve la mitad de abajo de la cara dentro de la capucha, de 0 a 1"
+        },
+        "quieto": {
+         "type": "number",
+         "minimum": 0,
+         "maximum": 1,
+         "description": "1: no se balancea al estar parado"
+        },
+        "tapado": {
+         "type": "number",
+         "description": "Tumbado: desde qué z lo tapa la manta"
         }
        }
       }
@@ -1242,6 +1469,13 @@
           "type": "string"
          },
          "description": "Cómo se escribe en el subtítulo lo que se dice en letra: {\"cien mil\": \"100.000\"}"
+        },
+        "destaca": {
+         "type": "array",
+         "items": {
+          "type": "string"
+         },
+         "description": "Palabras de esta frase con recuadro"
         }
        }
       }
@@ -1325,6 +1559,492 @@
      "ciudad": {
       "type": "object",
       "description": "Escenario ciudad (motor/ciudad.js): luz, cambios (olas de ventanas), especiales, siluetas, calcas, farolas, tren, estacion, charcos"
+     },
+     "cama": {
+      "description": "Cama viva del escenario; null la quita",
+      "anyOf": [
+       {
+        "type": "null"
+       },
+       {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [],
+        "properties": {
+         "postura": {
+          "type": "array",
+          "items": {
+           "type": "object",
+           "additionalProperties": false,
+           "required": [
+            "t",
+            "n"
+           ],
+           "properties": {
+            "t": {
+             "type": "number"
+            },
+            "n": {
+             "enum": [
+              "arriba",
+              "lado",
+              "pared",
+              "estirado",
+              "vacia",
+              "sentado"
+             ]
+            },
+            "dura": {
+             "type": "number",
+             "exclusiveMinimum": 0
+            }
+           }
+          }
+         },
+         "hunde": {
+          "type": "array",
+          "items": {
+           "type": "object",
+           "additionalProperties": false,
+           "required": [
+            "t",
+            "en",
+            "n"
+           ],
+           "properties": {
+            "t": {
+             "type": "number"
+            },
+            "en": {
+             "type": "array",
+             "items": {
+              "type": "number"
+             },
+             "minItems": 2,
+             "maxItems": 2
+            },
+            "n": {
+             "type": "number"
+            },
+            "radio": {
+             "type": "number"
+            },
+            "dura": {
+             "type": "number",
+             "exclusiveMinimum": 0
+            }
+           }
+          }
+         },
+         "embozo": {
+          "type": "array",
+          "items": {
+           "type": "object",
+           "additionalProperties": false,
+           "required": [
+            "t",
+            "z"
+           ],
+           "properties": {
+            "t": {
+             "type": "number"
+            },
+            "z": {
+             "type": "number"
+            },
+            "dura": {
+             "type": "number",
+             "exclusiveMinimum": 0
+            }
+           }
+          }
+         },
+         "respira": {
+          "type": "number"
+         },
+         "cabeza": {
+          "anyOf": [
+           {
+            "type": "null"
+           },
+           {
+            "type": "array",
+            "items": {
+             "type": "number"
+            },
+            "minItems": 2,
+            "maxItems": 2
+           }
+          ]
+         }
+        }
+       }
+      ]
+     },
+     "ojo": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "en"
+      ],
+      "properties": {
+       "en": {
+        "$ref": "#/$defs/v3"
+       },
+       "tam": {
+        "type": "number"
+       },
+       "giro": {
+        "type": "number"
+       },
+       "brillo": {
+        "type": "number"
+       },
+       "abre": {
+        "type": "array",
+        "items": {
+         "type": "object",
+         "additionalProperties": false,
+         "required": [
+          "t",
+          "n"
+         ],
+         "properties": {
+          "t": {
+           "type": "number"
+          },
+          "n": {
+           "type": "number"
+          },
+          "dura": {
+           "type": "number",
+           "exclusiveMinimum": 0
+          }
+         }
+        }
+       },
+       "mira": {
+        "type": "array",
+        "items": {
+         "type": "object",
+         "additionalProperties": false,
+         "required": [
+          "t",
+          "a"
+         ],
+         "properties": {
+          "t": {
+           "type": "number"
+          },
+          "a": {
+           "type": "array",
+           "items": {
+            "type": "number"
+           },
+           "minItems": 2,
+           "maxItems": 2
+          },
+          "dura": {
+           "type": "number",
+           "exclusiveMinimum": 0
+          }
+         }
+        }
+       }
+      },
+      "description": "Un ojo suelto en lo oscuro"
+     },
+     "barrido": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "inicio",
+       "dura",
+       "de",
+       "a"
+      ],
+      "properties": {
+       "inicio": {
+        "type": "number"
+       },
+       "dura": {
+        "type": "number",
+        "exclusiveMinimum": 0
+       },
+       "de": {
+        "type": "number"
+       },
+       "a": {
+        "type": "number"
+       },
+       "ancho": {
+        "type": "number"
+       },
+       "lamas": {
+        "type": "number"
+       },
+       "fuerza": {
+        "type": "number"
+       }
+      },
+      "description": "Faros de un coche que barren la pared"
+     },
+     "reproductor": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "fecha",
+       "nombre",
+       "total",
+       "reloj"
+      ],
+      "properties": {
+       "fecha": {
+        "type": "string"
+       },
+       "nombre": {
+        "type": "string"
+       },
+       "total": {
+        "type": "number"
+       },
+       "reloj": {
+        "type": "array",
+        "items": {
+         "type": "object",
+         "additionalProperties": false,
+         "required": [
+          "t",
+          "s"
+         ],
+         "properties": {
+          "t": {
+           "type": "number",
+           "minimum": 0
+          },
+          "s": {
+           "type": "number",
+           "minimum": 0
+          },
+          "suave": {
+           "type": "boolean"
+          },
+          "sigue": {
+           "type": "boolean"
+          }
+         }
+        },
+        "minItems": 1
+       },
+       "ve": {
+        "type": "array",
+        "items": {
+         "type": "object",
+         "additionalProperties": false,
+         "required": [
+          "t",
+          "n"
+         ],
+         "properties": {
+          "t": {
+           "type": "number"
+          },
+          "n": {
+           "type": "number"
+          },
+          "dura": {
+           "type": "number",
+           "exclusiveMinimum": 0
+          }
+         }
+        }
+       },
+       "toca": {
+        "type": "number"
+       },
+       "pausa": {
+        "type": "array",
+        "items": {
+         "type": "array",
+         "items": {
+          "type": "number"
+         },
+         "minItems": 2,
+         "maxItems": 2
+        }
+       },
+       "altura": {
+        "type": "number"
+       },
+       "volumen": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+         "claves"
+        ],
+        "properties": {
+         "claves": {
+          "type": "array",
+          "items": {
+           "type": "object",
+           "additionalProperties": false,
+           "required": [
+            "t",
+            "n"
+           ],
+           "properties": {
+            "t": {
+             "type": "number"
+            },
+            "n": {
+             "type": "number"
+            },
+            "dura": {
+             "type": "number",
+             "exclusiveMinimum": 0
+            }
+           }
+          }
+         },
+         "ve": {
+          "type": "array",
+          "items": {
+           "type": "object",
+           "additionalProperties": false,
+           "required": [
+            "t",
+            "n"
+           ],
+           "properties": {
+            "t": {
+             "type": "number"
+            },
+            "n": {
+             "type": "number"
+            },
+            "dura": {
+             "type": "number",
+             "exclusiveMinimum": 0
+            }
+           }
+          }
+         }
+        }
+       },
+       "onda": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [],
+        "properties": {
+         "ve": {
+          "type": "array",
+          "items": {
+           "type": "object",
+           "additionalProperties": false,
+           "required": [
+            "t",
+            "n"
+           ],
+           "properties": {
+            "t": {
+             "type": "number"
+            },
+            "n": {
+             "type": "number"
+            },
+            "dura": {
+             "type": "number",
+             "exclusiveMinimum": 0
+            }
+           }
+          }
+         },
+         "y": {
+          "type": "number"
+         },
+         "voces": {
+          "type": "array",
+          "items": {
+           "type": "object",
+           "additionalProperties": false,
+           "required": [
+            "t",
+            "dura"
+           ],
+           "properties": {
+            "t": {
+             "type": "number"
+            },
+            "dura": {
+             "type": "number"
+            },
+            "n": {
+             "type": "number"
+            },
+            "color": {
+             "type": "string"
+            }
+           }
+          }
+         }
+        }
+       }
+      },
+      "description": "Reproductor de vídeo encima de la imagen"
+     },
+     "tarjetas": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "lista"
+      ],
+      "properties": {
+       "altura": {
+        "type": "number"
+       },
+       "alto": {
+        "type": "number"
+       },
+       "lista": {
+        "type": "array",
+        "items": {
+         "type": "object",
+         "additionalProperties": false,
+         "required": [
+          "t",
+          "letra",
+          "texto",
+          "foto",
+          "color"
+         ],
+         "properties": {
+          "t": {
+           "type": "number"
+          },
+          "letra": {
+           "type": "string"
+          },
+          "texto": {
+           "type": "string"
+          },
+          "foto": {
+           "type": "string",
+           "pattern": "^[a-z0-9-]+\\.jpg$",
+           "description": "De biblioteca/objetos/movil/fotos"
+          },
+          "alto": {
+           "type": "number"
+          },
+          "color": {
+           "type": "string"
+          }
+         }
+        },
+        "minItems": 2,
+        "maxItems": 2
+       }
+      },
+      "description": "Dos opciones con foto"
      }
     }
    }
