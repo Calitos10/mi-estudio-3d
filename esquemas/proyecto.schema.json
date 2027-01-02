@@ -735,6 +735,17 @@
           "alcance": {
            "type": "number",
            "description": "Metros por delante del cuerpo donde reposan las manos"
+          },
+          "cruza": {
+           "type": "number",
+           "description": "Cuánto se juntan los dedos en reposo"
+          },
+          "forma": {
+           "enum": [
+            "relajada",
+            "abierta",
+            "agarra"
+           ]
           }
          },
          "description": "Alturas del asiento y de los brazos del sillón, y separación de las manos"
@@ -836,7 +847,8 @@
            "forma": {
             "enum": [
              "relajada",
-             "abierta"
+             "abierta",
+             "agarra"
             ]
            }
           }
@@ -904,7 +916,10 @@
              "enfado",
              "alegria",
              "sospecha",
-             "dormido"
+             "dormido",
+             "cerrados",
+             "rezo",
+             "aviso"
             ]
            },
            "fuerza": {
@@ -993,6 +1008,46 @@
         "sin_reflejo": {
          "type": "boolean",
          "description": "No sale en espejos ni cristales"
+        },
+        "modelo": {
+         "type": "string",
+         "description": "Modelo de la biblioteca; sin él, el de \"personajes\""
+        },
+        "talla": {
+         "type": "number",
+         "minimum": 0.85,
+         "maximum": 1.12
+        },
+        "tintes": {
+         "type": "object",
+         "description": "Color por el que se multiplica cada parte: { pelo: [r, g, b], rebozo, ropa }"
+        },
+        "quieto": {
+         "type": "number",
+         "description": "0 se mueve normal, 1 inmóvil"
+        },
+        "solo": {
+         "type": "array",
+         "items": {
+          "type": "string"
+         },
+         "description": "Solo se ven estas partes: para tu propio cuerpo en primera persona"
+        },
+        "reza": {
+         "type": "array",
+         "description": "Labios que rezan sin audio: [[desde, hasta, fuerza]]"
+        },
+        "sin_parpadeo": {
+         "type": "array",
+         "description": "Tramos en los que no parpadea: [[desde, hasta]]"
+        },
+        "rosario": {
+         "type": "boolean",
+         "description": "Lleva un rosario en las manos"
+        },
+        "cuentas": {
+         "type": "string",
+         "description": "Color de las cuentas"
         }
        }
       }
@@ -1325,6 +1380,10 @@
      "ciudad": {
       "type": "object",
       "description": "Escenario ciudad (motor/ciudad.js): luz, cambios (olas de ventanas), especiales, siluetas, calcas, farolas, tren, estacion, charcos"
+     },
+     "velorio": {
+      "type": "object",
+      "description": "Escenario velorio (motor/velorio.js): llamas { inclina, fuerza }, vaso { fino, tiembla }, reloj { hora, para, atras, quieto }, respira { alto, periodo, luz }, ventanita { vela, toques, vaho, reflejo }, rebobina { inicio, texto, negro }"
      }
     }
    }

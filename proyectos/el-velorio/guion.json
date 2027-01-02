@@ -1,0 +1,3794 @@
+{
+ "titulo": "El velorio",
+ "categoria": "terror",
+ "escenario": "sala-velorio",
+ "semilla": 300,
+ "ritmo_voz": 1.0,
+ "portada": {
+  "plano": "p32",
+  "t": 0.7
+ },
+ "subtitulos": {
+  "estilo": "palabras",
+  "altura": 0.125,
+  "tam": 0.033,
+  "max": 17,
+  "destaca": [
+   "abuelo",
+   "dormidos",
+   "tú",
+   "rosario",
+   "tres",
+   "detiene",
+   "cabezas",
+   "adentro",
+   "vidrio",
+   "agua",
+   "temblar",
+   "despierta",
+   "levantan",
+   "ti",
+   "atrás"
+  ]
+ },
+ "personajes": {
+  "narrador": {
+   "nombre": "Narrador",
+   "color": "#ffffff",
+   "voz": "dHGPYv4XsWTepHhOTsGA"
+  },
+  "abuela": {
+   "nombre": "Abuela",
+   "color": "#ffd9a0",
+   "voz": "D3ws14YxTqcjPaXEOehR"
+  },
+  "abuelo": {
+   "nombre": "Abuelo",
+   "color": "#a9c4ff",
+   "voz": "PHNjiQZ95SnMQ7rDQsXz"
+  }
+ },
+ "escenas": [
+  {
+   "plano": "libre",
+   "dura": 1.6,
+   "fov": 58,
+   "pulso": 0.004,
+   "desenfoque": 0.004,
+   "claves": [
+    {
+     "t": 0,
+     "pos": [
+      0.02,
+      1.64,
+      3.35
+     ],
+     "mira": [
+      0,
+      1.18,
+      -2.0
+     ]
+    },
+    {
+     "t": 1.6,
+     "pos": [
+      0.02,
+      1.62,
+      3.2
+     ],
+     "mira": [
+      0,
+      1.18,
+      -2.0
+     ]
+    }
+   ],
+   "grupo": {
+    "pose": "atenta"
+   },
+   "acabado": {
+    "saturacion": 0.62,
+    "exposicion": 2.1,
+    "contraste": 1.12
+   },
+   "espacio": {
+    "tintes": {
+     "velas": "#7f93b8",
+     "luna": "#8fb0ff",
+     "borde": "#9ab0d0"
+    }
+   },
+   "dialogos": [
+    {
+     "personaje": "narrador",
+     "texto": "[hushed, ominous, slow confession] En el velorio de tu abuelo, a las tres en punto, todos se quedan dormidos al mismo tiempo.",
+     "inicio": 0,
+     "sigue": true
+    }
+   ]
+  },
+  {
+   "plano": "libre",
+   "dura": 1.4,
+   "fov": 46,
+   "pulso": 0.004,
+   "desenfoque": 0.016,
+   "claves": [
+    {
+     "t": 0,
+     "pos": [
+      1.15,
+      1.7,
+      -0.5
+     ],
+     "mira": [
+      2.45,
+      1.78,
+      -0.62
+     ]
+    },
+    {
+     "t": 1.4,
+     "pos": [
+      1.25,
+      1.71,
+      -0.52
+     ],
+     "mira": [
+      2.45,
+      1.78,
+      -0.62
+     ]
+    }
+   ],
+   "velorio": {
+    "reloj": {
+     "hora": [
+      2,
+      59,
+      57
+     ]
+    }
+   },
+   "grupo": {
+    "quien": []
+   },
+   "acabado": {
+    "saturacion": 0.62,
+    "exposicion": 2.1,
+    "contraste": 1.12
+   },
+   "espacio": {
+    "tintes": {
+     "velas": "#7f93b8",
+     "luna": "#8fb0ff",
+     "borde": "#9ab0d0"
+    }
+   }
+  },
+  {
+   "plano": "libre",
+   "dura": 2.8,
+   "fov": 58,
+   "pulso": 0.004,
+   "desenfoque": 0.005,
+   "claves": [
+    {
+     "t": 0,
+     "pos": [
+      -0.05,
+      1.99,
+      -2.8
+     ],
+     "mira": [
+      0,
+      1.02,
+      0.35
+     ],
+     "foco": [
+      0,
+      1.2,
+      0
+     ]
+    },
+    {
+     "t": 2.8,
+     "pos": [
+      -0.03,
+      1.97,
+      -2.7
+     ],
+     "mira": [
+      0,
+      1.02,
+      0.35
+     ],
+     "foco": [
+      0,
+      1.2,
+      0
+     ]
+    }
+   ],
+   "grupo": {
+    "pose": "atenta",
+    "cambios": [
+     {
+      "t": 1.45,
+      "pose": "dormida",
+      "dura": 0.42
+     }
+    ]
+   },
+   "acabado": {
+    "saturacion": 0.62,
+    "exposicion": 2.1,
+    "contraste": 1.12
+   },
+   "espacio": {
+    "tintes": {
+     "velas": "#7f93b8",
+     "luna": "#8fb0ff",
+     "borde": "#9ab0d0"
+    }
+   }
+  },
+  {
+   "plano": "libre",
+   "dura": 1.2,
+   "fov": 27,
+   "pulso": 0.004,
+   "desenfoque": 0.016,
+   "claves": [
+    {
+     "t": 0,
+     "pos": [
+      -0.22,
+      1.22,
+      1.55
+     ],
+     "mira": [
+      1.88,
+      1.0,
+      -2.66
+     ],
+     "foco": [
+      1.9,
+      0.95,
+      -2.66
+     ]
+    },
+    {
+     "t": 1.2,
+     "pos": [
+      -0.19,
+      1.22,
+      1.5
+     ],
+     "mira": [
+      1.88,
+      1.0,
+      -2.66
+     ],
+     "foco": [
+      1.9,
+      0.95,
+      -2.66
+     ]
+    }
+   ],
+   "grupo": {
+    "pose": "dormida",
+    "quien": [
+     "b1",
+     "b2",
+     "b3",
+     "c2"
+    ]
+   },
+   "acabado": {
+    "saturacion": 0.62,
+    "exposicion": 2.1,
+    "contraste": 1.12
+   },
+   "espacio": {
+    "tintes": {
+     "velas": "#7f93b8",
+     "luna": "#8fb0ff",
+     "borde": "#9ab0d0"
+    }
+   },
+   "dialogos": [
+    {
+     "personaje": "narrador",
+     "texto": "[chilling whisper, falling tone] Menos tú.",
+     "inicio": 0.0,
+     "sigue": true
+    }
+   ]
+  },
+  {
+   "plano": "libre",
+   "dura": 2.4,
+   "fov": 58,
+   "pulso": 0.004,
+   "desenfoque": 0.004,
+   "claves": [
+    {
+     "t": 0,
+     "pos": [
+      0,
+      1.5,
+      3.0
+     ],
+     "mira": [
+      0,
+      1.42,
+      -2.6
+     ]
+    },
+    {
+     "t": 2.4,
+     "pos": [
+      0,
+      1.46,
+      1.9
+     ],
+     "mira": [
+      0,
+      1.42,
+      -2.6
+     ]
+    }
+   ],
+   "grupo": {
+    "pose": "reza"
+   },
+   "dialogos": [
+    {
+     "personaje": "narrador",
+     "texto": "[warm, nostalgic, quiet] Es en la sala de la casa de tu abuela.",
+     "inicio": 0,
+     "sigue": true
+    }
+   ]
+  },
+  {
+   "plano": "libre",
+   "dura": 2.5,
+   "fov": 40,
+   "pulso": 0.004,
+   "desenfoque": 0.016,
+   "claves": [
+    {
+     "t": 0,
+     "pos": [
+      1.5,
+      1.34,
+      -1.35
+     ],
+     "mira": [
+      1.74,
+      0.93,
+      -2.42
+     ],
+     "foco": [
+      1.78,
+      0.88,
+      -2.33
+     ]
+    },
+    {
+     "t": 2.5,
+     "pos": [
+      1.7,
+      1.1,
+      -1.84
+     ],
+     "mira": [
+      1.76,
+      0.89,
+      -2.38
+     ],
+     "foco": [
+      1.78,
+      0.88,
+      -2.33
+     ]
+    }
+   ],
+   "velorio": {
+    "vaso": {
+     "fino": true
+    }
+   },
+   "grupo": {
+    "quien": []
+   },
+   "dialogos": [
+    {
+     "personaje": "narrador",
+     "texto": "[tender, breathing in the memory] Huele a café de olla y a flores.",
+     "inicio": 0.0,
+     "sigue": true
+    }
+   ]
+  },
+  {
+   "plano": "libre",
+   "dura": 3.2,
+   "fov": 42,
+   "pulso": 0.004,
+   "desenfoque": 0.016,
+   "claves": [
+    {
+     "t": 0,
+     "pos": [
+      -0.34,
+      1.18,
+      -1.02
+     ],
+     "mira": [
+      1.0,
+      1.04,
+      -0.52
+     ],
+     "foco": [
+      0.62,
+      1.28,
+      -0.55
+     ]
+    },
+    {
+     "t": 3.2,
+     "pos": [
+      -0.28,
+      1.18,
+      -0.99
+     ],
+     "mira": [
+      1.0,
+      1.04,
+      -0.52
+     ],
+     "foco": [
+      0.62,
+      1.28,
+      -0.55
+     ]
+    }
+   ],
+   "grupo": {
+    "pose": "reza",
+    "quien": [
+     "b1",
+     "b2",
+     "b3",
+     "c2",
+     "c3"
+    ],
+    "cerca": [
+     "b1",
+     "b2"
+    ]
+   },
+   "dialogos": [
+    {
+     "personaje": "narrador",
+     "texto": "[low, respectful, solemn] Las señoras rezan el rosario frente al ataúd.",
+     "inicio": 0.0,
+     "sigue": true
+    }
+   ]
+  },
+  {
+   "plano": "libre",
+   "dura": 6.4,
+   "fov": 50,
+   "pulso": 0.004,
+   "desenfoque": 0.016,
+   "claves": [
+    {
+     "t": 0,
+     "pos": [
+      -1.2,
+      1.28,
+      1.35
+     ],
+     "mira": [
+      -1.05,
+      1.2,
+      -1.6
+     ],
+     "foco": [
+      0,
+      1.1,
+      -2
+     ]
+    },
+    {
+     "t": 0.7,
+     "pos": [
+      -1.2,
+      1.28,
+      1.35
+     ],
+     "mira": [
+      -1.05,
+      1.2,
+      -1.6
+     ],
+     "foco": [
+      0,
+      1.1,
+      -2
+     ]
+    },
+    {
+     "t": 1.9,
+     "pos": [
+      -1.16,
+      1.28,
+      1.2
+     ],
+     "mira": [
+      -1.75,
+      1.16,
+      1.39
+     ],
+     "foco": [
+      -1.72,
+      1.24,
+      1.38
+     ]
+    },
+    {
+     "t": 2.8,
+     "pos": [
+      -1.16,
+      1.28,
+      1.24
+     ],
+     "mira": [
+      -1.52,
+      0.8,
+      1.13
+     ],
+     "foco": [
+      -1.5,
+      0.75,
+      1.12
+     ]
+    },
+    {
+     "t": 4.0,
+     "pos": [
+      -1.16,
+      1.28,
+      1.24
+     ],
+     "mira": [
+      -1.52,
+      0.8,
+      1.13
+     ],
+     "foco": [
+      -1.5,
+      0.75,
+      1.12
+     ]
+    },
+    {
+     "t": 5.1,
+     "pos": [
+      -1.16,
+      1.26,
+      1.13
+     ],
+     "mira": [
+      -1.66,
+      1.18,
+      1.38
+     ],
+     "foco": [
+      -1.62,
+      1.24,
+      1.36
+     ]
+    },
+    {
+     "t": 6.4,
+     "pos": [
+      -1.17,
+      1.255,
+      1.135
+     ],
+     "mira": [
+      -1.66,
+      1.18,
+      1.38
+     ],
+     "foco": [
+      -1.62,
+      1.24,
+      1.36
+     ]
+    }
+   ],
+   "luces": [
+    {
+     "punto": true,
+     "color": "#ffc48c",
+     "fuerza": 0.42,
+     "desde": [
+      -1.02,
+      1.42,
+      0.86
+     ],
+     "con": "velas"
+    }
+   ],
+   "grupo": {
+    "pose": "reza",
+    "cerca": [
+     "abuela"
+    ],
+    "menos": [
+     "d1",
+     "d2",
+     "e1",
+     "e2"
+    ],
+    "tu": {
+     "manos": [
+      {
+       "t": -1,
+       "dura": 0.05,
+       "lado": "der",
+       "en": [
+        -1.07,
+        0.625,
+        1.09
+       ],
+       "dedos": [
+        -0.15,
+        -0.12,
+        -1
+       ],
+       "palma": [
+        0,
+        -1,
+        0
+       ]
+      },
+      {
+       "t": -1,
+       "dura": 0.05,
+       "lado": "izq",
+       "en": [
+        -1.43,
+        0.715,
+        1.2
+       ],
+       "dedos": [
+        -0.12,
+        -0.1,
+        -1
+       ],
+       "palma": [
+        0,
+        -1,
+        0
+       ]
+      }
+     ]
+    },
+    "actua": {
+     "abuela": {
+      "reza": [
+       [
+        0,
+        1.3,
+        1,
+        0.2
+       ]
+      ],
+      "manos": [
+       {
+        "t": -1,
+        "dura": 0.05,
+        "lado": "izq",
+        "en": [
+         -1.88,
+         0.625,
+         1.08
+        ],
+        "dedos": [
+         0.2,
+         -0.1,
+         -1
+        ],
+        "palma": [
+         0,
+         -1,
+         0
+        ]
+       },
+       {
+        "t": 2.1,
+        "dura": 0.5,
+        "lado": "izq",
+        "en": [
+         -1.505,
+         0.79,
+         1.15
+        ],
+        "dedos": [
+         0.8,
+         -0.3,
+         -0.52
+        ],
+        "palma": [
+         -0.1,
+         -1,
+         0
+        ],
+        "forma": "agarra"
+       }
+      ],
+      "emociones": [
+       {
+        "t": 0,
+        "emocion": "tristeza",
+        "fuerza": 0.5
+       },
+       {
+        "t": 1.5,
+        "dura": 0.5,
+        "emocion": "aviso"
+       }
+      ],
+      "mira": [
+       {
+        "t": 0,
+        "a": [
+         0,
+         1.1,
+         -2
+        ]
+       },
+       {
+        "t": 1.3,
+        "a": "camara"
+       }
+      ],
+      "cabeza": [
+       {
+        "t": 0,
+        "giro": [
+         4,
+         8,
+         0
+        ]
+       },
+       {
+        "t": 1.3,
+        "dura": 0.6,
+        "giro": [
+         2,
+         -56,
+         3
+        ]
+       }
+      ],
+      "tronco": [
+       {
+        "t": 0,
+        "giro": [
+         2,
+         4,
+         0
+        ]
+       },
+       {
+        "t": 1.3,
+        "dura": 0.9,
+        "giro": [
+         4,
+         -26,
+         2
+        ]
+       },
+       {
+        "t": 4.4,
+        "dura": 1.3,
+        "giro": [
+         8,
+         -28,
+         9
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "dialogos": [
+    {
+     "personaje": "narrador",
+     "texto": "[uneasy, drawing closer, slowing down] Antes de que dé la hora, tu abuela te agarra la mano, muy fuerte, y te dice en voz baja:",
+     "inicio": 0.0,
+     "sigue": true
+    }
+   ]
+  },
+  {
+   "plano": "libre",
+   "dura": 1.1,
+   "fov": 48,
+   "pulso": 0.004,
+   "desenfoque": 0.016,
+   "claves": [
+    {
+     "t": 0,
+     "pos": [
+      -1.17,
+      1.25,
+      1.14
+     ],
+     "mira": [
+      -1.66,
+      1.19,
+      1.38
+     ]
+    },
+    {
+     "t": 1.1,
+     "pos": [
+      -1.185,
+      1.25,
+      1.148
+     ],
+     "mira": [
+      -1.66,
+      1.19,
+      1.38
+     ]
+    }
+   ],
+   "luces": [
+    {
+     "punto": true,
+     "color": "#ffc48c",
+     "fuerza": 0.42,
+     "desde": [
+      -1.02,
+      1.42,
+      0.86
+     ],
+     "con": "velas"
+    }
+   ],
+   "grupo": {
+    "pose": "reza",
+    "quien": [
+     "abuela",
+     "c1",
+     "a1"
+    ],
+    "cerca": [
+     "abuela"
+    ],
+    "tu": {
+     "manos": [
+      {
+       "t": -1,
+       "dura": 0.05,
+       "lado": "der",
+       "en": [
+        -1.07,
+        0.625,
+        1.09
+       ],
+       "dedos": [
+        -0.15,
+        -0.12,
+        -1
+       ],
+       "palma": [
+        0,
+        -1,
+        0
+       ]
+      },
+      {
+       "t": -1,
+       "dura": 0.05,
+       "lado": "izq",
+       "en": [
+        -1.43,
+        0.715,
+        1.2
+       ],
+       "dedos": [
+        -0.12,
+        -0.1,
+        -1
+       ],
+       "palma": [
+        0,
+        -1,
+        0
+       ]
+      }
+     ]
+    },
+    "actua": {
+     "abuela": {
+      "reza": [],
+      "manos": [
+       {
+        "t": -1,
+        "dura": 0.05,
+        "lado": "izq",
+        "en": [
+         -1.88,
+         0.625,
+         1.08
+        ],
+        "dedos": [
+         0.2,
+         -0.1,
+         -1
+        ],
+        "palma": [
+         0,
+         -1,
+         0
+        ]
+       },
+       {
+        "t": -0.9,
+        "dura": 0.05,
+        "lado": "izq",
+        "en": [
+         -1.505,
+         0.79,
+         1.15
+        ],
+        "dedos": [
+         0.8,
+         -0.3,
+         -0.52
+        ],
+        "palma": [
+         -0.1,
+         -1,
+         0
+        ],
+        "forma": "agarra"
+       }
+      ],
+      "emociones": [
+       {
+        "t": 0,
+        "emocion": "aviso"
+       }
+      ],
+      "mira": [
+       {
+        "t": 0,
+        "a": "camara"
+       }
+      ],
+      "cabeza": [
+       {
+        "t": 0,
+        "giro": [
+         2,
+         -56,
+         3
+        ]
+       }
+      ],
+      "tronco": [
+       {
+        "t": 0,
+        "giro": [
+         8,
+         -28,
+         9
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "dialogos": [
+    {
+     "personaje": "abuela",
+     "texto": "[elderly woman, low voice, grave warning] Si a las tres te pide agua, no se la des.",
+     "inicio": 0.0,
+     "sigue": true
+    }
+   ]
+  },
+  {
+   "plano": "libre",
+   "dura": 2.2,
+   "fov": 30,
+   "pulso": 0.004,
+   "desenfoque": 0.016,
+   "claves": [
+    {
+     "t": 0,
+     "pos": [
+      1.66,
+      1.06,
+      -1.8
+     ],
+     "mira": [
+      1.775,
+      0.872,
+      -2.335
+     ],
+     "foco": [
+      1.78,
+      0.87,
+      -2.33
+     ]
+    },
+    {
+     "t": 2.2,
+     "pos": [
+      1.68,
+      1.035,
+      -1.88
+     ],
+     "mira": [
+      1.775,
+      0.868,
+      -2.335
+     ],
+     "foco": [
+      1.78,
+      0.87,
+      -2.33
+     ]
+    }
+   ],
+   "velorio": {
+    "vaso": {
+     "fino": true
+    }
+   },
+   "grupo": {
+    "quien": []
+   }
+  },
+  {
+   "plano": "libre",
+   "dura": 1.2,
+   "fov": 44,
+   "pulso": 0.004,
+   "desenfoque": 0.016,
+   "claves": [
+    {
+     "t": 0,
+     "pos": [
+      -1.19,
+      1.25,
+      1.15
+     ],
+     "mira": [
+      -1.66,
+      1.19,
+      1.38
+     ]
+    },
+    {
+     "t": 1.2,
+     "pos": [
+      -1.2,
+      1.25,
+      1.155
+     ],
+     "mira": [
+      -1.66,
+      1.19,
+      1.38
+     ]
+    }
+   ],
+   "luces": [
+    {
+     "punto": true,
+     "color": "#ffc48c",
+     "fuerza": 0.42,
+     "desde": [
+      -1.02,
+      1.42,
+      0.86
+     ],
+     "con": "velas"
+    }
+   ],
+   "grupo": {
+    "pose": "reza",
+    "quien": [
+     "abuela",
+     "c1",
+     "a1"
+    ],
+    "cerca": [
+     "abuela"
+    ],
+    "tu": {
+     "manos": [
+      {
+       "t": -1,
+       "dura": 0.05,
+       "lado": "der",
+       "en": [
+        -1.07,
+        0.625,
+        1.09
+       ],
+       "dedos": [
+        -0.15,
+        -0.12,
+        -1
+       ],
+       "palma": [
+        0,
+        -1,
+        0
+       ]
+      },
+      {
+       "t": -1,
+       "dura": 0.05,
+       "lado": "izq",
+       "en": [
+        -1.43,
+        0.715,
+        1.2
+       ],
+       "dedos": [
+        -0.12,
+        -0.1,
+        -1
+       ],
+       "palma": [
+        0,
+        -1,
+        0
+       ]
+      }
+     ]
+    },
+    "actua": {
+     "abuela": {
+      "reza": [],
+      "manos": [
+       {
+        "t": -1,
+        "dura": 0.05,
+        "lado": "izq",
+        "en": [
+         -1.88,
+         0.625,
+         1.08
+        ],
+        "dedos": [
+         0.2,
+         -0.1,
+         -1
+        ],
+        "palma": [
+         0,
+         -1,
+         0
+        ]
+       },
+       {
+        "t": -0.9,
+        "dura": 0.05,
+        "lado": "izq",
+        "en": [
+         -1.505,
+         0.79,
+         1.15
+        ],
+        "dedos": [
+         0.8,
+         -0.3,
+         -0.52
+        ],
+        "palma": [
+         -0.1,
+         -1,
+         0
+        ],
+        "forma": "agarra"
+       }
+      ],
+      "emociones": [
+       {
+        "t": 0,
+        "emocion": "aviso"
+       }
+      ],
+      "mira": [
+       {
+        "t": 0,
+        "a": "camara"
+       }
+      ],
+      "cabeza": [
+       {
+        "t": 0,
+        "giro": [
+         2,
+         -56,
+         3
+        ]
+       }
+      ],
+      "tronco": [
+       {
+        "t": 0,
+        "giro": [
+         8,
+         -28,
+         9
+        ]
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "plano": "libre",
+   "dura": 3.1,
+   "fov": 36,
+   "pulso": 0.004,
+   "desenfoque": 0.016,
+   "claves": [
+    {
+     "t": 0,
+     "pos": [
+      0.5,
+      1.5,
+      -1.13
+     ],
+     "mira": [
+      0.46,
+      1.086,
+      -1.822
+     ]
+    },
+    {
+     "t": 3.1,
+     "pos": [
+      0.48,
+      1.44,
+      -1.25
+     ],
+     "mira": [
+      0.46,
+      1.086,
+      -1.822
+     ]
+    }
+   ],
+   "velorio": {
+    "ventanita": {
+     "vela": [
+      0.33,
+      0.34,
+      0.95
+     ]
+    }
+   },
+   "grupo": {
+    "quien": []
+   },
+   "dialogos": [
+    {
+     "personaje": "abuela",
+     "texto": "[whispering, frightened, pleading] Y pase lo que pase... no le abras la ventanita.",
+     "inicio": 0,
+     "sigue": true
+    }
+   ]
+  },
+  {
+   "plano": "libre",
+   "dura": 3.3,
+   "fov": 44,
+   "pulso": 0.004,
+   "desenfoque": 0.016,
+   "claves": [
+    {
+     "t": 0,
+     "pos": [
+      -1.19,
+      1.25,
+      1.15
+     ],
+     "mira": [
+      -1.66,
+      1.19,
+      1.38
+     ]
+    },
+    {
+     "t": 3.3,
+     "pos": [
+      -1.2,
+      1.25,
+      1.15
+     ],
+     "mira": [
+      -1.7,
+      1.19,
+      1.33
+     ]
+    }
+   ],
+   "luces": [
+    {
+     "punto": true,
+     "color": "#ffc48c",
+     "fuerza": 0.42,
+     "desde": [
+      -1.02,
+      1.42,
+      0.86
+     ],
+     "con": "velas"
+    }
+   ],
+   "grupo": {
+    "pose": "reza",
+    "quien": [
+     "abuela",
+     "c1",
+     "a1"
+    ],
+    "cerca": [
+     "abuela"
+    ],
+    "tu": {
+     "manos": [
+      {
+       "t": -1,
+       "dura": 0.05,
+       "lado": "der",
+       "en": [
+        -1.07,
+        0.625,
+        1.09
+       ],
+       "dedos": [
+        -0.15,
+        -0.12,
+        -1
+       ],
+       "palma": [
+        0,
+        -1,
+        0
+       ]
+      },
+      {
+       "t": -1,
+       "dura": 0.05,
+       "lado": "izq",
+       "en": [
+        -1.43,
+        0.715,
+        1.2
+       ],
+       "dedos": [
+        -0.12,
+        -0.1,
+        -1
+       ],
+       "palma": [
+        0,
+        -1,
+        0
+       ]
+      }
+     ]
+    },
+    "actua": {
+     "abuela": {
+      "reza": [],
+      "manos": [
+       {
+        "t": -1,
+        "dura": 0.05,
+        "lado": "izq",
+        "en": [
+         -1.88,
+         0.625,
+         1.08
+        ],
+        "dedos": [
+         0.2,
+         -0.1,
+         -1
+        ],
+        "palma": [
+         0,
+         -1,
+         0
+        ]
+       },
+       {
+        "t": -0.9,
+        "dura": 0.05,
+        "lado": "izq",
+        "en": [
+         -1.505,
+         0.79,
+         1.15
+        ],
+        "dedos": [
+         0.8,
+         -0.3,
+         -0.52
+        ],
+        "palma": [
+         -0.1,
+         -1,
+         0
+        ],
+        "forma": "agarra"
+       }
+      ],
+      "emociones": [
+       {
+        "t": 0,
+        "emocion": "aviso"
+       }
+      ],
+      "mira": [
+       {
+        "t": 0,
+        "a": "camara"
+       },
+       {
+        "t": 2.1,
+        "a": [
+         0,
+         1.1,
+         -2
+        ]
+       }
+      ],
+      "cabeza": [
+       {
+        "t": 0,
+        "giro": [
+         2,
+         -56,
+         3
+        ]
+       },
+       {
+        "t": 2.15,
+        "dura": 0.7,
+        "giro": [
+         2,
+         4,
+         0
+        ]
+       }
+      ],
+      "tronco": [
+       {
+        "t": 0,
+        "giro": [
+         8,
+         -28,
+         9
+        ]
+       },
+       {
+        "t": 2.2,
+        "dura": 0.9,
+        "giro": [
+         4,
+         2,
+         2
+        ]
+       }
+      ],
+      "sin_parpadeo": [
+       [
+        0,
+        9
+       ]
+      ]
+     }
+    }
+   },
+   "dialogos": [
+    {
+     "personaje": "narrador",
+     "texto": "[nervous half laugh, then dead serious] Te ríes, nervioso. Ella no.",
+     "inicio": 0.0,
+     "sigue": true
+    }
+   ]
+  },
+  {
+   "plano": "libre",
+   "dura": 3.9,
+   "fov": 44,
+   "pulso": 0.004,
+   "desenfoque": 0.016,
+   "claves": [
+    {
+     "t": 0,
+     "pos": [
+      1.2,
+      1.7,
+      -0.5
+     ],
+     "mira": [
+      2.45,
+      1.78,
+      -0.62
+     ]
+    },
+    {
+     "t": 3.9,
+     "pos": [
+      1.48,
+      1.74,
+      -0.54
+     ],
+     "mira": [
+      2.45,
+      1.8,
+      -0.62
+     ]
+    }
+   ],
+   "velorio": {
+    "reloj": {
+     "hora": [
+      3,
+      0,
+      0
+     ],
+     "para": 2.3
+    }
+   },
+   "grupo": {
+    "quien": []
+   },
+   "dialogos": [
+    {
+     "personaje": "narrador",
+     "texto": "[slow, tense, holding breath before the end] El reloj de la pared marca las tres... y se detiene.",
+     "inicio": 0.0,
+     "sigue": true
+    }
+   ]
+  },
+  {
+   "plano": "libre",
+   "dura": 2.5,
+   "fov": 42,
+   "pulso": 0.004,
+   "desenfoque": 0.016,
+   "claves": [
+    {
+     "t": 0,
+     "pos": [
+      -0.22,
+      1.2,
+      -0.97
+     ],
+     "mira": [
+      1.0,
+      1.08,
+      -0.52
+     ],
+     "foco": [
+      0.62,
+      1.28,
+      -0.55
+     ]
+    },
+    {
+     "t": 2.5,
+     "pos": [
+      -0.19,
+      1.2,
+      -0.95
+     ],
+     "mira": [
+      1.0,
+      1.08,
+      -0.52
+     ],
+     "foco": [
+      0.62,
+      1.28,
+      -0.55
+     ]
+    }
+   ],
+   "velorio": {
+    "reloj": {
+     "quieto": true,
+     "hora": [
+      3,
+      0,
+      0
+     ]
+    }
+   },
+   "grupo": {
+    "pose": "reza",
+    "quien": [
+     "b1",
+     "b2",
+     "b3",
+     "c2",
+     "c3"
+    ],
+    "cerca": [
+     "b1",
+     "b2"
+    ],
+    "cambios": [
+     {
+      "t": 0.85,
+      "pose": "quieta",
+      "dura": 0.05
+     }
+    ]
+   },
+   "dialogos": [
+    {
+     "personaje": "narrador",
+     "texto": "[abrupt, cold, hushed] El rosario se corta a media palabra.",
+     "inicio": 0.0,
+     "sigue": true
+    }
+   ]
+  },
+  {
+   "plano": "libre",
+   "dura": 3.5,
+   "fov": 58,
+   "pulso": 0.004,
+   "desenfoque": 0.005,
+   "claves": [
+    {
+     "t": 0,
+     "pos": [
+      0.05,
+      1.99,
+      -2.8
+     ],
+     "mira": [
+      0,
+      1.02,
+      0.35
+     ],
+     "foco": [
+      0,
+      1.2,
+      0
+     ]
+    },
+    {
+     "t": 3.5,
+     "pos": [
+      0.03,
+      1.97,
+      -2.7
+     ],
+     "mira": [
+      0,
+      1.02,
+      0.35
+     ],
+     "foco": [
+      0,
+      1.2,
+      0
+     ]
+    }
+   ],
+   "velorio": {
+    "reloj": {
+     "quieto": true,
+     "hora": [
+      3,
+      0,
+      0
+     ]
+    }
+   },
+   "grupo": {
+    "pose": "quieta",
+    "cambios": [
+     {
+      "t": 0.9,
+      "pose": "dormida",
+      "dura": 0.42
+     }
+    ]
+   },
+   "dialogos": [
+    {
+     "personaje": "narrador",
+     "texto": "[slow, disturbed, disbelief] Todas las cabezas caen hacia adelante. Al mismo tiempo.",
+     "inicio": 0.0,
+     "sigue": true
+    }
+   ]
+  },
+  {
+   "plano": "libre",
+   "dura": 1.5,
+   "fov": 56,
+   "pulso": 0.004,
+   "desenfoque": 0.016,
+   "claves": [
+    {
+     "t": 0,
+     "pos": [
+      -1.13,
+      1.33,
+      1.02
+     ],
+     "mira": [
+      -1.63,
+      0.95,
+      1.2
+     ],
+     "foco": [
+      -1.72,
+      1.15,
+      1.2
+     ]
+    },
+    {
+     "t": 1.5,
+     "pos": [
+      -1.14,
+      1.32,
+      1.03
+     ],
+     "mira": [
+      -1.63,
+      0.95,
+      1.2
+     ],
+     "foco": [
+      -1.72,
+      1.15,
+      1.2
+     ]
+    }
+   ],
+   "luces": [
+    {
+     "punto": true,
+     "color": "#ffc48c",
+     "fuerza": 0.42,
+     "desde": [
+      -1.02,
+      1.42,
+      0.86
+     ],
+     "con": "velas"
+    }
+   ],
+   "velorio": {
+    "reloj": {
+     "quieto": true,
+     "hora": [
+      3,
+      0,
+      0
+     ]
+    }
+   },
+   "grupo": {
+    "pose": "dormida",
+    "quien": [
+     "abuela",
+     "c1",
+     "a1"
+    ],
+    "cerca": [
+     "abuela"
+    ],
+    "tu": {
+     "manos": [
+      {
+       "t": -1,
+       "dura": 0.05,
+       "lado": "der",
+       "en": [
+        -1.07,
+        0.625,
+        1.09
+       ],
+       "dedos": [
+        -0.15,
+        -0.12,
+        -1
+       ],
+       "palma": [
+        0,
+        -1,
+        0
+       ]
+      },
+      {
+       "t": -1,
+       "dura": 0.05,
+       "lado": "izq",
+       "en": [
+        -1.43,
+        0.715,
+        1.2
+       ],
+       "dedos": [
+        -0.12,
+        -0.1,
+        -1
+       ],
+       "palma": [
+        0,
+        -1,
+        0
+       ]
+      }
+     ]
+    },
+    "actua": {
+     "abuela": {
+      "manos": [
+       {
+        "t": -1,
+        "dura": 0.05,
+        "lado": "izq",
+        "en": [
+         -1.88,
+         0.625,
+         1.08
+        ],
+        "dedos": [
+         0.2,
+         -0.1,
+         -1
+        ],
+        "palma": [
+         0,
+         -1,
+         0
+        ]
+       },
+       {
+        "t": -0.9,
+        "dura": 0.05,
+        "lado": "izq",
+        "en": [
+         -1.505,
+         0.79,
+         1.15
+        ],
+        "dedos": [
+         0.8,
+         -0.3,
+         -0.52
+        ],
+        "palma": [
+         -0.1,
+         -1,
+         0
+        ],
+        "forma": "agarra"
+       }
+      ],
+      "emociones": [
+       {
+        "t": 0,
+        "emocion": "cerrados"
+       }
+      ],
+      "cabeza": [
+       {
+        "t": 0,
+        "giro": [
+         38,
+         -16,
+         -5
+        ]
+       }
+      ],
+      "tronco": [
+       {
+        "t": 0,
+        "giro": [
+         12,
+         -10,
+         2
+        ]
+       }
+      ],
+      "mira": [
+       {
+        "t": 0,
+        "a": [
+         0,
+         0
+        ]
+       }
+      ],
+      "quieto": 0.8
+     }
+    }
+   },
+   "dialogos": [
+    {
+     "personaje": "narrador",
+     "texto": "[barely audible, sinking dread] Tu abuela también.",
+     "inicio": 0.0,
+     "sigue": true
+    }
+   ]
+  },
+  {
+   "plano": "libre",
+   "dura": 3.2,
+   "fov": 48,
+   "pulso": 0.004,
+   "desenfoque": 0.006,
+   "claves": [
+    {
+     "t": 0,
+     "pos": [
+      -0.1,
+      1.55,
+      -0.35
+     ],
+     "mira": [
+      0.88,
+      1.57,
+      -1.48
+     ],
+     "foco": [
+      1.24,
+      1.63,
+      -2.0
+     ]
+    },
+    {
+     "t": 3.2,
+     "pos": [
+      -0.06,
+      1.55,
+      -0.39
+     ],
+     "mira": [
+      0.9,
+      1.57,
+      -1.5
+     ],
+     "foco": [
+      1.24,
+      1.63,
+      -2.0
+     ]
+    }
+   ],
+   "velorio": {
+    "reloj": {
+     "quieto": true,
+     "hora": [
+      3,
+      0,
+      0
+     ]
+    },
+    "llamas": {
+     "inclina": [
+      {
+       "t": 0.5,
+       "v": 0
+      },
+      {
+       "t": 1.7,
+       "v": 1
+      }
+     ]
+    }
+   },
+   "grupo": {
+    "quien": []
+   },
+   "dialogos": [
+    {
+     "personaje": "narrador",
+     "texto": "[awed whisper, unsettled] Las velas se inclinan, todas, hacia el ataúd.",
+     "inicio": 0.0,
+     "sigue": true
+    }
+   ]
+  },
+  {
+   "plano": "libre",
+   "dura": 2.5,
+   "fov": 58,
+   "pulso": 0.004,
+   "desenfoque": 0.005,
+   "claves": [
+    {
+     "t": 0,
+     "pos": [
+      0,
+      1.22,
+      1.05
+     ],
+     "mira": [
+      0,
+      1.16,
+      -2.0
+     ]
+    },
+    {
+     "t": 2.5,
+     "pos": [
+      0,
+      1.21,
+      0.92
+     ],
+     "mira": [
+      0,
+      1.16,
+      -2.0
+     ]
+    }
+   ],
+   "velorio": {
+    "reloj": {
+     "quieto": true,
+     "hora": [
+      3,
+      0,
+      0
+     ]
+    },
+    "llamas": {
+     "inclina": 1
+    },
+    "respira": {
+     "alto": 0.011,
+     "periodo": 2.3
+    }
+   },
+   "grupo": {
+    "pose": "dormida",
+    "quien": [
+     "a2",
+     "b1"
+    ]
+   },
+   "dialogos": [
+    {
+     "personaje": "narrador",
+     "texto": "[very low, fearful] Como si algo respirara adentro.",
+     "inicio": 0,
+     "sigue": true
+    }
+   ]
+  },
+  {
+   "plano": "libre",
+   "dura": 3.4,
+   "fov": 34,
+   "pulso": 0.004,
+   "desenfoque": 0.016,
+   "claves": [
+    {
+     "t": 0,
+     "pos": [
+      0.5,
+      1.47,
+      -1.17
+     ],
+     "mira": [
+      0.46,
+      1.086,
+      -1.822
+     ]
+    },
+    {
+     "t": 3.4,
+     "pos": [
+      0.49,
+      1.44,
+      -1.23
+     ],
+     "mira": [
+      0.46,
+      1.086,
+      -1.822
+     ]
+    }
+   ],
+   "velorio": {
+    "reloj": {
+     "quieto": true,
+     "hora": [
+      3,
+      0,
+      0
+     ]
+    },
+    "llamas": {
+     "inclina": 1
+    },
+    "ventanita": {
+     "vela": [
+      0.33,
+      0.34,
+      0.95
+     ],
+     "toques": [
+      0.45
+     ]
+    }
+   },
+   "grupo": {
+    "quien": []
+   },
+   "dialogos": [
+    {
+     "personaje": "narrador",
+     "texto": "[dry, tiny, startled] Toc. [whispering, frozen] Un golpecito en el vidrio.",
+     "inicio": 0.0,
+     "sigue": true
+    }
+   ]
+  },
+  {
+   "plano": "libre",
+   "dura": 4.8,
+   "fov": 54,
+   "pulso": 0.004,
+   "desenfoque": 0.007,
+   "claves": [
+    {
+     "t": 0,
+     "pos": [
+      -1.2,
+      1.28,
+      1.35
+     ],
+     "mira": [
+      -0.25,
+      1.08,
+      -1.9
+     ]
+    },
+    {
+     "t": 1.3,
+     "pos": [
+      -1.12,
+      1.5,
+      1.12
+     ],
+     "mira": [
+      -0.1,
+      1.1,
+      -1.9
+     ]
+    },
+    {
+     "t": 2.5,
+     "pos": [
+      -0.3,
+      1.56,
+      0.72
+     ],
+     "mira": [
+      0,
+      1.1,
+      -1.95
+     ]
+    },
+    {
+     "t": 3.7,
+     "pos": [
+      0,
+      1.53,
+      -0.15
+     ],
+     "mira": [
+      0.15,
+      1.08,
+      -1.95
+     ]
+    },
+    {
+     "t": 4.8,
+     "pos": [
+      0.14,
+      1.48,
+      -0.72
+     ],
+     "mira": [
+      0.25,
+      1.06,
+      -1.95
+     ]
+    }
+   ],
+   "velorio": {
+    "reloj": {
+     "quieto": true,
+     "hora": [
+      3,
+      0,
+      0
+     ]
+    },
+    "llamas": {
+     "inclina": 1
+    },
+    "respira": {
+     "alto": 0.008,
+     "periodo": 2.8,
+     "luz": 0.7
+    }
+   },
+   "grupo": {
+    "pose": "dormida",
+    "menos": [
+     "abuela",
+     "d1",
+     "d2",
+     "e1",
+     "e2"
+    ]
+   },
+   "dialogos": [
+    {
+     "personaje": "narrador",
+     "texto": "[trembling, moved, slow] Y una voz que conoces de toda la vida:",
+     "inicio": 0.0,
+     "sigue": true
+    },
+    {
+     "personaje": "abuelo",
+     "texto": "[old man, very weak, parched, fading] Tengo sed...",
+     "inicio": 2.5,
+     "sigue": true
+    },
+    {
+     "personaje": "narrador",
+     "texto": "[broken, quiet grief] Es tu abuelo.",
+     "inicio": 4.6,
+     "sigue": true
+    }
+   ]
+  },
+  {
+   "plano": "libre",
+   "dura": 1.3,
+   "fov": 32,
+   "pulso": 0.004,
+   "desenfoque": 0.016,
+   "claves": [
+    {
+     "t": 0,
+     "pos": [
+      1.62,
+      1.1,
+      -1.98
+     ],
+     "mira": [
+      1.88,
+      0.965,
+      -2.66
+     ],
+     "foco": [
+      1.9,
+      0.95,
+      -2.66
+     ]
+    },
+    {
+     "t": 1.3,
+     "pos": [
+      1.64,
+      1.09,
+      -2.03
+     ],
+     "mira": [
+      1.88,
+      0.965,
+      -2.66
+     ],
+     "foco": [
+      1.9,
+      0.95,
+      -2.66
+     ]
+    }
+   ],
+   "velorio": {
+    "reloj": {
+     "quieto": true,
+     "hora": [
+      3,
+      0,
+      0
+     ]
+    },
+    "llamas": {
+     "inclina": 1
+    }
+   },
+   "grupo": {
+    "quien": []
+   }
+  },
+  {
+   "plano": "libre",
+   "dura": 3.3,
+   "fov": 28,
+   "pulso": 0.004,
+   "desenfoque": 0.016,
+   "claves": [
+    {
+     "t": 0,
+     "pos": [
+      1.7,
+      1.05,
+      -1.9
+     ],
+     "mira": [
+      1.78,
+      0.872,
+      -2.335
+     ],
+     "foco": [
+      1.78,
+      0.88,
+      -2.33
+     ]
+    },
+    {
+     "t": 3.3,
+     "pos": [
+      1.71,
+      1.02,
+      -1.97
+     ],
+     "mira": [
+      1.78,
+      0.87,
+      -2.335
+     ],
+     "foco": [
+      1.78,
+      0.88,
+      -2.33
+     ]
+    }
+   ],
+   "velorio": {
+    "reloj": {
+     "quieto": true,
+     "hora": [
+      3,
+      0,
+      0
+     ]
+    },
+    "llamas": {
+     "inclina": 1
+    },
+    "vaso": {
+     "fino": true,
+     "tiembla": [
+      {
+       "t": 0.3,
+       "v": 0
+      },
+      {
+       "t": 2.4,
+       "v": 1
+      }
+     ]
+    }
+   },
+   "grupo": {
+    "quien": []
+   },
+   "dialogos": [
+    {
+     "personaje": "narrador",
+     "texto": "[tense, watching closely] El vaso de agua del altar empieza a temblar.",
+     "inicio": 0,
+     "sigue": true
+    }
+   ]
+  },
+  {
+   "plano": "libre",
+   "dura": 5.0,
+   "fov": 58,
+   "pulso": 0.004,
+   "desenfoque": 0.007,
+   "claves": [
+    {
+     "t": 0,
+     "pos": [
+      -0.98,
+      0.96,
+      -1.5
+     ],
+     "mira": [
+      0.1,
+      1.5,
+      -2.9
+     ],
+     "foco": [
+      -0.62,
+      0.95,
+      -1.73
+     ]
+    },
+    {
+     "t": 5.0,
+     "pos": [
+      -0.1,
+      0.98,
+      -1.53
+     ],
+     "mira": [
+      0.22,
+      1.56,
+      -2.95
+     ],
+     "foco": [
+      0.22,
+      1.0,
+      -1.76
+     ]
+    }
+   ],
+   "velorio": {
+    "reloj": {
+     "quieto": true,
+     "hora": [
+      3,
+      0,
+      0
+     ]
+    },
+    "llamas": {
+     "inclina": 1
+    },
+    "respira": {
+     "alto": 0.008,
+     "periodo": 2.2,
+     "luz": 1.1,
+     "base": 0.25
+    }
+   },
+   "ambiente": {
+    "velas": 1,
+    "luna": 1
+   },
+   "efectos": [
+    {
+     "tipo": "luz",
+     "capa": "velas",
+     "inicio": 0.3,
+     "fin": 4.6,
+     "a": 1.5
+    }
+   ],
+   "grupo": {
+    "quien": []
+   },
+   "dialogos": [
+    {
+     "personaje": "abuelo",
+     "texto": "[old man, tender, pleading, in pain, hoarse] Nomás un traguito, mi amor... me estoy quemando por dentro.",
+     "inicio": 0.0,
+     "sigue": true
+    }
+   ]
+  },
+  {
+   "plano": "libre",
+   "dura": 3.1,
+   "fov": 58,
+   "pulso": 0.004,
+   "desenfoque": 0.016,
+   "claves": [
+    {
+     "t": 0,
+     "pos": [
+      -1.14,
+      1.36,
+      1.02
+     ],
+     "mira": [
+      -1.66,
+      1.06,
+      1.28
+     ],
+     "foco": [
+      -1.72,
+      1.15,
+      1.2
+     ]
+    },
+    {
+     "t": 3.1,
+     "pos": [
+      -1.15,
+      1.35,
+      1.03
+     ],
+     "mira": [
+      -1.66,
+      1.06,
+      1.28
+     ],
+     "foco": [
+      -1.72,
+      1.15,
+      1.2
+     ]
+    }
+   ],
+   "luces": [
+    {
+     "punto": true,
+     "color": "#ffc48c",
+     "fuerza": 0.42,
+     "desde": [
+      -1.02,
+      1.42,
+      0.86
+     ],
+     "con": "velas"
+    }
+   ],
+   "velorio": {
+    "reloj": {
+     "quieto": true,
+     "hora": [
+      3,
+      0,
+      0
+     ]
+    },
+    "llamas": {
+     "inclina": 1
+    }
+   },
+   "grupo": {
+    "pose": "dormida",
+    "quien": [
+     "abuela",
+     "c1",
+     "a1"
+    ],
+    "cerca": [
+     "abuela"
+    ],
+    "tu": {
+     "manos": [
+      {
+       "t": -1,
+       "dura": 0.05,
+       "lado": "der",
+       "en": [
+        -1.07,
+        0.625,
+        1.09
+       ],
+       "dedos": [
+        -0.15,
+        -0.12,
+        -1
+       ],
+       "palma": [
+        0,
+        -1,
+        0
+       ]
+      },
+      {
+       "t": -1,
+       "dura": 0.05,
+       "lado": "izq",
+       "en": [
+        -1.56,
+        0.985,
+        1.3
+       ],
+       "dedos": [
+        -0.8,
+        0.45,
+        -0.2
+       ],
+       "palma": [
+        -0.35,
+        -0.9,
+        0
+       ],
+       "forma": "relajada"
+      },
+      {
+       "t": 0.5,
+       "dura": 0.24,
+       "lado": "izq",
+       "en": [
+        -1.582,
+        0.985,
+        1.3
+       ],
+       "dedos": [
+        -0.8,
+        0.45,
+        -0.2
+       ],
+       "palma": [
+        -0.35,
+        -0.9,
+        0
+       ],
+       "forma": "relajada"
+      },
+      {
+       "t": 0.74,
+       "dura": 0.24,
+       "lado": "izq",
+       "en": [
+        -1.538,
+        0.985,
+        1.3
+       ],
+       "dedos": [
+        -0.8,
+        0.45,
+        -0.2
+       ],
+       "palma": [
+        -0.35,
+        -0.9,
+        0
+       ],
+       "forma": "relajada"
+      },
+      {
+       "t": 0.98,
+       "dura": 0.24,
+       "lado": "izq",
+       "en": [
+        -1.582,
+        0.985,
+        1.3
+       ],
+       "dedos": [
+        -0.8,
+        0.45,
+        -0.2
+       ],
+       "palma": [
+        -0.35,
+        -0.9,
+        0
+       ],
+       "forma": "relajada"
+      },
+      {
+       "t": 1.22,
+       "dura": 0.24,
+       "lado": "izq",
+       "en": [
+        -1.538,
+        0.985,
+        1.3
+       ],
+       "dedos": [
+        -0.8,
+        0.45,
+        -0.2
+       ],
+       "palma": [
+        -0.35,
+        -0.9,
+        0
+       ],
+       "forma": "relajada"
+      },
+      {
+       "t": 1.46,
+       "dura": 0.24,
+       "lado": "izq",
+       "en": [
+        -1.582,
+        0.985,
+        1.3
+       ],
+       "dedos": [
+        -0.8,
+        0.45,
+        -0.2
+       ],
+       "palma": [
+        -0.35,
+        -0.9,
+        0
+       ],
+       "forma": "relajada"
+      },
+      {
+       "t": 1.7,
+       "dura": 0.24,
+       "lado": "izq",
+       "en": [
+        -1.538,
+        0.985,
+        1.3
+       ],
+       "dedos": [
+        -0.8,
+        0.45,
+        -0.2
+       ],
+       "palma": [
+        -0.35,
+        -0.9,
+        0
+       ],
+       "forma": "relajada"
+      },
+      {
+       "t": 1.94,
+       "dura": 0.24,
+       "lado": "izq",
+       "en": [
+        -1.582,
+        0.985,
+        1.3
+       ],
+       "dedos": [
+        -0.8,
+        0.45,
+        -0.2
+       ],
+       "palma": [
+        -0.35,
+        -0.9,
+        0
+       ],
+       "forma": "relajada"
+      },
+      {
+       "t": 2.18,
+       "dura": 0.24,
+       "lado": "izq",
+       "en": [
+        -1.538,
+        0.985,
+        1.3
+       ],
+       "dedos": [
+        -0.8,
+        0.45,
+        -0.2
+       ],
+       "palma": [
+        -0.35,
+        -0.9,
+        0
+       ],
+       "forma": "relajada"
+      },
+      {
+       "t": 2.42,
+       "dura": 0.24,
+       "lado": "izq",
+       "en": [
+        -1.582,
+        0.985,
+        1.3
+       ],
+       "dedos": [
+        -0.8,
+        0.45,
+        -0.2
+       ],
+       "palma": [
+        -0.35,
+        -0.9,
+        0
+       ],
+       "forma": "relajada"
+      }
+     ]
+    },
+    "actua": {
+     "abuela": {
+      "emociones": [
+       {
+        "t": 0,
+        "emocion": "cerrados"
+       }
+      ],
+      "mira": [
+       {
+        "t": 0,
+        "a": [
+         0,
+         0
+        ]
+       }
+      ],
+      "quieto": 0.8,
+      "manos": [
+       {
+        "t": -1,
+        "lado": "izq"
+       },
+       {
+        "t": -1,
+        "lado": "der"
+       }
+      ],
+      "cabeza": [
+       {
+        "t": 0,
+        "giro": [
+         36,
+         -14,
+         -5
+        ]
+       },
+       {
+        "t": 0.55,
+        "dura": 0.24,
+        "giro": [
+         38,
+         -19,
+         -11
+        ]
+       },
+       {
+        "t": 0.79,
+        "dura": 0.24,
+        "giro": [
+         41,
+         -9,
+         1
+        ]
+       },
+       {
+        "t": 1.03,
+        "dura": 0.24,
+        "giro": [
+         38,
+         -19,
+         -11
+        ]
+       },
+       {
+        "t": 1.27,
+        "dura": 0.24,
+        "giro": [
+         41,
+         -9,
+         1
+        ]
+       },
+       {
+        "t": 1.51,
+        "dura": 0.24,
+        "giro": [
+         38,
+         -19,
+         -11
+        ]
+       },
+       {
+        "t": 1.75,
+        "dura": 0.24,
+        "giro": [
+         41,
+         -9,
+         1
+        ]
+       },
+       {
+        "t": 1.99,
+        "dura": 0.24,
+        "giro": [
+         38,
+         -19,
+         -11
+        ]
+       },
+       {
+        "t": 2.23,
+        "dura": 0.24,
+        "giro": [
+         41,
+         -9,
+         1
+        ]
+       },
+       {
+        "t": 2.5,
+        "dura": 0.4,
+        "giro": [
+         38,
+         -14,
+         -5
+        ]
+       }
+      ],
+      "tronco": [
+       {
+        "t": 0,
+        "giro": [
+         10,
+         -8,
+         2
+        ]
+       },
+       {
+        "t": 0.5,
+        "dura": 0.24,
+        "giro": [
+         10,
+         -11,
+         -1
+        ]
+       },
+       {
+        "t": 0.74,
+        "dura": 0.24,
+        "giro": [
+         10,
+         -4,
+         7
+        ]
+       },
+       {
+        "t": 0.98,
+        "dura": 0.24,
+        "giro": [
+         10,
+         -11,
+         -1
+        ]
+       },
+       {
+        "t": 1.22,
+        "dura": 0.24,
+        "giro": [
+         10,
+         -4,
+         7
+        ]
+       },
+       {
+        "t": 1.46,
+        "dura": 0.24,
+        "giro": [
+         10,
+         -11,
+         -1
+        ]
+       },
+       {
+        "t": 1.7,
+        "dura": 0.24,
+        "giro": [
+         10,
+         -4,
+         7
+        ]
+       },
+       {
+        "t": 1.94,
+        "dura": 0.24,
+        "giro": [
+         10,
+         -11,
+         -1
+        ]
+       },
+       {
+        "t": 2.18,
+        "dura": 0.24,
+        "giro": [
+         10,
+         -4,
+         7
+        ]
+       },
+       {
+        "t": 2.5,
+        "dura": 0.4,
+        "giro": [
+         10,
+         -8,
+         2
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "dialogos": [
+    {
+     "personaje": "narrador",
+     "texto": "[urgent, desperate, hushed] Sacudes a tu abuela. No despierta.",
+     "inicio": 0.0,
+     "sigue": true
+    }
+   ]
+  },
+  {
+   "plano": "libre",
+   "dura": 3.8,
+   "fov": 40,
+   "pulso": 0.004,
+   "desenfoque": 0.016,
+   "claves": [
+    {
+     "t": 0,
+     "pos": [
+      -1.26,
+      0.98,
+      0.82
+     ],
+     "mira": [
+      -1.72,
+      1.13,
+      1.22
+     ],
+     "foco": [
+      -1.72,
+      1.15,
+      1.2
+     ]
+    },
+    {
+     "t": 3.8,
+     "pos": [
+      -1.285,
+      0.985,
+      0.84
+     ],
+     "mira": [
+      -1.72,
+      1.13,
+      1.22
+     ],
+     "foco": [
+      -1.72,
+      1.15,
+      1.2
+     ]
+    }
+   ],
+   "luces": [
+    {
+     "punto": true,
+     "color": "#ffc48c",
+     "fuerza": 0.42,
+     "desde": [
+      -1.02,
+      1.42,
+      0.86
+     ],
+     "con": "velas"
+    }
+   ],
+   "velorio": {
+    "reloj": {
+     "quieto": true,
+     "hora": [
+      3,
+      0,
+      0
+     ]
+    },
+    "llamas": {
+     "inclina": 1
+    }
+   },
+   "grupo": {
+    "pose": "dormida",
+    "quien": [
+     "abuela",
+     "d1",
+     "d2"
+    ],
+    "cerca": [
+     "abuela"
+    ],
+    "actua": {
+     "abuela": {
+      "reza": [
+       [
+        0,
+        99,
+        1
+       ]
+      ],
+      "quieto": 0.9,
+      "cabeza": [
+       {
+        "t": 0,
+        "giro": [
+         32,
+         -8,
+         -3
+        ]
+       }
+      ],
+      "tronco": [
+       {
+        "t": 0,
+        "giro": [
+         8,
+         -4,
+         1
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "dialogos": [
+    {
+     "personaje": "narrador",
+     "texto": "[horrified whisper, slow] Pero sus labios, dormidos, siguen rezando.",
+     "inicio": 0.0,
+     "sigue": true
+    }
+   ]
+  },
+  {
+   "plano": "libre",
+   "dura": 2.7,
+   "fov": 58,
+   "pulso": 0.004,
+   "desenfoque": 0.005,
+   "claves": [
+    {
+     "t": 0,
+     "pos": [
+      0.04,
+      1.99,
+      -2.8
+     ],
+     "mira": [
+      0,
+      1.02,
+      0.35
+     ],
+     "foco": [
+      0,
+      1.2,
+      0
+     ]
+    },
+    {
+     "t": 2.7,
+     "pos": [
+      0.02,
+      1.97,
+      -2.7
+     ],
+     "mira": [
+      0,
+      1.02,
+      0.35
+     ],
+     "foco": [
+      0,
+      1.2,
+      0
+     ]
+    }
+   ],
+   "velorio": {
+    "reloj": {
+     "quieto": true,
+     "hora": [
+      3,
+      0,
+      0
+     ]
+    },
+    "llamas": {
+     "inclina": 1
+    }
+   },
+   "grupo": {
+    "pose": "dormida",
+    "cambios": [
+     {
+      "t": 0.75,
+      "pose": "alzada",
+      "dura": 1.3
+     }
+    ]
+   },
+   "dialogos": [
+    {
+     "personaje": "narrador",
+     "texto": "[slow, rising dread] Entonces todas las cabezas se levantan.",
+     "inicio": 0.0,
+     "sigue": true
+    }
+   ]
+  },
+  {
+   "plano": "libre",
+   "dura": 1.4,
+   "fov": 26,
+   "pulso": 0.004,
+   "desenfoque": 0.016,
+   "claves": [
+    {
+     "t": 0,
+     "pos": [
+      0.44,
+      1.27,
+      -1.24
+     ],
+     "mira": [
+      0.6,
+      1.235,
+      -0.46
+     ],
+     "foco": [
+      0.6,
+      1.26,
+      -0.56
+     ]
+    },
+    {
+     "t": 1.4,
+     "pos": [
+      0.45,
+      1.27,
+      -1.19
+     ],
+     "mira": [
+      0.6,
+      1.235,
+      -0.46
+     ],
+     "foco": [
+      0.6,
+      1.26,
+      -0.56
+     ]
+    }
+   ],
+   "velorio": {
+    "reloj": {
+     "quieto": true,
+     "hora": [
+      3,
+      0,
+      0
+     ]
+    },
+    "llamas": {
+     "inclina": 1
+    }
+   },
+   "grupo": {
+    "pose": "alzada",
+    "quien": [
+     "b1",
+     "c2",
+     "d1"
+    ],
+    "cerca": [
+     "b1"
+    ]
+   },
+   "dialogos": [
+    {
+     "personaje": "narrador",
+     "texto": "[icy whisper, a pause between both sentences] Con los ojos cerrados. Y voltean hacia ti.",
+     "inicio": 0.0,
+     "sigue": true
+    }
+   ]
+  },
+  {
+   "plano": "libre",
+   "dura": 1.8,
+   "fov": 40,
+   "pulso": 0.004,
+   "desenfoque": 0.016,
+   "claves": [
+    {
+     "t": 0,
+     "pos": [
+      -1.14,
+      1.22,
+      1.18
+     ],
+     "mira": [
+      -0.64,
+      1.12,
+      0.36
+     ],
+     "foco": [
+      -0.62,
+      1.15,
+      0.42
+     ]
+    },
+    {
+     "t": 1.8,
+     "pos": [
+      -1.13,
+      1.22,
+      1.16
+     ],
+     "mira": [
+      -0.64,
+      1.12,
+      0.36
+     ],
+     "foco": [
+      -0.62,
+      1.15,
+      0.42
+     ]
+    }
+   ],
+   "luces": [
+    {
+     "punto": true,
+     "color": "#ffbd80",
+     "fuerza": 0.38,
+     "desde": [
+      -1.25,
+      1.62,
+      0.72
+     ],
+     "con": "velas"
+    }
+   ],
+   "velorio": {
+    "reloj": {
+     "quieto": true,
+     "hora": [
+      3,
+      0,
+      0
+     ]
+    },
+    "llamas": {
+     "inclina": 1
+    }
+   },
+   "grupo": {
+    "pose": "alzada",
+    "quien": [
+     "delante",
+     "a1",
+     "a2",
+     "b1",
+     "b2",
+     "c2",
+     "c3"
+    ],
+    "cerca": [
+     "delante"
+    ],
+    "cambios": [
+     {
+      "t": 0.25,
+      "pose": "vuelta",
+      "dura": 1.25
+     }
+    ]
+   }
+  },
+  {
+   "plano": "libre",
+   "dura": 3.2,
+   "fov": 34,
+   "pulso": 0.004,
+   "desenfoque": 0.016,
+   "claves": [
+    {
+     "t": 0,
+     "pos": [
+      0.5,
+      1.46,
+      -1.19
+     ],
+     "mira": [
+      0.46,
+      1.086,
+      -1.822
+     ]
+    },
+    {
+     "t": 3.2,
+     "pos": [
+      0.49,
+      1.42,
+      -1.27
+     ],
+     "mira": [
+      0.46,
+      1.086,
+      -1.822
+     ]
+    }
+   ],
+   "velorio": {
+    "reloj": {
+     "quieto": true,
+     "hora": [
+      3,
+      0,
+      0
+     ]
+    },
+    "llamas": {
+     "inclina": 1
+    },
+    "ventanita": {
+     "vela": [
+      0.33,
+      0.34,
+      0.95
+     ],
+     "vaho": [
+      {
+       "t": 0.2,
+       "v": 0
+      },
+      {
+       "t": 3.0,
+       "v": 1
+      }
+     ]
+    }
+   },
+   "grupo": {
+    "quien": []
+   },
+   "dialogos": [
+    {
+     "personaje": "narrador",
+     "texto": "[low, tense, chilling end] El vidrio del ataúd se empaña. Desde adentro.",
+     "inicio": 0.0,
+     "sigue": true
+    }
+   ]
+  },
+  {
+   "plano": "libre",
+   "dura": 5.7,
+   "fov": 42,
+   "pulso": 0.004,
+   "desenfoque": 0.016,
+   "claves": [
+    {
+     "t": 0,
+     "pos": [
+      1.3,
+      1.72,
+      -0.52
+     ],
+     "mira": [
+      2.45,
+      1.8,
+      -0.62
+     ]
+    },
+    {
+     "t": 2.0,
+     "pos": [
+      1.5,
+      1.76,
+      -0.55
+     ],
+     "mira": [
+      2.45,
+      1.84,
+      -0.62
+     ]
+    },
+    {
+     "t": 5.7,
+     "pos": [
+      2.02,
+      1.96,
+      -0.6
+     ],
+     "mira": [
+      2.48,
+      1.97,
+      -0.62
+     ]
+    }
+   ],
+   "velorio": {
+    "reloj": {
+     "quieto": true,
+     "hora": [
+      3,
+      0,
+      0
+     ],
+     "atras": 1.0
+    }
+   },
+   "grupo": {
+    "quien": []
+   },
+   "dialogos": [
+    {
+     "personaje": "narrador",
+     "texto": "[uneasy, slowly accelerating, ominous end] Y en el reloj de la pared, las manecillas empiezan a girar... hacia atrás.",
+     "inicio": 0.0,
+     "sigue": true
+    }
+   ]
+  },
+  {
+   "plano": "libre",
+   "dura": 12,
+   "fov": 52,
+   "pulso": 0.004,
+   "desenfoque": 0.008,
+   "claves": [
+    {
+     "t": 0,
+     "pos": [
+      -1.16,
+      1.24,
+      1.5
+     ],
+     "mira": [
+      -0.42,
+      1.06,
+      -0.6
+     ],
+     "foco": [
+      -0.62,
+      1.15,
+      0.42
+     ]
+    },
+    {
+     "t": 12,
+     "pos": [
+      -1.14,
+      1.235,
+      1.44
+     ],
+     "mira": [
+      -0.42,
+      1.06,
+      -0.6
+     ],
+     "foco": [
+      -0.62,
+      1.15,
+      0.42
+     ]
+    }
+   ],
+   "luces": [
+    {
+     "punto": true,
+     "color": "#ffbd80",
+     "fuerza": 0.38,
+     "desde": [
+      -1.25,
+      1.62,
+      0.72
+     ],
+     "con": "velas"
+    }
+   ],
+   "velorio": {
+    "reloj": {
+     "quieto": true,
+     "hora": [
+      3,
+      0,
+      0
+     ]
+    },
+    "llamas": {
+     "inclina": 1
+    },
+    "respira": {
+     "alto": 0.008,
+     "periodo": 2.8,
+     "luz": 0.7
+    }
+   },
+   "grupo": {
+    "pose": "vuelta",
+    "cerca": [
+     "delante"
+    ],
+    "menos": [
+     "abuela",
+     "d1",
+     "d2",
+     "e1",
+     "e2"
+    ]
+   },
+   "espacio": {
+    "botones": {
+     "altura": 0.63,
+     "ancho": 900,
+     "letra": 52,
+     "late": 8.5,
+     "lista": [
+      {
+       "t": 1.3,
+       "texto": "Le das el agua",
+       "letra": "A",
+       "color": [
+        "#ff5a4a",
+        "#b3121c"
+       ]
+      },
+      {
+       "t": 4.0,
+       "texto": "Te tapas los oídos y rezas",
+       "letra": "B",
+       "color": [
+        "#4f8dff",
+        "#153fb0"
+       ]
+      }
+     ]
+    }
+   },
+   "dialogos": [
+    {
+     "personaje": "narrador",
+     "texto": "[direct, whispering, tense choice, clear letters] ¿Qué haces? A: le das el agua para que se calle. B: te tapas los oídos y sigues el rosario donde quedó tu abuela. Comenta.",
+     "inicio": 0,
+     "sigue": true
+    }
+   ]
+  },
+  {
+   "plano": "libre",
+   "dura": 1.7,
+   "fov": 52,
+   "pulso": 0.004,
+   "desenfoque": 0.008,
+   "claves": [
+    {
+     "t": 0,
+     "pos": [
+      -1.14,
+      1.235,
+      1.44
+     ],
+     "mira": [
+      -0.42,
+      1.06,
+      -0.6
+     ],
+     "foco": [
+      -0.62,
+      1.15,
+      0.42
+     ]
+    },
+    {
+     "t": 1.7,
+     "pos": [
+      -1.14,
+      1.235,
+      1.44
+     ],
+     "mira": [
+      -0.42,
+      1.06,
+      -0.6
+     ],
+     "foco": [
+      -0.62,
+      1.15,
+      0.42
+     ]
+    }
+   ],
+   "luces": [
+    {
+     "punto": true,
+     "color": "#ffbd80",
+     "fuerza": 0.38,
+     "desde": [
+      -1.25,
+      1.62,
+      0.72
+     ],
+     "con": "velas"
+    }
+   ],
+   "velorio": {
+    "reloj": {
+     "quieto": true,
+     "hora": [
+      3,
+      0,
+      0
+     ]
+    },
+    "llamas": {
+     "inclina": 1
+    },
+    "respira": {
+     "alto": 0.008,
+     "periodo": 2.8,
+     "luz": 0.7
+    },
+    "rebobina": {
+     "inicio": 0.05,
+     "texto": "INTENTO 2",
+     "negro": 1.3
+    }
+   },
+   "grupo": {
+    "pose": "vuelta",
+    "cerca": [
+     "delante"
+    ],
+    "menos": [
+     "abuela",
+     "d1",
+     "d2",
+     "e1",
+     "e2"
+    ]
+   },
+   "silencio": true
+  }
+ ]
+}

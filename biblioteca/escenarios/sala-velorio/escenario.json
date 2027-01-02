@@ -1,0 +1,502 @@
+{
+ "nombre": "Sala del velorio, de noche",
+ "fondo": "#03050b",
+ "vision": [
+  0.04,
+  30
+ ],
+ "cerca": 0.04,
+ "lejos": 30,
+ "reflejo_fino": 256,
+ "sombra": 0.55,
+ "sin_sombra": [
+  "fuera",
+  "techo",
+  "flores"
+ ],
+ "luces": [
+  {
+   "tipo": "cielo",
+   "color": "#a59a9a",
+   "suelo": "#4a2c18",
+   "fuerza": 0.42
+  }
+ ],
+ "ambiente": {
+  "velas": 1,
+  "luna": 1,
+  "borde": 0
+ },
+ "salas": {
+  "sala": {
+   "min": [
+    -2.5,
+    0,
+    -3.0
+   ],
+   "max": [
+    2.5,
+    3.0,
+    3.6
+   ],
+   "centro": [
+    0,
+    1.3,
+    -0.4
+   ]
+  }
+ },
+ "acabado": {
+  "exposicion": 1.35,
+  "brillo": 0.3,
+  "radio": 0.5,
+  "umbral": 1.5,
+  "saturacion": 1.08,
+  "contraste": 1.08,
+  "vineta": 0.4
+ },
+ "velorio": {
+  "llamas": [
+   [
+    -1.24,
+    1.612,
+    -1.42
+   ],
+   [
+    1.24,
+    1.612,
+    -1.42
+   ],
+   [
+    -1.24,
+    1.612,
+    -2.62
+   ],
+   [
+    1.24,
+    1.612,
+    -2.62
+   ]
+  ],
+  "veladoras": [
+   [
+    2.13,
+    0.902,
+    -2.36
+   ],
+   [
+    1.5,
+    0.902,
+    -2.31
+   ]
+  ],
+  "ataud": [
+   0,
+   0,
+   -2.05
+  ],
+  "ventanita": {
+   "esquinas": [
+    [
+     0.26,
+     1.0187,
+     -1.7621
+    ],
+    [
+     0.66,
+     1.0187,
+     -1.7621
+    ],
+    [
+     0.66,
+     1.1552,
+     -1.8566
+    ],
+    [
+     0.26,
+     1.1552,
+     -1.8566
+    ]
+   ]
+  },
+  "junta": [
+   {
+    "pos": [
+     0,
+     0.957,
+     -1.722
+    ],
+    "largo": 1.95
+   },
+   {
+    "pos": [
+     0.998,
+     0.957,
+     -2.05
+    ],
+    "largo": 0.62,
+    "giro": 90
+   },
+   {
+    "pos": [
+     -0.998,
+     0.957,
+     -2.05
+    ],
+    "largo": 0.62,
+    "giro": -90
+   }
+  ],
+  "cuerpo": "compadre",
+  "sube": [
+   "tapa",
+   "ramo_tapa"
+  ],
+  "reloj": {
+   "pos": [
+    2.495,
+    1.78,
+    -0.62
+   ],
+   "giro": -90
+  },
+  "vaso": [
+   1.78,
+   0.803,
+   -2.335
+  ],
+  "tu": [
+   -1.2,
+   1.28,
+   1.35
+  ],
+  "gente": [
+   {
+    "id": "a1",
+    "modelo": "vecina",
+    "silla": [
+     -1.2,
+     -0.55
+    ]
+   },
+   {
+    "id": "a2",
+    "modelo": "comadre",
+    "silla": [
+     -0.62,
+     -0.55
+    ],
+    "talla": 0.97
+   },
+   {
+    "id": "b1",
+    "modelo": "comadre",
+    "silla": [
+     0.62,
+     -0.55
+    ]
+   },
+   {
+    "id": "b2",
+    "modelo": "vecina",
+    "silla": [
+     1.2,
+     -0.55
+    ],
+    "talla": 1.02
+   },
+   {
+    "id": "b3",
+    "modelo": "comadre",
+    "silla": [
+     1.8,
+     -0.55
+    ],
+    "talla": 0.95,
+    "tintes": {
+     "rebozo": [
+      1.5,
+      1.25,
+      1.2
+     ]
+    }
+   },
+   {
+    "id": "c1",
+    "modelo": "compadre",
+    "silla": [
+     -1.8,
+     0.4
+    ]
+   },
+   {
+    "id": "delante",
+    "modelo": "comadre",
+    "silla": [
+     -0.62,
+     0.4
+    ],
+    "tintes": {
+     "rebozo": [
+      1.15,
+      1.15,
+      1.35
+     ]
+    }
+   },
+   {
+    "id": "c2",
+    "modelo": "vecina",
+    "silla": [
+     0.62,
+     0.4
+    ],
+    "tintes": {
+     "pelo": [
+      5,
+      5,
+      5.2
+     ],
+     "rebozo": [
+      1.3,
+      1.3,
+      1.3
+     ]
+    }
+   },
+   {
+    "id": "c3",
+    "modelo": "compadre",
+    "silla": [
+     1.2,
+     0.4
+    ],
+    "talla": 1.03,
+    "tintes": {
+     "pelo": [
+      4,
+      4,
+      4
+     ]
+    }
+   },
+   {
+    "id": "c4",
+    "modelo": "comadre",
+    "silla": [
+     1.8,
+     0.4
+    ],
+    "talla": 1.03
+   },
+   {
+    "id": "abuela",
+    "modelo": "abuela",
+    "silla": [
+     -1.8,
+     1.35
+    ]
+   },
+   {
+    "id": "d1",
+    "modelo": "comadre",
+    "silla": [
+     0.62,
+     1.35
+    ],
+    "talla": 1.03,
+    "tintes": {
+     "rebozo": [
+      0.8,
+      0.8,
+      0.8
+     ]
+    }
+   },
+   {
+    "id": "d2",
+    "modelo": "compadre",
+    "silla": [
+     1.2,
+     1.35
+    ],
+    "tintes": {
+     "pelo": [
+      7,
+      7,
+      7
+     ]
+    }
+   },
+   {
+    "id": "e1",
+    "modelo": "compadre",
+    "silla": [
+     -0.62,
+     2.3
+    ],
+    "talla": 1.02
+   },
+   {
+    "id": "e2",
+    "modelo": "vecina",
+    "silla": [
+     0.62,
+     2.3
+    ],
+    "talla": 0.98
+   }
+  ]
+ },
+ "luz_grupo": [
+  {
+   "punto": true,
+   "color": "#ffb469",
+   "fuerza": 7.5,
+   "desde": [
+    0.25,
+    1.95,
+    -1.25
+   ],
+   "con": "velas",
+   "sombra": true
+  },
+  {
+   "color": "#ffc08a",
+   "fuerza": 0.9,
+   "desde": [
+    -1.5,
+    1.9,
+    -2.6
+   ],
+   "hacia": [
+    0,
+    1.1,
+    0.6
+   ],
+   "con": "velas"
+  },
+  {
+   "color": "#a9bdf0",
+   "fuerza": 0.55,
+   "desde": [
+    -3.6,
+    2.5,
+    1.3
+   ],
+   "hacia": [
+    0.2,
+    1.0,
+    0.7
+   ],
+   "con": "luna"
+  },
+  {
+   "color": "#c9a98c",
+   "fuerza": 0.3,
+   "desde": [
+    0.8,
+    2.9,
+    3.4
+   ],
+   "hacia": [
+    0,
+    1.1,
+    0
+   ],
+   "con": "velas"
+  }
+ ],
+ "origen": "Creado por código: fabricas/escenarios/decorado.py sala-velorio.json",
+ "licencia": "Propio",
+ "modelo": "modelo.glb",
+ "capas": [
+  "velas",
+  "luna",
+  "borde"
+ ],
+ "pases": {
+  "techo": {
+   "velas": "velas-techo.exr",
+   "luna": "luna-techo.exr",
+   "borde": "borde-techo.exr"
+  },
+  "suelo": {
+   "velas": "velas-suelo.exr",
+   "luna": "luna-suelo.exr",
+   "borde": "borde-suelo.exr"
+  },
+  "muros": {
+   "velas": "velas-muros.exr",
+   "luna": "luna-muros.exr",
+   "borde": "borde-muros.exr"
+  },
+  "fuera": {
+   "velas": "velas-fuera.exr",
+   "luna": "luna-fuera.exr",
+   "borde": "borde-fuera.exr"
+  },
+  "ataud": {
+   "velas": "velas-ataud.exr",
+   "luna": "luna-ataud.exr",
+   "borde": "borde-ataud.exr"
+  },
+  "ramo_tapa": {
+   "velas": "velas-ramo_tapa.exr",
+   "luna": "luna-ramo_tapa.exr",
+   "borde": "borde-ramo_tapa.exr"
+  },
+  "tapa": {
+   "velas": "velas-tapa.exr",
+   "luna": "luna-tapa.exr",
+   "borde": "borde-tapa.exr"
+  },
+  "altar": {
+   "velas": "velas-altar.exr",
+   "luna": "luna-altar.exr",
+   "borde": "borde-altar.exr"
+  },
+  "flores": {
+   "velas": "velas-flores.exr",
+   "luna": "luna-flores.exr",
+   "borde": "borde-flores.exr"
+  },
+  "pared_fondo": {
+   "velas": "velas-pared_fondo.exr",
+   "luna": "luna-pared_fondo.exr",
+   "borde": "borde-pared_fondo.exr"
+  },
+  "reloj": {
+   "velas": "velas-reloj.exr",
+   "luna": "luna-reloj.exr",
+   "borde": "borde-reloj.exr"
+  },
+  "sillas": {
+   "velas": "velas-sillas.exr",
+   "luna": "luna-sillas.exr",
+   "borde": "borde-sillas.exr"
+  }
+ },
+ "piezas": {
+  "ramo_tapa": {
+   "mallas": [
+    "ramo_tapa"
+   ],
+   "centro": [
+    0,
+    0,
+    0
+   ]
+  },
+  "tapa": {
+   "mallas": [
+    "tapa"
+   ],
+   "centro": [
+    0,
+    0,
+    0
+   ]
+  }
+ }
+}

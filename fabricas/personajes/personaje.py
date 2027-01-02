@@ -1,6 +1,7 @@
 """Personajes estilizados hechos por código. Diseño propio.
-Uso: python personaje.py <nora|tomas|amparo|leo> <gesto> [--paso cm] salida.png     (hoja de diseño)
-     python personaje.py <nora|tomas|amparo|leo> exportar [--paso cm] carpeta        (modelo animable para el motor; el bueno, con --paso .08)
+Uso: python personaje.py <nora|tomas|amparo|leo|abuela|comadre|vecina|compadre|abuelo> <gesto> [--paso cm] salida.png     (hoja de diseño)
+     python personaje.py <nora|tomas|amparo|leo|abuela|comadre|vecina|compadre|abuelo> exportar [--paso cm] carpeta        (modelo animable para el motor; el bueno, con --paso .08)
+     python personaje.py <nombre> neutro --retrato salida.png                        (fotografía de estudio)
 Centímetros. Origen: centro de la cabeza. X derecha, Y arriba, Z hacia delante."""
 import sys, math
 import numpy as np
@@ -40,6 +41,26 @@ P = {
  'leo': dict(piel=(.64, .37, .265), rubor=(.66, .23, .17), labio=(.47, .175, .14), iris=(.115, .055, .025), pelo=(.020, .014, .012), ropa=(.66, .61, .51), ropa2=(.7, .7, .7),
    ancho=6.65, menton=(0, -7.5, 3.5, 2.35), mandibula=(5.1, 6.0, 5.7), pomulo=2.45, nariz=(.52, .98, 8.75), ala=.60, cuello=2.85, hombro=11.1, ojo=1.86, ceja=.36, labios=.46,
    peinado='flequillo', escote=True, an=.86, alto=167, estira=1.12, grueso=1.06, cadera=89, rodilla=47.5, brazos=(28.5, 25), mano=1.05, dedo=1.04, pantalon=(.050, .052, .060), zapato=(.30, .28, .25), parpado=.20),
+
+ # Velorio: gente de luto. El negro es un gris oscuro para que se distinga en un móvil.
+ 'abuela': dict(piel=(.47, .235, .145), rubor=(.50, .17, .11), labio=(.36, .125, .10), iris=(.085, .042, .022), pelo=(.40, .39, .385), punto=0, ropa=(.024, .021, .028), ropa2=(.5, .5, .5),
+   ancho=6.95, menton=(0, -6.3, 3.3, 2.75), mandibula=(5.75, 5.5, 5.7), pomulo=2.65, nariz=(.66, 1.28, 8.55), ala=.84, cuello=2.9, hombro=10.9, ojo=1.60, ceja=.21, labios=.44,
+   peinado='mono', mono=(0, -1.2, -10.4), mono_r=(3.9, 3.3, 3.0), escote=True, arrugas=.20, surcos=1, pestana=(.05, .03, .025), an=.86, alto=146, estira=.95, grueso=1.22, cadera=79, rodilla=42.5, pantalon=(.03, .03, .036), zapato=(.03, .028, .03), falda=(.022, .019, .026),
+   parpado=.36, rebozo='hombros', tela=((.040, .034, .052), (.19, .17, .20)), pendientes=(.62, .40, .12)),
+ 'comadre': dict(piel=(.42, .205, .125), rubor=(.46, .15, .10), labio=(.34, .11, .09), iris=(.07, .035, .02), pelo=(.17, .165, .165), punto=0, ropa=(.023, .021, .027), ropa2=(.5, .5, .5),
+   ancho=7.05, menton=(0, -6.4, 3.3, 2.9), mandibula=(6.0, 5.6, 5.7), pomulo=2.75, nariz=(.64, 1.22, 8.5), ala=.84, cuello=3.0, hombro=11.2, ojo=1.62, ceja=.25, labios=.52,
+   peinado='mono', mono=(0, -1.5, -9.6), mono_r=(3.2, 2.8, 2.4), escote=True, arrugas=.13, pestana=(.03, .02, .018), an=.90, alto=148, estira=.96, grueso=1.28, cadera=80, rodilla=43, pantalon=(.03, .03, .036), zapato=(.03, .028, .03), falda=(.021, .019, .025),
+   parpado=.32, rebozo='cabeza', tela=((.033, .032, .044), (.15, .15, .18))),
+ 'vecina': dict(piel=(.50, .255, .155), rubor=(.54, .17, .12), labio=(.42, .11, .095), iris=(.08, .04, .02), pelo=(.022, .014, .012), punto=0, ropa=(.026, .022, .030), ropa2=(.5, .5, .5),
+   ancho=6.75, menton=(0, -6.6, 3.3, 2.3), mandibula=(5.2, 5.4, 5.6), pomulo=2.45, nariz=(.50, .96, 8.35), ala=.62, cuello=2.7, hombro=10.5, ojo=1.76, ceja=.26, labios=.60,
+   peinado='mono', mono=(0, -.6, -10.6), mono_r=(3.9, 3.5, 3.2), escote=True, an=.84, alto=154, estira=1.0, grueso=1.08, cadera=84, rodilla=45, pantalon=(.03, .03, .036), zapato=(.03, .028, .03), falda=(.024, .020, .028),
+   parpado=.26, rebozo='hombros', tela=((.036, .028, .042), (.15, .125, .16)), pendientes=(.62, .40, .12)),
+ 'compadre': dict(piel=(.43, .215, .13), rubor=(.48, .15, .10), labio=(.34, .125, .10), iris=(.07, .035, .018), pelo=(.055, .050, .050), ropa=(.025, .025, .032), ropa2=(.52, .50, .46),
+   ancho=7.3, menton=(0, -7.3, 3.4, 3.0), mandibula=(6.1, 6.1, 5.9), pomulo=2.7, nariz=(.72, 1.34, 8.9), ala=.86, cuello=3.5, hombro=13.0, ojo=1.66, ceja=.44, labios=.44,
+   peinado='mono', mono=(0, .5, -6.0), mono_r=(1, 1, 1), punto=0, cierra_cuello=1, chaqueta=True, arrugas=.12, bigote=1, pestana=(.03, .02, .018), an=1.0, alto=163, estira=1.06, grueso=1.24, cadera=87, rodilla=46.5, brazos=(27.5, 24), mano=1.08, dedo=1.14, pantalon=(.040, .040, .050), zapato=(.03, .024, .02), parpado=.34),
+ 'abuelo': dict(piel=(.46, .24, .15), rubor=(.50, .17, .11), labio=(.34, .13, .10), iris=(.07, .035, .018), pelo=(.52, .51, .49), ropa=(.10, .10, .11), ropa2=(.72, .70, .64),
+   ancho=7.25, menton=(0, -7.4, 3.3, 2.7), mandibula=(5.7, 6.1, 5.8), pomulo=2.6, nariz=(.74, 1.40, 9.0), ala=.90, cuello=3.3, hombro=12.6, ojo=1.60, ceja=.42, labios=.42,
+   peinado='calva', punto=0, cierra_cuello=1, chaqueta=True, arrugas=.20, surcos=1, bigote=1.35, sombrero=True, pestana=(.05, .03, .025), an=1.0, alto=163, estira=1.06, grueso=1.16, cadera=87, rodilla=46.5, brazos=(27.5, 24), mano=1.08, dedo=1.14, pantalon=(.05, .05, .06), zapato=(.03, .024, .02), parpado=.36),
 }[QUIEN]
 FINO = QUIEN != 'tomas'                                    # familia de proporciones: la de Nora (fina) o la de Tomás (ancha)
 PEINADO, CHAQUETA = P.get('peinado', 'rizos' if FINO else 'calva'), P.get('chaqueta', not FINO)
@@ -109,6 +130,10 @@ def piel(p):
             for a, b in (((5.25, 1.2), (6.15, 1.75)), ((5.3, .75), (6.25, .8)), ((5.2, .3), (6.05, -.1))): d = quita(d, cap(q, sobre(*a, .05), sobre(*b, .05), .10, .03), .45)
             d = quita(d, curva(q, [sobre(1.75, -1.15, .05), sobre(3.1, -1.65, .05), sobre(4.5, -1.2, .05)], [.05, .10, .05]), .35)
             d = quita(d, curva(q, [sobre(2.75, -4.6, .05), sobre(2.95, -5.6, .05)], [.07, .06]), .3)
+            if P.get('surcos'):
+                d = quita(d, curva(q, [sobre(.55, 2.6, .04), sobre(.62, 3.7, .04)], [.08, .05]), .35)                       # entrecejo
+                d = quita(d, curva(q, [sobre(3.9, -2.6, .05), sobre(4.5, -3.9, .05), sobre(4.5, -5.3, .04)], [.05, .10, .05]), .5)
+                d = une(d, elip(q, sobre(2.9, -.95, -.25), (1.25, .42, .42)), .5)
     return d
 
 # ---- Pelo, cejas y ropa ----
@@ -139,14 +164,14 @@ if PEINADO == 'flequillo':                                                      
             if fi1 - fi0 < .3: continue
             sube = .055 + .035 * rnd.random() + .05 * max(0, q0[2]) / 8; r = .78 + .22 * rnd.random()
             RIZOS.append(([en(fi0 + (fi1 - fi0) * t, te + giro * (fi0 + (fi1 - fi0) * t), sube * math.sin(math.pi * (.12 + .76 * t))) for t in (0, .22, .45, .68, .86, 1)], [r * .6, r * .95, r, r * .85, r * .55, .12]))
-MONO = V(0, 11.3, -5.6)
+MONO, MR = V(*P.get('mono', (0, 11.3, -5.6))), P.get('mono_r', (3.7, 3.2, 3.5))
 def pelo(p):
     y, z = p[..., 1], p[..., 2]; ax = np.abs(p[..., 0])
     if PEINADO == 'mono':                                                                      # recogido tirante hacia un moño alto
         linea = -6.2 + 12.0 * rampa(z, -4.6, 3.0) - .035 * ax**2 * rampa(z, 1, 4) + .35 * np.exp(-(ax / 1.1)**2) * -1; borde = np.minimum(y - linea, 9 + z * 0)
         e = MONO / np.linalg.norm(MONO); u = V(1, 0, 0); w = np.cross(e, u); a = np.arctan2(p @ w, p @ u); surco = np.sin(a * 23 + .8 * np.sin(p @ e * .5)) + .5 * np.sin(a * 51 + 1.3)
         d = craneo(p) - .30 * rampa(borde, -.05, .5) - .75 * rampa(borde, .2, 4.2) + 1.6 * rampa(-borde, 0, .4) + .075 * surco * rampa(borde, 0, 1)
-        q = p - MONO; b = elip(p, MONO, (3.7, 3.2, 3.5)); giro = np.arctan2(q @ w, q @ u); b = b - .17 * np.sin(giro * 2 + (q @ e) * 3.4 + L(q) * .6) - .05 * np.sin(giro * 9 + (q @ e) * 7)
+        q = p - MONO; b = elip(p, MONO, MR); giro = np.arctan2(q @ w, q @ u); b = b - .17 * np.sin(giro * 2 + (q @ e) * 3.4 + L(q) * .6) - .05 * np.sin(giro * 9 + (q @ e) * 7)
         d = une(d, b, .7); g = MONO - e * 2.7; t = p - g; tt = t @ e; d = np.minimum(d, np.sqrt((np.sqrt(np.maximum(L(t)**2 - tt**2, 0)) - 2.75)**2 + tt**2) - .42)
         return np.maximum(d, -(craneo(p) + .9))
     if PEINADO == 'flequillo':
@@ -156,7 +181,7 @@ def pelo(p):
             c = np.mean(pts, 0); m = L(p - c) < np.max(L(np.array(pts) - c)) + 2.2
             if m.any(): x = curva(p[m], pts, r, .3); d[m] = une(d[m], x, .13)
         return np.maximum(d, -(craneo(p) + .9))
-    if FINO:
+    if FINO and PEINADO != 'calva':
         d = np.full(p.shape[:-1], 9.)
         for c, r, e, f in RIZOS:                                                               # cada rizo: bola con espiral marcada
             q = p - c; l = L(q); m = l < r + 1.6
@@ -193,6 +218,31 @@ def ceja_pts(s):
 CEJ = ceja_pts(1)
 def cejas(p):
     q = par(p); c = P['ceja']; d = curva(q, CEJ, [c * k for k in (.8, 1.05, 1.0, .82, .55, .15)], .5); return d + .012 * np.sin(q[..., 0] * 8 - q[..., 1] * 9)
+def bigote(p):
+    q = par(p); k = P['bigote']; d = curva(q, [sobre(.12, -2.95, .22), sobre(1.4, -3.15, .50), sobre(2.75, -3.9, .36), sobre(3.55, -5.0, .22)], [.40 * k, .66 * k, .50 * k, .12], .4)
+    return quita(d + .06 * np.sin(q[..., 0] * 6 + 1.9 * np.sin(p[..., 1] * .9 + q[..., 0] * .5)) + .03 * np.sin(q[..., 0] * 13 + p[..., 1] * 2), labios(p) - .05, .15)
+def sombrero(p):
+    """Sombrero de fieltro de ala media, levantada a los lados, con cinta."""
+    x, y, z = p[..., 0], p[..., 1] - .10 * p[..., 2], p[..., 2] + 1.2; r = np.sqrt((x / 15.2)**2 + (z / 15.8)**2); ala = np.maximum(np.abs(y - 6.5 - .016 * x**2 + .006 * z**2) - .22, (r - 1) * 15)
+    copa = np.maximum(elip(np.stack([x, y - 8.0, z], -1), (0, 0, 0), (8.5, 9.6, 9.6)), -(y - 6.3)); copa = quita(copa, elip(np.stack([x, y - 18.4, z], -1), (0, 0, 0), (2.0, 2.6, 8.0)), 1.6)
+    cinta = np.maximum(elip(np.stack([x, y - 8.0, z], -1), (0, 0, 0), (8.75, 9.85, 9.85)), np.abs(y - 7.9) - 1.0); return np.maximum(np.minimum(une(ala, copa, .9), cinta), -elip(np.stack([x, y - 6.0, z], -1), (0, 0, 0), (7.9, 8.2, 9.0)))
+def color_sombrero(v): y = v[:, 1] - .10 * v[:, 2]; return np.where(((y > 6.95) & (y < 8.95) & (L(np.stack([v[:, 0] / 8.5, (v[:, 2] + 1.2) / 9.6], -1)) < 1.06))[:, None], V(.05, .045, .05), V(.30, .27, .22))
+REB = P.get('rebozo'); RX = P['hombro'] - .4
+def rebozo(p):
+    """Chal de luto: sobre la cabeza o solo en los hombros. Cae por los brazos y cruza por delante."""
+    q = par(p); x, y, z = p[..., 0], p[..., 1], p[..., 2]; hom = V(RX + .3, -19.0, -3.1); g = P.get('grueso', 1)
+    d = une(cap(q, (3.2, -17.6, -3.4), hom, 5.4, 6.1), cap(q, hom, hom + V(.40, -.91, .06) * 27, 6.1, 7.6 + (g - 1) * 2), 2.5); d = une(d, elip(p, (0, -31, -3.4), ((RX + 3.4) * (1 + (g - 1) * .5), 20, 10.6 + (g - 1) * 7)), 4.5)
+    if REB == 'cabeza':
+        a = np.arctan2(x, y - 1.5); c_ = elip(p, (0, 2.3, -1.6), (P['ancho'] + 1.75, 10.1, 10.0)); c_ = une(c_, L(p - V(0, -1.5, -8.0)) - 4.6, 3.0); c_ = une(c_, cap(p, (0, -4, -3.4), (0, -17, -4.0), 8.0, 9.4), 4.0)
+        c_ = c_ + .16 * np.sin(a * 9 + z * .55) * rampa(z, 6, -2) + .10 * np.sin(z * 1.5 + a * 3); d = une(d, c_, 3.2); d = quita(d, elip(p, (0, -.9, 9.6), (6.9, 8.5, 9.6)), .5); d = quita(d, cap(p, (0, -9, 9), (0, -11.5, 8), 3.2, 1.2), .8)
+    else:
+        v = q[..., 0] - np.clip((y + 38) * .30, .1, 11); d = np.where(z > -4.5, quita(d, np.maximum(v, -(z + 4.5)), .8), d); d = np.maximum(d, -(L(np.stack([x, (z + 2.4)], -1)) - 6.2 - .25 * np.maximum(y + 17, 0)))       # abierto en V y separado del cuello
+    t = y + .55 * x + .35 * z; d = d + .15 * np.sin(t * 1.15 + 1.6 * np.sin(x * .28)) * rampa(y, -11, -17) + .20 * np.sin(x * 1.05 + .25 * z + np.sin(y * .16) * 2.2) * rampa(y, -22, -40) + .07 * np.sin(y * 2.3 - x * 1.1 + np.sin(z * .6)) * rampa(y, -11, -17)
+    if REB == 'cabeza': b = (y + 21.5) - .42 * x; d = d - .55 * np.exp(-(np.maximum(np.abs(b) - 2.2, 0) / .8)**2) * rampa(z, -1, 3)                                             # la punta echada sobre el hombro
+    return np.maximum(d, -(y + 46.5 - .010 * x * x + .35 * np.sin(x * .8 + z * .5)))
+def color_rebozo(v):
+    """Tejido de rebozo: fondo oscuro con rayas finas y motas claras."""
+    a, b = V(*P['tela'][0]), V(*P['tela'][1]); u = v[:, 0] * .8 + v[:, 2] * .55; w = v[:, 1]; r = np.exp(-(((u * 1.25) % 1 - .5) / .15)**2) * (.25 + .75 * (np.sin(w * 7.5 + np.floor(u * 1.25) * 2.1) > .1)) * np.where(np.floor(u * 1.25) % 4 == 0, 1, .42); return a + (b - a) * (r * .62)[:, None]
 AN = P.get('an', .82 if FINO else 1)
 def ropa(p):
     q = par(p); h = P['hombro']; d = une(elip(p, (0, -27, -3), (h * .86, 13.5, 8.2)), cap(q, (4, -15.8, -3), (h, -18.8, -3.2), 3.3 * AN, 4.3 * AN), 3.2)
@@ -209,6 +259,8 @@ def cuello_redondo(p, d):
     e = np.stack([p[..., 0], (p[..., 2] + 2.5) * 1.05], -1); d = np.maximum(d, -np.maximum(L(e) - 4.7, -(p[..., 1] + 19)))
     t = np.sqrt((L(e) - 5.05)**2 + ((p[..., 1] + 13.8 + .30 * (p[..., 2] + 2.5)) * .8)**2) - .85; a = np.arctan2(p[..., 0], p[..., 2] + 2.5); return une(d, t - .06 * np.cos(a * 40), .3)
 def camisa(p):
+    d = camisa_(p); return une(d, cap(p, (0, -14.2, -2.7), (0, -18, -3), 4.3, 5.4), .6) if P.get('cierra_cuello') else d
+def camisa_(p):
     d = une(elip(p, (0, -27, -3), (P['hombro'] * (.82 if not FINO else .80), 13.0, 7.7 if not FINO else 7.3)), cap(par(p), (3, -15.6, -3), (9 if not FINO else 6.5, -17.5, -3), 3.0 if not FINO else 2.4, 3.4 if not FINO else 2.5), 3)
     if FINO: t = np.sqrt((L(np.stack([p[..., 0], (p[..., 2] + 2.4) * 1.04], -1)) - 3.75)**2 + ((p[..., 1] + 13.0 + .24 * (p[..., 2] + 2.4)) * .42)**2) - .42; return une(d, t, .8)
     t = np.sqrt((L(np.stack([p[..., 0], (p[..., 2] + 2.4) * 1.04], -1)) - 4.7)**2 + ((p[..., 1] + 13.4 + .20 * (p[..., 2] + 2.4)) * .5)**2) - .95; return une(d, t, .7)
@@ -240,12 +292,13 @@ def color_piel(v):
     if G['abre'] >= .05: den = S(1 - (hueco(v) - .03) / .12) * S(v[:, 2] > 1); col += (V(.09, .012, .012) - col) * den
     pes = S(1 - np.abs(np.arctan2(q[:, 1] - OY, np.maximum(q[:, 2] - OZ, .01)) - (.72 - G['parpado'] * 1.05 - .30 * ((q[:, 0] - OX) / OR)**2 + .06 * (q[:, 0] - OX) / OR)) / .10) * S((L(q - V(OX, OY, OZ)) < OR + .42) * 1.); col += (np.array(P.get('pestana', np.array(P['pelo']) * .6)) - col) * pes * (.95 if FINO else .45)
     return col
+EXTRA = ([('rebozo', rebozo, (-30, -49, -19), (30, 15, 17), color_rebozo, .95, PASO * 1.5)] if REB else []) + ([('bigote', bigote, (-6, -8, 4), (6, 0, 12), P['pelo'], .6, PASO * .8)] if 'bigote' in P else []) + ([('sombrero', sombrero, (-17, 3, -19), (17, 20, 16), color_sombrero, .9, PASO * 1.2)] if P.get('sombrero') else [])
 if GESTO == 'exportar': exec(compile(open(__file__.replace('personaje.py', 'animable.py')).read(), 'animable.py', 'exec')); sys.exit()
 v, c = malla(piel, (-10.5, -16, -11), (10.5, 12.5, 12), PASO); n = normales(piel, v); col = color_piel(v)
 objeto('piel', v, c, n, col, .46, .22)
-for n_, f, lo, hi, co, rug, paso in ([('pelo', pelo, (-13, -9, -14), (13, 16, 11), P['pelo'], .42, PASO * 1.1)] + ([('barba', barba, (-9.8, -14.5, -5), (9.8, 5, 11), P['pelo'], .6, PASO)] if BARBA else [])
-    + [('cejas', cejas, (-6, 1, 3), (6, 7, 9.5), np.array(P['pelo']) * (.75 if QUIEN == 'tomas' else 1), .6, PASO * .7), ('ropa', ropa, (-24, -32, -14), (24, -8, 9), P['ropa'], .9, PASO * 1.8)] + ([('camisa', camisa, (-14, -32, -11), (14, -8, 7), P['ropa2'], .85, PASO * 1.6)] if CHAQUETA else [])):
-    v, c = malla(f, lo, hi, paso); objeto(n_, v, c, normales(f, v), np.array(co), rug, velo=.4 if n_ in ('ropa', 'camisa') else 0)
+for n_, f, lo, hi, co, rug, paso in ([('pelo', pelo, (-13, -9, -16), (13, 16, 11), P['pelo'], .42, PASO * 1.1)] + ([('barba', barba, (-9.8, -14.5, -5), (9.8, 5, 11), P['pelo'], .6, PASO)] if BARBA else [])
+    + [('cejas', cejas, (-6, 1, 3), (6, 7, 9.5), np.array(P['pelo']) * (.75 if QUIEN == 'tomas' else 1), .6, PASO * .7), ('ropa', ropa, (-24, -32, -14), (24, -8, 9), P['ropa'], .9, PASO * 1.8)] + ([('camisa', camisa, (-14, -32, -11), (14, -8, 7), P['ropa2'], .85, PASO * 1.6)] if CHAQUETA else []) + EXTRA):
+    v, c = malla(f, lo, hi, paso); objeto(n_, v, c, normales(f, v), co(v) if callable(co) else np.array(co), rug, velo=.4 if n_ in ('ropa', 'camisa') else 0)
 for s in (-1, 1):                                                                                   # ojos: esfera con el polo hacia delante, así el iris sale redondo
     a = np.r_[np.linspace(0, .9, 46), np.linspace(.95, math.pi, 30)]; b = np.linspace(0, 2 * math.pi, 65)[:-1]; A, B = np.meshgrid(a, b, indexing='ij'); u = np.stack([np.sin(A) * np.cos(B), np.sin(A) * np.sin(B), np.cos(A)], -1).reshape(-1, 3)
     gx, gy = G['mira']; giro = np.array([[math.cos(gx), 0, math.sin(gx)], [0, 1, 0], [-math.sin(gx), 0, math.cos(gx)]]); w = u @ giro.T; w[:, 1] += gy * w[:, 2]
@@ -266,5 +319,8 @@ luz((-45, -60, 45), 62000, (.80, .88, 1), 26); luz((60, 10, -5), 60000, (1, .52,
 w = bpy.data.worlds.new('w'); Sc.world = w; w.use_nodes = True; w.node_tree.nodes['Background'].inputs[0].default_value = (.035, .05, .10, 1)
 Sc.render.engine = 'CYCLES'; Sc.cycles.samples = 40; Sc.cycles.use_denoising = True; Sc.cycles.max_bounces = 4; Sc.view_settings.view_transform = 'AgX'; Sc.view_settings.look = 'AgX - Medium High Contrast'; Sc.render.resolution_x, Sc.render.resolution_y = 600, 720
 cam = bpy.data.cameras.new('c'); cam.lens = 85; o = bpy.data.objects.new('c', cam); Sc.collection.objects.link(o); Sc.camera = o
+if '--retrato' in sys.argv:                                                                          # fotografía de estudio antigua: frontal, fondo liso; el virado se hace aparte
+    Sc.render.resolution_x, Sc.render.resolution_y = 800, 1000; Sc.cycles.samples = 64; w.node_tree.nodes['Background'].inputs[0].default_value = (.20, .20, .20, 1); o.location = (-14, -128, 2); cam.lens = 78
+    o.rotation_euler = (Vector((0, 0, -4.5)) - o.location).to_track_quat('-Z', 'Y').to_euler(); Sc.render.filepath = SAL; bpy.ops.render.render(write_still=True); sys.exit()
 for i, l in enumerate([(0, -98, 1), (-62, -76, 3)] if GESTO == 'neutro' else [(26, -94, 1)]):
     o.location = l; o.rotation_euler = (Vector((0, 0, -4.5)) - o.location).to_track_quat('-Z', 'Y').to_euler(); Sc.render.filepath = SAL.replace('.png', f'-{i}.png'); bpy.ops.render.render(write_still=True)

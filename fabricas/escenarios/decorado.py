@@ -263,14 +263,22 @@ def arbol_navidad(q, d):
     q.bola(0, h + .03, 0, .06, M('#ffd76a', .3, e=4, capa=d.get('capa', 'lampara')))
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'piezas_espacio.py')).read())
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'piezas_ciudad.py')).read())
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'piezas_velorio.py')).read())
 CATALOGO = {k: v for k, v in globals().items() if k in ('habitacion', 'encimera', 'nevera', 'mesa_redonda', 'silla', 'estante', 'lampara_colgante', 'cuadro', 'reloj', 'planta', 'taza', 'plato', 'cafetera', 'frutero', 'caja_rosa', 'sofa', 'alfombra', 'lampara_pie', 'donut', 'migas', 'paloma', 'exterior', 'caja_simple', 'barra', 'taburete', 'espresso', 'paquete', 'granos', 'azulejos', 'pizarra', 'rotulo', 'ciudad', 'guirnalda', 'tendedero', 'jardinera', 'reloj_digital', 'mesa_mantel', 'servicio', 'cazuela', 'pan', 'aparador', 'vela', 'foto', 'cortinas', 'friso', 'alfombra_recta', 'arbol_navidad') + NUEVAS}
 for d in D['piezas']:
     if d['pieza'] not in CATALOGO: raise SystemExit(f"No existe la pieza {d['pieza']}. Hay: {', '.join(sorted(CATALOGO))}")
-    g = d.get('suelta') or d.get('grupo', 'muebles'); q = Pz(d, g); CATALOGO[d['pieza']](q, d)
+    g = d.get('suelta') or d.get('grupo', 'muebles')
+    if 'copias' in d:   # la misma pieza en varios sitios: se fabrica una vez. copias: [[x, y, z, giro], ...]
+        antes = set(GR); CATALOGO[d['pieza']](Pz({**d, 'pos': [0, 0, 0], 'giro': 0}, g), d); bpy.context.view_layer.update(); molde = [o for o in GR if o not in antes]
+        for x, y, z, a in d['copias']: copiar(molde, (x, y, z), a, g)
+        for o in molde: GR.pop(o); bpy.data.objects.remove(o)
+        continue
+    q = Pz(d, g); CATALOGO[d['pieza']](q, d)
     if d['pieza'] in ('exterior', 'ciudad'):   # el paisaje pintado no tapa el sol
         for o in GR:
             if GR[o] == g: o.visible_shadow = False
     if d.get('suelta'): PIEZAS[g] = dict(mallas=[g], centro=[0, 0, 0], **({'oculta': True} if d.get('oculta') else {}))
+suelta_petalos()
 C3 = lambda p: (p[0], -p[2], p[1])
 for l in D['luces']:
     k = dict(angle=R(l.get('suave', 1.5))) if l['tipo'] == 'SUN' else dict(shape='RECTANGLE', size=l['ancho'], size_y=l['alto']); o = luz(l['tipo'], 'l', C3(l['pos']), l['fuerza'], col(l['color']), C3(l['hacia']), **k); LUC.setdefault(l['capa'], []).append(o)

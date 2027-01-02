@@ -1,0 +1,358 @@
+{
+ "nombre": "Vecina",
+ "origen": "Creado por código: fabricas/personajes/personaje.py",
+ "licencia": "Propio",
+ "modelo": "modelo.bin",
+ "ojos": [
+  [
+   -0.0315,
+   0.009000000000000001,
+   0.0535
+  ],
+  [
+   0.0315,
+   0.009000000000000001,
+   0.0535
+  ]
+ ],
+ "cuello": [
+  0,
+  -0.085,
+  -0.02
+ ],
+ "reposo": {
+  "parpado": 0.26
+ },
+ "altura": 1.54,
+ "tobillo": 0.085,
+ "huesos": {
+  "orden": [
+   "columna",
+   "cuello",
+   "brazoI",
+   "codoI",
+   "munecaI",
+   "brazoD",
+   "codoD",
+   "munecaD",
+   "cadera",
+   "musloI",
+   "rodillaI",
+   "pieI",
+   "musloD",
+   "rodillaD",
+   "pieD"
+  ],
+  "cuello": [
+   0,
+   -0.085,
+   -0.02
+  ],
+  "columna": [
+   0,
+   -0.66,
+   -0.03
+  ],
+  "cadera": [
+   0,
+   -0.7,
+   -0.026000000000000002
+  ],
+  "hombro": [
+   0.10099999999999999,
+   -0.18899999999999997,
+   -0.031
+  ],
+  "abre": 0.6,
+  "brazo": [
+   0.255,
+   0.225
+  ],
+  "muslo": [
+   0.055999999999999994,
+   0,
+   0
+  ],
+  "pierna": [
+   0.39,
+   0.365
+  ]
+ },
+ "partes": [
+  {
+   "nombre": "piel",
+   "n": 151757,
+   "i": 905850,
+   "hueso": "cuello",
+   "rug": 0.48,
+   "piel": 1,
+   "pos": 3199956,
+   "nor": 5021040,
+   "col": 5476312,
+   "ind": 5931584,
+   "defs": [
+    {
+     "nombre": "mandibula",
+     "escala": 6.784928458366479e-07,
+     "pos": 9554984,
+     "nor": 10465528
+    },
+    {
+     "nombre": "cerrar",
+     "escala": 1.1793557441452676e-07,
+     "pos": 10920800,
+     "nor": 11831344
+    },
+    {
+     "nombre": "redondo",
+     "escala": 2.3345678399444437e-07,
+     "pos": 12286616,
+     "nor": 13197160
+    },
+    {
+     "nombre": "ancho",
+     "escala": 9.727365999768506e-08,
+     "pos": 13652432,
+     "nor": 14562976
+    },
+    {
+     "nombre": "sonrisa",
+     "escala": 2.0028442929049012e-07,
+     "pos": 15018248,
+     "nor": 15928792
+    },
+    {
+     "nombre": "parpado50",
+     "escala": 2.637269579015043e-07,
+     "pos": 16384064,
+     "nor": 17294608
+    },
+    {
+     "nombre": "parpado100",
+     "escala": 5.39086116777246e-07,
+     "pos": 17749880,
+     "nor": 18660424
+    },
+    {
+     "nombre": "cejas",
+     "escala": 2.3437500000000014e-07,
+     "pos": 19115696,
+     "nor": 20026240
+    },
+    {
+     "nombre": "pena",
+     "escala": 3.1250000000000013e-07,
+     "pos": 20481512,
+     "nor": 21392056
+    }
+   ]
+  },
+  {
+   "nombre": "pelo",
+   "n": 42000,
+   "i": 251988,
+   "hueso": "cabeza",
+   "rug": 0.6,
+   "pos": 21847328,
+   "nor": 22351328,
+   "col": 22477328,
+   "ind": 22603328,
+   "defs": []
+  },
+  {
+   "nombre": "cejas",
+   "n": 2284,
+   "i": 13680,
+   "hueso": "cabeza",
+   "rug": 0.6,
+   "pos": 23611280,
+   "nor": 23638688,
+   "col": 23645540,
+   "ind": 23652392,
+   "defs": [
+    {
+     "nombre": "cejas",
+     "escala": 2.320149715350947e-07,
+     "pos": 23707112,
+     "nor": 23720816
+    },
+    {
+     "nombre": "pena",
+     "escala": 2.9626213447863703e-07,
+     "pos": 23727668,
+     "nor": 23741372
+    }
+   ]
+  },
+  {
+   "nombre": "ropa",
+   "n": 45998,
+   "i": 276012,
+   "hueso": "piel",
+   "rug": 0.92,
+   "velo": 0.1,
+   "punto": 0,
+   "pos": 23748224,
+   "nor": 24300200,
+   "col": 24438196,
+   "ind": 24576192,
+   "defs": [],
+   "hue": 25680240,
+   "pes": 25864232
+  },
+  {
+   "nombre": "pantalon",
+   "n": 16001,
+   "i": 95994,
+   "hueso": "piel",
+   "rug": 0.9,
+   "velo": 0.06,
+   "pos": 26048224,
+   "nor": 26240236,
+   "col": 26288240,
+   "ind": 26336244,
+   "defs": [],
+   "hue": 26720220,
+   "pes": 26784224
+  },
+  {
+   "nombre": "zapato",
+   "n": 8998,
+   "i": 54000,
+   "hueso": "pie",
+   "rug": 0.35,
+   "barniz": 0.4,
+   "velo": 0,
+   "pos": 26848228,
+   "nor": 26956204,
+   "col": 26983200,
+   "ind": 27010196,
+   "defs": []
+  },
+  {
+   "nombre": "rebozo",
+   "n": 63999,
+   "i": 383994,
+   "hueso": "piel",
+   "rug": 0.95,
+   "velo": 0.16,
+   "pos": 0,
+   "nor": 767988,
+   "col": 959988,
+   "ind": 1151988,
+   "defs": [],
+   "hue": 2687964,
+   "pes": 2943960
+  },
+  {
+   "nombre": "pendientes",
+   "n": 2040,
+   "i": 12240,
+   "hueso": "cabeza",
+   "rug": 0.2,
+   "barniz": 1,
+   "pos": 27226196,
+   "nor": 27250676,
+   "col": 27256796,
+   "ind": 27262916,
+   "defs": []
+  },
+  {
+   "nombre": "mano-relajada",
+   "n": 14000,
+   "i": 83988,
+   "hueso": "muneca",
+   "rug": 0.5,
+   "piel": 1,
+   "pos": 27311876,
+   "nor": 27479876,
+   "col": 27521876,
+   "ind": 27563876,
+   "defs": []
+  },
+  {
+   "nombre": "mano-abierta",
+   "n": 14000,
+   "i": 83988,
+   "hueso": "muneca",
+   "rug": 0.5,
+   "piel": 1,
+   "pos": 27899828,
+   "nor": 28067828,
+   "col": 28109828,
+   "ind": 28151828,
+   "defs": []
+  },
+  {
+   "nombre": "mano-agarra",
+   "n": 14000,
+   "i": 84000,
+   "hueso": "muneca",
+   "rug": 0.5,
+   "piel": 1,
+   "pos": 28487780,
+   "nor": 28655780,
+   "col": 28697780,
+   "ind": 28739780,
+   "defs": []
+  },
+  {
+   "nombre": "manta",
+   "n": 18002,
+   "i": 107988,
+   "hueso": "cadera",
+   "rug": 0.95,
+   "velo": 0.1,
+   "punto": 0,
+   "pos": 29075780,
+   "nor": 29291804,
+   "col": 29345812,
+   "ind": 29399820,
+   "defs": []
+  },
+  {
+   "nombre": "dientes",
+   "n": 2274,
+   "i": 13464,
+   "hueso": "cabeza",
+   "rug": 0.25,
+   "pos": 29831772,
+   "nor": 29859060,
+   "col": 29865884,
+   "ind": 29872708,
+   "defs": []
+  },
+  {
+   "nombre": "lengua",
+   "n": 1500,
+   "i": 8988,
+   "hueso": "cabeza",
+   "rug": 0.35,
+   "pos": 29926564,
+   "nor": 29944564,
+   "col": 29949064,
+   "ind": 29953564,
+   "defs": [
+    {
+     "nombre": "mandibula",
+     "escala": 5.091384832481432e-07,
+     "pos": 29989516,
+     "nor": 29998516
+    }
+   ]
+  },
+  {
+   "nombre": "ojo",
+   "n": 4864,
+   "i": 28800,
+   "hueso": "ojo",
+   "rug": 0.06,
+   "barniz": 1,
+   "pos": 30003016,
+   "nor": 30061384,
+   "col": 30075976,
+   "ind": 30090568,
+   "defs": []
+  }
+ ]
+}

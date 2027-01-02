@@ -684,6 +684,21 @@
      "ciudad": {
       "type": "object",
       "description": "Escenario ciudad (motor/ciudad.js): luz, cambios (olas de ventanas), especiales, siluetas, calcas, farolas, tren, estacion, charcos"
+     },
+     "velorio": {
+      "type": "object",
+      "description": "Escenario velorio (motor/velorio.js): llamas { inclina, fuerza }, vaso { fino, tiembla }, reloj { hora, para, atras, quieto }, respira { alto, periodo, luz }, ventanita { vela, toques, vaho, reflejo }, rebobina { inicio, texto, negro }"
+     },
+     "grupo": {
+      "type": "object",
+      "description": "Gente sentada (motor/reunion.mjs): quien, menos, cerca (con todo el detalle), pose (atenta, reza, quieta, dormida, alzada, vuelta), cambios [{ t, pose, quien, dura }], actua { id: {...} }, tu { ... }, hacia"
+     },
+     "espejos": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "Espejos del escenario que se dibujan; [] ninguno"
      }
     }
    }

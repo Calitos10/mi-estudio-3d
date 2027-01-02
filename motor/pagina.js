@@ -8,6 +8,7 @@ import { crearCapas, crearEspejo, crearMarcador } from './capas.js';
 import { crearCielo, crearFotones, crearPrisma } from './luz.js';
 import { crearOrbita, posarEstadio } from './orbita.js';
 import { crearCiudad } from './ciudad.js';
+import { crearVelorio } from './velorio.js';
 import { animarConjuntos, crearBarras, crearBotones, crearCalcas, crearConjuntos, crearFuego, crearNubes, crearUniverso } from './espacio.js';
 import { crearAcabado, crearFijo, crearHumo, crearPantalla, crearPolvo, crearReflejo, entorno } from './cine.js';
 const suave = x => { x = Math.min(1, Math.max(0, x)); return x * x * x * (x * (6 * x - 15) + 10); };
@@ -54,6 +55,7 @@ window.preparar = async ({ plano: p, escenario: e, objetos = {}, actores = {}, t
   fases = Array.from({ length: 6 }, () => azar() * Math.PI * 2);
   if (!cine) return;
   if (e.vivo) { cine.mundo = await (e.vivo === 'ciudad' ? crearCiudad(r, s, e, p, azar, { objetos, actores, semilla }) : crearOrbita(r, s, e, p, azar)); s.environmentIntensity = e.reflejo ?? .75; if (p.espacio?.fundido) cine.fundido = crearFundido(p.espacio.fundido, w, h); } else await montarEspacio(e, p, objetos, azar, w, h);
+  if (e.velorio) { if (p.velorio?.rebobina) await document.fonts.load('800 40px Figtree'); cine.velorio = await crearVelorio({ r, s, e, p, cine, piezas, azar, w, h }); }
   s.add(c); cine.lente = p.camara.desenfoque ? { fuerza: p.camara.desenfoque, foco: 1, luces: !!p.espacio, cieloNitido: !!e.vivo } : null; cine.acabado = crearAcabado(r, s, c, { ...e.acabado, ...p.acabado }, w, h, cine.lente);
   cine.humos = (e.humos ?? []).map(crearHumo); cine.humos.forEach(h => s.add(h.o));
   cine.extras = [e.cielo && crearCielo(e.cielo, cine.uni.niveles), e.prisma && crearPrisma(e.prisma, p.rayos), p.fotones && crearFotones(p.fotones, azar)].filter(Boolean); cine.extras.forEach(x => s.add(x.o)); cine.sueltos = cine.extras.slice(e.cielo ? 1 : 0).map(x => x.o);
@@ -83,7 +85,7 @@ window.dibujar = t => {
   for (const a of plano.acciones ?? []) { const q = piezas[a.pieza]; if (a.tipo === 'ocultar' || a.tipo === 'mostrar') { if (t >= a.inicio) q.g.visible = a.tipo === 'mostrar'; continue; } if (a.tipo === 'deslizar') { q.g.position.addScaledVector(v(a.mueve), suave((t - a.inicio) / (a.fin - a.inicio))); continue; } q.g.quaternion.multiply(new T.Quaternion().setFromAxisAngle(q.eje, a.grados * Math.PI / 180 * suave((t - a.inicio) / (a.fin - a.inicio)))); }
   if (!cine) return r.render(s, c);
   animarCine(t); if (cine.capas) capasListas(); else cine.reflejo?.dibujar(c);
-  cine.acabado(t);
+  cine.acabado(t); cine.velorio?.tras?.(t);
 };
 
 // ---- Escenarios con dos luces fijas (luna y rendija), objetos en mano y acabado de cine ----
@@ -140,7 +142,7 @@ window.medir = () => {
     const tapa = pts.filter(p => { const d = p.distanceTo(ojo), u = p.clone().sub(ojo).normalize(); if (corta(p, d - .14) != null) return true; return cab.some((q, j) => { if (j === i) return false; const k = q.clone().sub(ojo).dot(u); if (k < .05 || k > d - .2) return false; const e = ojo.clone().addScaledVector(u, k); return e.distanceTo(q) < .13 || (e.y < q.y - .12 && Math.hypot(e.x - q.x, e.z - q.z) < .2); }); }).length / pts.length;
     const n = C.clone().project(c), h = R / D / Math.tan(c.fov * Math.PI / 360), an = h / c.aspect, den = (z, q) => Math.max(0, Math.min(1, z + q) - Math.max(-1, z - q)) / (2 * q), dentro = n.z < 1 && n.z > -1 ? den(n.x, an) * den(n.y, h) : 0;
     let luz = 0; if (dentro > .3) { const g = Math.max(2, h * H * .35 | 0), px = x.getImageData(Math.max(0, Math.min(W - g, (n.x + 1) / 2 * W - g / 2)) | 0, Math.max(0, Math.min(H - g, (1 - n.y) / 2 * H - g * .3)) | 0, g, g).data; for (let k = 0; k < px.length; k += 4) luz += (px[k] * .3 + px[k + 1] * .59 + px[k + 2] * .11) / 255; luz /= px.length / 4; }
-    const cara = a.cabeza.getWorldDirection(new T.Vector3()).dot(ojo.clone().sub(C).normalize()); return { personaje: plano.actores[i].personaje, centro: C.toArray(), cara, dentro, tapado: tapa, luz, tam: h, arriba: (1 - n.y - h) / 2 };
+    const cara = a.cabeza.getWorldDirection(new T.Vector3()).dot(ojo.clone().sub(C).normalize()); return { personaje: plano.actores[i].personaje, centro: C.toArray(), manos: ['munecaI', 'munecaD'].map(n => a.huesos[n].getWorldPosition(new T.Vector3()).toArray()), cara, dentro, tapado: tapa, luz, tam: h, arriba: (1 - n.y - h) / 2 };
   }) };
 };
 // Una luz que cambia de nivel, de golpe, poco a poco o fallando.
@@ -197,15 +199,16 @@ function animarCapas(t) {
   u.luzSala.value.set(0); for (const [k, q] of [['frio', '#c2d6ff'], ['rojo', '#ff2212']]) if (u.niveles[k]) u.luzSala.value.add(new T.Color(q).multiply(u.tintes[k].value).multiplyScalar(u.niveles[k].value));
   if (cine.conjuntos) animarConjuntos(cine.conjuntos, plano.espacio ?? {}, t, c, false, cine.semilla); for (const x of cine.espacio ?? []) x.animar(t, x.dato ?? c, plano.espacio);
   if (cine.marcador) { let p = plano.planta ?? ''; for (const x of x0) if (x.tipo === 'planta' && t >= x.inicio) p = x.valor; cine.marcador.poner(p, x0.some(x => x.tipo === 'planta' && t < x.inicio)); }
+  cine.velorio?.animar(t, c);
 }
 // Antes de cada fotograma: sombras una sola vez, y reflejos sin los adornos que no se ven en ellos.
 function capasListas() {
   const u = cine.capas, tono = r.toneMapping, quita = (l, f) => { const a = l.map(o => o.visible); l.forEach(o => { o.visible = false; }); f(); l.forEach((o, i) => { o.visible = a[i]; }); };
   r.toneMapping = T.NoToneMapping; r.shadowMap.needsUpdate = true; u.espejando.value = 1;
-  const id = Object.values(u.niveles).map(n => Math.round(n.value * 25)).join() + (plano.acciones ?? []).map(() => Object.values(piezas).map(q => [q.g.visible, ...q.g.position.toArray().map(x => x.toFixed(2))])).join();
+  const id = (cine.velorio ? cine.idNivel : Object.values(u.niveles).map(n => Math.round(n.value * 25)).join()) + (plano.acciones ?? []).map(() => Object.values(piezas).map(q => [q.g.visible, ...q.g.position.toArray().map(x => x.toFixed(2))])).join();
   if (cine.id !== id) { // el brillo del metal y de la piel sigue a las luces que hay encendidas
     cine.id = id; u.cubo.value = cine.nada.texture; if (cine.conjuntos) { animarConjuntos(cine.conjuntos, plano.espacio ?? {}, 0, cine.ojo.children[0], true, cine.semilla); cine.conjuntos.solo.forEach(o => { o.visible = true; }); }
-    quita([...(cine.conjuntos?.tapa ?? []), ...(cine.adornos ?? []), ...cine.sombras, ...cine.gente.map(a => a.raiz), ...cine.puestos.map(q => q.grupo), ...(cine.polvo ? [cine.polvo.o] : []), ...(cine.humos ?? []).map(h => h.o), ...(cine.sueltos ?? [])], () => cine.ojo.update(r, s)); u.cubo.value = cine.cubo.texture; if (cine.conjuntos) { cine.conjuntos.solo.forEach(o => { o.visible = false; }); animarConjuntos(cine.conjuntos, plano.espacio ?? {}, cine.t, c, false, cine.semilla); } r.shadowMap.needsUpdate = true; // la captura de reflejos, sin gente, había gastado las sombras de este fotograma
+    quita([...(cine.conjuntos?.tapa ?? []), ...(cine.adornos ?? []), ...cine.sombras, ...cine.gente.map(a => a.raiz), ...cine.puestos.map(q => q.grupo), ...(cine.polvo ? [cine.polvo.o] : []), ...(cine.humos ?? []).map(h => h.o), ...(cine.sueltos ?? []), ...(cine.velorio?.fuera ?? [])], () => cine.ojo.update(r, s)); u.cubo.value = cine.cubo.texture; if (cine.conjuntos) { cine.conjuntos.solo.forEach(o => { o.visible = false; }); animarConjuntos(cine.conjuntos, plano.espacio ?? {}, cine.t, c, false, cine.semilla); } r.shadowMap.needsUpdate = true; // la captura de reflejos, sin gente, había gastado las sombras de este fotograma
     cine.ent?.dispose(); cine.ent = cine.pmrem.fromCubemap(cine.cubo.texture); s.environment = cine.ent.texture; s.environmentIntensity = 1;
   }
   for (const x of Object.values(cine.espejos)) quita([...cine.sombras, ...(x.q.mallas ?? []).map(n => cine.mallas[n]), ...(cine.conjuntos?.repetidos ?? []).flatMap(q => [...(q.q.espejo?.obj === x ? q.grupos.filter(g => g.k === q.q.espejo.malla).flatMap(g => [g.cerca.x, g.lejos?.x]) : []), q.vidrio?.x]).filter(Boolean), ...cine.gente.filter((a, i) => plano.actores[i].sin_reflejo).map(a => a.raiz)], () => x.dibujar(c));

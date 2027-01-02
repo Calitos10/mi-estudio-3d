@@ -26,7 +26,7 @@ export function validar(p) {
         else if (!quitarEtiquetas(d.texto)) e.push(`${q.id}: un diálogo solo tiene etiquetas, sin texto.`);
         else if (!d.texto.trim().startsWith('[')) e.push(`${q.id}: falta la interpretación al principio de "${d.texto}" (por ejemplo "[low voice, serious warning] ...").`);
       }
-      for (const a of q.actores ?? []) if (!p.personajes[a.personaje]?.modelo) e.push(`${q.id}: "${a.personaje}" sale en pantalla pero no tiene "modelo".`);
+      for (const a of q.actores ?? []) if (!a.modelo && !p.personajes[a.personaje]?.modelo) e.push(`${q.id}: "${a.personaje}" sale en pantalla pero no tiene "modelo".`);
       for (const o of q.objetos ?? []) if (o.claves.some((k, i) => i && k.t <= o.claves[i - 1].t)) e.push(`${q.id}: las posiciones de "${o.objeto}" no van en orden de tiempo.`);
       for (const x of q.efectos ?? []) if (x.fin <= x.inicio) e.push(`${q.id}: un efecto termina antes de empezar.`);
       for (const a of q.acciones ?? []) if (a.fin <= a.inicio) e.push(`${q.id}: una acción termina antes de empezar.`);
@@ -45,7 +45,7 @@ export function hayDeTodo(p) {
 }
 
 const boca = (v, inicio, dur, cfg) => ({ inicio, ...habla({ tiempos: v.tiempos, palabras: v.mp3 && completarPalabras(v, cfg.voz), volumen: v.mp3 && energia(v.mp3), dur }) });
-const conActores = (q, p, bocas) => q.actores ? { ...q, actores: q.actores.map(a => ({ ...a, modelo: p.personajes[a.personaje].modelo, habla: bocas[a.personaje] ?? [] })) } : q;
+const conActores = (q, p, bocas) => q.actores ? { ...q, actores: q.actores.map(a => ({ ...a, modelo: a.modelo ?? p.personajes[a.personaje].modelo, habla: bocas[a.personaje] ?? [] })) } : q;
 
 export async function crear(nombre, op = {}) {
   if (!/^[a-z0-9-]+$/.test(nombre ?? '')) throw new ErrorEstudio('Indica el nombre de un proyecto de la carpeta proyectos/.');

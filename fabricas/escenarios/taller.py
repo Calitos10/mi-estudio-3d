@@ -1,7 +1,7 @@
 """Herramientas comunes para fabricar decorados: materiales con textura, piezas biseladas, luces y vista de prueba.
 Blender: X derecha, Y profundidad, Z arriba. Metros."""
 import bpy, sys, math, random
-from mathutils import Vector
+from mathutils import Matrix, Vector
 A = sys.argv; op = lambda n, d: type(d)(A[A.index(n) + 1]) if n in A else d
 R = math.radians; random.seed(4); bpy.ops.wm.read_factory_settings(use_empty=True); S = bpy.context.scene
 GR = {}   # objeto -> grupo de luz fija ('resto', 'suelo', 'metal'...)
@@ -54,8 +54,15 @@ def cil(n, c, r, d, M, g='resto', rot=(0, 0, 0), bis=None, r2=None, v=32):
     if r2 is None: bpy.ops.mesh.primitive_cylinder_add(vertices=v, radius=r, depth=d, location=c, rotation=rot)
     else: bpy.ops.mesh.primitive_cone_add(vertices=v, radius1=r, radius2=r2, depth=d, location=c, rotation=rot)
     return fin(bpy.context.object, n, M, g, min(r, d) * .2 if bis is None else bis)
+MOLDE = {}
 def bola(n, c, r, M, g='resto', s=(1, 1, 1)):
-    bpy.ops.mesh.primitive_uv_sphere_add(segments=32, ring_count=16, radius=r, location=c); o = bpy.context.object; o.scale = s; return fin(o, n, M, g, 0)
+    """Esfera copiada de un molde: crear miles una a una es lentísimo."""
+    if not MOLDE: bpy.ops.mesh.primitive_uv_sphere_add(segments=32, ring_count=16, radius=1, location=(0, 0, 0)); o = bpy.context.object; bpy.ops.object.shade_smooth_by_angle(angle=.7); MOLDE['m'] = o.data.copy(); bpy.data.objects.remove(o)
+    me = MOLDE['m'].copy(); me.transform(Matrix.Diagonal((r * s[0], r * s[1], r * s[2], 1))); me.materials.append(M); o = bpy.data.objects.new(n, me); o.location = c; S.collection.objects.link(o); GR[o] = g; return o
+def copiar(objs, pos, giro, g):
+    """Repite una pieza ya hecha (fabricada en el origen) en otro sitio."""
+    m = Matrix.Translation((pos[0], -pos[2], pos[1])) @ Matrix.Rotation(R(giro), 4, 'Z')
+    for o in objs: k = o.copy(); k.data = o.data.copy(); k.matrix_world = m @ o.matrix_world; S.collection.objects.link(k); GR[k] = g
 def tubo(n, pts, r, M, g='resto'):
     """Cable o tubería que pasa por varios puntos."""
     k = bpy.data.curves.new(n, 'CURVE'); k.dimensions = '3D'; k.bevel_depth = r; k.bevel_resolution = 3; s = k.splines.new('BEZIER'); s.bezier_points.add(len(pts) - 1)
