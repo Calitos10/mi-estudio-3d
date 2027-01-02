@@ -86,7 +86,7 @@ def sudadera(p):
     return une(d, capucha(p), 2.2)
 def color_sudadera(v):
     c = np.broadcast_to(np.array(P['ropa']), v.shape).copy(); n = np.clip(.93 + .10 * np.sin(v[:, 0] * 7.1 + 3 * np.sin(v[:, 1] * 3.3)) * np.sin(v[:, 1] * 6.3 + 2 * np.sin(v[:, 2] * 4.1)), 0, 1.1)[:, None]; c = c * n
-    dentro = rampa(-cap_fuera(v), .55, .95) * (v[:, 1] > -13) * (v[:, 2] > -99); return c * (1 - .985 * dentro)[:, None]
+    dentro = rampa(-cap_fuera(v), .55, .95) * rampa(v[:, 1], -18.2, -17.2) * (v[:, 2] > -99); return c * (1 - .985 * dentro)[:, None]
 def jersey(p):
     if P.get('capucha'): return sudadera(p)
     q = par(p); d = une(torso(p), cap(q, (3.5, -15.9, -3), HOM, 3.2 * AN if N_ else 4.0, RB[0]), 3.2); b = une(cap(q, HOM, COD, RB[0], RB[1]), cap(q, COD, MUN, RB[1], RB[2]), .8)

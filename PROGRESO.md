@@ -12,7 +12,12 @@
 - **Rama:** `claude/happy-franklin-7pi6on` reúne `claude/zealous-hypatia-ah49a5`, `claude/admiring-cray-vhfi7i` y `fase-1-cadena-minima`. `main` sigue en «3:07»; no tocarla sin permiso.
 
 ## Siguiente paso
-Vídeo `el-armario` (terror, 20 planos), en la rama `claude/el-armario`, sacada de `claude/happy-franklin-7pi6on`. Paso 1 entregado (guion por planos, `voz.json` y prueba de tiempo); a la espera de aprobación y de las decisiones del final de `prompt.md`. Voz gastada: 0. No mezclar con `el-puente` ni `el-submarino`.
+Vídeo `el-armario` (terror, 20 planos, 133 s en borrador), en la rama `claude/el-armario`, sacada de `claude/happy-franklin-7pi6on`. Encargo en `prompt.md`, frases en `voz.json`. No mezclar con `el-puente` ni `el-submarino`.
+- Paso 1 (guion y cuatro cambios): aprobado.
+- Paso 2, a la espera de aprobación: dormitorio, durmiente (`alex`), `intruso`, reproductor y un fotograma por plano en `proyectos/el-armario/diseno/planos.jpg`. `guion.json` tiene 26 escenas porque los planos 14 y 16 llevan varios cortes. Voz gastada: 0.
+- Paso 3, solo tras aprobación: grabar con Ricky (hasta 4.500 caracteres; el guion son 2.842), añadir `sonido`, `ruidos` y `musica`, colocar la altura de los subtítulos, ajustar los tiempos a la voz, dibujar y revisar en movimiento. Entregar vídeo, SRT, portada (intruso sentado en la cama, 0:47:28), texto, hashtags y comentario para fijar.
+- Nuevo: `motor/dormitorio.js` (cama, franjas de la persiana, ojo), `motor/reproductor.js` (reproductor y tarjetas), `motor/pantallas.js` (galería, fin y alarma) y `destaca` por frase. Explicado en `GUIA.md`.
+- Las fotos de las tarjetas se rehacen con `node proyectos/el-armario/diseno/fotos.mjs`.
 
 Vídeo `ventana-404` (ciudad de noche, 53,6 s, 11 planos): los tres pasos hechos y entregado; a la espera de la opinión del usuario. Encargo en `prompt.md`; frases en `voz.json`; se rehace con `node estudio.mjs crear ventana-404` (unos 32 min, sin gastar voz).
 - Voz gastada: unos 1.975 caracteres. El guion son 1.233; el resto, tomas descartadas: «Tú.», que `eleven_v4` repetía (se recortó la toma buena, como en `capsula-666`), unos 340 por llamar dos veces al control con esa frase sin arreglar, y una toma en la que decía «mea» por «vea».

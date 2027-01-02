@@ -59,6 +59,13 @@ Espacio y cámara libre (ejemplo: `proyectos/capsula-666`):
   - `encendidas` (parte de ventanas encendidas al empezar) y `cambios`, hasta 6 olas: `inicio`, `centro`, `vel` en m/s, `reparto` en segundos, `parte`, `a` (1 enciende, 0 apaga) y `falla` (parpadea).
   - `especiales`, hasta 6 ventanas con nombre: `color`, `claves` con `n`, `falla`, `late`, `foco` (luz que echa a la fachada) y `tinte` (0 a 1: cuánto cede el papel de la pared ante el color de la luz; .72 para una habitación amarilla). Los nombres se definen en `ventanas` del escenario, por torre, cara y celda.
   - `siluetas` (personaje, ventana y sus gestos; `oculta` quita partes como la barba, `ojos` los hace brillar y `corta` las corta a la altura de la repisa; con `oscuro: 0` y `luces` por delante se ve a la persona a color, con `emociones`, `mira` y `manos`), `calcas` (texto en el cristal), `farolas` (se encienden calle a calle), `tren`, `estacion` y `charcos` (solo a pie de calle).
+- Dormitorio y figura encapuchada (ejemplo: `proyectos/el-armario`): escenario `dormitorio`, siempre con `plano: "libre"`. Luces por capas: `noche`, `farola`, `coche` y `amanecer`.
+  - `cama`: la manta se mueve de verdad. `postura` (arriba, lado, pared, estirado, sentado, vacia), `hunde` (dónde se hunde el colchón) y `embozo`. El personaje dormido lleva `acostado`.
+  - `actores` con `marcha`: anda pisando de verdad. `pos`, `dura`, `por` (puntos intermedios), `mira_camino`, `baja` (cuánto se agacha) y `pies`. En el intruso, `boca` (0 a 1) descubre solo la mitad de abajo de la cara.
+  - `acciones`: mueve piezas sueltas (`hoja-izq`, `hoja-der`, `puerta`). `barrido`: faros de un coche por la pared. `ojo`: un ojo suelto en lo oscuro. `luces`: luz de más para las caras.
+  - `reproductor`: vídeo del móvil a pantalla completa. `reloj` son parejas de segundo del plano (`t`) y segundo de la grabación (`s`); de ahí salen solos la barra, la hora y el «x64». También `volumen`, `onda`, `toca` y `pausa`.
+  - `tarjetas`: dos opciones con foto. `destaca` dentro de una frase: recuadro azul solo en esa frase.
+  - Móvil con `pantalla.tipo` `galeria`, `fin` o `ajuste-alarma`.
 
 ## Caché
 Los trozos dibujados se guardan en `.cache/planos` (máximo 3 GB; se borra lo más antiguo). Cambiar un guion redibuja solo los planos tocados; cambiar el motor o un decorado, todo lo que lo use. La caché no va al repositorio: en una sesión nueva se dibuja todo otra vez.

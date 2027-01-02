@@ -46,3 +46,6 @@
 | Muestras de `proyectos/cuatro-platos/muestras-voz` | ElevenLabs, plan Starter, voces de España de su biblioteca: Rosa, Tete, Alegría Sana, Mateo, Álvaro y Diego | 429 caracteres |
 | Voces de `proyectos/cuatro-platos/audio` | ElevenLabs, plan Starter: Marina (Nora), Diego (Leo), Tete (Amparo) y Ricky (Tomás) | Unos 665 caracteres, con dos tomas repetidas |
 | Escenario `ciudad`, `motor/ciudad.js` y `biblioteca/objetos/` fachada-*, esquina-*, cornisa, ventana-404, azotea-404, farola, semaforo, viaducto, vagon, estacion y deposito | Creados por código: `fabricas/escenarios/piezas_ciudad.py` y `motor/ciudad.js` | Propio |
+| Escenarios `dormitorio` y `entrada`, `motor/dormitorio.js`, `motor/reproductor.js` y `motor/pantallas.js` | Creados por código: `fabricas/escenarios/piezas_dormitorio.py` y `motor/` | Propio |
+| `biblioteca/personajes/alex` e `intruso` | Creados por código: `fabricas/personajes/` | Propios |
+| `biblioteca/objetos/movil/fotos/` playa*, perro*, cafe*, montes*, video-cuarto y opcion-* | Creadas por código (`fabricas/fotos/galeria.py`) o imágenes del propio motor | Galería y tarjetas de `el-armario` |

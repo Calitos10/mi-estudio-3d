@@ -1,0 +1,269 @@
+{
+ "nombre": "Dormitorio con armario",
+ "fondo": "#02040a",
+ "sin_sombra": [
+  "hueco"
+ ],
+ "luces": [],
+ "ambiente": {
+  "noche": 1,
+  "farola": 1,
+  "amanecer": 0,
+  "coche": 0
+ },
+ "salas": {
+  "cuarto": {
+   "min": [
+    -2.15,
+    0,
+    -3.1
+   ],
+   "max": [
+    1.9,
+    2.55,
+    1.75
+   ],
+   "centro": [
+    -0.2,
+    1.3,
+    -0.8
+   ]
+  }
+ },
+ "acabado": {
+  "exposicion": 1.25,
+  "brillo": 0.14,
+  "umbral": 1.5,
+  "saturacion": 1.12,
+  "contraste": 1.1,
+  "vineta": 0.38
+ },
+ "cama": {
+  "centro": [
+   0,
+   0.25
+  ],
+  "ancho": 0.94,
+  "largo": 1.86,
+  "bajo": 0.28,
+  "alto": 0.5,
+  "cae": 0.27,
+  "almohada": [
+   0.05,
+   0.62
+  ]
+ },
+ "rendijas": {
+  "capa": "farola",
+  "desde": [
+   9.8,
+   3.5,
+   4.65
+  ],
+  "ventana": [
+   1.955,
+   1.5,
+   -1.05
+  ],
+  "ancho": 1.8,
+  "alto": 1.24,
+  "paso": 0.075,
+  "hueco": 0.018,
+  "color": "#ff9a3c",
+  "fuerza": 5.5
+ },
+ "luz_viva": [
+  {
+   "color": "#7f9dff",
+   "fuerza": 0.85,
+   "desde": [
+    -1.7,
+    2.4,
+    -0.2
+   ],
+   "hacia": [
+    0.1,
+    0.6,
+    -0.6
+   ],
+   "con": "noche",
+   "sombra": true,
+   "alcance": 1.7
+  },
+  {
+   "color": "#9ab0ff",
+   "fuerza": 0.35,
+   "desde": [
+    1.3,
+    2.45,
+    1.2
+   ],
+   "hacia": [
+    -0.5,
+    0.6,
+    -1.5
+   ],
+   "con": "noche"
+  },
+  {
+   "color": "#cfe0ff",
+   "fuerza": 1.1,
+   "desde": [
+    1.78,
+    1.6,
+    -1.05
+   ],
+   "hacia": [
+    -0.2,
+    0.6,
+    -0.2
+   ],
+   "con": "amanecer",
+   "sombra": true,
+   "alcance": 1.7
+  },
+  {
+   "color": "#a9c2ea",
+   "fuerza": 0.5,
+   "desde": [
+    -0.2,
+    2.45,
+    0.6
+   ],
+   "hacia": [
+    0,
+    0.4,
+    -1
+   ],
+   "con": "amanecer"
+  },
+  {
+   "color": "#fff0cf",
+   "fuerza": 2.2,
+   "desde": [
+    1.78,
+    1.35,
+    -1.05
+   ],
+   "hacia": [
+    -0.3,
+    0.9,
+    -0.2
+   ],
+   "con": "coche"
+  }
+ ],
+ "penumbras": [
+  {
+   "min": [
+    -0.56,
+    0,
+    -3.1
+   ],
+   "max": [
+    0.86,
+    2.2,
+    -2.47
+   ],
+   "borde": 0.3,
+   "nivel": 0.0
+  }
+ ],
+ "origen": "Creado por código: fabricas/escenarios/decorado.py dormitorio.json",
+ "licencia": "Propio",
+ "modelo": "modelo.glb",
+ "capas": [
+  "noche",
+  "farola",
+  "amanecer",
+  "coche"
+ ],
+ "pases": {
+  "muros": {
+   "noche": "noche-muros.exr",
+   "farola": "farola-muros.exr",
+   "amanecer": "amanecer-muros.exr",
+   "coche": "coche-muros.exr"
+  },
+  "suelo": {
+   "noche": "noche-suelo.exr",
+   "farola": "farola-suelo.exr",
+   "amanecer": "amanecer-suelo.exr",
+   "coche": "coche-suelo.exr"
+  },
+  "puerta": {
+   "noche": "noche-puerta.exr",
+   "farola": "farola-puerta.exr",
+   "amanecer": "amanecer-puerta.exr",
+   "coche": "coche-puerta.exr"
+  },
+  "armario": {
+   "noche": "noche-armario.exr",
+   "farola": "farola-armario.exr",
+   "amanecer": "amanecer-armario.exr",
+   "coche": "coche-armario.exr"
+  },
+  "hueco": {
+   "noche": "noche-hueco.exr",
+   "farola": "farola-hueco.exr",
+   "amanecer": "amanecer-hueco.exr",
+   "coche": "coche-hueco.exr"
+  },
+  "hoja-izq": {
+   "noche": "noche-hoja-izq.exr",
+   "farola": "farola-hoja-izq.exr",
+   "amanecer": "amanecer-hoja-izq.exr",
+   "coche": "coche-hoja-izq.exr"
+  },
+  "hoja-der": {
+   "noche": "noche-hoja-der.exr",
+   "farola": "farola-hoja-der.exr",
+   "amanecer": "amanecer-hoja-der.exr",
+   "coche": "coche-hoja-der.exr"
+  },
+  "muebles": {
+   "noche": "noche-muebles.exr",
+   "farola": "farola-muebles.exr",
+   "amanecer": "amanecer-muebles.exr",
+   "coche": "coche-muebles.exr"
+  },
+  "mesilla": {
+   "noche": "noche-mesilla.exr",
+   "farola": "farola-mesilla.exr",
+   "amanecer": "amanecer-mesilla.exr",
+   "coche": "coche-mesilla.exr"
+  }
+ },
+ "piezas": {
+  "hoja-izq": {
+   "mallas": [
+    "hoja-izq"
+   ],
+   "centro": [
+    -0.55,
+    0,
+    -2.5
+   ],
+   "eje": [
+    0,
+    1,
+    0
+   ]
+  },
+  "hoja-der": {
+   "mallas": [
+    "hoja-der"
+   ],
+   "centro": [
+    0.85,
+    0,
+    -2.5
+   ],
+   "eje": [
+    0,
+    1,
+    0
+   ]
+  }
+ }
+}
