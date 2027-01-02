@@ -79,7 +79,7 @@ function crearVentanita(d, com, x, tinte) {
 }
 // ---- Resplandor que sale por la junta del ataúd ----
 function crearJunta(l) {
-  const g = new T.Group(), u = { k: { value: 0 } }, m = new T.ShaderMaterial({ uniforms: u, transparent: true, depthWrite: false, side: T.DoubleSide, blending: T.AdditiveBlending, vertexShader: 'varying vec2 q; void main(){ q = uv * 2. - 1.; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }', fragmentShader: 'uniform float k; varying vec2 q; void main(){ float y = abs(q.y); gl_FragColor = vec4(vec3(1., .52, .18) * k * (.85 * exp(-y * y * 1600.) + .10 * exp(-y * 9.)) * smoothstep(1., .86, abs(q.x)) * smoothstep(1., .5, y), 1.); }' });
+  const g = new T.Group(), u = { k: { value: 0 } }, m = new T.ShaderMaterial({ uniforms: u, transparent: true, depthWrite: false, side: T.DoubleSide, blending: T.AdditiveBlending, vertexShader: 'varying vec2 q; void main(){ q = uv * 2. - 1.; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }', fragmentShader: 'uniform float k; varying vec2 q; void main(){ float y = abs(q.y); gl_FragColor = vec4(vec3(1., .40, .09) * k * (.34 * exp(-y * y * 4200.) + .045 * exp(-y * 9.)) * smoothstep(1., .86, abs(q.x)) * smoothstep(1., .5, y), 1.); }' });
   for (const q of l) { const o = new T.Mesh(new T.PlaneGeometry(q.largo, .16), m); o.position.fromArray(q.pos); o.rotation.y = (q.giro ?? 0) * G; g.add(o); }
   return { g, animar(k) { u.k.value = k; g.visible = k > .003; } };
 }

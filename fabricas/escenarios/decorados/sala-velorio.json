@@ -170,8 +170,8 @@
   },
   {
    "pieza": "noche",
-   "cielo": "#33456a",
-   "brillo": 0.5,
+   "cielo": "#2f3d56",
+   "brillo": 0.34,
    "grupo": "fuera",
    "pos": [
     -2.5,

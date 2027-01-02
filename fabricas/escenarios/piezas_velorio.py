@@ -70,10 +70,10 @@ def flores_ataud(q, d):
     for i in range(n): t = math.sqrt((i + .5) / n); a_ = i * 2.4; x, z = t * L * .40 * math.cos(a_), .035 + t * .085 * math.sin(a_); f, c = BLA(); flor(q, x, .045 + .065 * (1 - t * t) + .012 * rnd(), z, .034 + .014 * rnd(), f, c, (x * 1.6, -.55 - z * 2, .8))
 def borde_ataud(q, d):
     """La luz de la junta: solo alumbra alrededor; el motor dibuja el resplandor."""
-    m = M('#ffb45e', .5, e=d.get('fuerza', 26), capa='borde'); q.caja(0, AT['y1'] + .004, .318, 1.9, .006, .008, m, 0)
+    m = M('#ff8a30', .5, e=d.get('fuerza', 9), capa='borde'); q.caja(0, AT['y1'] + .004, .318, 1.9, .006, .008, m, 0)
 def tarima(q, d):
     """Mesa baja con paño que cae hasta el suelo."""
-    w = d.get('ancho', 1.42); mesa_mantel(q, dict(ancho=w, largo=.46, alto=.60, cae=.585, color=d.get('color', '#d8cdb8'))); q.caja(0, .575, .242, w, .018, .008, ORO(), .003); n = int(w / .035)
+    w = d.get('ancho', 1.42); mesa_mantel(q, dict(ancho=w, largo=.46, alto=.60, cae=.585, color=d.get('color', '#d8cdb8'), tela='suave')); q.caja(0, .575, .242, w, .018, .008, ORO(), .003); n = int(w / .035)
     for i in range(n): q.cil(-w / 2 + .02 + i * (w - .04) / (n - 1), .548, .248, .0035, .040, ORO(.35), r2=.002, bis=0)
 def candelero(q, d):
     """Candelero de pie, de latón torneado, con vela gruesa. La llama la pone el motor."""
@@ -143,7 +143,7 @@ def silla_plegable(q, d):
     hoja(q, 14, 8, lambda u, v: ((u - .5) * .395, .655 + .205 * v, -.128 - .072 * v - .028 * math.cos((u - .5) * 3.0)), m, .007); [q.cil(0, y, z, .0095, .40, t, eje='x') for y, z in ((.10, .185), (.10, -.165), (.872, -.212))]
 def mesa_altar(q, d):
     """Mesa del altar con mantel blanco bordado."""
-    w, l, h = d.get('ancho', 1.0), d.get('largo', .52), d.get('alto', .80); mesa_mantel(q, dict(ancho=w, largo=l, alto=h, cae=.50, color='#d9cfba')); b = M('#a8322a', .8); v_ = M('#3c6b3a', .8); r_ = M('#c98a2e', .8)
+    w, l, h = d.get('ancho', 1.0), d.get('largo', .52), d.get('alto', .80); mesa_mantel(q, dict(ancho=w, largo=l, alto=h, cae=.50, color='#d9cfba', tela='suave')); b = M('#a8322a', .8); v_ = M('#3c6b3a', .8); r_ = M('#c98a2e', .8)
     for i in range(13): x = -w / 2 + .055 + i * (w - .11) / 12; q.bola(x, h - .36, l / 2 + .022, .017, (b, r_)[i % 2], (1, 1, .3)); [q.bola(x + s * .022, h - .378, l / 2 + .022, .010, v_, (1.5, .7, .3)) for s in (-1, 1)]
     q.caja(0, h - .425, l / 2 + .020, w - .02, .010, .004, b, 0); q.caja(0, h - .30, l / 2 + .018, w - .02, .006, .004, b, 0)
 def olla(q, d):

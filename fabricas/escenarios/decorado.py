@@ -203,7 +203,7 @@ def hoja(q, n, r, f, m, grueso=.003):
     bpy.ops.object.select_all(action='DESELECT'); o.select_set(True); bpy.context.view_layer.objects.active = o; g = o.modifiers.new('g', 'SOLIDIFY'); g.thickness = grueso; bpy.ops.object.modifier_apply(modifier='g'); return fin(o, 'p', m, q.g, 0)
 def mesa_mantel(q, d):
     """Mesa rectangular con mantel que cae. ancho en x, largo en z."""
-    w, L, h, c, r = d.get('ancho', 1.04), d.get('largo', 1.3), d.get('alto', .75), d.get('cae', .17), .05; m = M(d.get('madera', '#6b4027'), .45, 'maderaZ'); q.caja(0, h - .03, 0, w - .02, .035, L - .02, m, .006); [q.caja(x, h / 2 - .03, z, .06, h - .06, .06, m, .006) for x in (-w / 2 + .10, w / 2 - .10) for z in (-L / 2 + .10, L / 2 - .10)]; t = M(d.get('color', '#7a2f2c'), .85, 'tela'); q.caja(0, h - .004, 0, w, .008, L, t, .003)
+    w, L, h, c, r = d.get('ancho', 1.04), d.get('largo', 1.3), d.get('alto', .75), d.get('cae', .17), .05; m = M(d.get('madera', '#6b4027'), .45, 'maderaZ'); q.caja(0, h - .03, 0, w - .02, .035, L - .02, m, .006); [q.caja(x, h / 2 - .03, z, .06, h - .06, .06, m, .006) for x in (-w / 2 + .10, w / 2 - .10) for z in (-L / 2 + .10, L / 2 - .10)]; t = M(d.get('color', '#7a2f2c'), .85, d.get('tela', 'tela')); q.caja(0, h - .004, 0, w, .008, L, t, .003)
     P = 2 * (w + L)
     def borde(u):
         s_ = u * P
