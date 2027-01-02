@@ -49,3 +49,5 @@
 | Escenarios `dormitorio` y `entrada`, `motor/dormitorio.js`, `motor/reproductor.js` y `motor/pantallas.js` | Creados por código: `fabricas/escenarios/piezas_dormitorio.py` y `motor/` | Propio |
 | `biblioteca/personajes/alex` e `intruso` | Creados por código: `fabricas/personajes/` | Propios |
 | `biblioteca/objetos/movil/fotos/` playa*, perro*, cafe*, montes*, video-cuarto y opcion-* | Creadas por código (`fabricas/fotos/galeria.py`) o imágenes del propio motor | Galería y tarjetas de `el-armario` |
+| Voces de `proyectos/el-armario` | ElevenLabs, plan Starter: Ricky (narrador, intruso y dormido) | Unos 2.870 caracteres (2.841 del guion y una toma descartada) |
+| Sonidos `bisagra`, `crujido`, `muelles`, `coche`, `rapido`, `alarma` y `roce` | Creados por código: `motor/sonidos.mjs` | Propio |

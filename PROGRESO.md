@@ -12,10 +12,10 @@
 - **Rama:** `claude/happy-franklin-7pi6on` reúne `claude/zealous-hypatia-ah49a5`, `claude/admiring-cray-vhfi7i` y `fase-1-cadena-minima`. `main` sigue en «3:07»; no tocarla sin permiso.
 
 ## Siguiente paso
-Vídeo `el-armario` (terror, 20 planos, 133 s en borrador), en la rama `claude/el-armario`, sacada de `claude/happy-franklin-7pi6on`. Encargo en `prompt.md`, frases en `voz.json`. No mezclar con `el-puente` ni `el-submarino`.
+Vídeo `el-armario` (terror, 20 planos, 132 s), en la rama `claude/el-armario`, sacada de `claude/happy-franklin-7pi6on`. Encargo en `prompt.md`, frases en `voz.json`. No mezclar con `el-puente` ni `el-submarino`.
 - Paso 1 (guion y cuatro cambios): aprobado.
-- Paso 2, a la espera de aprobación: dormitorio, durmiente (`alex`), `intruso`, reproductor y un fotograma por plano en `proyectos/el-armario/diseno/planos.jpg`. `guion.json` tiene 26 escenas porque los planos 14 y 16 llevan varios cortes. Voz gastada: 0.
-- Paso 3, solo tras aprobación: grabar con Ricky (hasta 4.500 caracteres; el guion son 2.842), añadir `sonido`, `ruidos` y `musica`, colocar la altura de los subtítulos, ajustar los tiempos a la voz, dibujar y revisar en movimiento. Entregar vídeo, SRT, portada (intruso sentado en la cama, 0:47:28), texto, hashtags y comentario para fijar.
+- Paso 2 (dormitorio, durmiente `alex`, `intruso`, reproductor y un fotograma por plano en `diseno/planos.jpg`): aprobado. `guion.json` tiene 26 escenas porque los planos 14 y 16 llevan varios cortes.
+- Paso 3, en curso: voz de Ricky grabada (unos 2.870 caracteres; el guion son 2.841), sonidos, subtítulos y tiempos ajustados a la voz (132 s). Borrador entero revisado en movimiento; corregidos el temblor de cámara, el salto entre los planos 9 y 10 y cómo se levanta en el 15. 45 pruebas bien y los vídeos antiguos, iguales. Falta: dibujo definitivo (`node estudio.mjs crear el-armario`, reanudable, sin gastar voz), revisarlo y la portada (intruso sentado, reproductor en 0:47:28).
 - Nuevo: `motor/dormitorio.js` (cama, franjas de la persiana, ojo), `motor/reproductor.js` (reproductor y tarjetas), `motor/pantallas.js` (galería, fin y alarma) y `destaca` por frase. Explicado en `GUIA.md`.
 - Las fotos de las tarjetas se rehacen con `node proyectos/el-armario/diseno/fotos.mjs`.
 

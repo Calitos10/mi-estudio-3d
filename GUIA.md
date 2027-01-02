@@ -66,6 +66,14 @@ Espacio y cámara libre (ejemplo: `proyectos/capsula-666`):
   - `reproductor`: vídeo del móvil a pantalla completa. `reloj` son parejas de segundo del plano (`t`) y segundo de la grabación (`s`); de ahí salen solos la barra, la hora y el «x64». También `volumen`, `onda`, `toca` y `pausa`.
   - `tarjetas`: dos opciones con foto. `destaca` dentro de una frase: recuadro azul solo en esa frase.
   - Móvil con `pantalla.tipo` `galeria`, `fin` o `ajuste-alarma`.
+  - `apaga: [de, a]` en un actor: se funde a negro entre esos segundos y desaparece (para meterse en lo oscuro).
+- Sonido y subtítulos de terror:
+  - `pisa` (volumen) en un actor con `marcha`: suena una pisada cada vez que apoya un pie.
+  - Ruidos: `bisagra`, `crujido`, `muelles`, `coche`, `rapido` (con `atras` para rebobinar), `alarma` y `roce`.
+  - `por` en un diálogo cambia cómo suena: `cerca` (susurro pegado al oído), `sueno` (dormido) y `dentro` (tras una puerta).
+  - `silencio: [de, a]`: corte de todo el fondo solo en ese tramo del plano. `agacha`: los efectos bajan cuando hay voz.
+  - `altura_subtitulos` por plano, también con subtítulos palabra a palabra, para no tapar caras.
+  - En cámaras cercanas o en mano, `pulso` muy bajo (.01 a .03): con más, el encuadre salta.
 
 ## Caché
 Los trozos dibujados se guardan en `.cache/planos` (máximo 3 GB; se borra lo más antiguo). Cambiar un guion redibuja solo los planos tocados; cambiar el motor o un decorado, todo lo que lo use. La caché no va al repositorio: en una sesión nueva se dibuja todo otra vez.
