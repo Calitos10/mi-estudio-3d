@@ -718,10 +718,6 @@
   },
   "portada": {
    "type": "object",
-   "required": [
-    "plano",
-    "t"
-   ],
    "additionalProperties": false,
    "properties": {
     "plano": {
@@ -729,8 +725,25 @@
     },
     "t": {
      "type": "number"
+    },
+    "escena": {
+     "type": "object",
+     "description": "Imagen compuesta aparte: una escena de plano libre, solo para la portada"
     }
-   }
+   },
+   "anyOf": [
+    {
+     "required": [
+      "plano",
+      "t"
+     ]
+    },
+    {
+     "required": [
+      "escena"
+     ]
+    }
+   ]
   },
   "subtitulos": {
    "type": "object",

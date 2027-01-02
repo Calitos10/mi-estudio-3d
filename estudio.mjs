@@ -108,7 +108,8 @@ export async function crear(nombre, op = {}) {
   fs.writeFileSync(ruta, porPalabra ? assPalabras(grupos, tam, p.subtitulos) : ass(listos, tam, cfg.subtitulos, rotulos)); fs.writeFileSync(base + '.srt', srt(listos, cfg.subtitulos.max_letras_linea));
   montar({ trozos: r.trozos, audio: mezcla(), ass: ruta, dir: tmp, salida: base + '.mp4', dur: t0, titulo: p.titulo });
   ejecutar('ffmpeg', ['-v', 'error', '-y', '-ss', String(listos.length ? (listos[0].inicio + listos[0].fin) / 2 : t0 / 2), '-i', base + '.mp4', '-frames:v', '1', '-update', '1', base + '-portada.png']);
-  if (p.portada) { // un fotograma elegido, sin subtítulos, sacado del vídeo ya dibujado
+  if (p.portada?.escena) { const [f] = await muestras({ plano: conActores(p.portada.escena, p, {}), tam, semilla: p.semilla, tiempos: [0], carpeta: tmp }); fs.copyFileSync(f, base + '-portada.png'); } // una imagen compuesta aparte
+  else if (p.portada) { // un fotograma elegido, sin subtítulos, sacado del vídeo ya dibujado
     const i = planos.findIndex(q => q.id === p.portada.plano); if (i < 0) throw new ErrorEstudio(`La portada pide el plano "${p.portada.plano}", que no existe.`); const lista = path.join(tmp, 'lista.txt'), en = planos.slice(0, i).reduce((s, q) => s + q.duracion, 0) + p.portada.t;
     ejecutar('ffmpeg', ['-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', lista, '-ss', String(en), '-frames:v', '1', '-update', '1', base + '-portada.png']); }
   if (p.publicacion) fs.writeFileSync(base + '-publicacion.txt', p.publicacion + '\n');

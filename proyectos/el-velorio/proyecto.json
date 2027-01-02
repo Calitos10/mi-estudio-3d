@@ -6,8 +6,661 @@
  "categoria": "terror",
  "publicacion": "En el velorio de tu abuelo, a las tres en punto, todos se quedan dormidos al mismo tiempo. Menos tú.\n\nTu abuela te lo advirtió: si a las tres te pide agua, no se la des.\n\n¿Tú qué harías?\n\n#terror #historiasdeterror #velorio #miedo #quéharías\n\nComentario para fijar:\n¿A o B? 👀",
  "portada": {
-  "plano": "p32",
-  "t": 0.7
+  "escena": {
+   "id": "portada",
+   "escenario": "sala-velorio",
+   "duracion": 1,
+   "sala": "sala",
+   "acabado": {
+    "saturacion": 1.08,
+    "contraste": 1.12,
+    "vineta": 0.42
+   },
+   "altura_subtitulos": 0.17,
+   "corte": 0,
+   "camara": {
+    "fov": 52,
+    "pulso": 0.004,
+    "desenfoque": 0.001,
+    "claves": [
+     {
+      "t": 0,
+      "pos": [
+       0,
+       1.86,
+       3.3
+      ],
+      "mira": [
+       0,
+       1.2,
+       -2
+      ],
+      "foco": [
+       0,
+       1.28,
+       -0.1
+      ]
+     }
+    ],
+    "cenida": true
+   },
+   "luces": [
+    {
+     "hacia": [
+      0,
+      1,
+      0
+     ],
+     "punto": true,
+     "color": "#ffb469",
+     "fuerza": 8.5,
+     "desde": [
+      0.25,
+      1.95,
+      -1.25
+     ],
+     "con": "velas",
+     "sombra": true
+    },
+    {
+     "hacia": [
+      0,
+      1.1,
+      0.6
+     ],
+     "color": "#ffc08a",
+     "fuerza": 0.9,
+     "desde": [
+      -1.5,
+      1.9,
+      -2.6
+     ],
+     "con": "velas"
+    },
+    {
+     "hacia": [
+      0.2,
+      1,
+      0.7
+     ],
+     "color": "#a9bdf0",
+     "fuerza": 0.55,
+     "desde": [
+      -3.6,
+      2.5,
+      1.3
+     ],
+     "con": "luna"
+    },
+    {
+     "hacia": [
+      0,
+      1.1,
+      0
+     ],
+     "color": "#c9a98c",
+     "fuerza": 0.3,
+     "desde": [
+      0.8,
+      2.9,
+      3.4
+     ],
+     "con": "velas"
+    },
+    {
+     "hacia": [
+      0,
+      1,
+      0
+     ],
+     "punto": true,
+     "color": "#ffc48c",
+     "fuerza": 3.2,
+     "desde": [
+      0,
+      1.95,
+      2.5
+     ],
+     "con": "velas"
+    }
+   ],
+   "actores": [
+    {
+     "personaje": "a1",
+     "modelo": "vecina-ligero",
+     "pos": [
+      -1.2,
+      -0.55
+     ],
+     "giro": 181.59655865072637,
+     "sentado": {
+      "asiento": 0.475,
+      "brazos": 0.575,
+      "ancho": 0.055,
+      "alcance": 0.27,
+      "manta": true,
+      "avance": 0.4,
+      "cruza": 0.55,
+      "forma": "agarra"
+     },
+     "emociones": [
+      {
+       "t": 0,
+       "dura": 0.05,
+       "emocion": "cerrados",
+       "fuerza": 1
+      }
+     ],
+     "cabeza": [
+      {
+       "t": 0,
+       "giro": [
+        2,
+        -98,
+        -3
+       ]
+      }
+     ],
+     "tronco": [
+      {
+       "t": 0,
+       "giro": [
+        0,
+        -52,
+        0
+       ]
+      }
+     ],
+     "quieto": 1
+    },
+    {
+     "personaje": "a2",
+     "modelo": "comadre",
+     "pos": [
+      -0.62,
+      -0.55
+     ],
+     "giro": 178.02341212754982,
+     "sentado": {
+      "asiento": 0.475,
+      "brazos": 0.575,
+      "ancho": 0.055,
+      "alcance": 0.27,
+      "manta": true,
+      "avance": 0.4,
+      "cruza": 0.55,
+      "forma": "agarra"
+     },
+     "emociones": [
+      {
+       "t": 0,
+       "dura": 0.05,
+       "emocion": "cerrados",
+       "fuerza": 1
+      }
+     ],
+     "cabeza": [
+      {
+       "t": 0,
+       "giro": [
+        2,
+        -98,
+        -3
+       ]
+      }
+     ],
+     "tronco": [
+      {
+       "t": 0,
+       "giro": [
+        0,
+        -52,
+        0
+       ]
+      }
+     ],
+     "talla": 0.97,
+     "quieto": 1
+    },
+    {
+     "personaje": "b1",
+     "modelo": "comadre",
+     "pos": [
+      0.62,
+      -0.55
+     ],
+     "giro": 181.50053541219677,
+     "sentado": {
+      "asiento": 0.475,
+      "brazos": 0.575,
+      "ancho": 0.055,
+      "alcance": 0.27,
+      "manta": true,
+      "avance": 0.4,
+      "cruza": 0.55,
+      "forma": "agarra"
+     },
+     "emociones": [
+      {
+       "t": 0,
+       "dura": 0.05,
+       "emocion": "cerrados",
+       "fuerza": 1
+      }
+     ],
+     "cabeza": [
+      {
+       "t": 0,
+       "giro": [
+        2,
+        98,
+        3
+       ]
+      }
+     ],
+     "tronco": [
+      {
+       "t": 0,
+       "giro": [
+        0,
+        52,
+        0
+       ]
+      }
+     ],
+     "quieto": 1
+    },
+    {
+     "personaje": "b2",
+     "modelo": "vecina-ligero",
+     "pos": [
+      1.2,
+      -0.55
+     ],
+     "giro": 180.64851087354327,
+     "sentado": {
+      "asiento": 0.475,
+      "brazos": 0.575,
+      "ancho": 0.055,
+      "alcance": 0.27,
+      "manta": true,
+      "avance": 0.4,
+      "cruza": 0.55,
+      "forma": "agarra"
+     },
+     "emociones": [
+      {
+       "t": 0,
+       "dura": 0.05,
+       "emocion": "cerrados",
+       "fuerza": 1
+      }
+     ],
+     "cabeza": [
+      {
+       "t": 0,
+       "giro": [
+        2,
+        98,
+        3
+       ]
+      }
+     ],
+     "tronco": [
+      {
+       "t": 0,
+       "giro": [
+        0,
+        52,
+        0
+       ]
+      }
+     ],
+     "talla": 1.02,
+     "quieto": 1
+    },
+    {
+     "personaje": "b3",
+     "modelo": "comadre-ligero",
+     "pos": [
+      1.8,
+      -0.55
+     ],
+     "giro": 181.39251414324008,
+     "sentado": {
+      "asiento": 0.475,
+      "brazos": 0.575,
+      "ancho": 0.055,
+      "alcance": 0.27,
+      "manta": true,
+      "avance": 0.4,
+      "cruza": 0.55,
+      "forma": "agarra"
+     },
+     "emociones": [
+      {
+       "t": 0,
+       "dura": 0.05,
+       "emocion": "cerrados",
+       "fuerza": 1
+      }
+     ],
+     "cabeza": [
+      {
+       "t": 0,
+       "giro": [
+        2,
+        98,
+        3
+       ]
+      }
+     ],
+     "tronco": [
+      {
+       "t": 0,
+       "giro": [
+        0,
+        52,
+        0
+       ]
+      }
+     ],
+     "talla": 0.95,
+     "tintes": {
+      "rebozo": [
+       1.5,
+       1.25,
+       1.2
+      ]
+     },
+     "quieto": 1
+    },
+    {
+     "personaje": "c1",
+     "modelo": "compadre-ligero",
+     "pos": [
+      -1.8,
+      0.4
+     ],
+     "giro": 180.3119061742109,
+     "sentado": {
+      "asiento": 0.475,
+      "brazos": 0.575,
+      "ancho": 0.055,
+      "alcance": 0.27,
+      "manta": false,
+      "avance": 0.4,
+      "cruza": 0.55,
+      "forma": "agarra"
+     },
+     "emociones": [
+      {
+       "t": 0,
+       "dura": 0.05,
+       "emocion": "cerrados",
+       "fuerza": 1
+      }
+     ],
+     "cabeza": [
+      {
+       "t": 0,
+       "giro": [
+        2,
+        -98,
+        -3
+       ]
+      }
+     ],
+     "tronco": [
+      {
+       "t": 0,
+       "giro": [
+        0,
+        -52,
+        0
+       ]
+      }
+     ],
+     "quieto": 1
+    },
+    {
+     "personaje": "delante",
+     "modelo": "comadre",
+     "pos": [
+      -0.62,
+      0.4
+     ],
+     "giro": 182.40973253973607,
+     "sentado": {
+      "asiento": 0.475,
+      "brazos": 0.575,
+      "ancho": 0.055,
+      "alcance": 0.27,
+      "manta": true,
+      "avance": 0.4,
+      "cruza": 0.55,
+      "forma": "agarra"
+     },
+     "emociones": [
+      {
+       "t": 0,
+       "dura": 0.05,
+       "emocion": "cerrados",
+       "fuerza": 1
+      }
+     ],
+     "cabeza": [
+      {
+       "t": 0,
+       "giro": [
+        2,
+        -98,
+        -3
+       ]
+      }
+     ],
+     "tronco": [
+      {
+       "t": 0,
+       "giro": [
+        0,
+        -52,
+        0
+       ]
+      }
+     ],
+     "tintes": {
+      "rebozo": [
+       1.15,
+       1.05,
+       1.05
+      ]
+     },
+     "quieto": 1
+    },
+    {
+     "personaje": "c2",
+     "modelo": "vecina",
+     "pos": [
+      0.62,
+      0.4
+     ],
+     "giro": 182.08927496882097,
+     "sentado": {
+      "asiento": 0.475,
+      "brazos": 0.575,
+      "ancho": 0.055,
+      "alcance": 0.27,
+      "manta": true,
+      "avance": 0.4,
+      "cruza": 0.55,
+      "forma": "agarra"
+     },
+     "emociones": [
+      {
+       "t": 0,
+       "dura": 0.05,
+       "emocion": "cerrados",
+       "fuerza": 1
+      }
+     ],
+     "cabeza": [
+      {
+       "t": 0,
+       "giro": [
+        2,
+        98,
+        3
+       ]
+      }
+     ],
+     "tronco": [
+      {
+       "t": 0,
+       "giro": [
+        0,
+        52,
+        0
+       ]
+      }
+     ],
+     "tintes": {
+      "pelo": [
+       5,
+       5,
+       5.2
+      ],
+      "rebozo": [
+       1.3,
+       1.3,
+       1.3
+      ]
+     },
+     "quieto": 1
+    },
+    {
+     "personaje": "c3",
+     "modelo": "compadre-ligero",
+     "pos": [
+      1.2,
+      0.4
+     ],
+     "giro": 181.61154699766485,
+     "sentado": {
+      "asiento": 0.475,
+      "brazos": 0.575,
+      "ancho": 0.055,
+      "alcance": 0.27,
+      "manta": false,
+      "avance": 0.4,
+      "cruza": 0.55,
+      "forma": "agarra"
+     },
+     "emociones": [
+      {
+       "t": 0,
+       "dura": 0.05,
+       "emocion": "cerrados",
+       "fuerza": 1
+      }
+     ],
+     "cabeza": [
+      {
+       "t": 0,
+       "giro": [
+        2,
+        98,
+        3
+       ]
+      }
+     ],
+     "tronco": [
+      {
+       "t": 0,
+       "giro": [
+        0,
+        52,
+        0
+       ]
+      }
+     ],
+     "talla": 1.03,
+     "tintes": {
+      "pelo": [
+       4,
+       4,
+       4
+      ]
+     },
+     "quieto": 1
+    },
+    {
+     "personaje": "c4",
+     "modelo": "comadre-ligero",
+     "pos": [
+      1.8,
+      0.4
+     ],
+     "giro": 182.2438169976158,
+     "sentado": {
+      "asiento": 0.475,
+      "brazos": 0.575,
+      "ancho": 0.055,
+      "alcance": 0.27,
+      "manta": true,
+      "avance": 0.4,
+      "cruza": 0.55,
+      "forma": "agarra"
+     },
+     "emociones": [
+      {
+       "t": 0,
+       "dura": 0.05,
+       "emocion": "cerrados",
+       "fuerza": 1
+      }
+     ],
+     "cabeza": [
+      {
+       "t": 0,
+       "giro": [
+        2,
+        98,
+        3
+       ]
+      }
+     ],
+     "tronco": [
+      {
+       "t": 0,
+       "giro": [
+        0,
+        52,
+        0
+       ]
+      }
+     ],
+     "talla": 1.03,
+     "quieto": 1
+    }
+   ],
+   "ambiente": {
+    "velas": 1,
+    "luna": 1,
+    "borde": 0
+   },
+   "velorio": {
+    "reloj": {
+     "quieto": true,
+     "hora": [
+      3,
+      0,
+      0
+     ]
+    },
+    "borde": 0.5
+   }
+  }
  },
  "subtitulos": {
   "estilo": "palabras",
@@ -1104,26 +1757,26 @@
      {
       "t": 0,
       "pos": [
-       1.15,
-       1.7,
-       -0.5
+       1.1,
+       1.72,
+       -0.49
       ],
       "mira": [
        2.45,
-       1.78,
+       1.97,
        -0.62
       ]
      },
      {
       "t": 1.4,
       "pos": [
-       1.25,
-       1.71,
-       -0.52
+       1.2,
+       1.73,
+       -0.51
       ],
       "mira": [
        2.45,
-       1.78,
+       1.97,
        -0.62
       ]
      }
@@ -6513,7 +7166,7 @@
    "camara": {
     "fov": 48,
     "pulso": 0.004,
-    "desenfoque": 0.016,
+    "desenfoque": 0.008,
     "claves": [
      {
       "t": 0,
@@ -6864,6 +7517,7 @@
      ],
      "reza": [],
      "rosario": true,
+     "boca": 4,
      "mira": [
       {
        "t": 0,
@@ -7104,7 +7758,7 @@
    "camara": {
     "fov": 44,
     "pulso": 0.004,
-    "desenfoque": 0.016,
+    "desenfoque": 0.008,
     "claves": [
      {
       "t": 0,
@@ -7455,6 +8109,7 @@
      ],
      "reza": [],
      "rosario": true,
+     "boca": 4,
      "mira": [
       {
        "t": 0,
@@ -7689,7 +8344,7 @@
    "camara": {
     "fov": 44,
     "pulso": 0.004,
-    "desenfoque": 0.016,
+    "desenfoque": 0.008,
     "claves": [
      {
       "t": 0,
@@ -8058,6 +8713,7 @@
      ],
      "reza": [],
      "rosario": true,
+     "boca": 4,
      "mira": [
       {
        "t": 0,
@@ -8187,33 +8843,33 @@
    "altura_subtitulos": 0.17,
    "corte": 0,
    "camara": {
-    "fov": 44,
+    "fov": 46,
     "pulso": 0.004,
     "desenfoque": 0.016,
     "claves": [
      {
       "t": 0,
       "pos": [
-       1.2,
-       1.7,
-       -0.5
+       1.1,
+       1.72,
+       -0.49
       ],
       "mira": [
        2.45,
-       1.78,
+       1.91,
        -0.62
       ]
      },
      {
       "t": 4.6,
       "pos": [
-       1.48,
+       1.24,
        1.74,
-       -0.54
+       -0.51
       ],
       "mira": [
        2.45,
-       1.8,
+       1.91,
        -0.62
       ]
      }
@@ -11181,7 +11837,7 @@
    "altura_subtitulos": 0.17,
    "corte": 0,
    "camara": {
-    "fov": 58,
+    "fov": 69,
     "pulso": 0.004,
     "desenfoque": 0.016,
     "claves": [
@@ -11193,9 +11849,9 @@
        1.02
       ],
       "mira": [
-       -1.58,
-       0.955,
-       1.2
+       -1.61,
+       1.015,
+       1.23
       ],
       "foco": [
        -1.72,
@@ -11211,9 +11867,9 @@
        1.03
       ],
       "mira": [
-       -1.58,
-       0.955,
-       1.2
+       -1.61,
+       1.015,
+       1.23
       ],
       "foco": [
        -1.72,
@@ -11790,7 +12446,7 @@
       ],
       "mira": [
        0,
-       1.16,
+       1.36,
        -2
       ]
      },
@@ -11803,7 +12459,7 @@
       ],
       "mira": [
        0,
-       1.16,
+       1.36,
        -2
       ]
      }
@@ -12004,7 +12660,8 @@
     },
     "respira": {
      "alto": 0.011,
-     "periodo": 2.3
+     "periodo": 2.3,
+     "luz": 0.55
     }
    },
    "dialogos": [
@@ -12182,6 +12839,7 @@
     "vineta": 0.42
    },
    "altura_subtitulos": 0.17,
+   "altura_palabras": 0.68,
    "corte": 0,
    "camara": {
     "fov": 54,
@@ -12903,7 +13561,7 @@
     "respira": {
      "alto": 0.008,
      "periodo": 2.8,
-     "luz": 0.7
+     "luz": 0.42
     }
    },
    "dialogos": [
@@ -13251,6 +13909,7 @@
     "vineta": 0.42
    },
    "altura_subtitulos": 0.17,
+   "altura_palabras": 0.68,
    "corte": 0,
    "camara": {
     "fov": 58,
@@ -17074,26 +17733,26 @@
      {
       "t": 0,
       "pos": [
-       1.3,
-       1.72,
+       1.25,
+       1.75,
        -0.52
       ],
       "mira": [
        2.45,
-       1.8,
+       1.97,
        -0.62
       ]
      },
      {
       "t": 2,
       "pos": [
-       1.5,
-       1.76,
-       -0.55
+       1.42,
+       1.79,
+       -0.54
       ],
       "mira": [
        2.45,
-       1.84,
+       2,
        -0.62
       ]
      },
@@ -17106,7 +17765,7 @@
       ],
       "mira": [
        2.48,
-       1.97,
+       2,
        -0.62
       ]
      }
@@ -17222,6 +17881,7 @@
     "vineta": 0.42
    },
    "altura_subtitulos": 0.17,
+   "altura_palabras": 0.545,
    "corte": 0,
    "camara": {
     "fov": 52,
@@ -17935,7 +18595,7 @@
     "respira": {
      "alto": 0.008,
      "periodo": 2.8,
-     "luz": 0.7
+     "luz": 0.42
     }
    },
    "dialogos": [
@@ -18652,7 +19312,7 @@
     "respira": {
      "alto": 0.008,
      "periodo": 2.8,
-     "luz": 0.7
+     "luz": 0.42
     },
     "rebobina": {
      "inicio": 0.05,

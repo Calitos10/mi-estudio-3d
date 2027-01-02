@@ -26,8 +26,10 @@ export async function crearActor(d, datos, semilla) {
     const g = new T.BufferGeometry(), n = p.n; g.setAttribute('position', new T.BufferAttribute(new Float32Array(bin, p.pos, n * 3), 3)); g.setAttribute('normal', new T.BufferAttribute(Float32Array.from(new Int8Array(bin, p.nor, n * 3), x => x / 127), 3));
     g.setAttribute('color', new T.BufferAttribute(Float32Array.from(new Uint8Array(bin, p.col, n * 3), x => (x / 255) ** 2), 3)); g.setIndex(new T.BufferAttribute(new Uint32Array(bin, p.ind, p.i), 1));
     const m = new T.MeshPhysicalMaterial({ vertexColors: true, roughness: p.rug, sheen: p.velo ? p.velo * .35 : (p.piel ? .15 : 0), sheenRoughness: .5, sheenColor: p.piel ? '#ff8a60' : '#ffffff', clearcoat: p.barniz ?? 0, clearcoatRoughness: .05 });
-    if (datos.tintes?.[p.nombre]) m.color.setRGB(...datos.tintes[p.nombre]); else if (p.nombre === 'cejas' || p.nombre === 'bigote') { const q = datos.tintes?.pelo; if (q) m.color.setRGB(...q); } if (datos.oscuro) { const k = 1 - datos.oscuro; m.color.multiplyScalar(k); m.sheen *= k; m.envMapIntensity = k; m.clearcoat *= k; m.specularIntensity = k; } if (p.piel) piel(m); if (p.punto) punto(m, p.punto);
-    if (p.nombre === 'dientes' || p.nombre === 'lengua') { m.color.multiply(new T.Color(.30, .15, .10)); m.envMapIntensity = .25; m.specularIntensity = .35; } // dentro de la boca hay sombra: ninguna luz la atraviesa
+    if (datos.tintes?.[p.nombre]) m.color.setRGB(...datos.tintes[p.nombre]); else if (p.nombre === 'cejas' || p.nombre === 'bigote') { const q = datos.tintes?.pelo; if (q) m.color.setRGB(...q); } if (datos.oscuro) { const k = 1 - datos.oscuro; m.color.multiplyScalar(k); m.sheen *= k; m.envMapIntensity = k; m.clearcoat *= k; m.specularIntensity = k; } if (p.piel) piel(m, Math.min(.5, .12 * (datos.boca ?? 1))); if (p.punto) punto(m, p.punto);
+    if (p.nombre === 'dientes' || p.nombre === 'lengua') { // dentro de la boca hay sombra: ninguna luz la atraviesa
+      const k = p.nombre === 'dientes' ? datos.boca ?? 1 : 1; m.color.multiply(new T.Color(.30 * k, .15 * k ** 1.3, .10 * k ** 1.4)); m.envMapIntensity = .25 * k; m.specularIntensity = .35; if (p.nombre === 'lengua' && datos.boca) g.translate(0, -.007, -.004); // con luz dentro, la lengua baja para dejar ver los dientes
+    }
     if (p.nombre === 'camisa') { const q = g.attributes.position; for (let i = 0; i < q.count; i++) if (q.getY(i) < -.17) { q.setX(i, Math.max(-.085, Math.min(.085, q.getX(i)))); q.setZ(i, Math.max(-.045, q.getZ(i))); } } // que no asome por las axilas de la chaqueta
     if (p.defs.length) {
       g.morphTargetsRelative = true;
@@ -134,8 +136,8 @@ float telaLejos = 1. - smoothstep(.18, .5, length(fwidth(vTela)) / ${paso.toFixe
   };
 }
 // La luz se cuela un poco bajo la piel: la sombra empieza más tarde y con un borde rojizo.
-function piel(m) {
+function piel(m, hueco = .12) {
   m.onBeforeCompile = s => { s.fragmentShader = s.fragmentShader.replace('#include <lights_physical_pars_fragment>', T.ShaderChunk.lights_physical_pars_fragment.replace('float dotNL = saturate( dot( geometryNormal, directLight.direction ) );\n\n\tvec3 irradiance = dotNL * directLight.color;',
     'float crudoNL = dot( geometryNormal, directLight.direction ); float dotNL = saturate( crudoNL );\n\n\tvec3 irradiance = saturate( ( vec3( crudoNL ) + vec3( .34, .14, .09 ) ) / vec3( 1.34, 1.14, 1.09 ) ) * directLight.color;'))
-    .replace('#include <opaque_fragment>', 'outgoingLight *= mix( .12, 1., smoothstep( .013, .035, vColor.g ) ); // el hueco de la boca va pintado oscuro: que tampoco brille\n#include <opaque_fragment>'); };
+    .replace('#include <opaque_fragment>', 'outgoingLight *= mix( ' + hueco.toFixed(3) + ', 1., smoothstep( .013, .035, vColor.g ) ); // el hueco de la boca va pintado oscuro: que tampoco brille\n#include <opaque_fragment>'); };
 }
