@@ -1,0 +1,8 @@
+{
+ "nombre": "cumple-globo",
+ "origen": "Creado por código: fabricas/cumple/piezas.py globo",
+ "licencia": "Propio",
+ "modelo": "modelo.glb",
+ "lejos": "lejos.glb",
+ "pradera": true
+}

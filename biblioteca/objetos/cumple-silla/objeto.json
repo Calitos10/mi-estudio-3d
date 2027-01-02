@@ -1,0 +1,8 @@
+{
+ "nombre": "cumple-silla",
+ "origen": "Creado por código: fabricas/cumple/piezas.py silla",
+ "licencia": "Propio",
+ "modelo": "modelo.glb",
+ "lejos": "lejos.glb",
+ "pradera": true
+}

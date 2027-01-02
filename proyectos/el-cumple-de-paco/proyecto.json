@@ -1,0 +1,3627 @@
+{
+ "titulo": "El cumple de Paco",
+ "formato": "9:16",
+ "semilla": 50,
+ "uso": "personal",
+ "categoria": "comedia",
+ "publicacion": "Paco ha puesto 50.000 sillas. Una a una. Por si acaso.\n\n1 seguidor = 1 silla. La tuya ya tiene tu nombre. O eso dice él.\n\n#humor #animacion3d #pato #cumpleaños\n\nComentario para fijar:\n¿Te guardo silla?",
+ "portada": {
+  "escena": {
+   "id": "portada",
+   "escenario": "pradera",
+   "duracion": 1,
+   "sonido": "pradera",
+   "acabado": {},
+   "altura_subtitulos": 0.765,
+   "corte": 0,
+   "camara": {
+    "fov": 40,
+    "pulso": 0.0012,
+    "desenfoque": 0.003,
+    "claves": [
+     {
+      "t": 0,
+      "pos": [
+       0.34,
+       0.94,
+       2.42
+      ],
+      "mira": [
+       0.06,
+       0.745,
+       0.6
+      ],
+      "foco": [
+       0,
+       0.62,
+       0.95
+      ]
+     }
+    ],
+    "cenida": true
+   },
+   "luces": [],
+   "ambiente": {},
+   "pradera": {
+    "sombra": 3,
+    "foco_sombra": [
+     0,
+     0.5,
+     0
+    ],
+    "paco": {
+     "sin_silla": true,
+     "claves": [
+      {
+       "t": 0,
+       "pos": [
+        0,
+        0,
+        0.92
+       ],
+       "giro": 9,
+       "cabeza": [
+        2,
+        0,
+        0
+       ],
+       "parpado": 0.42
+      }
+     ]
+    },
+    "cumple": {
+     "sillas": 50000,
+     "ocupadas": 0,
+     "carteles": {
+      "d0": {
+       "garabato": true
+      }
+     }
+    }
+   },
+   "rotulos": [
+    {
+     "texto": "*0 DE 50.000*",
+     "inicio": 0,
+     "fin": 1,
+     "tam": 1.5
+    }
+   ]
+  }
+ },
+ "bucle": true,
+ "subtitulos": {
+  "estilo": "cortos",
+  "altura": 0.765,
+  "tam": 0.036,
+  "palabras": 3
+ },
+ "ritmo_voz": 1.08,
+ "personajes": {
+  "narrador": {
+   "nombre": "Narrador",
+   "color": "#ffffff"
+  }
+ },
+ "planos": [
+  {
+   "id": "p01",
+   "escenario": "pradera",
+   "duracion": 5.6,
+   "sonido": "pradera",
+   "acabado": {},
+   "altura_subtitulos": 0.765,
+   "corte": 0,
+   "camara": {
+    "fov": 36,
+    "pulso": 0.0012,
+    "desenfoque": 0.005,
+    "claves": [
+     {
+      "t": 0,
+      "pos": [
+       0.1,
+       1.03,
+       -1.2
+      ],
+      "mira": [
+       0,
+       0.9,
+       0.3
+      ],
+      "foco": [
+       0,
+       0.95,
+       0.22
+      ],
+      "fov": 34
+     },
+     {
+      "t": 1.75,
+      "pos": [
+       0.1,
+       1.03,
+       -1.16
+      ],
+      "mira": [
+       0,
+       0.9,
+       0.3
+      ],
+      "foco": [
+       0,
+       0.95,
+       0.22
+      ],
+      "fov": 34
+     },
+     {
+      "t": 2.45,
+      "pos": [
+       0.84,
+       1.2,
+       -0.02
+      ],
+      "mira": [
+       0,
+       0.92,
+       0.34
+      ],
+      "foco": [
+       0,
+       0.92,
+       0.34
+      ],
+      "fov": 40
+     },
+     {
+      "t": 3.1,
+      "pos": [
+       0.92,
+       1.38,
+       1.25
+      ],
+      "mira": [
+       -0.12,
+       0.86,
+       -0.7
+      ],
+      "foco": [
+       0,
+       0.9,
+       0.4
+      ],
+      "fov": 46
+     },
+     {
+      "t": 3.9,
+      "pos": [
+       0.62,
+       2,
+       2.7
+      ],
+      "mira": [
+       -0.08,
+       0.5,
+       -3.6
+      ],
+      "foco": [
+       0,
+       0.8,
+       -1
+      ],
+      "fov": 50
+     },
+     {
+      "t": 4.9,
+      "pos": [
+       0.7,
+       3.75,
+       4.35
+      ],
+      "mira": [
+       -0.1,
+       0.12,
+       -6.4
+      ],
+      "foco": [
+       0,
+       0.8,
+       -1.2
+      ],
+      "fov": 50
+     },
+     {
+      "t": 5.6,
+      "pos": [
+       0.72,
+       3.95,
+       4.6
+      ],
+      "mira": [
+       -0.1,
+       0.15,
+       -6.6
+      ],
+      "foco": [
+       0,
+       0.8,
+       -1.2
+      ],
+      "fov": 50
+     }
+    ],
+    "cenida": true
+   },
+   "luces": [],
+   "ambiente": {},
+   "pradera": {
+    "sombra": 3.6,
+    "foco_sombra": [
+     0,
+     0.5,
+     -0.6
+    ],
+    "paco": {
+     "claves": [
+      {
+       "t": 0,
+       "pos": [
+        0,
+        0.3,
+        0.42
+       ],
+       "giro": 180,
+       "sentado": 1,
+       "parpado": 0.42,
+       "hincha": 0
+      },
+      {
+       "t": 0.12,
+       "hincha": 1.6,
+       "cabeza": [
+        -5,
+        0,
+        0
+       ]
+      },
+      {
+       "t": 0.55,
+       "hincha": 0,
+       "cabeza": [
+        2,
+        0,
+        0
+       ]
+      },
+      {
+       "t": 1.5,
+       "cabeza": [
+        2,
+        0,
+        0
+       ]
+      },
+      {
+       "t": 1.75,
+       "cabeza": [
+        6,
+        0,
+        0
+       ],
+       "parpado": 0.5
+      }
+     ],
+     "parpadeos": [
+      1.45,
+      3.4
+     ],
+     "matasuegras": [
+      {
+       "t": 0,
+       "u": 0
+      },
+      {
+       "t": 0.14,
+       "u": 0
+      },
+      {
+       "t": 0.42,
+       "u": 1
+      },
+      {
+       "t": 0.95,
+       "u": 0.97
+      },
+      {
+       "t": 1.3,
+       "u": 0
+      }
+     ]
+    },
+    "cumple": {
+     "sillas": 50000,
+     "ocupadas": 0,
+     "carteles": {
+      "d0": {
+       "garabato": true
+      }
+     }
+    }
+   },
+   "rotulos": [
+    {
+     "texto": "1 SEGUIDOR = *1 SILLA*",
+     "inicio": 1.5,
+     "fin": 5.6
+    }
+   ],
+   "dialogos": [
+    {
+     "personaje": "narrador",
+     "texto": "[dry, affectionate, matter-of-fact] Paco cumple el jueves. Ha invitado a cincuenta mil. [flat, a small pause before] No ha contestado nadie.",
+     "inicio": 0.15,
+     "sigue": true
+    }
+   ]
+  },
+  {
+   "id": "p02",
+   "escenario": "pradera",
+   "duracion": 2.1,
+   "sonido": "pradera",
+   "acabado": {},
+   "altura_subtitulos": 0.765,
+   "corte": 0,
+   "camara": {
+    "fov": 34,
+    "pulso": 0.0012,
+    "desenfoque": 0.008,
+    "claves": [
+     {
+      "t": 0,
+      "pos": [
+       1.98,
+       0.6,
+       1.55
+      ],
+      "mira": [
+       1.8,
+       0.56,
+       -1.55
+      ],
+      "foco": [
+       1.8,
+       0.56,
+       -1.55
+      ]
+     },
+     {
+      "t": 2.1,
+      "pos": [
+       1.8,
+       0.6,
+       1.5
+      ],
+      "mira": [
+       1.55,
+       0.56,
+       -1.55
+      ],
+      "foco": [
+       1.55,
+       0.56,
+       -1.55
+      ]
+     }
+    ],
+    "cenida": true
+   },
+   "luces": [],
+   "ambiente": {},
+   "pradera": {
+    "quita": [
+     "d2"
+    ],
+    "sombra": 3,
+    "foco_sombra": [
+     1.6,
+     0.4,
+     -1.5
+    ],
+    "cosas": [
+     {
+      "pieza": "silla",
+      "claves": [
+       {
+        "t": 0,
+        "pos": [
+         1.72,
+         0,
+         -1.55
+        ],
+        "giro": [
+         0,
+         176,
+         0
+        ]
+       },
+       {
+        "t": 0.55,
+        "pos": [
+         1.48,
+         0,
+         -1.55
+        ],
+        "giro": [
+         0,
+         184,
+         0
+        ]
+       },
+       {
+        "t": 0.75,
+        "pos": [
+         1.47,
+         0,
+         -1.55
+        ],
+        "giro": [
+         0,
+         184,
+         0
+        ]
+       },
+       {
+        "t": 1.3,
+        "pos": [
+         1.22,
+         0,
+         -1.55
+        ],
+        "giro": [
+         0,
+         177,
+         0
+        ]
+       },
+       {
+        "t": 1.45,
+        "pos": [
+         1.22,
+         0,
+         -1.55
+        ],
+        "giro": [
+         0,
+         177,
+         0
+        ]
+       },
+       {
+        "t": 1.95,
+        "pos": [
+         1.03,
+         0,
+         -1.55
+        ],
+        "giro": [
+         0,
+         180,
+         0
+        ]
+       }
+      ]
+     }
+    ],
+    "paco": {
+     "claves": [
+      {
+       "t": 0,
+       "pos": [
+        2.19,
+        0,
+        -1.53
+       ],
+       "giro": -90,
+       "inclina": 24,
+       "cuello": [
+        -16,
+        0,
+        0
+       ],
+       "cabeza": [
+        -4,
+        0,
+        0
+       ],
+       "parpado": 0.4,
+       "paso": 0,
+       "alaI": [
+        -30,
+        8,
+        0,
+        0
+       ],
+       "alaD": [
+        -30,
+        8,
+        0,
+        0
+       ]
+      },
+      {
+       "t": 0.55,
+       "pos": [
+        1.95,
+        0,
+        -1.53
+       ],
+       "inclina": 30,
+       "paso": 1
+      },
+      {
+       "t": 0.75,
+       "pos": [
+        1.94,
+        0,
+        -1.53
+       ],
+       "inclina": 20,
+       "paso": 1
+      },
+      {
+       "t": 1.3,
+       "pos": [
+        1.69,
+        0,
+        -1.53
+       ],
+       "inclina": 31,
+       "paso": 2
+      },
+      {
+       "t": 1.45,
+       "pos": [
+        1.69,
+        0,
+        -1.53
+       ],
+       "inclina": 21,
+       "paso": 2
+      },
+      {
+       "t": 1.95,
+       "pos": [
+        1.5,
+        0,
+        -1.53
+       ],
+       "inclina": 28,
+       "paso": 3
+      },
+      {
+       "t": 2.1,
+       "inclina": 10
+      }
+     ]
+    },
+    "cumple": {
+     "sillas": 50000,
+     "ocupadas": 0,
+     "carteles": {
+      "d0": {
+       "garabato": true
+      }
+     }
+    }
+   },
+   "dialogos": [
+    {
+     "personaje": "narrador",
+     "texto": "[deadpan, quietly admiring] Ha puesto cincuenta mil sillas. Una a una. [softer, a little sad] Por si acaso.",
+     "inicio": 0.15,
+     "sigue": true
+    }
+   ]
+  },
+  {
+   "id": "p03",
+   "escenario": "pradera",
+   "duracion": 1.1,
+   "sonido": "pradera",
+   "acabado": {},
+   "altura_subtitulos": 0.765,
+   "corte": 0,
+   "camara": {
+    "fov": 44,
+    "pulso": 0.0012,
+    "desenfoque": 0,
+    "claves": [
+     {
+      "t": 0,
+      "pos": [
+       7.5,
+       17,
+       7
+      ],
+      "mira": [
+       0.9,
+       0,
+       -9
+      ],
+      "foco": [
+       0.9,
+       0,
+       -9
+      ]
+     },
+     {
+      "t": 1.1,
+      "pos": [
+       8.6,
+       21,
+       8
+      ],
+      "mira": [
+       0.9,
+       0,
+       -9.5
+      ],
+      "foco": [
+       0.9,
+       0,
+       -9.5
+      ]
+     }
+    ],
+    "cenida": true
+   },
+   "luces": [],
+   "ambiente": {},
+   "pradera": {
+    "cerca_camara": 0.5,
+    "sombra": 15,
+    "foco_sombra": [
+     1,
+     0,
+     -7
+    ],
+    "quita": [
+     "d9"
+    ],
+    "cosas": [
+     {
+      "pieza": "silla",
+      "claves": [
+       {
+        "t": 0,
+        "pos": [
+         1.75,
+         0,
+         -5.9
+        ],
+        "giro": [
+         0,
+         172,
+         0
+        ]
+       },
+       {
+        "t": 1.1,
+        "pos": [
+         1.5,
+         0,
+         -5.9
+        ],
+        "giro": [
+         0,
+         180,
+         0
+        ]
+       }
+      ]
+     }
+    ],
+    "paco": {
+     "sin_silla": true,
+     "claves": [
+      {
+       "t": 0,
+       "pos": [
+        2.28,
+        0,
+        -5.9
+       ],
+       "giro": -90,
+       "inclina": 26,
+       "paso": 0
+      },
+      {
+       "t": 1.1,
+       "pos": [
+        2,
+        0,
+        -5.9
+       ],
+       "paso": 2
+      }
+     ]
+    },
+    "cumple": {
+     "sillas": 50000,
+     "ocupadas": 0,
+     "carteles": {
+      "d0": {
+       "garabato": true
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "p04",
+   "escenario": "pradera",
+   "duracion": 1.1,
+   "sonido": "pradera",
+   "acabado": {},
+   "altura_subtitulos": 0.765,
+   "corte": 0,
+   "camara": {
+    "fov": 33,
+    "pulso": 0.0012,
+    "desenfoque": 0.01,
+    "claves": [
+     {
+      "t": 0,
+      "pos": [
+       1.8,
+       0.8,
+       0.02
+      ],
+      "mira": [
+       1.4,
+       0.66,
+       -1.45
+      ],
+      "foco": [
+       1.45,
+       0.7,
+       -1.45
+      ]
+     },
+     {
+      "t": 1.1,
+      "pos": [
+       1.78,
+       0.79,
+       -0.04
+      ],
+      "mira": [
+       1.4,
+       0.66,
+       -1.45
+      ],
+      "foco": [
+       1.45,
+       0.7,
+       -1.45
+      ]
+     }
+    ],
+    "cenida": true
+   },
+   "luces": [],
+   "ambiente": {},
+   "pradera": {
+    "quita": [
+     "d2"
+    ],
+    "sombra": 2.5,
+    "foco_sombra": [
+     1.4,
+     0.4,
+     -1.4
+    ],
+    "cosas": [
+     {
+      "pieza": "silla",
+      "claves": [
+       {
+        "t": 0,
+        "pos": [
+         1.06,
+         0,
+         -1.55
+        ],
+        "giro": [
+         0,
+         187,
+         0
+        ]
+       },
+       {
+        "t": 0.25,
+        "pos": [
+         1.06,
+         0,
+         -1.55
+        ],
+        "giro": [
+         0,
+         187,
+         0
+        ]
+       },
+       {
+        "t": 0.45,
+        "pos": [
+         1.03,
+         0,
+         -1.55
+        ],
+        "giro": [
+         0,
+         180,
+         0
+        ]
+       }
+      ]
+     }
+    ],
+    "paco": {
+     "claves": [
+      {
+       "t": 0,
+       "pos": [
+        1.68,
+        0,
+        -1.36
+       ],
+       "giro": -96,
+       "inclina": 6,
+       "cuello": [
+        -14,
+        0,
+        0
+       ],
+       "cabeza": [
+        14,
+        0,
+        0
+       ],
+       "estira": 0.045,
+       "parpado": 0.38
+      },
+      {
+       "t": 0.25,
+       "inclina": 8,
+       "cuello": [
+        -10,
+        6,
+        0
+       ]
+      },
+      {
+       "t": 0.45,
+       "inclina": 10,
+       "cuello": [
+        -6,
+        10,
+        0
+       ]
+      },
+      {
+       "t": 0.8,
+       "inclina": -3,
+       "cuello": [
+        -10,
+        4,
+        0
+       ],
+       "cabeza": [
+        16,
+        0,
+        7
+       ],
+       "estira": 0.05
+      }
+     ],
+     "parpadeos": [
+      0.82
+     ]
+    },
+    "cumple": {
+     "sillas": 50000,
+     "ocupadas": 0,
+     "carteles": {
+      "d0": {
+       "garabato": true
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "p05",
+   "escenario": "pradera",
+   "duracion": 1.9,
+   "sonido": "pradera",
+   "acabado": {},
+   "altura_subtitulos": 0.765,
+   "corte": 0,
+   "camara": {
+    "fov": 34,
+    "pulso": 0.0012,
+    "desenfoque": 0.008,
+    "claves": [
+     {
+      "t": 0,
+      "pos": [
+       2.52,
+       0.66,
+       1.35
+      ],
+      "mira": [
+       2.3,
+       0.6,
+       -0.75
+      ],
+      "foco": [
+       2.33,
+       0.62,
+       -0.5
+      ]
+     },
+     {
+      "t": 1.9,
+      "pos": [
+       2.5,
+       0.66,
+       1.3
+      ],
+      "mira": [
+       2.3,
+       0.62,
+       -0.75
+      ],
+      "foco": [
+       2.33,
+       0.62,
+       -0.5
+      ]
+     }
+    ],
+    "cenida": true
+   },
+   "luces": [],
+   "ambiente": {},
+   "pradera": {
+    "sombra": 2.4,
+    "foco_sombra": [
+     2.3,
+     0.4,
+     -0.9
+    ],
+    "globos": [
+     {
+      "en": "pico",
+      "color": "#ff6a0a",
+      "hacia": [
+       0,
+       0.1,
+       1
+      ],
+      "claves": [
+       {
+        "t": 0,
+        "escala": 0.34
+       },
+       {
+        "t": 0.45,
+        "escala": 0.85
+       },
+       {
+        "t": 0.62,
+        "escala": 0.82
+       },
+       {
+        "t": 1.05,
+        "escala": 1.45
+       },
+       {
+        "t": 1.2,
+        "escala": 1.42
+       },
+       {
+        "t": 1.75,
+        "escala": 2.15
+       }
+      ]
+     }
+    ],
+    "paco": {
+     "claves": [
+      {
+       "t": 0,
+       "pos": [
+        2.3,
+        0,
+        -0.9
+       ],
+       "giro": 8,
+       "hincha": 2,
+       "cabeza": [
+        -6,
+        0,
+        0
+       ],
+       "parpado": 0.36
+      },
+      {
+       "t": 0.45,
+       "hincha": 0,
+       "cabeza": [
+        2,
+        0,
+        0
+       ]
+      },
+      {
+       "t": 0.62,
+       "hincha": 2,
+       "cabeza": [
+        -7,
+        0,
+        0
+       ]
+      },
+      {
+       "t": 1.05,
+       "hincha": 0,
+       "cabeza": [
+        2,
+        0,
+        0
+       ]
+      },
+      {
+       "t": 1.2,
+       "hincha": 2,
+       "cabeza": [
+        -7,
+        0,
+        0
+       ]
+      },
+      {
+       "t": 1.75,
+       "hincha": 0,
+       "cabeza": [
+        0,
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    "cumple": {
+     "sillas": 50000,
+     "ocupadas": 0,
+     "carteles": {
+      "d0": {
+       "garabato": true
+      }
+     }
+    }
+   },
+   "dialogos": [
+    {
+     "personaje": "narrador",
+     "texto": "[deadpan, weary on his behalf] Ha inflado cincuenta mil globos. Él solo. [dry, slower] Con el pico.",
+     "inicio": 0.15,
+     "sigue": true
+    }
+   ]
+  },
+  {
+   "id": "p06",
+   "escenario": "pradera",
+   "duracion": 1,
+   "sonido": "pradera",
+   "acabado": {},
+   "altura_subtitulos": 0.765,
+   "corte": 0,
+   "camara": {
+    "fov": 52,
+    "pulso": 0.0012,
+    "desenfoque": 0.004,
+    "claves": [
+     {
+      "t": 0,
+      "pos": [
+       1.62,
+       0.16,
+       0.55
+      ],
+      "mira": [
+       1.38,
+       1.02,
+       -5
+      ],
+      "foco": [
+       1.9,
+       0.6,
+       -2
+      ]
+     },
+     {
+      "t": 1,
+      "pos": [
+       1.62,
+       0.17,
+       0.35
+      ],
+      "mira": [
+       1.38,
+       1.02,
+       -5
+      ],
+      "foco": [
+       1.9,
+       0.6,
+       -2
+      ]
+     }
+    ],
+    "cenida": true
+   },
+   "luces": [],
+   "ambiente": {},
+   "pradera": {
+    "sombra": 4,
+    "foco_sombra": [
+     1.6,
+     0.5,
+     -2.2
+    ],
+    "paco": {
+     "sin_silla": true,
+     "claves": [
+      {
+       "t": 0,
+       "pos": [
+        2.12,
+        0,
+        -1.75
+       ],
+       "giro": -24,
+       "ladea": 8,
+       "cuello": [
+        0,
+        -6,
+        10
+       ],
+       "cabeza": [
+        0,
+        0,
+        8
+       ],
+       "parpado": 0.4
+      },
+      {
+       "t": 0.6,
+       "ladea": 13,
+       "cuello": [
+        0,
+        -10,
+        14
+       ]
+      }
+     ],
+     "parpadeos": [
+      0.55
+     ]
+    },
+    "cumple": {
+     "sillas": 50000,
+     "ocupadas": 0,
+     "carteles": {
+      "d0": {
+       "garabato": true
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "p07",
+   "escenario": "pradera",
+   "duracion": 1.4,
+   "sonido": "pradera",
+   "acabado": {},
+   "altura_subtitulos": 0.765,
+   "corte": 0,
+   "camara": {
+    "fov": 34,
+    "pulso": 0.0012,
+    "desenfoque": 0.008,
+    "claves": [
+     {
+      "t": 0,
+      "pos": [
+       2.5,
+       0.66,
+       1.3
+      ],
+      "mira": [
+       2.3,
+       0.62,
+       -0.75
+      ],
+      "foco": [
+       2.33,
+       0.62,
+       -0.6
+      ]
+     },
+     {
+      "t": 1.4,
+      "pos": [
+       2.5,
+       0.66,
+       1.3
+      ],
+      "mira": [
+       2.3,
+       0.62,
+       -0.75
+      ],
+      "foco": [
+       2.33,
+       0.62,
+       -0.6
+      ]
+     }
+    ],
+    "cenida": true
+   },
+   "luces": [],
+   "ambiente": {},
+   "pradera": {
+    "sombra": 2.4,
+    "foco_sombra": [
+     2.3,
+     0.4,
+     -0.9
+    ],
+    "globos": [
+     {
+      "en": "pico",
+      "color": "#ff6a0a",
+      "hacia": [
+       0,
+       0.1,
+       1
+      ],
+      "estalla": 0.38,
+      "claves": [
+       {
+        "t": 0,
+        "escala": 2.15
+       },
+       {
+        "t": 0.36,
+        "escala": 2.34
+       }
+      ]
+     }
+    ],
+    "paco": {
+     "claves": [
+      {
+       "t": 0,
+       "pos": [
+        2.3,
+        0,
+        -0.9
+       ],
+       "giro": 8,
+       "hincha": 2,
+       "parpado": 0.36
+      },
+      {
+       "t": 0.36,
+       "hincha": 0
+      },
+      {
+       "t": 0.38,
+       "dura": 0.02,
+       "cabeza": [
+        0,
+        0,
+        0
+       ],
+       "aplasta": 1
+      },
+      {
+       "t": 0.45,
+       "cabeza": [
+        -6,
+        0,
+        0
+       ],
+       "aplasta": 0.95
+      },
+      {
+       "t": 0.62,
+       "cabeza": [
+        1,
+        0,
+        0
+       ],
+       "aplasta": 1
+      }
+     ],
+     "parpadeos": [
+      1.02
+     ]
+    },
+    "cumple": {
+     "sillas": 50000,
+     "ocupadas": 0,
+     "carteles": {
+      "d0": {
+       "garabato": true
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "p08",
+   "escenario": "pradera",
+   "duracion": 1.9,
+   "sonido": "pradera",
+   "acabado": {},
+   "altura_subtitulos": 0.765,
+   "corte": 0,
+   "camara": {
+    "fov": 36,
+    "pulso": 0.0012,
+    "desenfoque": 0.0035,
+    "claves": [
+     {
+      "t": 0,
+      "pos": [
+       0.02,
+       1.12,
+       -34
+      ],
+      "mira": [
+       0,
+       0.86,
+       -20
+      ],
+      "foco": [
+       0,
+       0.86,
+       -20
+      ],
+      "fov": 56
+     },
+     {
+      "t": 1.5,
+      "pos": [
+       0.05,
+       1.02,
+       -4.2
+      ],
+      "mira": [
+       0,
+       0.88,
+       2
+      ],
+      "foco": [
+       0,
+       0.9,
+       0
+      ],
+      "fov": 52
+     },
+     {
+      "t": 1.9,
+      "pos": [
+       0.1,
+       1.02,
+       -2.5
+      ],
+      "mira": [
+       0,
+       0.88,
+       0.4
+      ],
+      "foco": [
+       0,
+       0.9,
+       0.2
+      ],
+      "fov": 46
+     }
+    ],
+    "cenida": true
+   },
+   "luces": [],
+   "ambiente": {},
+   "pradera": {
+    "sombra": 3.2,
+    "velas": false,
+    "foco_sombra": [
+     0,
+     0.5,
+     -0.6
+    ],
+    "paco": {
+     "guinda": {},
+     "claves": [
+      {
+       "t": 0,
+       "pos": [
+        0,
+        0.3,
+        0.42
+       ],
+       "giro": 180,
+       "sentado": 1,
+       "inclina": 10,
+       "parpado": 0.44
+      }
+     ]
+    },
+    "cumple": {
+     "sillas": 50000,
+     "ocupadas": 0,
+     "carteles": {
+      "d0": {
+       "garabato": true
+      }
+     }
+    }
+   },
+   "dialogos": [
+    {
+     "personaje": "narrador",
+     "texto": "[deadpan, impressed] Ha hecho una tarta para cincuenta mil. [tired, tender] Lleva tres días sin dormir.",
+     "inicio": 0.15,
+     "sigue": true
+    }
+   ]
+  },
+  {
+   "id": "p09",
+   "escenario": "pradera",
+   "duracion": 3.1,
+   "sonido": "pradera",
+   "acabado": {},
+   "altura_subtitulos": 0.765,
+   "corte": 0,
+   "camara": {
+    "fov": 34,
+    "pulso": 0.0012,
+    "desenfoque": 0.01,
+    "claves": [
+     {
+      "t": 0,
+      "pos": [
+       0.92,
+       1.16,
+       -0.74
+      ],
+      "mira": [
+       0,
+       0.88,
+       0.03
+      ],
+      "foco": [
+       0,
+       0.94,
+       0.05
+      ],
+      "fov": 35
+     },
+     {
+      "t": 1.9,
+      "pos": [
+       0.89,
+       1.15,
+       -0.72
+      ],
+      "mira": [
+       0,
+       0.87,
+       0
+      ],
+      "foco": [
+       0,
+       0.92,
+       0.02
+      ],
+      "fov": 35
+     },
+     {
+      "t": 2.3,
+      "pos": [
+       0.87,
+       1.13,
+       -0.71
+      ],
+      "mira": [
+       0,
+       0.8,
+       -0.09
+      ],
+      "foco": [
+       0,
+       0.84,
+       -0.06
+      ],
+      "fov": 35
+     },
+     {
+      "t": 3.1,
+      "pos": [
+       0.86,
+       1.12,
+       -0.7
+      ],
+      "mira": [
+       0,
+       0.8,
+       -0.09
+      ],
+      "foco": [
+       0,
+       0.84,
+       -0.06
+      ],
+      "fov": 34
+     }
+    ],
+    "cenida": true
+   },
+   "luces": [],
+   "ambiente": {},
+   "pradera": {
+    "sombra": 1.8,
+    "foco_sombra": [
+     0,
+     0.7,
+     0.1
+    ],
+    "velas": false,
+    "monton": {
+     "pos": [
+      0,
+      0.722,
+      -0.125
+     ],
+     "radio": 0.098,
+     "alto": 0.105,
+     "desde": 1.9
+    },
+    "paco": {
+     "guinda": {
+      "suelta": {
+       "t": 0.55,
+       "en": [
+        0,
+        0.838,
+        -0.125
+       ],
+       "claves": [
+        {
+         "t": 0.55,
+         "pos": [
+          0,
+          0.838,
+          -0.125
+         ]
+        },
+        {
+         "t": 2.14,
+         "pos": [
+          0,
+          0.838,
+          -0.125
+         ]
+        },
+        {
+         "t": 2.24,
+         "pos": [
+          0.1,
+          0.8,
+          -0.2
+         ]
+        },
+        {
+         "t": 2.42,
+         "pos": [
+          0.235,
+          0.574,
+          -0.27
+         ]
+        }
+       ]
+      }
+     },
+     "claves": [
+      {
+       "t": 0,
+       "patas": 0,
+       "pos": [
+        0,
+        0.43,
+        0.36
+       ],
+       "giro": 180,
+       "sentado": 1,
+       "inclina": 12,
+       "cuello": [
+        0,
+        0,
+        0
+       ],
+       "cabeza": [
+        2,
+        0,
+        0
+       ],
+       "parpado": 0.42
+      },
+      {
+       "t": 0.48,
+       "pos": [
+        0,
+        0.415,
+        0.315
+       ],
+       "inclina": 20,
+       "cabeza": [
+        2,
+        0,
+        0
+       ]
+      },
+      {
+       "t": 0.54,
+       "pos": [
+        0,
+        0.415,
+        0.315
+       ],
+       "inclina": 20,
+       "cabeza": [
+        0,
+        0,
+        0
+       ]
+      },
+      {
+       "t": 1,
+       "pos": [
+        0,
+        0.32,
+        0.4
+       ],
+       "sentado": 1,
+       "inclina": 7,
+       "cuello": [
+        0,
+        0,
+        0
+       ],
+       "cabeza": [
+        8,
+        0,
+        0
+       ],
+       "parpado": 0.5
+      },
+      {
+       "t": 1.25,
+       "parpado": 0.72
+      },
+      {
+       "t": 1.4,
+       "cabeza": [
+        22,
+        0,
+        0
+       ],
+       "cuello": [
+        8,
+        0,
+        0
+       ],
+       "inclina": 9,
+       "parpado": 0.95
+      },
+      {
+       "t": 1.55,
+       "cabeza": [
+        6,
+        0,
+        0
+       ],
+       "cuello": [
+        0,
+        0,
+        0
+       ],
+       "inclina": 5,
+       "parpado": 0.55
+      },
+      {
+       "t": 1.9,
+       "cabeza": [
+        14,
+        0,
+        0
+       ],
+       "cuello": [
+        4,
+        0,
+        0
+       ],
+       "parpado": 1,
+       "inclina": 8
+      },
+      {
+       "t": 1.95,
+       "pos": [
+        0,
+        0.32,
+        0.4
+       ]
+      },
+      {
+       "t": 2.2,
+       "pos": [
+        0,
+        0.365,
+        0.335
+       ],
+       "inclina": 37,
+       "cuello": [
+        6,
+        0,
+        0
+       ],
+       "cabeza": [
+        34,
+        0,
+        0
+       ],
+       "alaI": [
+        -60,
+        12,
+        0,
+        0
+       ],
+       "alaD": [
+        -60,
+        12,
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    "cumple": {
+     "sillas": 50000,
+     "ocupadas": 0,
+     "carteles": {
+      "d0": {
+       "garabato": true
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "p10",
+   "escenario": "pradera",
+   "duracion": 3.1,
+   "sonido": "pradera",
+   "acabado": {},
+   "altura_subtitulos": 0.765,
+   "corte": 0,
+   "camara": {
+    "fov": 35,
+    "pulso": 0.0012,
+    "desenfoque": 0.01,
+    "claves": [
+     {
+      "t": 0,
+      "pos": [
+       1.92,
+       0.92,
+       1.02
+      ],
+      "mira": [
+       1.44,
+       0.67,
+       -0.3
+      ],
+      "foco": [
+       1.42,
+       0.66,
+       -0.26
+      ]
+     },
+     {
+      "t": 3.1,
+      "pos": [
+       1.86,
+       0.89,
+       0.94
+      ],
+      "mira": [
+       1.43,
+       0.67,
+       -0.3
+      ],
+      "foco": [
+       1.42,
+       0.66,
+       -0.26
+      ]
+     }
+    ],
+    "cenida": true
+   },
+   "luces": [],
+   "ambiente": {},
+   "pradera": {
+    "sombra": 1.9,
+    "foco_sombra": [
+     1.5,
+     0.5,
+     -0.3
+    ],
+    "carteles": {
+     "d0": {
+      "claves": [
+       {
+        "t": 0,
+        "trazo": 0.12
+       },
+       {
+        "t": 2.95,
+        "trazo": 1
+       }
+      ]
+     }
+    },
+    "paco": {
+     "lapiz": {
+      "giro": [
+       0,
+       0
+      ]
+     },
+     "claves": [
+      {
+       "t": 0,
+       "pos": [
+        1.7,
+        0,
+        -0.31
+       ],
+       "giro": -90,
+       "inclina": 4,
+       "cabeza": [
+        7,
+        0,
+        0
+       ],
+       "cuello": [
+        -8,
+        -9,
+        0
+       ],
+       "estira": 0.085,
+       "parpado": 0.36
+      },
+      {
+       "t": 0.15,
+       "cuello": [
+        -9,
+        -9,
+        2
+       ]
+      },
+      {
+       "t": 0.31,
+       "cuello": [
+        -5,
+        -7.95,
+        -2
+       ]
+      },
+      {
+       "t": 0.47,
+       "cuello": [
+        -9,
+        -6.9,
+        2
+       ]
+      },
+      {
+       "t": 0.63,
+       "cuello": [
+        -5,
+        -5.85,
+        -2
+       ]
+      },
+      {
+       "t": 0.79,
+       "cuello": [
+        -9,
+        -4.8,
+        2
+       ]
+      },
+      {
+       "t": 0.95,
+       "cuello": [
+        -5,
+        -3.75,
+        -2
+       ]
+      },
+      {
+       "t": 1.11,
+       "cuello": [
+        -9,
+        -2.6999999999999993,
+        2
+       ]
+      },
+      {
+       "t": 1.27,
+       "cuello": [
+        -5,
+        -1.6499999999999995,
+        -2
+       ]
+      },
+      {
+       "t": 1.43,
+       "cuello": [
+        -9,
+        -0.5999999999999996,
+        2
+       ]
+      },
+      {
+       "t": 1.59,
+       "cuello": [
+        -5,
+        0.45000000000000107,
+        -2
+       ]
+      },
+      {
+       "t": 1.75,
+       "cuello": [
+        -9,
+        1.5,
+        2
+       ]
+      },
+      {
+       "t": 1.91,
+       "cuello": [
+        -5,
+        2.5500000000000007,
+        -2
+       ]
+      },
+      {
+       "t": 2.07,
+       "cuello": [
+        -9,
+        3.6000000000000014,
+        2
+       ]
+      },
+      {
+       "t": 2.23,
+       "cuello": [
+        -5,
+        4.65,
+        -2
+       ]
+      },
+      {
+       "t": 2.39,
+       "cuello": [
+        -9,
+        5.700000000000001,
+        2
+       ]
+      },
+      {
+       "t": 2.55,
+       "cuello": [
+        -5,
+        6.75,
+        -2
+       ]
+      },
+      {
+       "t": 2.71,
+       "cuello": [
+        -9,
+        7.800000000000001,
+        2
+       ]
+      },
+      {
+       "t": 2.87,
+       "cuello": [
+        -5,
+        8.850000000000001,
+        -2
+       ]
+      }
+     ]
+    },
+    "cumple": {
+     "sillas": 50000,
+     "ocupadas": 0,
+     "carteles": {
+      "d0": {
+       "garabato": true
+      }
+     }
+    }
+   },
+   "dialogos": [
+    {
+     "personaje": "narrador",
+     "texto": "[warm, confidential] Y en una silla ha escrito tu nombre. Con su letra. [dry, honest] Que es malísima. [matter-of-fact] Porque es un pato.",
+     "inicio": 0.15,
+     "sigue": true
+    }
+   ]
+  },
+  {
+   "id": "p11",
+   "escenario": "pradera",
+   "duracion": 1,
+   "sonido": "pradera",
+   "acabado": {},
+   "altura_subtitulos": 0.765,
+   "corte": 0,
+   "camara": {
+    "fov": 31,
+    "pulso": 0.0012,
+    "desenfoque": 0.01,
+    "claves": [
+     {
+      "t": 0,
+      "pos": [
+       2.16,
+       0.72,
+       -0.13
+      ],
+      "mira": [
+       1.25,
+       0.652,
+       -0.31
+      ],
+      "foco": [
+       1.25,
+       0.652,
+       -0.31
+      ]
+     },
+     {
+      "t": 1,
+      "pos": [
+       2.1,
+       0.715,
+       -0.14
+      ],
+      "mira": [
+       1.25,
+       0.652,
+       -0.31
+      ],
+      "foco": [
+       1.25,
+       0.652,
+       -0.31
+      ]
+     }
+    ],
+    "cenida": true
+   },
+   "luces": [],
+   "ambiente": {},
+   "pradera": {
+    "sombra": 1.3,
+    "foco_sombra": [
+     1.3,
+     0.6,
+     -0.3
+    ],
+    "sol": [
+     0.55,
+     0.75,
+     0.35
+    ],
+    "paco": {
+     "claves": [
+      {
+       "t": 0,
+       "pos": [
+        0,
+        0.3,
+        0.42
+       ],
+       "giro": 180,
+       "sentado": 1
+      }
+     ]
+    },
+    "cumple": {
+     "sillas": 50000,
+     "ocupadas": 0,
+     "carteles": {
+      "d0": {
+       "garabato": true
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "p12",
+   "escenario": "pradera",
+   "duracion": 2.3,
+   "sonido": "pradera",
+   "acabado": {},
+   "altura_subtitulos": 0.765,
+   "corte": 0,
+   "camara": {
+    "fov": 33,
+    "pulso": 0.0012,
+    "desenfoque": 0.01,
+    "claves": [
+     {
+      "t": 0,
+      "pos": [
+       1.5,
+       0.72,
+       1.22
+      ],
+      "mira": [
+       1.66,
+       0.585,
+       -0.25
+      ],
+      "foco": [
+       1.66,
+       0.62,
+       -0.1
+      ]
+     },
+     {
+      "t": 2.3,
+      "pos": [
+       1.51,
+       0.72,
+       1.16
+      ],
+      "mira": [
+       1.66,
+       0.585,
+       -0.25
+      ],
+      "foco": [
+       1.66,
+       0.62,
+       -0.1
+      ]
+     }
+    ],
+    "cenida": true
+   },
+   "luces": [],
+   "ambiente": {},
+   "pradera": {
+    "sombra": 1.8,
+    "foco_sombra": [
+     1.6,
+     0.5,
+     -0.3
+    ],
+    "paco": {
+     "lapiz": {
+      "giro": [
+       0,
+       72
+      ],
+      "cae": 1.05
+     },
+     "claves": [
+      {
+       "t": 0,
+       "pos": [
+        1.7,
+        0,
+        -0.31
+       ],
+       "giro": -10,
+       "inclina": 0,
+       "cabeza": [
+        4,
+        0,
+        0
+       ],
+       "estira": 0.02,
+       "parpado": 0.4
+      },
+      {
+       "t": 1,
+       "pico": 0
+      },
+      {
+       "t": 1.08,
+       "pico": 0.35
+      },
+      {
+       "t": 1.35,
+       "pico": 0,
+       "cuello": [
+        0,
+        0,
+        0
+       ]
+      },
+      {
+       "t": 1.5,
+       "cabeza": [
+        4,
+        0,
+        0
+       ]
+      },
+      {
+       "t": 1.85,
+       "cabeza": [
+        0,
+        34,
+        3
+       ],
+       "cuello": [
+        0,
+        18,
+        0
+       ],
+       "parpado": 0.34
+      }
+     ],
+     "parpadeos": [
+      0.55
+     ]
+    },
+    "cumple": {
+     "sillas": 50000,
+     "ocupadas": 0,
+     "carteles": {
+      "d0": {
+       "garabato": true
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "p13",
+   "escenario": "pradera",
+   "duracion": 6.9,
+   "sonido": "pradera",
+   "acabado": {},
+   "altura_subtitulos": 0.84,
+   "corte": 0,
+   "camara": {
+    "fov": 40,
+    "pulso": 0.0012,
+    "desenfoque": 0.006,
+    "claves": [
+     {
+      "t": 0,
+      "pos": [
+       2.78,
+       0.86,
+       3.45
+      ],
+      "mira": [
+       2.48,
+       0.72,
+       0.25
+      ],
+      "foco": [
+       2.5,
+       0.6,
+       0.35
+      ]
+     },
+     {
+      "t": 6.9,
+      "pos": [
+       2.74,
+       0.84,
+       3.15
+      ],
+      "mira": [
+       2.48,
+       0.71,
+       0.25
+      ],
+      "foco": [
+       2.5,
+       0.6,
+       0.35
+      ]
+     }
+    ],
+    "cenida": true
+   },
+   "luces": [],
+   "ambiente": {},
+   "pradera": {
+    "sombra": 2.4,
+    "foco_sombra": [
+     2.6,
+     0.4,
+     0.2
+    ],
+    "cosas": [
+     {
+      "pieza": "silla",
+      "claves": [
+       {
+        "t": 0,
+        "pos": [
+         2.98,
+         0,
+         0.22
+        ],
+        "giro": [
+         0,
+         196,
+         0
+        ]
+       }
+      ]
+     }
+    ],
+    "globos": [
+     {
+      "color": "#ffbe12",
+      "cara": true,
+      "hilo": [
+       2.95,
+       0.385,
+       0.22
+      ],
+      "claves": [
+       {
+        "t": 0,
+        "pos": [
+         2.93,
+         0.47,
+         0.24
+        ],
+        "giro": [
+         0,
+         -48,
+         0
+        ],
+        "escala": 1.32
+       },
+       {
+        "t": 4.75,
+        "giro": [
+         0,
+         -48,
+         0
+        ]
+       },
+       {
+        "t": 5.9,
+        "giro": [
+         0,
+         118,
+         0
+        ]
+       }
+      ]
+     }
+    ],
+    "paco": {
+     "claves": [
+      {
+       "t": 0,
+       "pos": [
+        2.2,
+        0,
+        0.3
+       ],
+       "giro": 64,
+       "parpado": 0.4
+      },
+      {
+       "t": 0.45,
+       "cabeza": [
+        0,
+        0,
+        0
+       ]
+      },
+      {
+       "t": 0.45,
+       "alaD": [
+        -36,
+        3,
+        0,
+        0
+       ]
+      },
+      {
+       "t": 0.9,
+       "alaD": [
+        152,
+        16,
+        0,
+        26
+       ],
+       "cabeza": [
+        8,
+        0,
+        -13
+       ]
+      },
+      {
+       "t": 1.2,
+       "alaD": [
+        138,
+        16,
+        0,
+        40
+       ],
+       "cabeza": [
+        4,
+        0,
+        -9
+       ]
+      },
+      {
+       "t": 1.5,
+       "alaD": [
+        154,
+        16,
+        0,
+        24
+       ],
+       "cabeza": [
+        8,
+        0,
+        -14
+       ]
+      },
+      {
+       "t": 2,
+       "alaD": [
+        -36,
+        3,
+        0,
+        0
+       ],
+       "cabeza": [
+        0,
+        0,
+        0
+       ]
+      },
+      {
+       "t": 2.55,
+       "alaD": [
+        -36,
+        3,
+        0,
+        0
+       ]
+      },
+      {
+       "t": 2.9,
+       "alaD": [
+        30,
+        150,
+        0,
+        0
+       ],
+       "cabeza": [
+        0,
+        0,
+        5
+       ]
+      },
+      {
+       "t": 3.1,
+       "alaD": [
+        30,
+        122,
+        0,
+        0
+       ]
+      },
+      {
+       "t": 3.3,
+       "alaD": [
+        30,
+        152,
+        0,
+        0
+       ]
+      },
+      {
+       "t": 3.5,
+       "alaD": [
+        30,
+        122,
+        0,
+        0
+       ]
+      },
+      {
+       "t": 3.85,
+       "alaD": [
+        -36,
+        3,
+        0,
+        0
+       ],
+       "cabeza": [
+        0,
+        0,
+        0
+       ],
+       "inclina": 0,
+       "cuello": [
+        0,
+        0,
+        0
+       ]
+      },
+      {
+       "t": 4.25,
+       "inclina": 34,
+       "cuello": [
+        22,
+        0,
+        0
+       ],
+       "cabeza": [
+        14,
+        0,
+        0
+       ],
+       "alaI": [
+        -32,
+        18,
+        0,
+        0
+       ],
+       "alaD": [
+        -32,
+        18,
+        0,
+        0
+       ],
+       "parpado": 0.8
+      },
+      {
+       "t": 4.5,
+       "inclina": 34,
+       "cuello": [
+        22,
+        0,
+        0
+       ],
+       "cabeza": [
+        14,
+        0,
+        0
+       ]
+      },
+      {
+       "t": 4.95,
+       "inclina": 0,
+       "cuello": [
+        0,
+        0,
+        0
+       ],
+       "cabeza": [
+        0,
+        0,
+        0
+       ],
+       "alaI": [
+        -36,
+        3,
+        0,
+        0
+       ],
+       "alaD": [
+        -36,
+        3,
+        0,
+        0
+       ],
+       "parpado": 0.38
+      },
+      {
+       "t": 5.9,
+       "cabeza": [
+        0,
+        0,
+        0
+       ]
+      },
+      {
+       "t": 6.4,
+       "cabeza": [
+        4,
+        0,
+        9
+       ]
+      }
+     ],
+     "parpadeos": [
+      2.3,
+      6.05
+     ]
+    },
+    "cumple": {
+     "sillas": 50000,
+     "ocupadas": 0,
+     "carteles": {
+      "d0": {
+       "garabato": true
+      }
+     }
+    }
+   },
+   "dialogos": [
+    {
+     "personaje": "narrador",
+     "texto": "[gentle, fond, unhurried] Lleva toda la semana ensayando qué decir cuando llegues: [shy, small voice] «Hola. Gracias por venir.» [dry, tender] Solo eso.",
+     "inicio": 0.15,
+     "sigue": true
+    }
+   ]
+  },
+  {
+   "id": "p14",
+   "escenario": "pradera",
+   "duracion": 5.5,
+   "sonido": "pradera",
+   "acabado": {},
+   "altura_subtitulos": 0.8,
+   "corte": 0,
+   "camara": {
+    "fov": 36,
+    "pulso": 0.0012,
+    "desenfoque": 0.008,
+    "claves": [
+     {
+      "t": 0,
+      "pos": [
+       -0.64,
+       1.14,
+       -1.44
+      ],
+      "mira": [
+       0.06,
+       0.89,
+       0.2
+      ],
+      "foco": [
+       0,
+       1.05,
+       0.2
+      ]
+     },
+     {
+      "t": 5.5,
+      "pos": [
+       -0.56,
+       1.11,
+       -1.28
+      ],
+      "mira": [
+       0.05,
+       0.89,
+       0.2
+      ],
+      "foco": [
+       0,
+       1.05,
+       0.2
+      ]
+     }
+    ],
+    "cenida": true
+   },
+   "luces": [],
+   "ambiente": {},
+   "pradera": {
+    "hora": [
+     {
+      "t": 0,
+      "hora": "tarde",
+      "sol": [
+       0.93,
+       0.17,
+       0.3
+      ]
+     }
+    ],
+    "sombra": 2.2,
+    "foco_sombra": [
+     0,
+     0.7,
+     0
+    ],
+    "llamas": [
+     {
+      "t": 0,
+      "n": 1
+     }
+    ],
+    "paco": {
+     "claves": [
+      {
+       "t": 0,
+       "pos": [
+        0,
+        0.385,
+        0.4
+       ],
+       "giro": 180,
+       "parpado": 0.36,
+       "sentado": 0
+      },
+      {
+       "t": 0.5,
+       "inclina": 0,
+       "cuello": [
+        0,
+        0,
+        0
+       ]
+      },
+      {
+       "t": 1.4,
+       "inclina": 27,
+       "cuello": [
+        6,
+        0,
+        0
+       ],
+       "cabeza": [
+        -4,
+        0,
+        0
+       ],
+       "hincha": 2
+      },
+      {
+       "t": 2,
+       "inclina": 28
+      },
+      {
+       "t": 2.5,
+       "cabeza": [
+        -4,
+        30,
+        0
+       ],
+       "cuello": [
+        6,
+        16,
+        0
+       ],
+       "hincha": 0,
+       "inclina": 24
+      },
+      {
+       "t": 2.9,
+       "cabeza": [
+        -4,
+        30,
+        0
+       ],
+       "cuello": [
+        6,
+        16,
+        0
+       ]
+      },
+      {
+       "t": 3.4,
+       "cabeza": [
+        -4,
+        -32,
+        0
+       ],
+       "cuello": [
+        6,
+        -16,
+        0
+       ],
+       "inclina": 20
+      },
+      {
+       "t": 3.8,
+       "cabeza": [
+        -4,
+        -32,
+        0
+       ],
+       "cuello": [
+        6,
+        -16,
+        0
+       ]
+      },
+      {
+       "t": 4.3,
+       "pos": [
+        0,
+        0.385,
+        0.4
+       ],
+       "sentado": 0,
+       "cabeza": [
+        2,
+        0,
+        0
+       ],
+       "cuello": [
+        0,
+        0,
+        0
+       ],
+       "inclina": 4
+      },
+      {
+       "t": 4.8,
+       "pos": [
+        0,
+        0.3,
+        0.42
+       ],
+       "sentado": 1,
+       "inclina": 0,
+       "parpado": 0.46,
+       "cabeza": [
+        6,
+        0,
+        0
+       ]
+      }
+     ],
+     "parpadeos": [
+      2.15,
+      5.05
+     ]
+    },
+    "cumple": {
+     "sillas": 50000,
+     "ocupadas": 0,
+     "carteles": {
+      "d0": {
+       "garabato": true
+      }
+     }
+    }
+   },
+   "dialogos": [
+    {
+     "personaje": "narrador",
+     "texto": "[quiet, warm, slower] El jueves a las seis sopla las velas. [hopeful, holding back sadness] Pero ha dicho que esperará un poco.",
+     "inicio": 0.15,
+     "sigue": true
+    }
+   ]
+  },
+  {
+   "id": "p15",
+   "escenario": "pradera",
+   "duracion": 2.3,
+   "sonido": "pradera",
+   "acabado": {},
+   "altura_subtitulos": 0.765,
+   "corte": 0,
+   "camara": {
+    "fov": 38,
+    "pulso": 0.0012,
+    "desenfoque": 0.004,
+    "claves": [
+     {
+      "t": 0,
+      "pos": [
+       0.34,
+       1.5,
+       2.35
+      ],
+      "mira": [
+       -0.02,
+       1.02,
+       -2.4
+      ],
+      "foco": [
+       0,
+       0.95,
+       0.3
+      ]
+     },
+     {
+      "t": 2.3,
+      "pos": [
+       0.33,
+       1.49,
+       2.25
+      ],
+      "mira": [
+       -0.02,
+       1.02,
+       -2.4
+      ],
+      "foco": [
+       0,
+       0.95,
+       0.3
+      ]
+     }
+    ],
+    "cenida": true
+   },
+   "luces": [],
+   "ambiente": {},
+   "pradera": {
+    "hora": [
+     {
+      "t": 0,
+      "hora": "anochecer"
+     }
+    ],
+    "sombra": 3,
+    "foco_sombra": [
+     0,
+     0.6,
+     -0.6
+    ],
+    "llamas": [
+     {
+      "t": 0,
+      "n": 1
+     }
+    ],
+    "paco": {
+     "claves": [
+      {
+       "t": 0,
+       "pos": [
+        0,
+        0.3,
+        0.42
+       ],
+       "giro": 180,
+       "sentado": 1,
+       "estira": 0
+      },
+      {
+       "t": 0.35,
+       "estira": 0.05,
+       "cabeza": [
+        -4,
+        0,
+        0
+       ]
+      },
+      {
+       "t": 0.8,
+       "cabeza": [
+        -4,
+        26,
+        0
+       ],
+       "cuello": [
+        0,
+        12,
+        0
+       ]
+      },
+      {
+       "t": 1.15,
+       "cabeza": [
+        -4,
+        26,
+        0
+       ],
+       "cuello": [
+        0,
+        12,
+        0
+       ]
+      },
+      {
+       "t": 1.8,
+       "cabeza": [
+        -4,
+        -28,
+        0
+       ],
+       "cuello": [
+        0,
+        -12,
+        0
+       ],
+       "estira": 0.06
+      }
+     ]
+    },
+    "cumple": {
+     "sillas": 50000,
+     "ocupadas": 0,
+     "carteles": {
+      "d0": {
+       "garabato": true
+      }
+     }
+    }
+   },
+   "dialogos": [
+    {
+     "personaje": "narrador",
+     "texto": "[soft, wistful, slow] Por si alguien llega tarde.",
+     "inicio": 0.1,
+     "sigue": true
+    }
+   ]
+  },
+  {
+   "id": "p16",
+   "escenario": "pradera",
+   "duracion": 2.6,
+   "sonido": "noche",
+   "acabado": {},
+   "altura_subtitulos": 0.765,
+   "silencio": true,
+   "corte": 0,
+   "camara": {
+    "fov": 38,
+    "pulso": 0.0012,
+    "desenfoque": 0.004,
+    "claves": [
+     {
+      "t": 0,
+      "pos": [
+       0.33,
+       1.49,
+       2.25
+      ],
+      "mira": [
+       -0.02,
+       1.02,
+       -2.4
+      ],
+      "foco": [
+       0,
+       0.95,
+       0.3
+      ]
+     },
+     {
+      "t": 2.6,
+      "pos": [
+       0.33,
+       1.48,
+       2.15
+      ],
+      "mira": [
+       -0.02,
+       1.02,
+       -2.4
+      ],
+      "foco": [
+       0,
+       0.95,
+       0.3
+      ]
+     }
+    ],
+    "cenida": true
+   },
+   "luces": [],
+   "ambiente": {},
+   "pradera": {
+    "hora": [
+     {
+      "t": 0,
+      "hora": "noche"
+     }
+    ],
+    "luna": [
+     -0.085,
+     0.118,
+     -1
+    ],
+    "tam_luna": 0.08,
+    "sombra": 3,
+    "foco_sombra": [
+     0,
+     0.6,
+     -0.6
+    ],
+    "llamas": [
+     {
+      "t": 0,
+      "n": 1
+     },
+     {
+      "t": 1.25,
+      "n": 1
+     },
+     {
+      "t": 2,
+      "n": 0
+     }
+    ],
+    "paco": {
+     "claves": [
+      {
+       "t": 0,
+       "pos": [
+        0.03,
+        0.31,
+        0.36
+       ],
+       "giro": 142,
+       "sentado": 1,
+       "inclina": 47,
+       "cuello": [
+        2,
+        0,
+        0
+       ],
+       "cabeza": [
+        -14,
+        8,
+        -52
+       ],
+       "parpado": 1,
+       "alaI": [
+        -50,
+        8,
+        0,
+        0
+       ],
+       "alaD": [
+        -50,
+        8,
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    "cumple": {
+     "sillas": 50000,
+     "ocupadas": 0,
+     "carteles": {
+      "d0": {
+       "garabato": true
+      }
+     }
+    }
+   },
+   "dialogos": [
+    {
+     "personaje": "narrador",
+     "texto": "[very quiet, sad, slow, falling tone] El año pasado también esperó.",
+     "inicio": 0.15,
+     "sigue": true
+    }
+   ]
+  },
+  {
+   "id": "p17",
+   "escenario": "pradera",
+   "duracion": 2,
+   "sonido": "pradera",
+   "acabado": {},
+   "altura_subtitulos": 0.765,
+   "corte": 0,
+   "camara": {
+    "fov": 50,
+    "pulso": 0.0012,
+    "desenfoque": 0.0015,
+    "claves": [
+     {
+      "t": 0,
+      "pos": [
+       2.7,
+       2.55,
+       -30
+      ],
+      "mira": [
+       -0.25,
+       0.75,
+       -37.5
+      ],
+      "foco": [
+       -0.25,
+       0.75,
+       -37.5
+      ]
+     },
+     {
+      "t": 2,
+      "pos": [
+       2.6,
+       2.45,
+       -30.8
+      ],
+      "mira": [
+       -0.25,
+       0.75,
+       -38.5
+      ],
+      "foco": [
+       -0.25,
+       0.75,
+       -38.5
+      ]
+     }
+    ],
+    "cenida": true
+   },
+   "luces": [],
+   "ambiente": {},
+   "pradera": {
+    "sombra": 7,
+    "foco_sombra": [
+     0,
+     0.5,
+     -35
+    ],
+    "cumple": {
+     "sillas": 50000,
+     "ocupadas": 0,
+     "carteles": {
+      "d0": {
+       "garabato": true
+      }
+     }
+    }
+   },
+   "rotulos": [
+    {
+     "texto": "SILLAS OCUPADAS:\n*0 DE 50.000*",
+     "inicio": 0.1,
+     "fin": 2
+    }
+   ],
+   "dialogos": [
+    {
+     "personaje": "narrador",
+     "texto": "[dry, official, like reading a report] Sillas ocupadas: cero.",
+     "inicio": 0.15,
+     "sigue": true
+    }
+   ]
+  },
+  {
+   "id": "p18",
+   "escenario": "pradera",
+   "duracion": 1.8,
+   "sonido": "pradera",
+   "acabado": {},
+   "altura_subtitulos": 0.605,
+   "corte": 0,
+   "camara": {
+    "fov": 34,
+    "pulso": 0.0012,
+    "desenfoque": 0.006,
+    "claves": [
+     {
+      "t": 0,
+      "pos": [
+       2.12,
+       1.04,
+       -0.7
+      ],
+      "mira": [
+       1,
+       0.8,
+       -0.15
+      ],
+      "foco": [
+       1.24,
+       0.66,
+       -0.31
+      ]
+     },
+     {
+      "t": 1.8,
+      "pos": [
+       2.06,
+       1.03,
+       -0.68
+      ],
+      "mira": [
+       1,
+       0.8,
+       -0.15
+      ],
+      "foco": [
+       1.24,
+       0.66,
+       -0.31
+      ]
+     }
+    ],
+    "cenida": true
+   },
+   "luces": [],
+   "ambiente": {},
+   "pradera": {
+    "sombra": 2.2,
+    "foco_sombra": [
+     0.8,
+     0.5,
+     0
+    ],
+    "sol": [
+     0.5,
+     0.72,
+     -0.42
+    ],
+    "paco": {
+     "claves": [
+      {
+       "t": 0,
+       "pos": [
+        0,
+        0.3,
+        0.42
+       ],
+       "giro": 180,
+       "sentado": 1,
+       "gira": -20,
+       "cuello": [
+        0,
+        -24,
+        0
+       ],
+       "cabeza": [
+        2,
+        -22,
+        0
+       ],
+       "parpado": 0.38
+      }
+     ],
+     "parpadeos": [
+      0.95
+     ]
+    },
+    "cumple": {
+     "sillas": 50000,
+     "ocupadas": 0,
+     "carteles": {
+      "d0": {
+       "garabato": true
+      }
+     }
+    }
+   },
+   "dialogos": [
+    {
+     "personaje": "narrador",
+     "texto": "[tender, intimate] La tuya sigue ahí.",
+     "inicio": 0.1,
+     "sigue": true
+    }
+   ]
+  },
+  {
+   "id": "p19",
+   "escenario": "pradera",
+   "duracion": 2.3,
+   "sonido": "pradera",
+   "acabado": {},
+   "altura_subtitulos": 0.765,
+   "corte": 0,
+   "camara": {
+    "fov": 34,
+    "pulso": 0.0012,
+    "desenfoque": 0.005,
+    "claves": [
+     {
+      "t": 0,
+      "pos": [
+       0.1,
+       1.03,
+       -1.2
+      ],
+      "mira": [
+       0,
+       0.9,
+       0.3
+      ],
+      "foco": [
+       0,
+       0.95,
+       0.22
+      ]
+     },
+     {
+      "t": 2.3,
+      "pos": [
+       0.1,
+       1.03,
+       -1.2
+      ],
+      "mira": [
+       0,
+       0.9,
+       0.3
+      ],
+      "foco": [
+       0,
+       0.95,
+       0.22
+      ]
+     }
+    ],
+    "cenida": true
+   },
+   "luces": [],
+   "ambiente": {},
+   "pradera": {
+    "sombra": 3.6,
+    "foco_sombra": [
+     0,
+     0.5,
+     -0.6
+    ],
+    "paco": {
+     "claves": [
+      {
+       "t": 0,
+       "pos": [
+        0,
+        0.3,
+        0.42
+       ],
+       "giro": 180,
+       "sentado": 1,
+       "parpado": 0.42,
+       "cabeza": [
+        2,
+        0,
+        0
+       ]
+      },
+      {
+       "t": 0.85,
+       "hincha": 0,
+       "cabeza": [
+        2,
+        0,
+        0
+       ]
+      },
+      {
+       "t": 1,
+       "hincha": 1.6,
+       "cabeza": [
+        -5,
+        0,
+        0
+       ]
+      },
+      {
+       "t": 1.4,
+       "hincha": 0,
+       "cabeza": [
+        2,
+        0,
+        0
+       ]
+      },
+      {
+       "t": 2.1,
+       "cabeza": [
+        0,
+        0,
+        0
+       ]
+      }
+     ],
+     "parpadeos": [
+      0.35
+     ],
+     "matasuegras": [
+      {
+       "t": 0,
+       "u": 0
+      },
+      {
+       "t": 1,
+       "u": 0
+      },
+      {
+       "t": 1.25,
+       "u": 1
+      },
+      {
+       "t": 1.6,
+       "u": 0.97
+      },
+      {
+       "t": 1.95,
+       "u": 0
+      }
+     ]
+    },
+    "cumple": {
+     "sillas": 50000,
+     "ocupadas": 0,
+     "carteles": {
+      "d0": {
+       "garabato": true
+      }
+     }
+    }
+   },
+   "rotulos": [
+    {
+     "texto": "1 SEGUIDOR = *1 SILLA*",
+     "inicio": 0,
+     "fin": 1.8
+    }
+   ],
+   "dialogos": [
+    {
+     "personaje": "narrador",
+     "texto": "[friendly, inviting, a beat in the middle] Sígueme... y te sientas.",
+     "inicio": 0.1,
+     "sigue": true
+    }
+   ]
+  }
+ ]
+}

@@ -684,6 +684,10 @@
      "ciudad": {
       "type": "object",
       "description": "Escenario ciudad (motor/ciudad.js): luz, cambios (olas de ventanas), especiales, siluetas, calcas, farolas, tren, estacion, charcos"
+     },
+     "pradera": {
+      "type": "object",
+      "description": "Escenario pradera (motor/pradera.js): hora, paco, llamas, globos, cosas, carteles, quita, monton, sombra, cumple"
      }
     }
    }
@@ -694,17 +698,34 @@
   },
   "portada": {
    "type": "object",
-   "required": [
-    "plano",
-    "t"
-   ],
    "additionalProperties": false,
+   "oneOf": [
+    {
+     "required": [
+      "plano",
+      "t"
+     ]
+    },
+    {
+     "required": [
+      "escena"
+     ]
+    }
+   ],
+   "description": "Un fotograma del vídeo (\"plano\" y \"t\") o una \"escena\" propia, escrita como las demás, que solo sale en la portada",
    "properties": {
     "plano": {
      "type": "string"
     },
     "t": {
      "type": "number"
+    },
+    "escena": {
+     "type": "object",
+     "required": [
+      "plano",
+      "claves"
+     ]
     }
    }
   },
@@ -714,7 +735,8 @@
    "properties": {
     "estilo": {
      "enum": [
-      "palabras"
+      "palabras",
+      "cortos"
      ]
     },
     "destaca": {
@@ -733,9 +755,15 @@
     "max": {
      "type": "integer",
      "description": "Letras por línea. Normal: 19"
+    },
+    "palabras": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 5,
+     "description": "Con \"cortos\": palabras a la vez. Normal: 3"
     }
    },
-   "description": "\"palabras\": arriba, la palabra que se dice en blanco, las anteriores atenuadas y recuadro en las de \"destaca\""
+   "description": "\"palabras\": arriba, la palabra que se dice en blanco, las anteriores atenuadas y recuadro en las de \"destaca\". \"cortos\": abajo, de una a tres palabras, blancas con borde oscuro; los rótulos van arriba, con *amarillo*"
   },
   "ritmo_voz": {
    "type": "number",
@@ -765,6 +793,26 @@
     "calla": {
      "type": "string",
      "description": "Plano en el que la música se corta en seco y no suena"
+    }
+   }
+  },
+  "cumple": {
+   "type": "object",
+   "additionalProperties": false,
+   "description": "Datos del escenario pradera: se cambian aquí y cambian en la imagen y en los rótulos ({ocupadas}, {sillas})",
+   "properties": {
+    "sillas": {
+     "type": "integer",
+     "minimum": 2,
+     "maximum": 50000
+    },
+    "ocupadas": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "carteles": {
+     "type": "object",
+     "description": "Cartel de una silla: { \"d0\": { \"texto\": \"MARTA\" } } o { \"garabato\": true }"
     }
    }
   }

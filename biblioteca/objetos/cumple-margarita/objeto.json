@@ -1,0 +1,8 @@
+{
+ "nombre": "cumple-margarita",
+ "origen": "Creado por código: fabricas/cumple/piezas.py margarita",
+ "licencia": "Propio",
+ "modelo": "modelo.glb",
+ "lejos": "lejos.glb",
+ "pradera": true
+}

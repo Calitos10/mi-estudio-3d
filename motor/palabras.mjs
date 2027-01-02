@@ -57,3 +57,22 @@ export function assPalabras(grupos, [W, H], { destaca = [], altura = .165, tam =
   return `[Script Info]\nScriptType: v4.00+\nPlayResX: ${W}\nPlayResY: ${H}\nWrapStyle: 2\nScaledBorderAndShadow: yes\nYCbCr Matrix: TV.709\n\n[V4+ Styles]\nFormat: Name, Fontname, Fontsize, PrimaryColour, OutlineColour, BackColour, Bold, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV\nStyle: P,${LETRA},${fs},&H00FFFFFF,&H00140A04,&H80000000,0,1,0,0,5,0,0,0\n\n[Events]\nFormat: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\n${ev.join('\n')}\n`;
 }
 export const subsDe = grupos => grupos.map(g => ({ texto: g.map(w => w.texto).join(' '), inicio: g[0].inicio, fin: g.at(-1).fin }));
+// Los espacios van dobles porque el borde oscuro se come uno.
+// Estilo «cortos»: abajo, de una a tres palabras cada vez, blancas y con borde oscuro. No junta el final de una frase con el principio de otra.
+const SUELTAS = new Set([...FLOJAS, 'ha', 'han', 'he', 'qué', 'cuando', 'toda', 'todo', 'muy', 'más', 'cien', 'veinte', 'treinta', 'cuarenta', 'cincuenta', 'sesenta', 'setenta', 'ochenta', 'noventa']);
+export function agruparCortos(l, palabras = 3, max = 19) {
+  const frases = []; for (const [i, w] of l.entries()) { const u = l[i - 1]; if (!u || /[.!?…:,]["»]?$/.test(u.texto) || w.inicio - u.fin > .45) frases.push([]); frases.at(-1).push(w); }
+  return frases.flatMap(f => { // de todas las formas de partir la frase, la que deja grupos parejos que no acaban en «en», «una», «ha»...
+    const mejor = [{ nota: 0, g: [] }]; for (let b = 1; b <= f.length; b++) for (let a = Math.max(0, b - palabras); a < b; a++) {
+      const g = f.slice(a, b), n = g.map(w => w.texto).join(' ').length, nota = mejor[a].nota + 1 + (n > max && g.length > 1 ? 50 : 0) + (b < f.length && SUELTAS.has(limpia(g.at(-1).texto)) ? 4 : 0) + (g.length === 1 && n < 5 ? 2 : 0) + ((n - 13) / 13) ** 2; if (!mejor[b] || nota < mejor[b].nota) mejor[b] = { nota, g: [...mejor[a].g, g] }; }
+    return mejor.at(-1).g;
+  });
+}
+const cabecera = (W, H, px) => `[Script Info]\nScriptType: v4.00+\nPlayResX: ${W}\nPlayResY: ${H}\nWrapStyle: 2\nScaledBorderAndShadow: yes\nYCbCr Matrix: TV.709\n\n[V4+ Styles]\nFormat: Name, Fontname, Fontsize, PrimaryColour, OutlineColour, BackColour, Bold, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV\nStyle: P,${LETRA},${Math.round(px * letras().alto)},&H00FFFFFF,&H00140A04,&H80000000,0,1,0,0,5,0,0,0\n\n[Events]\nFormat: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\n`;
+export function assCortos(grupos, [W, H], { altura = .765, tam = .036 } = {}, rotulos = []) {
+  const px = Math.round(H * tam), ev = [], limpio = s => s.replace(/[{}\\]/g, '').replace(/ /g, '  '), pon = (capa, a, b, t) => b - a > .005 && ev.push(`Dialogue: ${capa},${hora(a)},${hora(b)},P,,0,0,0,,${t}`), borde = p => `\\3c&H1C120A&\\bord${Math.round(p * .115)}\\shad${Math.round(p * .05)}\\4c&H140A04&\\4a&H60&`;
+  grupos.forEach((g, n) => pon(1, g[0].inicio, Math.min(g.at(-1).fin + .30, grupos[n + 1]?.[0].inicio ?? Infinity), `{\\an5\\pos(${W / 2},${Math.round(H * (g[0].altura ?? altura))})${borde(px)}\\fscx88\\fscy88\\t(0,90,\\fscx100\\fscy100)}${limpio(g.map(w => w.texto).join(' '))}`));
+  // Rótulos: arriba, en blanco; lo que va entre asteriscos, en amarillo. Si no cabe a lo ancho, se encoge.
+  for (const q of rotulos) { const ls = q.texto.split('\n'), p0 = H * .0335 * (q.tam ?? 1), an = Math.max(...ls.map(l => medirTexto(limpio(l).replace(/\*/g, ''), p0))), p = Math.round(p0 * Math.min(1, W * .88 / an)); ls.forEach((l, i) => { let on = false; const t = limpio(l).split('*').map(x => { const r = `{\\1c${on ? '&H2ED2FF&' : '&HFFFFFF&'}}${x}`; on = !on; return r; }).join(''); pon(2, q.inicio, q.fin, `{\\an5\\pos(${W / 2},${Math.round(H * (q.altura ?? .118) + i * p * 1.25)})\\fs${Math.round(p * letras().alto)}${borde(p)}\\fad(${q.inicio > 0 ? 140 : 0},140)}${t}`); }); }
+  return cabecera(W, H, px) + ev.join('\n') + '\n';
+}

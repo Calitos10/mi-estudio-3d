@@ -10,7 +10,7 @@ import { ajustarLetras, habla } from '../motor/habla.mjs';
 import { medir, mezclar } from '../motor/montaje.mjs';
 import { duracionDe, ejecutar } from '../motor/util.mjs';
 import { musicaEspacial } from '../motor/musica.mjs';
-import { agrupar, assPalabras, medirTexto, palabrasDe } from '../motor/palabras.mjs';
+import { agrupar, agruparCortos, assCortos, assPalabras, medirTexto, palabrasDe } from '../motor/palabras.mjs';
 import { aRitmo, enLetra } from '../motor/voz.mjs';
 const raiz = path.resolve(import.meta.dirname, '..'), ej = () => JSON.parse(fs.readFileSync(path.join(raiz, 'proyectos/prueba-minima/proyecto.json')));
 
@@ -248,4 +248,22 @@ test('la música se corta en seco en el plano que calla y vuelve después', asyn
 test('viento, interruptor, farola, oleada, tren, zumbido y amanecer suenan sin saturar', async () => {
   const { escribirSonidos } = await import('../motor/sonidos.mjs'), dir = fs.mkdtempSync(path.join(os.tmpdir(), 'ciu-'));
   for (const tipo of ['viento', 'clic', 'farola', 'oleada', 'tren', 'zumbido', 'amanecer']) { const f = path.join(dir, tipo + '.wav'); escribirSonidos([{ tipo, inicio: 0, dur: 3, vol: 1 }], 3.5, 5, f); const b = fs.readFileSync(f), x = new Float32Array(b.buffer.slice(b.byteOffset + 44, b.byteOffset + b.length)); let p = 0; for (const v of x) { assert.ok(Number.isFinite(v), tipo); p = Math.max(p, Math.abs(v)); } assert.ok(p > .05 && p < 2.5, `${tipo}: ${p}`); }
+});
+
+test('pradera: piezas, datos del cumple, portada propia y bucle', async () => {
+  const { leerJSON } = await import('../motor/util.mjs'), { dirigir } = await import('../motor/director.mjs'), RAIZ = path.resolve(import.meta.dirname, '..'), e = leerJSON(path.join(RAIZ, 'biblioteca/escenarios/pradera/escenario.json')), g = leerJSON(path.join(RAIZ, 'proyectos/el-cumple-de-paco/guion.json')), va = x => validar(dirigir(x, { duracionVoz: () => 1 })), p = va(g);
+  for (const o of e.objetos) { const d = path.join(RAIZ, 'biblioteca/objetos', o), q = leerJSON(path.join(d, 'objeto.json')); for (const m of [q.modelo, q.lejos].filter(Boolean)) assert.ok(fs.existsSync(path.join(d, m)), `${o}: falta ${m}`); }
+  assert.ok(fs.existsSync(path.join(RAIZ, 'biblioteca/personajes/paco/modelo.glb'))); assert.equal(Math.round(p.planos.reduce((n, x) => n + x.duracion, 0)), 49);
+  const a = p.planos[0].camara.claves[0], b = p.planos.at(-1).camara.claves.at(-1); assert.deepEqual([a.pos, a.mira, a.foco, a.fov ?? p.planos[0].camara.fov], [b.pos, b.mira, b.foco, b.fov ?? p.planos.at(-1).camara.fov]);
+  for (const x of p.planos) { const k = x.pradera.paco?.claves ?? []; assert.ok(k.every((y, i) => !i || y.t >= k[i - 1].t), `${x.id}: gestos en orden`); }
+  const textos = x => x.planos.flatMap(q => q.rotulos ?? []).map(q => q.texto).join(); assert.match(textos(p), /0 DE 50\.000/); assert.match(p.portada.escena.rotulos[0].texto, /0 DE 50\.000/);
+  const otro = va({ ...g, cumple: { sillas: 1200, ocupadas: 37, carteles: { d0: { texto: 'MARTA' } } } }); assert.match(textos(otro), /37 DE 1\.200/); assert.ok(otro.planos.every(x => x.pradera.cumple.carteles.d0.texto === 'MARTA' && !x.pradera.carteles?.d0?.garabato));
+});
+test('subtítulos cortos: de una a tres palabras, sin cortar frases ni acabar en artículo, y rótulos en dos colores', () => {
+  const l = 'Ha puesto cincuenta mil sillas. Una a una. Lleva tres días sin dormir.'.split(' ').map((texto, i) => ({ texto, inicio: i * .3, fin: i * .3 + .28 })), g = agruparCortos(l); assert.deepEqual(g.flat(), l); assert.ok(g.every(x => x.length <= 3)); assert.deepEqual(g.map(x => x.map(w => w.texto).join(' ')).slice(0, 4), ['Ha puesto', 'cincuenta mil', 'sillas.', 'Una a una.']);
+  const a = assCortos(g, [1080, 1920], {}, [{ texto: 'SILLAS:\n*0 DE 50.000*', inicio: 1, fin: 2 }]); assert.equal(a.match(/^Dialogue: 2/gm).length, 2); assert.match(a, /&H2ED2FF&\}0 {2}DE {2}50\.000/);
+});
+test('pradera y noche suenan sin saturar', async () => {
+  const { escribirSonidos } = await import('../motor/sonidos.mjs'), f = path.join(os.tmpdir(), `pra-${process.pid}.wav`);
+  for (const tipo of ['pradera', 'noche']) { const b = fs.readFileSync(escribirSonidos([{ tipo, inicio: 0, dur: 3, vol: 1 }], 3, 5, f)); let p = 0; for (let i = 44; i < b.length; i += 4) p = Math.max(p, Math.abs(b.readFloatLE(i))); assert.ok(p > .03 && p < 2.5, `${tipo}: pico ${p}`); } fs.rmSync(f);
 });

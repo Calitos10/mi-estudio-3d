@@ -1,0 +1,72 @@
+{
+ "nombre": "Paco",
+ "origen": "Creado por código: fabricas/cumple/paco.py",
+ "licencia": "Propio",
+ "modelo": "modelo.glb",
+ "motor": "motor/paco.js",
+ "huesos": {
+  "orden": [
+   "cuerpo",
+   "cuello1",
+   "cuello2",
+   "cabeza",
+   "cola"
+  ],
+  "centros": [
+   [
+    0,
+    0.13,
+    0
+   ],
+   [
+    0,
+    0.4,
+    0.045
+   ],
+   [
+    0,
+    0.475,
+    0.065
+   ],
+   [
+    0,
+    0.545,
+    0.085
+   ],
+   [
+    0,
+    0.31,
+    -0.19
+   ]
+  ]
+ },
+ "cabeza": [
+  0.0,
+  0.625,
+  0.105
+ ],
+ "ojos": [
+  [
+   -0.063,
+   0.018,
+   0.092
+  ],
+  [
+   0.063,
+   0.018,
+   0.092
+  ]
+ ],
+ "radio_ojo": 0.0365,
+ "hombro": [
+  0.178,
+  0.372,
+  0.05
+ ],
+ "cadera": [
+  0.072,
+  0.13,
+  0.015
+ ],
+ "altura": 0.75
+}

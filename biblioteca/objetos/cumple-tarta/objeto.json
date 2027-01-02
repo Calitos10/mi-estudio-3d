@@ -1,0 +1,8 @@
+{
+ "nombre": "cumple-tarta",
+ "origen": "Creado por código: fabricas/cumple/piezas.py tarta",
+ "licencia": "Propio",
+ "modelo": "modelo.glb",
+ "lejos": "lejos.glb",
+ "pradera": true
+}

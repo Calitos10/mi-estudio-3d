@@ -12,7 +12,10 @@
 - **Rama:** `claude/happy-franklin-7pi6on` reúne `claude/zealous-hypatia-ah49a5`, `claude/admiring-cray-vhfi7i` y `fase-1-cadena-minima`. `main` sigue en «3:07»; no tocarla sin permiso.
 
 ## Siguiente paso
-Vídeo `el-cumple-de-paco` (rama `claude/el-cumple-de-paco`, creada desde `claude/happy-franklin-7pi6on`; no mezclar con otras): **paso 1 entregado, a la espera del visto bueno del usuario**. Encargo, propuestas y prueba de tiempo en `prompt.md`; frases en `voz.json` (1.147 caracteres). Voz gastada: 0. Motor y biblioteca sin tocar todavía.
+Vídeo `el-cumple-de-paco` (rama `claude/el-cumple-de-paco`, creada desde `claude/happy-franklin-7pi6on`; no mezclar con otras): paso 1 aprobado, con 49 s, portada propia y rótulo final que se va medio segundo antes. **Paso 2 entregado, a la espera del visto bueno**: Paco, la mesa y un fotograma de cada plano en `proyectos/el-cumple-de-paco/diseno/`. Voz gastada: 0.
+- Hecho: `fabricas/cumple/`, `motor/paco.js`, `motor/pradera.js`, escenario `pradera`, personaje `paco`, 11 piezas `cumple-*`, subtítulos `cortos`, rótulos en dos colores y portada con encuadre propio. Cifras y nombre del cartel se cambian en `cumple`, dentro de `guion.json`.
+- Medido: unos 2,3 s por fotograma con tres procesos a la vez; el vídeo entero, entre 20 y 25 minutos.
+- Falta (paso 3): voz de Ricky (1.147 caracteres más repeticiones), música propia que se apaga al anochecer y calla en p16, ruidos de cada gesto, dibujo completo y revisión en movimiento. Los gestos solo se han visto en fotogramas sueltos. Mirar sobre todo p09 (caída en la nata), p02 a p04 (silla) y la unión del final con el principio.
 
 Vídeo `ventana-404` (ciudad de noche, 53,6 s, 11 planos): los tres pasos hechos y entregado; a la espera de la opinión del usuario. Encargo en `prompt.md`; frases en `voz.json`; se rehace con `node estudio.mjs crear ventana-404` (unos 32 min, sin gastar voz).
 - Voz gastada: unos 1.975 caracteres. El guion son 1.233; el resto, tomas descartadas: «Tú.», que `eleven_v4` repetía (se recortó la toma buena, como en `capsula-666`), unos 340 por llamar dos veces al control con esa frase sin arreglar, y una toma en la que decía «mea» por «vea».

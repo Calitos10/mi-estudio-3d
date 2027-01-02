@@ -1,0 +1,8 @@
+{
+ "nombre": "cumple-gorro",
+ "origen": "Creado por código: fabricas/cumple/piezas.py gorro",
+ "licencia": "Propio",
+ "modelo": "modelo.glb",
+ "lejos": "lejos.glb",
+ "pradera": true
+}

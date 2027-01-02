@@ -98,7 +98,7 @@ const leerObjeto = n => { const f = path.join(RAIZ, 'biblioteca/objetos', n, 'ob
 // Objetos que trae puestos el escenario (cápsulas, nave...) y los que añade el plano.
 const susObjetos = (e, p) => [...new Set([...(e.objetos ?? []), ...(e.repetidos ?? []).map(q => q.objeto), ...(e.conjuntos ?? []).map(q => q.objeto), ...(p.espacio?.barras ? ['barra-cierre'] : [])])];
 function losActores(plano) {
-  return Object.fromEntries([...(plano.actores ?? []), ...(plano.ciudad?.siluetas ?? [])].map(({ modelo }) => {
+  return Object.fromEntries([...(plano.actores ?? []), ...(plano.ciudad?.siluetas ?? []), ...(plano.pradera?.paco ? [{ modelo: 'paco' }] : [])].map(({ modelo }) => {
     const f = path.join(RAIZ, 'biblioteca/personajes', modelo, 'personaje.json'); if (!fs.existsSync(f)) throw new ErrorEstudio(`No existe el personaje "${modelo}" en la biblioteca.`);
     return [modelo, leerJSON(f)];
   }));

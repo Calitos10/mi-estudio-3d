@@ -1,0 +1,14 @@
+{
+ "vivo": "pradera",
+ "origen": "Creado por código: motor/pradera.js con las piezas de fabricas/cumple",
+ "licencia": "Propio",
+ "fondo": "#9fcdf0",
+ "cerca": 0.06,
+ "lejos": 20000,
+ "objetos": ["cumple-silla", "cumple-mantel", "cumple-tarta", "cumple-servicio", "cumple-globo", "cumple-gorro", "cumple-vela", "cumple-lapiz", "cumple-cartel", "cumple-margarita", "cumple-arbol"],
+ "reflejo": 0.55,
+ "luces": [],
+ "tope_brillo": 2.4,
+ "acabado": { "exposicion": 1.0, "brillo": 0.1, "umbral": 1.7, "radio": 0.4, "saturacion": 1.02, "contraste": 1.05, "vineta": 0.12 },
+ "cumple": { "sillas": 50000, "ocupadas": 0, "carteles": { "d0": { "garabato": true } } }
+}

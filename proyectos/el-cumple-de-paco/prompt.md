@@ -4,7 +4,7 @@ Encargo: comedia tierna y un poco triste. Vertical 1080 x 1920, 45 s, un narrado
 
 Rama: `claude/el-cumple-de-paco`, creada desde `claude/happy-franklin-7pi6on`. No tocar ni mezclar `el-puente`, `el-submarino`, `el-armario`, `el-velorio`, las demás ni `main`.
 
-Estado: **paso 1 entregado, pendiente de aprobación**. No se ha gastado voz.
+Estado: paso 1 aprobado («Siii»: 49 s, portada propia, rótulo final fuera medio segundo antes). **Paso 2 entregado, pendiente de aprobación** (fotogramas en `diseno/`). No se ha gastado voz.
 
 Idea: Paco, un pato, prepara su cumpleaños para 50.000 invitados y no ha contestado nadie. Cada seguidor ocupa una silla. La tuya ya tiene tu nombre.
 
