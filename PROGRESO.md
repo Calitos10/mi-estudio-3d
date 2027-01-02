@@ -15,7 +15,10 @@
 Vídeo `el-armario` (terror, 20 planos, 132 s), en la rama `claude/el-armario`, sacada de `claude/happy-franklin-7pi6on`. Encargo en `prompt.md`, frases en `voz.json`. No mezclar con `el-puente` ni `el-submarino`.
 - Paso 1 (guion y cuatro cambios): aprobado.
 - Paso 2 (dormitorio, durmiente `alex`, `intruso`, reproductor y un fotograma por plano en `diseno/planos.jpg`): aprobado. `guion.json` tiene 26 escenas porque los planos 14 y 16 llevan varios cortes.
-- Paso 3, en curso: voz de Ricky grabada (unos 2.870 caracteres; el guion son 2.841), sonidos, subtítulos y tiempos ajustados a la voz (132 s). Borrador entero revisado en movimiento; corregidos el temblor de cámara, el salto entre los planos 9 y 10 y cómo se levanta en el 15. 45 pruebas bien y los vídeos antiguos, iguales. Falta: dibujo definitivo (`node estudio.mjs crear el-armario`, reanudable, sin gastar voz), revisarlo y la portada (intruso sentado, reproductor en 0:47:28).
+- Paso 3, hecho y entregado, a la espera de la opinión del usuario: 132,4 s, 1080x1920, -14,4 LUFS, pico -1,4 dBTP. Se rehace con `node estudio.mjs crear el-armario` (una hora, sin gastar voz).
+- Voz gastada: unos 2.870 caracteres (el guion son 2.841). Dura 4 s más de lo acordado porque no se aceleró la voz más allá de `ritmo_voz` 1,12.
+- Revisado el borrador entero y el definitivo por fotogramas, también las uniones entre trozos. Corregido antes del definitivo: temblor de cámara, salto entre los planos 9 y 10 y cómo se levanta en el 15. 45 pruebas bien y los vídeos antiguos, iguales en los fotogramas y sonidos comparados. El sonido está medido, sin escuchar.
+- La portada se dibuja aparte: es el plano `p10` en el segundo 5 con el `reloj` fijo en 2848 (0:47:28), porque en el vídeo el intruso se sienta a las 0:47:30. `crear` la sustituye por el fotograma normal.
 - Nuevo: `motor/dormitorio.js` (cama, franjas de la persiana, ojo), `motor/reproductor.js` (reproductor y tarjetas), `motor/pantallas.js` (galería, fin y alarma) y `destaca` por frase. Explicado en `GUIA.md`.
 - Las fotos de las tarjetas se rehacen con `node proyectos/el-armario/diseno/fotos.mjs`.
 
