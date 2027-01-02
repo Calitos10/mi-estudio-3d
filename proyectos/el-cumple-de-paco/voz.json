@@ -1,0 +1,14 @@
+[
+ {"planos": "1", "de": 0, "a": 5.1, "texto": "[dry, affectionate, matter-of-fact] Paco cumple el jueves. Ha invitado a cincuenta mil. [flat, a small pause before] No ha contestado nadie."},
+ {"planos": "2", "de": 5.1, "a": 9.4, "texto": "[deadpan, quietly admiring] Ha puesto cincuenta mil sillas. Una a una. [softer, a little sad] Por si acaso."},
+ {"planos": "3", "de": 9.4, "a": 13.4, "texto": "[deadpan, weary on his behalf] Ha inflado cincuenta mil globos. Él solo. [dry, slower] Con el pico."},
+ {"planos": "4", "de": 13.4, "a": 17.6, "texto": "[deadpan, impressed] Ha hecho una tarta para cincuenta mil. [tired, tender] Lleva tres días sin dormir."},
+ {"planos": "5", "de": 17.6, "a": 23.3, "texto": "[warm, confidential] Y en una silla ha escrito tu nombre. Con su letra. [dry, honest] Que es malísima. [matter-of-fact] Porque es un pato."},
+ {"planos": "6", "de": 23.3, "a": 29.9, "texto": "[gentle, fond, unhurried] Lleva toda la semana ensayando qué decir cuando llegues: [shy, small voice] «Hola. Gracias por venir.» [dry, tender] Solo eso."},
+ {"planos": "7", "de": 29.9, "a": 34.2, "texto": "[quiet, warm, slower] El jueves a las seis sopla las velas. [hopeful, holding back sadness] Pero ha dicho que esperará un poco."},
+ {"planos": "8", "de": 34.2, "a": 36.3, "texto": "[soft, wistful, slow] Por si alguien llega tarde."},
+ {"planos": "9", "de": 36.3, "a": 38.8, "texto": "[very quiet, sad, slow, falling tone] El año pasado también esperó."},
+ {"planos": "10", "de": 38.8, "a": 40.8, "texto": "[dry, official, like reading a report] Sillas ocupadas: cero."},
+ {"planos": "11", "de": 40.8, "a": 42.5, "texto": "[tender, intimate] La tuya sigue ahí."},
+ {"planos": "12", "de": 42.5, "a": 45, "texto": "[friendly, inviting, a beat in the middle] Sígueme... y te sientas."}
+]

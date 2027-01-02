@@ -1,0 +1,64 @@
+// PRUEBA DE TIEMPO: pradera provisional. Una mesa recta con 25.000 sillas por lado (15,5 km), con tres niveles de detalle.
+import * as T from 'three';
+import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
+import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
+const PASO = .62, LADO = 25000, LARGO = PASO * LADO, MESA = .55, BORDE = 1.02;
+const hz = n => { const x = Math.sin(n * 127.1) * 43758.5453; return x - Math.floor(x); };
+const pinta = (g, c) => { g = g.index ? g.toNonIndexed() : g; const k = new T.Color(c), n = g.attributes.position.count, a = new Float32Array(n * 3); for (let i = 0; i < n; i++) a.set([k.r, k.g, k.b], i * 3); g.setAttribute('color', new T.BufferAttribute(a, 3)); g.deleteAttribute('uv'); return g; };
+const caja = (w, h, d, x, y, z, c, r = 0, s = 2) => pinta((r ? new RoundedBoxGeometry(w, h, d, s, r) : new T.BoxGeometry(w, h, d)).translate(x, y, z), c);
+const bola = (r, a, b, x, y, z, c, e = [1, 1, 1]) => pinta(new T.SphereGeometry(r, a, b).scale(...e).translate(x, y, z), c);
+function silla(n) { // mira hacia +x, respaldo en -x
+  const M = '#a8693a', O = '#8a5229', p = [];
+  if (n === 0) { p.push(caja(.4, .045, .4, 0, .36, 0, M, .018, 3)); for (const [x, z] of [[-.16, -.16], [-.16, .16], [.16, -.16], [.16, .16]]) p.push(caja(.04, .36, .04, x, .18, z, O, .012)); for (const z of [-.16, .16]) p.push(caja(.04, .46, .04, -.18, .6, z, O, .014)); for (const y of [.5, .63, .77]) p.push(caja(.025, .07, .32, -.18, y, 0, M, .01)); p.push(caja(.03, .03, .32, .16, .14, 0, O, .01)); p.push(pinta(new T.ConeGeometry(.09, .2, 20, 1).translate(0, .48, 0), '#e2483d'), bola(.028, 12, 8, 0, .59, 0, '#ffd23f')); }
+  else { p.push(caja(.4, .05, .4, 0, .36, 0, M)); if (n === 1) { for (const [x, z] of [[-.16, -.16], [-.16, .16], [.16, -.16], [.16, .16]]) p.push(caja(.04, .36, .04, x, .18, z, O)); p.push(pinta(new T.ConeGeometry(.09, .2, 5, 1, true).translate(0, .48, 0), '#e2483d')); } p.push(caja(.04, .42, .36, -.18, .62, 0, O)); }
+  return mergeGeometries(p);
+}
+function globo(n) { const k = [[28, 20], [9, 7], [5, 3]][n], g = pinta(new T.SphereGeometry(.17, ...k).scale(1, 1.18, 1), '#ffffff'); return g; }
+function plato(n) { const p = [pinta(new T.CylinderGeometry(.11, .07, .018, n ? 8 : 28).translate(0, MESA + .012, 0), '#f4f1ea'), pinta(new T.CylinderGeometry(.036, .03, .1, n ? 6 : 20).translate(.0, MESA + .05, .17), '#7fd0d4')]; return mergeGeometries(p); }
+function guinda(n) { return mergeGeometries([bola(.05, n ? 7 : 20, n ? 5 : 12, 0, MESA + .2, 0, '#fff6ee', [1, .7, 1]), bola(.026, n ? 6 : 16, n ? 4 : 10, 0, MESA + .25, 0, '#c8102e')]); }
+const clase = (geo, mat, max) => { const o = new T.InstancedMesh(geo, mat, max); o.frustumCulled = false; o.castShadow = o.receiveShadow = true; o.instanceColor = new T.InstancedBufferAttribute(new Float32Array(max * 3).fill(1), 3); return o; };
+
+export async function crearPradera(r, s, e, p, azar) {
+  const d = p.pradera ?? {}, sol = new T.DirectionalLight('#fff0d2', 3.1), cielo = new T.HemisphereLight('#bfe0ff', '#7fa04c', 1.5);
+  sol.castShadow = true; sol.shadow.mapSize.set(2048, 2048); Object.assign(sol.shadow.camera, { left: -7, right: 7, top: 7, bottom: -7, near: 1, far: 60 }); sol.shadow.bias = -.0006; sol.shadow.normalBias = .01; sol.shadow.radius = 4; s.add(sol, sol.target, cielo);
+  s.fog = new T.FogExp2('#cfe6f2', .00035);
+  const ruido = 'float h(vec2 p){ p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); } float n(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f); return mix(mix(h(i), h(i + vec2(1, 0)), f.x), mix(h(i + vec2(0, 1)), h(i + vec2(1, 1)), f.x), f.y); } float fb(vec2 p){ float a = 0., k = .5; for (int i = 0; i < 4; i++) { a += k * n(p); p = p * 2.03 + 17.; k *= .5; } return a; }';
+  const uT = { value: 0 };
+  const boveda = new T.Mesh(new T.SphereGeometry(1, 32, 16), new T.ShaderMaterial({ side: T.BackSide, depthWrite: false, fog: false, uniforms: { t: uT }, vertexShader: 'varying vec3 d; void main(){ d = position; vec4 q = projectionMatrix * mat4(mat3(viewMatrix)) * vec4(position, 1.); gl_Position = q.xyww; }', fragmentShader: `uniform float t; varying vec3 d; ${ruido} void main(){ vec3 v = normalize(d); float y = max(v.y, 0.); vec3 c = mix(vec3(.62, .82, .95), vec3(.13, .42, .85), pow(y, .55)); vec2 q = v.xz / (y + .18); float f = smoothstep(.48, .78, fb(q * 1.3 + t * .01)); c = mix(c, vec3(1., .99, .96), f * smoothstep(.02, .16, y)); gl_FragColor = vec4(c, 1.); }` })); boveda.frustumCulled = false; boveda.renderOrder = -1; s.add(boveda);
+  const mSuelo = new T.MeshStandardMaterial({ color: '#ffffff', roughness: 1 });
+  mSuelo.onBeforeCompile = k => { k.vertexShader = 'varying vec3 vW;\n' + k.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvW = (modelMatrix * vec4(position, 1.)).xyz;'); k.fragmentShader = `varying vec3 vW; ${ruido}\n` + k.fragmentShader.replace('#include <color_fragment>', 'float gz = length(vW - cameraPosition); float a1 = n(vW.xz * 9.), a2 = fb(vW.xz * .12), a3 = n(vW.xz * 45.); diffuseColor.rgb = mix(vec3(.10, .25, .035), vec3(.22, .42, .07), a2) * mix(1., .7 + .6 * mix(a1, a3, .5), exp(-gz * .05));'); };
+  const suelo = new T.Mesh(new T.PlaneGeometry(36000, 36000).rotateX(-Math.PI / 2), mSuelo); suelo.receiveShadow = true; s.add(suelo);
+  for (let i = 0; i < 26; i++) { const a = i / 26 * 6.283 + hz(i) * .2, D = 2600 + hz(i + 9) * 3400, x = Math.sin(a) * D, z = Math.cos(a) * D; if (Math.abs(x) < 900) continue; const o = new T.Mesh(new T.SphereGeometry(1, 40, 20), new T.MeshStandardMaterial({ color: new T.Color('#5d8f35').offsetHSL(hz(i) * .03, 0, hz(i * 3) * .05), roughness: 1 })); o.scale.set(700 + hz(i + 2) * 600, 120 + hz(i + 5) * 190, 700); o.position.set(x, -20, z); s.add(o); }
+  // Mesa: tablero, mantel con caída y tarta de una punta a otra
+  const mate = c => new T.MeshStandardMaterial({ color: c, roughness: .8 }), larga = (w, h, x, y, m) => { const o = new T.Mesh(new T.BoxGeometry(w, h, LARGO), m); o.position.set(x, y, -LARGO / 2); o.castShadow = o.receiveShadow = true; s.add(o); return o; };
+  const tela = mate('#f6f2e8'); larga(1.3, .03, 0, MESA - .015, tela); larga(.02, .26, .65, MESA - .13, tela); larga(.02, .26, -.65, MESA - .13, tela); larga(.36, .15, 0, MESA + .075, new T.MeshStandardMaterial({ color: '#f08fb0', roughness: .55 })); larga(.38, .03, 0, MESA + .155, mate('#fff3ea'));
+  const mad = new T.MeshStandardMaterial({ vertexColors: true, roughness: .55 }), lat = new T.MeshPhysicalMaterial({ vertexColors: true, roughness: .22, clearcoat: .6 }), porc = new T.MeshStandardMaterial({ vertexColors: true, roughness: .3 });
+  const N = [[60, 700, 9000]][0], fam = { silla: [0, 1, 2].map(n => clase(silla(n), mad, N[n])), globo: [0, 1, 2].map(n => clase(globo(n), lat, N[n])), plato: [0, 1].map(n => clase(plato(n), porc, N[n])), guinda: [0, 1].map(n => clase(guinda(n), porc, N[n] * 2)) };
+  for (const l of Object.values(fam)) l.forEach((o, i) => { if (i === 2) o.castShadow = false; s.add(o); });
+  for (const x of [-BORDE, BORDE]) { const o = new T.Mesh(new T.BoxGeometry(.34, .5, LARGO - 2600), mate('#8f5a30')); o.position.set(x, .5, -(LARGO + 2600) / 2); s.add(o); const g = new T.Mesh(new T.BoxGeometry(.2, .24, LARGO - 2600), mate('#d9923f')); g.position.set(x * 1.12, 1.62, -(LARGO + 2600) / 2); s.add(g); }
+  // Hierba que acompaña a la cámara: el mismo cuadro de briznas, repetido sin que se note
+  const B = d.briznas ?? 45000, R = d.radio ?? 9, br = new T.BufferGeometry(); br.setAttribute('position', new T.Float32BufferAttribute([-.006, 0, 0, .006, 0, 0, -.0045, .05, .004, .0045, .05, .004, 0, .1, .018], 3)); br.setIndex([0, 1, 2, 2, 1, 3, 2, 3, 4]);
+  const ib = new T.InstancedBufferGeometry(); ib.index = br.index; ib.setAttribute('position', br.attributes.position); const q = new Float32Array(B * 4); for (let i = 0; i < B * 4; i++) q[i] = azar(); ib.setAttribute('q', new T.InstancedBufferAttribute(q, 4)); ib.instanceCount = B;
+  const uH = { t: uT, ojo: { value: new T.Vector3() }, R: { value: R }, sol: { value: new T.Vector3() } }, hierba = new T.Mesh(ib, new T.ShaderMaterial({ side: T.DoubleSide, uniforms: uH, vertexShader: 'attribute vec4 q; uniform float t, R; uniform vec3 ojo; varying vec3 k; void main(){ vec2 b = (fract(q.xy - ojo.xz / (2. * R) ) - .5) * 2. * R; float D = length(b), e = smoothstep(R, R * .6, D), a = q.z * 6.283; vec3 p = position * vec3(1.4, .7 + q.w, 1.); p.xz = mat2(cos(a), sin(a), -sin(a), cos(a)) * p.xz; vec2 w = b + ojo.xz; p.x += p.y * p.y * 3. * sin(t * 1.7 + w.x * 1.3 + w.y * .7); p *= e; k = mix(vec3(.05, .16, .02), vec3(.30, .55, .10) * (.8 + .5 * q.w), position.y * 10.); gl_Position = projectionMatrix * viewMatrix * vec4(p + vec3(w.x, 0., w.y), 1.); }', fragmentShader: 'varying vec3 k; void main(){ gl_FragColor = vec4(k, 1.); }' })); hierba.frustumCulled = false; s.add(hierba);
+  // Paco provisional: volúmenes y número de piezas parecidos al bueno
+  const paco = new T.Group(), bl = new T.MeshPhysicalMaterial({ color: '#f7f4ec', roughness: .8, sheen: .6, sheenRoughness: .5 }), na = new T.MeshPhysicalMaterial({ color: '#f58a1f', roughness: .4, clearcoat: .3 }), ne = new T.MeshPhysicalMaterial({ color: '#0b0b0d', roughness: .08, clearcoat: 1 }), pon = (g, m, x, y, z) => { const o = new T.Mesh(g, m); o.position.set(x, y, z); o.castShadow = o.receiveShadow = true; paco.add(o); return o; };
+  pon(new T.SphereGeometry(.24, 96, 64).scale(1, .95, 1.1), bl, 0, .32, 0); pon(new T.SphereGeometry(.155, 96, 64), bl, 0, .68, .06); pon(new T.CylinderGeometry(.09, .15, .2, 48), bl, 0, .52, .04); pon(new T.SphereGeometry(.07, 48, 24).scale(1.1, .32, 1.3), na, 0, .655, .225); for (const x of [-1, 1]) { pon(new T.SphereGeometry(.033, 32, 24), ne, x * .068, .715, .185); pon(new T.SphereGeometry(.035, 32, 16, 0, 6.3, 0, 1.45), bl, x * .068, .716, .187); pon(new T.SphereGeometry(.13, 48, 32).scale(.35, .8, 1.15), bl, x * .235, .34, -.02); pon(new T.SphereGeometry(.08, 32, 16).scale(1, .2, 1.4), na, x * .1, .018, .08); } pon(new T.ConeGeometry(.085, .2, 48), new T.MeshStandardMaterial({ color: '#d63a32', roughness: .6 }), 0, .9, .05); pon(new T.SphereGeometry(.03, 24, 16), new T.MeshStandardMaterial({ color: '#ffd23f' }), 0, 1.01, .05);
+  paco.position.set(0, 0, .55); paco.rotation.y = d.giro ?? 0; s.add(paco);
+  // Reflejo de todo esto en los globos y los ojos
+  const g = new T.PMREMGenerator(r); s.environment = g.fromScene((() => { const x = new T.Scene(); x.add(boveda.clone(), new T.Mesh(new T.CircleGeometry(50, 32).rotateX(-Math.PI / 2).translate(0, -1, 0), new T.MeshBasicMaterial({ color: '#4d7a28' }))); return x; })()).texture;
+  const M = new T.Matrix4(), C = new T.Color(), Q = new T.Quaternion(), E = new T.Euler(), P = new T.Vector3(), S = new T.Vector3(), COL = ['#e5332e', '#ffc928', '#18a59b'];
+  const cual = D => D < (d.cerca ?? 7) ? 0 : D < 90 ? 1 : 2;
+  return { animar(t, c) {
+    uT.value = t; const ojo = c.getWorldPosition(new T.Vector3()), dir = c.getWorldDirection(new T.Vector3()); uH.ojo.value.copy(ojo); const foco = ojo.clone().addScaledVector(dir, 4); foco.y = 0; sol.target.position.copy(foco); sol.position.copy(foco).add(new T.Vector3(9, 20, 12)); hierba.visible = ojo.y < 9;
+    const cu = Object.fromEntries(Object.entries(fam).map(([k, l]) => [k, l.map(() => 0)])), mete = (k, n, col) => { const o = fam[k][n]; if (!o || cu[k][n] >= o.instanceMatrix.count) return; if (col) o.setColorAt(cu[k][n], col); o.setMatrixAt(cu[k][n]++, M); };
+    const i0 = Math.max(0, Math.floor((-ojo.z - 400) / PASO)), i1 = Math.min(LADO, Math.ceil((-ojo.z + 2600) / PASO)); // de las 50.000 solo se calculan las que se pueden distinguir
+    for (let i = i0; i < i1; i++) for (const l of [-1, 1]) {
+      const x = l * BORDE, z = -(i + .5) * PASO, D = Math.hypot(x - ojo.x, .6 - ojo.y, z - ojo.z); P.set(x - ojo.x, .6 - ojo.y, z - ojo.z); if (D > 3 && P.dot(dir) < 0) continue; const n = cual(D), id = i * 2 + (l > 0), a = hz(id), b = hz(id + .37);
+      E.set(0, (l > 0 ? Math.PI : 0) + (a - .5) * .22, 0); M.compose(P.set(x + (b - .5) * .06, 0, z), Q.setFromEuler(E), S.set(1, 1, 1)); mete('silla', n, C.setScalar(.85 + .3 * b));
+      const w = Math.sin(t * (1 + a) + id * 2.4) * .05; E.set(w, 0, w * 1.3); M.compose(P.set(x * 1.14 + w, 1.55 + a * .28, z + w * .6), Q.setFromEuler(E), S.setScalar(.85 + b * .3)); mete('globo', n, C.set(COL[Math.floor(hz(id + .71) * 3)]));
+      if (n < 2) { M.makeTranslation(l * .47, 0, z); mete('plato', n); } if (n < 2 && l > 0) for (const u of [0, .5]) { M.makeTranslation((u - .25) * .3, 0, z + u * PASO); mete('guinda', n); }
+    }
+    for (const [k, l] of Object.entries(fam)) l.forEach((o, i) => { o.count = cu[k][i]; o.instanceMatrix.needsUpdate = true; o.instanceColor.needsUpdate = true; });
+    window.cuenta = cu;
+  } };
+}
