@@ -253,7 +253,7 @@ test('viento, interruptor, farola, oleada, tren, zumbido y amanecer suenan sin s
 test('pradera: piezas, datos del cumple, portada propia y bucle', async () => {
   const { leerJSON } = await import('../motor/util.mjs'), { dirigir } = await import('../motor/director.mjs'), RAIZ = path.resolve(import.meta.dirname, '..'), e = leerJSON(path.join(RAIZ, 'biblioteca/escenarios/pradera/escenario.json')), g = leerJSON(path.join(RAIZ, 'proyectos/el-cumple-de-paco/guion.json')), va = x => validar(dirigir(x, { duracionVoz: () => 1 })), p = va(g);
   for (const o of e.objetos) { const d = path.join(RAIZ, 'biblioteca/objetos', o), q = leerJSON(path.join(d, 'objeto.json')); for (const m of [q.modelo, q.lejos].filter(Boolean)) assert.ok(fs.existsSync(path.join(d, m)), `${o}: falta ${m}`); }
-  assert.ok(fs.existsSync(path.join(RAIZ, 'biblioteca/personajes/paco/modelo.glb'))); assert.equal(Math.round(p.planos.reduce((n, x) => n + x.duracion, 0)), 49);
+  assert.ok(fs.existsSync(path.join(RAIZ, 'biblioteca/personajes/paco/modelo.glb'))); assert.equal(Math.round(p.planos.reduce((n, x) => n + x.duracion, 0)), 51);
   const a = p.planos[0].camara.claves[0], b = p.planos.at(-1).camara.claves.at(-1); assert.deepEqual([a.pos, a.mira, a.foco, a.fov ?? p.planos[0].camara.fov], [b.pos, b.mira, b.foco, b.fov ?? p.planos.at(-1).camara.fov]);
   for (const x of p.planos) { const k = x.pradera.paco?.claves ?? []; assert.ok(k.every((y, i) => !i || y.t >= k[i - 1].t), `${x.id}: gestos en orden`); }
   const textos = x => x.planos.flatMap(q => q.rotulos ?? []).map(q => q.texto).join(); assert.match(textos(p), /0 DE 50\.000/); assert.match(p.portada.escena.rotulos[0].texto, /0 DE 50\.000/);
@@ -263,7 +263,11 @@ test('subtítulos cortos: de una a tres palabras, sin cortar frases ni acabar en
   const l = 'Ha puesto cincuenta mil sillas. Una a una. Lleva tres días sin dormir.'.split(' ').map((texto, i) => ({ texto, inicio: i * .3, fin: i * .3 + .28 })), g = agruparCortos(l); assert.deepEqual(g.flat(), l); assert.ok(g.every(x => x.length <= 3)); assert.deepEqual(g.map(x => x.map(w => w.texto).join(' ')).slice(0, 4), ['Ha puesto', 'cincuenta mil', 'sillas.', 'Una a una.']);
   const a = assCortos(g, [1080, 1920], {}, [{ texto: 'SILLAS:\n*0 DE 50.000*', inicio: 1, fin: 2 }]); assert.equal(a.match(/^Dialogue: 2/gm).length, 2); assert.match(a, /&H2ED2FF&\}0 {2}DE {2}50\.000/);
 });
-test('pradera y noche suenan sin saturar', async () => {
+test('pradera, noche y los ruidos del cumple suenan sin saturar', async () => {
   const { escribirSonidos } = await import('../motor/sonidos.mjs'), f = path.join(os.tmpdir(), `pra-${process.pid}.wav`);
-  for (const tipo of ['pradera', 'noche']) { const b = fs.readFileSync(escribirSonidos([{ tipo, inicio: 0, dur: 3, vol: 1 }], 3, 5, f)); let p = 0; for (let i = 44; i < b.length; i += 4) p = Math.max(p, Math.abs(b.readFloatLE(i))); assert.ok(p > .03 && p < 2.5, `${tipo}: pico ${p}`); } fs.rmSync(f);
+  for (const tipo of ['pradera', 'noche', 'matasuegras', 'arrastre', 'madera', 'soplido', 'plof', 'lapiz', 'goma', 'soplo']) { const b = fs.readFileSync(escribirSonidos([{ tipo, inicio: 0, dur: 3, vol: 1 }], 3, 5, f)); let p = 0; for (let i = 44; i < b.length; i += 4) p = Math.max(p, Math.abs(b.readFloatLE(i))); assert.ok(p > .03 && p < 2.5, `${tipo}: pico ${p}`); } fs.rmSync(f);
+});
+test('vals torpe: calla donde debe, deja notas sueltas al anochecer y vuelve al final', async () => {
+  const { musicaTorpe } = await import('../motor/musica.mjs'), m = JSON.parse(fs.readFileSync('motor/estilos.json')).cumple.musica, n = musicaTorpe(m, [{ de: 0, a: 10, fuerza: 1 }, { de: 10, a: 17, fuerza: 1, pocas: true }, { de: 17, a: 22, fuerza: 0 }, { de: 22, a: 24, fuerza: 1 }], 5), en = (a, b) => n.filter(x => x.inicio >= a && x.inicio < b);
+  assert.ok(en(0, 10).length > 40); assert.ok(en(10, 17).length > 2 && en(10, 17).length < 9); assert.equal(en(17, 22).length, 0); assert.ok(en(22, 24).length > 6); assert.ok(n.every(x => x.corta <= 17.9 || x.inicio >= 22));
 });

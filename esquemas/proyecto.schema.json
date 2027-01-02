@@ -54,7 +54,8 @@
     "anuncio",
     "explicacion",
     "espacial",
-    "ciudad"
+    "ciudad",
+    "cumple"
    ],
    "description": "Estilo de motor/estilos.json: luz, ritmo, cámara y música"
   },
@@ -333,7 +334,17 @@
           "tren",
           "zumbido",
           "amanecer",
-          "viento"
+          "viento",
+          "matasuegras",
+          "arrastre",
+          "madera",
+          "soplido",
+          "estallido",
+          "plof",
+          "lapiz",
+          "lapiz_cae",
+          "goma",
+          "soplo"
          ]
         },
         "t": {

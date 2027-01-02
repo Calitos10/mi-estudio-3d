@@ -793,6 +793,13 @@
     "calla": {
      "type": "string",
      "description": "Plano en el que la música se corta en seco y no suena"
+    },
+    "pocas": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "Con el estilo \"cumple\": planos en los que solo quedan unas notas sueltas. Para que calle, \"fuerza\": 0"
     }
    }
   },

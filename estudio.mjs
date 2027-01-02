@@ -8,7 +8,7 @@ import { aRitmo, completarPalabras, hayVoz, contarCaracteres, generarVoz, quitar
 import { agrupar, agruparCortos, assCortos, assPalabras, palabrasDe, subsDe } from './motor/palabras.mjs';
 import { afinar, ajustar, ass, srt, trocear } from './motor/subtitulos.mjs';
 import { dirigir, juzgar, VARIANTES } from './motor/director.mjs';
-import { musicaDe, musicaEspacial } from './motor/musica.mjs';
+import { musicaDe, musicaEspacial, musicaTorpe } from './motor/musica.mjs';
 import { CHROME, medirPlanos, muestras, renderizar } from './motor/render.mjs';
 import { escribirSonidos, sonidosDe } from './motor/sonidos.mjs';
 import { comprobar, mezclar, montar } from './motor/montaje.mjs';
@@ -79,6 +79,7 @@ export async function crear(nombre, op = {}) {
   }
   const est = p.categoria && leerJSON(path.join(RAIZ, 'motor/estilos.json'))[p.categoria]; let tq = 0; const calla = planos.flatMap(q => { const a = tq; tq += q.duracion; return q.silencio ? [[a, tq]] : []; });
   if (est?.musica?.tipo === 'espacial') { let a = 0; sonidos.push(...musicaEspacial(est.musica, planos.map((q, i) => { const de = a; a += q.duracion; return { de, a, fuerza: p.musica?.fuerza?.[q.id] ?? 1, inquieta: !!p.musica?.inquieta && i >= planos.findIndex(x => x.id === p.musica.inquieta), final: p.musica?.golpe?.plano === q.id ? de + p.musica.golpe.t : null, calla: p.musica?.calla === q.id }; }), p.semilla)); }
+  else if (est?.musica?.tipo === 'torpe') { let a = 0; sonidos.push(...musicaTorpe(est.musica, planos.map(q => { const de = a; a += q.duracion; return { de, a, fuerza: p.musica?.fuerza?.[q.id] ?? 1, pocas: !!p.musica?.pocas?.includes(q.id) }; }), p.semilla)); }
   else if (est?.musica) sonidos.push(...musicaDe(est.musica, t0, p.semilla, calla));
   if (p.bucle && subs[0]?.inicio < .5) subs[0].inicio = 0; // al repetirse, el texto está desde el primer fotograma
   const grupos = agrupar(dichas); if (porPalabra) subs.push(...subsDe(grupos)); const listos = ajustar(subs.sort((a, b) => a.inicio - b.inicio), t0), tmp = path.join(dir, '.temporal'), sal = path.join(dir, 'salida');
