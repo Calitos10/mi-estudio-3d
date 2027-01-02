@@ -12,10 +12,10 @@
 - **Rama:** `claude/happy-franklin-7pi6on` reúne `claude/zealous-hypatia-ah49a5`, `claude/admiring-cray-vhfi7i` y `fase-1-cadena-minima`. `main` sigue en «3:07»; no tocarla sin permiso.
 
 ## Siguiente paso
-Vídeo `el-armario` (terror, 20 planos, 132 s), en la rama `claude/el-armario`, sacada de `claude/happy-franklin-7pi6on`. Encargo en `prompt.md`, frases en `voz.json`. No mezclar con `el-puente` ni `el-submarino`.
+Vídeo `el-armario` (terror, 20 planos, 132 s), terminado y aprobado, en la rama `claude/el-armario`, sacada de `claude/happy-franklin-7pi6on`. Encargo en `prompt.md`, frases en `voz.json`. No mezclar con `el-puente` ni `el-submarino`.
 - Paso 1 (guion y cuatro cambios): aprobado.
 - Paso 2 (dormitorio, durmiente `alex`, `intruso`, reproductor y un fotograma por plano en `diseno/planos.jpg`): aprobado. `guion.json` tiene 26 escenas porque los planos 14 y 16 llevan varios cortes.
-- Paso 3, hecho y entregado, a la espera de la opinión del usuario: 132,4 s, 1080x1920, -14,4 LUFS, pico -1,4 dBTP. Se rehace con `node estudio.mjs crear el-armario` (una hora, sin gastar voz).
+- Paso 3, hecho, entregado y aprobado por el usuario: 132,4 s, 1080x1920, -14,4 LUFS, pico -1,4 dBTP. Se rehace con `node estudio.mjs crear el-armario` (una hora, sin gastar voz).
 - Voz gastada: unos 2.870 caracteres (el guion son 2.841). Dura 4 s más de lo acordado porque no se aceleró la voz más allá de `ritmo_voz` 1,12.
 - Revisado el borrador entero y el definitivo por fotogramas, también las uniones entre trozos. Corregido antes del definitivo: temblor de cámara, salto entre los planos 9 y 10 y cómo se levanta en el 15. 45 pruebas bien y los vídeos antiguos, iguales en los fotogramas y sonidos comparados. El sonido está medido, sin escuchar.
 - La portada se dibuja aparte: es el plano `p10` en el segundo 5 con el `reloj` fijo en 2848 (0:47:28), porque en el vídeo el intruso se sienta a las 0:47:30. `crear` la sustituye por el fotograma normal.
