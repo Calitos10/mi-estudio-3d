@@ -2,7 +2,7 @@
 
 Encargo: vertical 1080 x 1920, 45-50 s, un narrador (Ricky), español de España. Aventura que acaba en intriga. Sin cuentas, logos ni marcas de agua. Calidad mínima: `ventana-404`. Rama `claude/laughing-mendel-cp5l9d`, sacada de `claude/happy-franklin-7pi6on`; no tocar las demás ni `main`.
 
-Estado: **paso 1 aprobado; paso 2 entregado, pendiente de aprobación** (puente y un fotograma por plano, en `diseno/planos.jpg`). No se ha gastado voz.
+Estado: **los tres pasos hechos; vídeo entregado, a la espera de la opinión del usuario.**
 
 Idea: un puente infinito sobre las nubes. Cada seguidor pone una tabla. Pero alguien construye desde el otro lado.
 
@@ -44,3 +44,5 @@ Vídeo, SRT, portada con los dos puentes frente a frente, texto de publicación,
 Puente provisional con nubes de volumen, 1080 x 1920, tres procesos a la vez: a ras de tablas 1,31 s por fotograma, vista aérea 1,26 s, los dos puentes de noche 1,43 s. Para 1.440 fotogramas (48 s), unos 11 min; con las piezas buenas habrá que contar más. Es solo un punto de partida, no el decorado bueno.
 
 Con el puente bueno, tres procesos a la vez: entre 2,1 y 2,6 s por fotograma, unos 20 min para 1.440 fotogramas.
+
+Bucle definitivo: en p09 la cámara cruza el arco de la torre, con la noche a un lado y el atardecer al otro, y sale en el mismo punto respecto a la torre en el que empieza p01.
