@@ -12,7 +12,7 @@
 - **Rama:** `claude/happy-franklin-7pi6on` reúne `claude/zealous-hypatia-ah49a5`, `claude/admiring-cray-vhfi7i` y `fase-1-cadena-minima`. `main` sigue en «3:07»; no tocarla sin permiso.
 
 ## Siguiente paso
-Vídeo `el-submarino` (rama `claude/el-submarino`, nacida de `claude/happy-franklin-7pi6on`; 45,9 s, 12 planos en 13 escenas): los tres pasos hechos y entregado; a la espera de la opinión del usuario. Encargo y decisiones en `proyectos/el-submarino/prompt.md`. Se rehace con `node estudio.mjs crear el-submarino` (unos 30 min, sin gastar voz).
+Vídeo `el-submarino` (rama `claude/el-submarino`, nacida de `claude/happy-franklin-7pi6on`; 45,9 s, 12 planos en 13 escenas): terminado, entregado y aprobado por el usuario. Encargo y decisiones en `proyectos/el-submarino/prompt.md`. Se rehace con `node estudio.mjs crear el-submarino` (unos 30 min, sin gastar voz).
 - Hecho: `motor/submarino.js` (pasillo, pozo, compuerta, placa, sección, carteles), `motor/mar.js` (casco, dique, fosa, animales), `motor/perfil.js` (mano que pulsa «Seguir»), 14 piezas `sub-*`, 4 animales y `mano-pulgar` en la biblioteca. Escenarios `submarino` y `submarino-mar`. Uso en `GUIA.md`.
 - Aprendido: `desenfoque` va en milésimas (0,002-0,012). `pulso` es en metros: en planos a ras de suelo, 0,01. Las capas transparentes del mar se ordenan con `renderOrder` (el sedimento, antes que esponjas y animales).
 - Tiempo medido por fotograma a 1080 x 1920: pozo unos 4 s (eran 16), fosa y mar 1,7 s, puerta 13 2 s. El pozo se aligeró con `fabricas/objetos/aligerar.py` (versión ligera de un objeto, `lejos.glb`) y dibujando de cerca a lejos. Vídeo entero, estimado: 25-35 min.
